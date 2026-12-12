@@ -1,0 +1,48 @@
+[
+["requirements", {"action": "set", "request": "Stylized standing fox about 0.70 m long nose to rump (tail extra). Orange fur, white chest and muzzle, dark lower legs, tall pointed ears, big bushy tail with white tip, narrow pointed snout with black nose, two eyes, four legs on the ground, left and right match. Z up, +Y is back, lowest point at z=0.", "items": [
+ {"text": "about 0.70 m long nose to rump", "kind": "scale", "check": {"type": "dimension", "axis": "y", "value": 0.70, "tolerance": 0.15, "object": "Fox_Body"}},
+ {"text": "orange fur", "kind": "color", "check": {"type": "colour", "families": ["orange"]}},
+ {"text": "white chest or muzzle", "kind": "color", "check": {"type": "colour", "families": ["white"]}},
+ {"text": "dark lower legs", "kind": "color", "check": {"type": "colour", "families": ["black", "brown"]}},
+ {"text": "tall pointed ears", "kind": "part", "check": {"type": "dimension", "axis": "z", "value": 0.5, "tolerance": 0.3}},
+ {"text": "big bushy tail with white tip", "kind": "part", "check": {"type": "part", "name": "Tail", "count": 1}},
+ {"text": "narrow pointed snout with black nose", "kind": "part", "check": {"type": "part", "name": "Nose", "count": 1}},
+ {"text": "two eyes", "kind": "part", "check": {"type": "part", "name": "Eye", "count": 2}},
+ {"text": "four legs on the ground", "kind": "part", "check": {"type": "part", "name": "Leg", "count": 4}},
+ {"text": "left and right sides match", "kind": "other"}
+]}],
+["blob_blockout", {"name": "Fox_Body", "smooth": 3, "parts": [
+ {"shape": "sphere", "center": [0, -0.20, 0.34], "size": [0.13, 0.15, 0.13]},
+ {"shape": "capsule", "start": [0, -0.14, 0.30], "end": [0, -0.05, 0.31], "radius": 0.055},
+ {"shape": "capsule", "start": [0, -0.05, 0.29], "end": [0, 0.20, 0.29], "radius": 0.085},
+ {"shape": "sphere", "center": [0, 0.26, 0.29], "size": [0.15, 0.16, 0.15]},
+ {"shape": "capsule", "start": [0.06, -0.08, 0.27], "end": [0.06, -0.08, 0.15], "radius": 0.04, "mirror_x": true},
+ {"shape": "capsule", "start": [0.07, 0.19, 0.25], "end": [0.07, 0.20, 0.15], "radius": 0.045, "mirror_x": true},
+ {"shape": "capsule", "start": [0.05, -0.19, 0.40], "end": [0.08, -0.18, 0.48], "radius": 0.035, "end_radius": 0.008, "mirror_x": true}
+]}],
+["blob_blockout", {"name": "Fox_Muzzle", "smooth": 2, "parts": [
+ {"shape": "capsule", "start": [0, -0.20, 0.31], "end": [0, -0.33, 0.30], "radius": 0.05, "end_radius": 0.02}
+]}],
+["blob_blockout", {"name": "Fox_Chest", "smooth": 2, "parts": [
+ {"shape": "sphere", "center": [0, -0.10, 0.20], "size": [0.11, 0.10, 0.12]}
+]}],
+["blob_blockout", {"name": "Fox_DarkLegs", "smooth": 2, "parts": [
+ {"shape": "capsule", "start": [0.06, -0.08, 0.17], "end": [0.06, -0.08, 0.01], "radius": 0.03, "mirror_x": true},
+ {"shape": "capsule", "start": [0.07, 0.20, 0.17], "end": [0.07, 0.20, 0.01], "radius": 0.032, "mirror_x": true}
+]}],
+["blob_blockout", {"name": "Fox_Tail", "smooth": 3, "parts": [
+ {"shape": "capsule", "start": [0, 0.28, 0.30], "end": [0, 0.50, 0.36], "radius": 0.05, "end_radius": 0.075}
+]}],
+["blob_blockout", {"name": "Fox_TailTip", "smooth": 2, "parts": [
+ {"shape": "capsule", "start": [0, 0.505, 0.362], "end": [0, 0.56, 0.39], "radius": 0.072, "end_radius": 0.055}
+]}],
+["create_primitive", {"type": "uv_sphere", "name": "Fox_Nose", "dimensions": [0.035, 0.03, 0.03], "location": [0, -0.35, 0.30], "origin": "center", "segments": 16, "rings": 8}],
+["create_primitive", {"type": "uv_sphere", "name": "Fox_Eye_L", "dimensions": [0.03, 0.03, 0.03], "location": [0.05, -0.255, 0.36], "origin": "center", "segments": 16, "rings": 8}],
+["create_primitive", {"type": "uv_sphere", "name": "Fox_Eye_R", "dimensions": [0.03, 0.03, 0.03], "location": [-0.05, -0.255, 0.36], "origin": "center", "segments": 16, "rings": 8}],
+["material_create", {"name": "Fox_Orange", "base_color": [0.85, 0.38, 0.10], "roughness": 0.8, "assign_to": ["Fox_Body", "Fox_Tail"]}],
+["material_create", {"name": "Fox_White", "base_color": [0.95, 0.94, 0.90], "roughness": 0.8, "assign_to": ["Fox_Muzzle", "Fox_Chest", "Fox_TailTip"]}],
+["material_create", {"name": "Fox_DarkFur", "base_color": [0.12, 0.09, 0.07], "roughness": 0.8, "assign_to": ["Fox_DarkLegs"]}],
+["material_create", {"name": "Fox_Black", "base_color": [0.02, 0.02, 0.02], "roughness": 0.3, "assign_to": ["Fox_Nose", "Fox_Eye_L", "Fox_Eye_R"]}],
+["shade", {"object": "Fox_Body", "mode": "auto", "angle_deg": 30, "weighted_normals": true}],
+["scene_summary", {}]
+]

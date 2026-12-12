@@ -1,0 +1,40 @@
+[
+["delete_object", {"object": "Fox", "delete_children": true}],
+["blob_blockout", {"name": "Fox_Body", "parts": [
+ {"shape": "capsule", "start": [0, -0.10, 0.31], "end": [0, 0.20, 0.32], "radius": 0.085, "end_radius": 0.095},
+ {"shape": "sphere", "center": [0, -0.12, 0.28], "size": [0.15, 0.16, 0.16]},
+ {"shape": "sphere", "center": [0, 0.08, 0.31], "size": [0.17, 0.20, 0.17]},
+ {"shape": "capsule", "start": [0, -0.12, 0.34], "end": [0, -0.22, 0.39], "radius": 0.065, "end_radius": 0.06},
+ {"shape": "sphere", "center": [0, -0.25, 0.38], "size": [0.11, 0.12, 0.11]},
+ {"shape": "capsule", "start": [0, -0.28, 0.36], "end": [0, -0.40, 0.33], "radius": 0.035, "end_radius": 0.016},
+ {"shape": "capsule", "start": [0.045, -0.25, 0.44], "end": [0.06, -0.23, 0.57], "radius": 0.03, "end_radius": 0.006, "mirror_x": true},
+ {"shape": "capsule", "start": [0.06, -0.10, 0.25], "end": [0.06, -0.12, 0.03], "radius": 0.03, "end_radius": 0.024, "mirror_x": true},
+ {"shape": "sphere", "center": [0.06, -0.14, 0.022], "size": [0.06, 0.10, 0.045], "mirror_x": true},
+ {"shape": "capsule", "start": [0.075, 0.10, 0.27], "end": [0.075, 0.13, 0.20], "radius": 0.04, "end_radius": 0.03, "mirror_x": true},
+ {"shape": "capsule", "start": [0.075, 0.13, 0.20], "end": [0.075, 0.09, 0.03], "radius": 0.03, "end_radius": 0.024, "mirror_x": true},
+ {"shape": "sphere", "center": [0.075, 0.07, 0.022], "size": [0.06, 0.11, 0.045], "mirror_x": true}
+], "smooth": 3}],
+["blob_blockout", {"name": "Fox_Tail", "parts": [
+ {"shape": "capsule", "start": [0, 0.18, 0.37], "end": [0, 0.38, 0.34], "radius": 0.045, "end_radius": 0.07},
+ {"shape": "capsule", "start": [0, 0.38, 0.34], "end": [0, 0.55, 0.31], "radius": 0.085, "end_radius": 0.075},
+ {"shape": "sphere", "center": [0, 0.46, 0.33], "size": [0.14, 0.16, 0.14]}
+], "smooth": 3}],
+["blob_blockout", {"name": "Fox_Chest", "parts": [
+ {"shape": "sphere", "center": [0, -0.15, 0.27], "size": [0.13, 0.13, 0.15]},
+ {"shape": "sphere", "center": [0, -0.25, 0.345], "size": [0.05, 0.09, 0.05]}
+], "smooth": 2}],
+["blob_blockout", {"name": "Fox_Socks", "parts": [
+ {"shape": "capsule", "start": [0.06, -0.12, 0.12], "end": [0.06, -0.12, 0.02], "radius": 0.034, "end_radius": 0.03, "mirror_x": true},
+ {"shape": "capsule", "start": [0.075, 0.09, 0.12], "end": [0.075, 0.09, 0.02], "radius": 0.034, "end_radius": 0.03, "mirror_x": true}
+], "smooth": 1}],
+["blob_blockout", {"name": "Fox_Tail_Tip", "parts": [
+ {"shape": "sphere", "center": [0, 0.56, 0.31], "size": [0.12, 0.13, 0.12]}
+], "smooth": 1}],
+["blob_blockout", {"name": "Fox_Nose", "parts": [
+ {"shape": "sphere", "center": [0, -0.40, 0.33], "size": [0.04, 0.035, 0.035]}
+], "smooth": 1}],
+["blob_blockout", {"name": "Fox_Eyes", "parts": [
+ {"shape": "sphere", "center": [0.045, -0.31, 0.415], "size": [0.03, 0.02, 0.03], "mirror_x": true},
+ {"shape": "sphere", "center": [0.045, -0.325, 0.415], "size": [0.016, 0.012, 0.016], "mirror_x": true}
+], "smooth": 0}]
+]

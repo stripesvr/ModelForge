@@ -1,0 +1,10 @@
+{"grades":{"form":3,"proportion":4,"surface_quality":5,"materials":4,"lighting":4,"appeal":3},
+"flaws":["Body is a plain box with the glass as a wedge, so it reads as a pickup or a block, not a hatchback","Wheels are flat discs with no real hubs","Beauty shot is small and poorly framed, with a visible floor seam"],
+"checklist":[
+{"id":"04-03","verdict":"partly","evidence":"Bonnet, cabin and a sloped rear glass are present, but the form is crude and boxy."},
+{"id":"04-05","verdict":"partly","evidence":"Dark tyres with lighter grey inner discs, which are very simple."},
+{"id":"04-06","verdict":"met","evidence":"Dark arch trims sit above the wheels."},
+{"id":"04-07","verdict":"met","evidence":"Dark glass wedge covers the windscreen and sides."},
+{"id":"04-08","verdict":"met","evidence":"White headlight rectangles in front, orange-red tail lights at the rear."},
+{"id":"04-09","verdict":"met","evidence":"Two small mirrors at the sides."},
+{"id":"04-10","verdict":"partly","evidence":"Wheels reach lower than the body, but the dark blocks beneath the body in the front and back views look odd."}]}

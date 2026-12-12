@@ -1,0 +1,10 @@
+{"grades":{"form":8,"proportion":8,"surface_quality":8,"materials":8,"lighting":7,"appeal":8},
+"flaws":["Handle is a thin wire loop, a little fragile against the body","Back panel and side vents are flat, shallow detail","Dial face texture is slightly soft"],
+"checklist":[
+{"id":"01-04","verdict":"met","evidence":"Front grille has clear horizontal slats in a metal frame."},
+{"id":"01-05","verdict":"met","evidence":"Round dial with chrome bezel, ticks and red needle."},
+{"id":"01-06","verdict":"met","evidence":"Two round brown/chrome knobs under the dial."},
+{"id":"01-07","verdict":"met","evidence":"Chrome arched handle with brown grip on top."},
+{"id":"01-08","verdict":"met","evidence":"Four dark feet visible in front and back views."},
+{"id":"01-09","verdict":"met","evidence":"Body is softly rounded with clean highlights."},
+{"id":"01-10","verdict":"met","evidence":"Cream/teal paint, chrome trim and handle, dark grille and brown back panel."}]}

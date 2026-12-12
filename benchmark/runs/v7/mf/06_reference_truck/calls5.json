@@ -1,0 +1,6 @@
+[
+["silhouette_compare", {"reference": "Ref_right", "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_right2.png", "label": "after stack fix"}],
+["silhouette_compare", {"reference": "Ref_front", "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_front2.png", "label": "after stack fix"}],
+["silhouette_compare", {"reference": "Ref_top", "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_top2.png", "label": "after stack fix"}],
+["studio_shot", {"filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/beauty.png", "azimuth_deg": 35}]
+]

@@ -1,0 +1,8 @@
+[["finalize_asset",{"name_prefix":"Lamp"}],
+ ["requirements",{"action":"mark","id":"R6","status":"met","evidence":"Shade rotated -35 deg about X, opening faces down and forward"}],
+ ["requirements",{"action":"mark","id":"R7","status":"met","evidence":"Bulb sits in the shade opening, visible in render"}],
+ ["requirements",{"action":"mark","id":"R8","status":"met","evidence":"Cable curves from base edge to the ground at +Y/+X"}],
+ ["requirements",{"action":"mark","id":"R9","status":"met","evidence":"Orange-red metal body, dark joints and bulb socket"}],
+ ["requirements",{"action":"mark","id":"R10","status":"met","evidence":"Mesh transforms applied by finalize_asset"}],
+ ["studio_shot",{"filepath":"<repo>/benchmark/runs/v7/mf/10_desk_lamp/out/studio.png","azimuth_deg":35,"elevation_deg":15,"lens":70,"style":"studio"}],
+ ["render_final",{"filepath":"<repo>/benchmark/runs/v7/mf/10_desk_lamp/beauty.png"}]]

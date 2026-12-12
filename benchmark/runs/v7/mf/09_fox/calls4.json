@@ -1,0 +1,10 @@
+[
+["delete_object", {"object": "Fox_Chest"}],
+["blob_blockout", {"name": "Fox_Chest", "parts": [
+ {"shape": "sphere", "center": [0, -0.20, 0.27], "size": [0.11, 0.10, 0.14]},
+ {"shape": "sphere", "center": [0, -0.30, 0.335], "size": [0.05, 0.06, 0.045]}
+], "smooth": 2}],
+["material_preset", {"name": "Fox_White", "preset": "fabric", "color": [0.96, 0.94, 0.9], "assign_to": ["Fox_Chest", "Fox_Tail_Tip"], "scale": 2, "bump": 0}],
+["material_preset", {"name": "Fox_Fur", "preset": "fabric", "color": [0.85, 0.42, 0.12], "assign_to": ["Fox_Body", "Fox_Tail"], "scale": 2, "bump": 0}],
+["material_preset", {"name": "Fox_Dark_Legs", "preset": "fabric", "color": [0.12, 0.08, 0.06], "assign_to": ["Fox_Socks"], "scale": 2, "bump": 0}]
+]

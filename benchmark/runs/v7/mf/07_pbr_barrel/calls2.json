@@ -1,0 +1,8 @@
+[
+ ["delete_object", {"object": "Barrel"}],
+ ["create_profile_mesh", {"method": "lathe", "name": "Barrel", "segments": 32, "points": [[0.25,0.0],[0.27,0.03],[0.295,0.2],[0.302,0.45],[0.295,0.7],[0.27,0.87],[0.25,0.9]]}],
+ ["auto_uv", {"objects": ["Barrel"], "texture_size": 1024, "method": "cylinder"}],
+ ["pbr_create", {"object": "Barrel", "size": 1024, "color": [0.36, 0.22, 0.12], "roughness": 0.75, "metallic": 0.0}],
+ ["texture_fill", {"object": "Barrel", "where": "all", "color": [0.36, 0.22, 0.12], "roughness": 0.75, "metallic": 0.0, "height": 0.5, "noise": 0.25, "noise_scale": 0.05}],
+ ["render_view", {"mode": "clay"}]
+]

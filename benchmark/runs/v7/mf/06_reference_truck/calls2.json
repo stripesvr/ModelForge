@@ -1,0 +1,10 @@
+[
+["create_profile_mesh", {"method": "extrude", "reference": "Ref_right", "view": "right", "region": [-0.16, 0.03, 0.16, 0.22], "depth": 0.2, "name": "Hull_Side"}],
+["create_profile_mesh", {"method": "extrude", "reference": "Ref_top", "view": "top", "region": [-0.1, -0.16, 0.1, 0.16], "depth": 0.5, "name": "Hull_Top"}],
+["create_profile_mesh", {"method": "extrude", "reference": "Ref_front", "view": "front", "region": [-0.1, 0.0, 0.1, 0.22], "depth": 0.4, "name": "Hull_Front"}],
+["modifier_add", {"object": "Hull_Side", "type": "BOOLEAN", "name": "IntTop", "settings": {"operation": "INTERSECT", "object": "Hull_Top", "solver": "EXACT"}}],
+["modifier_apply", {"object": "Hull_Side", "modifier": "ALL"}],
+["modifier_add", {"object": "Hull_Side", "type": "BOOLEAN", "name": "IntFront", "settings": {"operation": "INTERSECT", "object": "Hull_Front", "solver": "EXACT"}}],
+["modifier_apply", {"object": "Hull_Side", "modifier": "ALL"}],
+["scene_summary", {}]
+]

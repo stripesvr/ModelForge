@@ -623,13 +623,19 @@ def requirements(a):
         d = {"request": a.get("request") or "", "items": out}
         _save_reqs(d)
     elif act == "mark":
-        it = next((x for x in d["items"] if x["id"] == a.get("id")), None)
-        if it is None:
-            raise ToolError("NOT_FOUND", "No requirement with id %r" % a.get("id"), hint="Ids: %s" % [x["id"] for x in d["items"]])
-        if a.get("status") not in ("met", "partly", "not met"):
-            raise ToolError("BAD_ARGUMENT", "status must be met, partly or not met", hint="Example: {\"action\": \"mark\", \"id\": \"R3\", \"status\": \"met\", \"evidence\": \"two knobs visible in the front render\"}")
-        it["status"], it["evidence"] = a["status"], a.get("evidence") or ""
-        it["judged_by"] = "eye"
+        # one id, or several at once: items=[{id, status, evidence}, ...]
+        marks = a.get("items") or [{"id": a.get("id"), "status": a.get("status"), "evidence": a.get("evidence")}]
+        for mk in marks:
+            mk = mk if isinstance(mk, dict) else {"id": mk, "status": a.get("status"), "evidence": a.get("evidence")}
+            it = next((x for x in d["items"] if x["id"] == mk.get("id")), None)
+            if it is None:
+                raise ToolError("NOT_FOUND", "No requirement with id %r" % mk.get("id"), hint="Ids: %s" % [x["id"] for x in d["items"]])
+            if mk.get("status") not in ("met", "partly", "not met"):
+                raise ToolError("BAD_ARGUMENT", "status must be met, partly or not met (for %s)" % mk.get("id"),
+                                hint="Example: {\"action\": \"mark\", \"id\": \"R3\", \"status\": \"met\", \"evidence\": \"two knobs visible in the front render\"}, "
+                                     "or several: {\"action\": \"mark\", \"items\": [{\"id\": \"R3\", \"status\": \"met\", \"evidence\": \"...\"}]}")
+            it["status"], it["evidence"] = mk["status"], mk.get("evidence") or ""
+            it["judged_by"] = "eye"
         _save_reqs(d)
     elif act == "check":
         if not d["items"]:

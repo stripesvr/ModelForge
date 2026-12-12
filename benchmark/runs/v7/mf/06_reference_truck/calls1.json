@@ -1,0 +1,11 @@
+[
+["requirements", {"action": "set", "items": ["Toy truck 0.21 m tall, 0.30 m long, 0.145 m wide", "Silhouette IoU >= 0.85 in front, right, top", "Cab with slanted windscreen, separate cargo bed, four wheels", "Two colours: body paint and black wheels", "Applied transforms, lowest point z=0, front -Y, back +Y", "Beauty render beauty.png"]}],
+["subject_facts", {"action": "set", "name": "Toy truck", "width": 0.145, "depth": 0.30, "height": 0.21, "source": "brief", "notes": "Cab front at -Y, bed at +Y, wheels radius 0.03 at X +-0.06, front wheel Y -0.10, rear Y +0.09"}],
+["reference_load", {"filepath": "<repo>/benchmark/briefs/06_reference_truck/front.png", "axis": "front", "height": 0.242, "center": [0, 0, 0.105], "name": "Ref_front"}],
+["reference_load", {"filepath": "<repo>/benchmark/briefs/06_reference_truck/right.png", "axis": "right", "height": 0.241, "center": [0, 0, 0.105], "name": "Ref_right"}],
+["reference_load", {"filepath": "<repo>/benchmark/briefs/06_reference_truck/top.png", "axis": "top", "height": 0.346, "center": [0, 0, 0], "name": "Ref_top"}],
+["reference_calibrate", {"reference": "Ref_front", "target_length": 0.21, "measure_axis": "vertical"}],
+["reference_calibrate", {"reference": "Ref_right", "target_length": 0.21, "measure_axis": "vertical"}],
+["reference_calibrate", {"reference": "Ref_top", "target_length": 0.30, "measure_axis": "vertical"}],
+["reference_list", {}]
+]

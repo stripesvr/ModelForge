@@ -1,0 +1,18 @@
+[
+ ["requirements", {"action":"set","request":"1950s-style tabletop radio, clean hard-surface prop. Body rounded box ~0.30 W x 0.12 D x 0.18 H m, cream or teal. Speaker grille with slats on front, round tuning dial, two knobs, carry handle on top, four small feet. Bevelled edges, at least three materials (painted body, metal trim, dark grille). Clean mesh, applied transforms. Z up, +Y back, lowest point at z=0.",
+   "items":[
+    {"text":"Body about 0.30 m wide","kind":"proportion","check":{"type":"dimension","axis":"x","value":0.30,"tolerance":0.12}},
+    {"text":"About 0.12 m deep","kind":"proportion","check":{"type":"dimension","axis":"y","value":0.12,"tolerance":0.3}},
+    {"text":"About 0.18 m tall (handle and feet may add a little)","kind":"proportion","check":{"type":"dimension","axis":"z","value":0.19,"tolerance":0.4}},
+    {"text":"Speaker grille with visible slats on the front","kind":"part","check":{"type":"part","name":"Grille","count":1}},
+    {"text":"Round tuning dial on the front","kind":"part","check":{"type":"part","name":"Dial","count":1}},
+    {"text":"Two knobs","kind":"part","check":{"type":"part","name":"Knob","count":2}},
+    {"text":"Carry handle on top","kind":"part","check":{"type":"part","name":"Handle","count":1}},
+    {"text":"Four small feet","kind":"part","check":{"type":"part","name":"Feet","count":4}},
+    {"text":"Edges bevelled or rounded, shading clean","kind":"style"},
+    {"text":"At least three distinct materials: body, metal trim, dark grille","kind":"other"},
+    {"text":"Clean mesh with applied transforms","kind":"other"}
+   ]}],
+ ["create_housing", {"name":"Radio","size":[0.30,0.12,0.17],"corner_radius":0.03,"edge_radius":0.02,"preset":"painted_metal","color":[0.36,0.62,0.6],"trim":true,"trim_preset":"chrome","feet":true,"foot_height":0.008}],
+ ["subject_facts", {"action":"set","name":"1950s tabletop radio","width":0.30,"depth":0.12,"height":0.18,"guessed":[]}]
+]

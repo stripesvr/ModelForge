@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.7.0 (2026-12-12)
+
+Aimed at the gap the benchmark showed between a small model and a strong one using the same tools (Haiku 4.48 against
+Fable 7.24 out of 10): the small model knew what to make but not how to make it look finished. 0.7.0 moves that know-how
+into the tools.
+
+- **Kits: a finished subject in one call.** `create_vehicle` (hatchback, sedan, coupe, SUV, van, pickup: a lofted body
+  with the wheel arches and pickup bed cut out, recessed glass that follows the body, bumpers, lights, grille, plates,
+  handles, mirrors, axles and wheels), `create_character` (proportioned by head count, one fused skin with sleeves and
+  hands, eyes, brows, mouth, hair, a 19-bone rig, smooth skinning and an optional looping walk), `create_creature` (a
+  toad or a four-legged animal, with a lighter belly, mottled skin and real eyes), `create_furniture` (bookcase with
+  books, cupboard, chest of drawers, table) and `create_container` (barrel, crate). Each returns its parts, its
+  materials and a `next` step.
+- **Parts that sit on the real surface.** `create_housing`, `create_grille`, `create_knob` (knob, dial, button,
+  toggle), `create_handle` and `surface_panel` take `on`, `side` and `at`, ray-cast onto the target and align to its
+  normal, so a knob on a rounded radio touches it with no gap. A miss is an error with a hint, not a floating part.
+  `snap_to_surface` closes the gap for anything already placed.
+- **`critique`** measures a model for the flaws blind reviewers mark down most: parts that float free of whatever
+  leads to the ground, raw primitives with razor edges, visible faceting, missing, flat or single materials, too few
+  triangles for the size, and a beauty shot where the subject is small, cut off or off-centre. Each issue comes with
+  the tool call that fixes it, and the result has a 0-100 score.
+- **Recipes in the guide.** New `guide` topics: kits, common_flaws, hard_surface_prop, vehicle, character, creature,
+  furniture, container. The start guide now sends the model to a kit first, then to `critique` and `studio_shot`.
+- `render_final` warns when the subject is behind the camera, cut off by the frame, fills less than half of it or sits
+  far off-centre.
+- `requirements action=mark` takes several verdicts at once (`items=[{id, status, evidence}]`).
+- **Measured** (blind Sonnet review, one Haiku build per brief, details in QUALITY.md): Claude Haiku with 0.7.0 scored
+  6.26 on the seven benchmark briefs against 4.52 with 0.5.0, and met 63 of 69 requirements against 52; the gap to
+  Claude Fable with 0.5.0 (7.02 in the same pool) shrank from 2.50 to 0.76. On three new briefs without a kit the gain
+  was smaller and uneven (4.72 to 5.72; the fox got worse).
+- 147 tools, 299 headless tests (313 with the bridge, install and window suites).
+
 ## 0.6.0 (2026-12-12)
 
 - **The add-on updates itself.** When Blender opens it asks GitHub for the newest release of this project; a newer

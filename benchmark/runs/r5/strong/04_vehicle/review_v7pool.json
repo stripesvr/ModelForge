@@ -1,0 +1,10 @@
+{"grades":{"form":6,"proportion":6,"surface_quality":6,"materials":6,"lighting":6,"appeal":6},
+"flaws":["Front and rear views show blurry, smeared edges at the roof and windscreen","Boxy, Lada-like shape with a long bonnet; the rear is hardly sloped","Antenna and the stray rear bumper bit look odd; wheels look slightly small"],
+"checklist":[
+{"id":"04-03","verdict":"partly","evidence":"Bonnet and cabin read, but the rear is a near-vertical boxy estate/hatch with little slope."},
+{"id":"04-05","verdict":"met","evidence":"Dark tyres with lighter grey multi-spoke hubs."},
+{"id":"04-06","verdict":"met","evidence":"Arched wheel openings around the wheels in the side view."},
+{"id":"04-07","verdict":"met","evidence":"Dark grey windscreen, side and rear glass."},
+{"id":"04-08","verdict":"met","evidence":"White headlights front, red/orange tail lights rear."},
+{"id":"04-09","verdict":"met","evidence":"Two mirrors visible at the sides in front and back views."},
+{"id":"04-10","verdict":"met","evidence":"Tyres reach the ground line and the body sits above it."}]}

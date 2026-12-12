@@ -1,0 +1,12 @@
+[
+["requirements", {"action": "mark", "id": "R1", "status": "met", "evidence": "nose to rump Y span about 0.70 m (body 0.61 + muzzle 0.09), tail adds beyond"}],
+["requirements", {"action": "mark", "id": "R2", "status": "met", "evidence": "orange body, tail and head in beauty render"}],
+["requirements", {"action": "mark", "id": "R3", "status": "met", "evidence": "white chest blob and white muzzle, white tail tip"}],
+["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "lower legs dark brown (0.12,0.09,0.07) on all four legs"}],
+["requirements", {"action": "mark", "id": "R5", "status": "met", "evidence": "two tall pointed ears on head in render"}],
+["requirements", {"action": "mark", "id": "R6", "status": "met", "evidence": "big bushy tail with white tip, visible in render"}],
+["requirements", {"action": "mark", "id": "R7", "status": "met", "evidence": "narrow pointed white muzzle with black nose sphere"}],
+["requirements", {"action": "mark", "id": "R8", "status": "met", "evidence": "two black eye spheres on head"}],
+["requirements", {"action": "mark", "id": "R9", "status": "met", "evidence": "four legs reach ground, lowest point at z=0 after finalize"}],
+["requirements", {"action": "mark", "id": "R10", "status": "met", "evidence": "mirror_x parts on legs, ears, and the render is symmetric in the front and clay views"}]
+]

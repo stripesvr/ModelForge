@@ -1,0 +1,172 @@
+{
+ "01": [
+  "h2h",
+  "mf",
+  "04_vehicle"
+ ],
+ "02": [
+  "r5",
+  "strong",
+  "01_radio"
+ ],
+ "03": [
+  "v7",
+  "mf",
+  "09_fox"
+ ],
+ "04": [
+  "h2h",
+  "mf",
+  "01_radio"
+ ],
+ "05": [
+  "v7",
+  "mf",
+  "01_radio"
+ ],
+ "06": [
+  "v7",
+  "mf",
+  "07_pbr_barrel"
+ ],
+ "07": [
+  "r5",
+  "strong",
+  "04_vehicle"
+ ],
+ "08": [
+  "h2h",
+  "plain",
+  "02_creature"
+ ],
+ "09": [
+  "r5",
+  "strong",
+  "05_bookcase"
+ ],
+ "10": [
+  "h2h",
+  "mf",
+  "02_creature"
+ ],
+ "11": [
+  "h2h",
+  "plain",
+  "05_bookcase"
+ ],
+ "12": [
+  "r5",
+  "strong",
+  "03_character"
+ ],
+ "13": [
+  "h2h",
+  "mf",
+  "03_character"
+ ],
+ "14": [
+  "h2h",
+  "mf",
+  "06_reference_truck"
+ ],
+ "15": [
+  "h2h",
+  "plain",
+  "01_radio"
+ ],
+ "16": [
+  "v7",
+  "mf",
+  "04_vehicle"
+ ],
+ "17": [
+  "h2h",
+  "plain",
+  "04_vehicle"
+ ],
+ "18": [
+  "v7",
+  "mf",
+  "08_toaster"
+ ],
+ "19": [
+  "r5",
+  "strong",
+  "02_creature"
+ ],
+ "20": [
+  "v7",
+  "mf",
+  "02_creature"
+ ],
+ "21": [
+  "r5",
+  "strong",
+  "06_reference_truck"
+ ],
+ "22": [
+  "v7",
+  "mf",
+  "05_bookcase"
+ ],
+ "23": [
+  "v7old",
+  "mf",
+  "08_toaster"
+ ],
+ "24": [
+  "v7",
+  "mf",
+  "06_reference_truck"
+ ],
+ "25": [
+  "h2h",
+  "mf",
+  "05_bookcase"
+ ],
+ "26": [
+  "h2h",
+  "plain",
+  "07_pbr_barrel"
+ ],
+ "27": [
+  "r5",
+  "strong",
+  "07_pbr_barrel"
+ ],
+ "28": [
+  "h2h",
+  "plain",
+  "06_reference_truck"
+ ],
+ "29": [
+  "v7",
+  "mf",
+  "03_character"
+ ],
+ "30": [
+  "v7old",
+  "mf",
+  "10_desk_lamp"
+ ],
+ "31": [
+  "v7old",
+  "mf",
+  "09_fox"
+ ],
+ "32": [
+  "h2h",
+  "mf",
+  "07_pbr_barrel"
+ ],
+ "33": [
+  "h2h",
+  "plain",
+  "03_character"
+ ],
+ "34": [
+  "v7",
+  "mf",
+  "10_desk_lamp"
+ ]
+}

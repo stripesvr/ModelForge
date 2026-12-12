@@ -1,0 +1,11 @@
+[
+["requirements", {"action": "check"}],
+["requirements", {"action": "mark", "id": "R1", "status": "met", "evidence": "dimensions 0.145 x 0.300 x 0.210 m from finalize_asset check"}],
+["requirements", {"action": "mark", "id": "R2", "status": "met", "evidence": "silhouette_compare IoU front 0.990, right 0.976, top 0.995"}],
+["requirements", {"action": "mark", "id": "R3", "status": "met", "evidence": "cab with slanted windscreen, separate cargo bed behind a gap, four wheels (Wheel_FL/FR/RL/RR)"}],
+["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "red car_paint body, dark rubber tyres with grey rims"}],
+["requirements", {"action": "mark", "id": "R5", "status": "met", "evidence": "transforms applied, lowest point z=0, front -Y, back +Y"}],
+["requirements", {"action": "mark", "id": "R6", "status": "met", "evidence": "beauty.png rendered in the run folder"}],
+["finalize_asset", {"name_prefix": "Truck", "ground": true}],
+["render_final", {"filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/beauty.png"}]
+]

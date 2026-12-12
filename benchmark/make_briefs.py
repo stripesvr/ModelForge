@@ -155,6 +155,62 @@ BRIEFS = {
             A("Clean mesh with applied transforms", type="clean_mesh", min=85),
         ],
     },
+    # 0.7.0 held-out briefs: written after the kits, to see whether gains carry over to subjects the kits were not made for
+    "08_toaster": {
+        "title": "Hard-surface appliance: two-slot toaster",
+        "request": "Make a retro two-slot toaster about 0.28 m long (X), 0.16 m deep and 0.19 m tall. Rounded chrome body with "
+                   "two bread slots in the top, a push-down lever on one end, a browning-control knob on the front, a crumb tray "
+                   "edge at the base and four small black feet. Use at least three materials: chrome, black plastic and a dark "
+                   "slot interior.",
+        "checklist": [
+            A("About 0.28 m long", type="dimension", axis="x", min=0.25, max=0.32),
+            A("About 0.16 m deep", type="dimension", axis="y", min=0.13, max=0.20),
+            A("About 0.19 m tall", type="dimension", axis="z", min=0.17, max=0.23),
+            V("Rounded body, not a plain box"),
+            V("Two bread slots in the top that look recessed"),
+            V("Push-down lever on one end"),
+            V("Browning knob on the front"),
+            V("Four small feet"),
+            V("At least three materials: chrome, black plastic, dark slot interior"),
+            A("Clean mesh with applied transforms", type="clean_mesh", min=85),
+        ],
+    },
+    "09_fox": {
+        "title": "Organic animal: standing fox",
+        "request": "Make a stylized standing fox about 0.70 m long from nose to rump (tail extra). Orange fur with a white chest "
+                   "and muzzle, dark lower legs, tall pointed ears and a big bushy tail with a white tip. Four legs standing on the "
+                   "ground, a narrow pointed snout with a black nose, and two eyes. Left and right sides match.",
+        "checklist": [
+            A("About 0.70 m long (tail may add more)", type="dimension", axis="max", min=0.6, max=1.3),
+            A("Orange fur", type="colour", families=["orange"]),
+            V("White chest or muzzle"),
+            V("Dark lower legs"),
+            V("Tall pointed ears"),
+            V("Big bushy tail"),
+            V("Narrow pointed snout with a black nose"),
+            V("Two eyes"),
+            V("Four legs standing on the ground"),
+            V("Left and right sides match"),
+        ],
+    },
+    "10_desk_lamp": {
+        "title": "Mechanical prop: articulated desk lamp",
+        "request": "Make an articulated desk lamp about 0.45 m tall. A round weighted base, a lower and an upper arm joined by "
+                   "visible hinge joints, a spring along each arm, and a conical metal shade with a bulb inside, angled down. "
+                   "Painted metal in one colour with darker joints, and a power cable leaving the base.",
+        "checklist": [
+            A("About 0.45 m tall", type="dimension", axis="z", min=0.35, max=0.6),
+            V("Round weighted base"),
+            V("Two arm segments"),
+            V("Visible hinge joints between base, arms and shade"),
+            V("A spring along an arm"),
+            V("Conical shade angled down"),
+            V("Bulb visible inside the shade"),
+            V("Power cable leaving the base"),
+            V("Painted metal with darker joints"),
+            A("Clean mesh with applied transforms", type="clean_mesh", min=85),
+        ],
+    },
 }
 
 

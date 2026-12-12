@@ -146,6 +146,8 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 .viewer .vhud button.hot{background:var(--accent);color:#160a02;border-color:var(--accent)}
 .viewer .vhint{position:absolute;right:18px;bottom:20px;font-size:12px;color:var(--mute)}
 .viewer .vload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;transition:opacity .6s;pointer-events:none}
+.kits img{display:block;width:100%;height:auto;border-radius:10px}
+.kits{padding:10px}
 </style>
 </head>
 <body>
@@ -184,7 +186,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 
 <section id="does"><div class="wrap">
   <h2 class="rv">You type. The AI builds it.</h2>
-  <p class="sub rv">135 checked tools that cover most of what you can do in Blender by hand.</p>
+  <p class="sub rv">147 checked tools that cover most of what you can do in Blender by hand.</p>
   <div class="grid g3">
     <div class="card rv"><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300z"/><path d="M12 21.500V12M3.500 7.300L12 12l8.500-4.700"/></svg><h3>Model</h3><p>Shapes, bevels, cut-in details, and models built from reference pictures.</p></div>
     <div class="card rv"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M3.500 9.500h17M9.500 3.500v17"/></svg><h3>Texture</h3><p>Paint, PBR materials, and fine surface patterns like checkering.</p></div>
@@ -195,12 +197,19 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
   </div>
 </div></section>
 
+<section id="kits"><div class="wrap">
+  <h2 class="rv">Whole subjects in one call</h2>
+  <p class="sub rv">New in 0.7: kits build a finished car, character, creature, bookcase or barrel, parts mount on the real surface, and a critic finds what reviewers mark down.</p>
+  <div class="card kits rv"><img src="images/kits.jpg" width="1280" height="720" alt="A red hatchback, a bookcase with books, a barrel, a toad, a small character and a teal radio, each made by one ModelForge kit call or a few part calls, rendered together"></div>
+  <p class="fine rv">Each model above came from one kit call, except the radio: six calls for its housing, grille, dial, two knobs and handle. Rendered with studio_shot, nothing edited by hand. In a blind review, Claude Haiku scored 6.26 out of 10 on the seven test jobs with 0.7, up from 4.52 with 0.5.</p>
+</div></section>
+
 <section id="why"><div class="wrap">
   <h2 class="rv">Better than the usual Blender MCP</h2>
   <p class="sub rv">Most Blender MCPs give the AI one tool: run this Python script. ModelForge gives it real tools and a way to check its work.</p>
   <div class="vs rv">
     <div class="r"><div></div><div>Script-based Blender MCP</div><div>ModelForge</div></div>
-    <div class="r"><div>How the AI works</div><div>Writes Python and hopes it runs</div><div>135 tools, every argument checked first</div></div>
+    <div class="r"><div>How the AI works</div><div>Writes Python and hopes it runs</div><div>147 tools, every argument checked first</div></div>
     <div class="r"><div>When a step fails</div><div>A traceback. What ran before the error stays</div><div>The change is rolled back, with a hint to fix it</div></div>
     <div class="r"><div>Checking the result</div><div>A screenshot to look at</div><div>Renders plus numbers: outline match, mesh validity, real size</div></div>
     <div class="r"><div>Method</div><div>Whatever the AI improvises</div><div>A built-in guide with the steps an artist follows</div></div>
@@ -261,7 +270,7 @@ and stop instead of working around it.</pre>
   <h2 class="rv">Benchmarks</h2>
   <p class="sub rv">Seven test jobs, built with ModelForge and with BlenderMCP in Blender by the same model, graded by blind reviewers.</p>
   <div class="grid g4">
-    <div class="card stat rv"><b>287</b><span>automated tests passing</span></div>
+    <div class="card stat rv"><b>313</b><span>automated tests passing</span></div>
     <div class="card stat rv"><b>7.21</b><span>ModelForge, built by Claude Fable 5.2</span></div>
     <div class="card stat rv"><b>3.32</b><span>BlenderMCP in Blender, built by Claude Fable 5.2</span></div>
     <div class="card stat rv"><b>2.17x</b><span>ModelForge mean, against BlenderMCP</span></div>
@@ -280,7 +289,7 @@ and stop instead of working around it.</pre>
 </div></section>
 
 <footer><div class="wrap">
-  <span>ModelForge 0.6.0 &middot; Free, GPL-3.0</span>
+  <span>ModelForge 0.7.0 &middot; Free, GPL-3.0</span>
   <span><a href="tutorial.html">Tutorial</a><a href="prompting.html">Prompting</a><a href="tools.html">Tools</a><a href="https://github.com/stripesvr/ModelForge/releases/latest">Download</a></span>
 </div></footer>
 

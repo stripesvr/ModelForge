@@ -1,0 +1,197 @@
+{
+ "objects": [
+  "Fox_Body",
+  "Fox_Muzzle",
+  "Fox_Chest",
+  "Fox_DarkLegs",
+  "Fox_Tail",
+  "Fox_TailTip",
+  "Fox_Nose",
+  "Fox_Eye_L",
+  "Fox_Eye_R"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.2291,
+  0.9797,
+  0.508
+ ],
+ "bbox": {
+  "min": [
+   -0.1146,
+   -0.365,
+   0.0
+  ],
+  "max": [
+   0.1146,
+   0.6147,
+   0.508
+  ]
+ },
+ "triangles": 358552,
+ "validate": {
+  "Fox_Body": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Muzzle": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Chest": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_DarkLegs": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Tail": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_TailTip": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Nose": {
+   "score": 97.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Eye_L": {
+   "score": 97.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Fox_Eye_R": {
+   "score": 97.5,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "10 failed, 9 warnings, 36 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "triangle_budget: 358552 triangles, budget 50000"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9917,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8182
+ },
+ "rubric_score": 96.2,
+ "colour_families": [
+  "black",
+  "brown",
+  "orange",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "09-01",
+   "requirement": "About 0.70 m long (tail may add more)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.980 m (wanted 0.6-1.3)"
+  },
+  {
+   "id": "09-02",
+   "requirement": "Orange fur",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'brown', 'orange', 'white']"
+  },
+  {
+   "id": "09-03",
+   "requirement": "White chest or muzzle",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-04",
+   "requirement": "Dark lower legs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-05",
+   "requirement": "Tall pointed ears",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-06",
+   "requirement": "Big bushy tail",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-07",
+   "requirement": "Narrow pointed snout with a black nose",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-08",
+   "requirement": "Two eyes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-09",
+   "requirement": "Four legs standing on the ground",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "09-10",
+   "requirement": "Left and right sides match",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

@@ -1,0 +1,4 @@
+[
+ ["texture_bake", {"object": "Barrel", "type": "ao", "image": "Barrel_AO", "size": 1024, "samples": 16}],
+ ["render_final", {"filepath": "<repo>/benchmark/runs/v7/mf/07_pbr_barrel/beauty.png"}]
+]

@@ -1,0 +1,8 @@
+[
+ ["material_create", {"name":"SlotDark","base_color":[0.02,0.02,0.02,1],"roughness":0.6,"metallic":0}],
+ ["cut_details", {"object":"Toaster","view":"top","shapes":[
+   {"kind":"recess","rect":[-0.10,-0.044,0.10,-0.016],"depth":0.035,"material":"SlotDark"},
+   {"kind":"recess","rect":[-0.10,0.016,0.10,0.044],"depth":0.035,"material":"SlotDark"}
+ ]}],
+ ["render_view", {"mode":"shaded"}]
+]

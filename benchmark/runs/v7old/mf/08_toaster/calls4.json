@@ -1,0 +1,5 @@
+[
+ ["set_transform", {"object":"CrumbTray","dimensions":[0.25,0.13,0.006],"location":[0,0,0.012]}],
+ ["render_view", {"mode":"albedo","view":"top"}],
+ ["studio_shot", {}]
+]

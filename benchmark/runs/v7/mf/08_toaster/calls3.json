@@ -1,0 +1,8 @@
+[
+ ["create_knob", {"name":"BrowningKnob","on":"Toaster","side":"front","at":[0.8,0.45],"style":"knob","radius":0.02,"height":0.022,"flutes":24,"preset":"bakelite","color":[0.03,0.03,0.03]}],
+ ["create_primitive", {"type":"cube","name":"Lever","dimensions":[0.016,0.024,0.05],"location":[0.135,0.0,0.10]}],
+ ["material_create", {"name":"LeverBlack","base_color":[0.03,0.03,0.03,1],"roughness":0.35,"metallic":0,"assign_to":"Lever"}],
+ ["create_primitive", {"type":"cube","name":"CrumbTray","dimensions":[0.2,0.012,0.016],"location":[0.0,-0.08,0.02]}],
+ ["material_create", {"name":"TrayBlack","base_color":[0.03,0.03,0.03,1],"roughness":0.5,"metallic":0,"assign_to":"CrumbTray"}],
+ ["render_view", {"mode":"shaded"}]
+]

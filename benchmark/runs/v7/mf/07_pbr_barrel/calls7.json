@@ -1,0 +1,5 @@
+[
+ ["shade", {"object": "Barrel", "mode": "auto"}],
+ ["studio_shot", {"filepath": "<repo>/benchmark/runs/v7/mf/07_pbr_barrel/out/studio_check.png"}],
+ ["render_final", {"filepath": "<repo>/benchmark/runs/v7/mf/07_pbr_barrel/beauty.png"}]
+]

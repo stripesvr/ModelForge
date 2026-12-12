@@ -1,0 +1,12 @@
+[
+ ["finalize_asset", {}],
+ ["requirements", {"action":"check"}],
+ ["requirements", {"action":"mark","id":"R4","status":"met","evidence":"studio render: octagonal section with rounded edges, not a box"}],
+ ["requirements", {"action":"mark","id":"R5","status":"met","evidence":"top view: two dark recessed slots with dark interior boxes"}],
+ ["requirements", {"action":"mark","id":"R6","status":"partly","evidence":"small black lever block on +X end face, barely proud; reads weakly"}],
+ ["requirements", {"action":"mark","id":"R7","status":"met","evidence":"chrome knob on front face"}],
+ ["requirements", {"action":"mark","id":"R8","status":"met","evidence":"four black cylinder feet under body"}],
+ ["requirements", {"action":"mark","id":"R9","status":"met","evidence":"chrome body, black plastic feet/tray/lever, dark slot interior"}],
+ ["requirements", {"action":"mark","id":"R10","status":"met","evidence":"finalize_asset applied transforms"}],
+ ["render_final", {"filepath":"<repo>/benchmark/runs/v7old/mf/08_toaster/beauty.png"}]
+]

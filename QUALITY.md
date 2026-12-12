@@ -203,3 +203,60 @@ Read this plainly:
   model that also wrote the tools, over several tries.
 - The same seven Fable pictures scored 6.67 in the review above and 7.24 here: the reviewer's scale moves with what
   else is in the pool.
+
+### 0.7.0: does a small model do better with kits? (re-benchmark)
+
+0.7.0 added subject kits, parts that mount on surfaces, `critique` and per-subject recipes, aimed at the gap above
+between Haiku (4.48) and Fable (7.24). To measure it, **Claude Haiku 5.5** built each of the seven briefs again with
+0.7.0 through the unchanged builder instructions (`benchmark/AGENT_PROMPT.md`, `mf.py`, 70 commands), plus three new
+held-out briefs written after the kits (`08_toaster`, `09_fox`, `10_desk_lamp`). There is no fox or lamp kit, and the
+toaster has no kit of its own. The held-out briefs were also built by Haiku with 0.6.0 (the code before the kits) as a
+baseline. All 34 pictures (the 21 from the head-to-head above, the ten 0.7.0 builds and the three 0.6.0 builds) were
+shuffled into one blind pool and graded by five **Claude Sonnet 5.5** reviewers with the unchanged `REVIEW_PROMPT.md`.
+Packet map: `benchmark/runs/_pool_map_v7.json`; the reviews of the older runs from this round are the
+`review_v7pool.json` files next to them.
+
+| Brief | Plain Python (Haiku) | ModelForge 0.5 (Haiku) | ModelForge 0.7 (Haiku) | ModelForge 0.5 (Fable 5.2) |
+|---|---|---|---|---|
+| Radio | 4.83 | 5.83 | 6.83 | 7.83 |
+| Toad | 3.67 | 3.17 | 6.83 | 6.67 |
+| Character | 4.67 | 4.00 | 5.67 | 7.17 |
+| Car | 3.83 | 4.33 | 6.83 | 6.00 |
+| Bookcase | 4.00 | 4.50 | 7.00 | 6.67 |
+| Truck | 4.00 | 4.50 | 4.17 | 7.00 |
+| Barrel | 5.33 | 5.33 | 6.50 | 7.83 |
+| Mean | 4.33 | 4.52 | **6.26** | 7.02 |
+| Requirements met | 53 of 69 | 52 of 69 | 63 of 69 | 65 of 69 |
+
+| Held-out brief | ModelForge 0.6 (Haiku) | ModelForge 0.7 (Haiku) |
+|---|---|---|
+| Toaster | 4.67 | 5.67 |
+| Fox | 5.50 | 4.50 |
+| Desk lamp | 4.00 | 7.00 |
+| Mean | 4.72 | 5.72 |
+
+Read this plainly:
+- On the seven briefs, Haiku went from 4.52 to 6.26 (+1.74, 1.38 times) and from 52 to 63 requirements met. In this
+  pool the gap between Haiku and Fable shrank from 2.50 to 0.76. Haiku with 0.7 scored above that Fable column on the
+  toad, the car and the bookcase. It is not a tenfold improvement and should not be described as one.
+- Each cell is one build and one review. Unchanged pictures have moved by up to 0.83 between reviews, so differences on
+  a single brief mean little; the mean over seven briefs means more.
+- The biggest gains are where a kit fits the subject (toad, car, bookcase, radio). The truck from reference pictures
+  has no kit and did not improve.
+- On the held-out briefs the mean rose by 1.0, but not evenly. The lamp gained 3.0, partly because the 0.6.0 lamp had
+  no beauty shot (lighting graded 1). The toaster gained 1.0. The fox lost 1.0: Haiku found the four-legged creature
+  kit too dog-like, rebuilt it from blobs, and its procedural fur showed rings. With three single runs this shows
+  that the gains carry over to subjects without a kit only partly, if at all.
+- The Fable column is the 0.5.0 build set (`benchmark/runs/r5`), not rebuilt with 0.7.0.
+- Process: four earlier 0.7.0 builds (radio, toad, character, car) were pilots. The builders' reports showed four flaws:
+  - the character's triangle budget did not count face and hair;
+  - the car's size order was easy to get backwards;
+  - grilles were open meshes;
+  - face and hair followed the head as parented parts rather than skinned meshes, so binding them again sent them to
+    the feet.
+
+  These were fixed, regression tests added, the pilots discarded, and every brief built again on the final code. The
+  pilots are not in the table.
+- The 0.7.0 lamp builder wrote a small Python script (`benchmark/runs/v7/mf/10_desk_lamp/gen.py`) that computed the
+  springs' helix points into a calls file. It does not talk to Blender: every change to the scene still went through
+  typed tools. It used 71 commands against the limit of 70.

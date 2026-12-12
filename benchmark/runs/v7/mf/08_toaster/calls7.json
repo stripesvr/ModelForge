@@ -1,0 +1,5 @@
+[
+ ["requirements", {"action":"mark","id":"R10","status":"met","evidence":"finalize_asset: scale 1 and rotation 0 on all parts, no critical issues or warnings"}],
+ ["finalize_asset", {}],
+ ["render_final", {"filepath":"<repo>/benchmark/runs/v7/mf/08_toaster/beauty.png"}]
+]

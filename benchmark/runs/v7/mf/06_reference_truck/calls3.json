@@ -1,0 +1,11 @@
+[
+["create_primitive", {"type": "cube", "name": "Exhaust_Stack", "dimensions": [0.016, 0.016, 0.06], "location": [0.04, -0.05, 0.15]}],
+["create_wheel", {"name": "Wheel_FL", "radius": 0.03, "width": 0.025, "location": [-0.06, -0.10, 0.03], "axis": "x", "facing": "-", "rim_ratio": 0.5, "style": "disc", "tread_blocks": 0, "lug_nuts": 0}],
+["create_wheel", {"name": "Wheel_FR", "radius": 0.03, "width": 0.025, "location": [0.06, -0.10, 0.03], "axis": "x", "facing": "+", "rim_ratio": 0.5, "style": "disc", "tread_blocks": 0, "lug_nuts": 0}],
+["create_wheel", {"name": "Wheel_RL", "radius": 0.03, "width": 0.025, "location": [-0.06, 0.09, 0.03], "axis": "x", "facing": "-", "rim_ratio": 0.5, "style": "disc", "tread_blocks": 0, "lug_nuts": 0}],
+["create_wheel", {"name": "Wheel_RR", "radius": 0.03, "width": 0.025, "location": [0.06, 0.09, 0.03], "axis": "x", "facing": "+", "rim_ratio": 0.5, "style": "disc", "tread_blocks": 0, "lug_nuts": 0}],
+["material_create", {"name": "Paint_Red", "base_color": [0.80, 0.08, 0.06], "roughness": 0.35, "assign_to": ["Hull_Side", "Exhaust_Stack"]}],
+["silhouette_compare", {"reference": "Ref_front", "objects": ["Hull_Side", "Exhaust_Stack", "Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"], "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_front.png", "label": "first block-out"}],
+["silhouette_compare", {"reference": "Ref_right", "objects": ["Hull_Side", "Exhaust_Stack", "Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"], "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_right.png", "label": "first block-out"}],
+["silhouette_compare", {"reference": "Ref_top", "objects": ["Hull_Side", "Exhaust_Stack", "Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"], "filepath": "<repo>/benchmark/runs/v7/mf/06_reference_truck/sil_top.png", "label": "first block-out"}]
+]

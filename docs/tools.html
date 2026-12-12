@@ -14,8 +14,8 @@
 </div></nav>
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
-<p>Generated from <code>schema/tools.json</code> (schema version 0.6.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>135 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>Generated from <code>schema/tools.json</code> (schema version 0.7.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
+<p>147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -94,6 +94,8 @@
 <li><strong>Lights, cameras and world</strong>: <a href="#light_create"><code>light_create</code></a>, <a href="#lighting_preset"><code>lighting_preset</code></a>, <a href="#camera_create"><code>camera_create</code></a>, <a href="#world_set"><code>world_set</code></a>, <a href="#render_settings"><code>render_settings</code></a></li>
 <li><strong>Curves and text</strong>: <a href="#curve_create"><code>curve_create</code></a>, <a href="#text_create"><code>text_create</code></a>, <a href="#object_convert"><code>object_convert</code></a></li>
 <li><strong>Rigging</strong>: <a href="#armature_create"><code>armature_create</code></a>, <a href="#armature_bind"><code>armature_bind</code></a>, <a href="#pose_bone"><code>pose_bone</code></a>, <a href="#vertex_group"><code>vertex_group</code></a></li>
+<li><strong>Kits</strong>: <a href="#create_housing"><code>create_housing</code></a>, <a href="#create_grille"><code>create_grille</code></a>, <a href="#create_knob"><code>create_knob</code></a>, <a href="#create_handle"><code>create_handle</code></a>, <a href="#surface_panel"><code>surface_panel</code></a>, <a href="#snap_to_surface"><code>snap_to_surface</code></a>, <a href="#create_container"><code>create_container</code></a>, <a href="#create_furniture"><code>create_furniture</code></a>, <a href="#create_vehicle"><code>create_vehicle</code></a>, <a href="#create_character"><code>create_character</code></a>, <a href="#create_creature"><code>create_creature</code></a></li>
+<li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a></li>
 <li><strong>Escape hatch</strong>: <a href="#execute_python"><code>execute_python</code></a></li>
 </ul>
 <h2 id="one-call-good-practice-start-here">One-call good practice (start here)</h2>
@@ -1071,7 +1073,7 @@
 <td>list of any</td>
 <td></td>
 <td></td>
-<td>set: requirements, each {text, kind: style|proportion|color|part|scale|other, check}. check is optional: {type:'dimension', axis:'x'|'y'|'z'|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} | {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) | {type:'triangles_max', value} | {type:'triangles_min', value} | {type:'part', name:'wheel', count:4} | {type:'rigged', min_bones} | {type:'animated', frames}.</td>
+<td>set: requirements, each {text, kind: style|proportion|color|part|scale|other, check}. check is optional: {type:'dimension', axis:'x'|'y'|'z'|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} | {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) | {type:'triangles_max', value} | {type:'triangles_min', value} | {type:'part', name:'wheel', count:4} | {type:'rigged', min_bones} | {type:'animated', frames}. mark: several verdicts at once, each {id, status, evidence}.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -1336,7 +1338,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;asset_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Cube&quot;], &quot;needs_texture&quot;: false}}
 </code></pre>
 <h3 id="guide">guide</h3>
-<p>How to do good work with these tools, written for any AI model: step-by-step workflows with the tool calls to make and the numbers that mean 'done'. Read 'start' first in a new session, then the topic for the job.</p>
+<p>How to do good work with these tools, written for any AI model: step-by-step workflows and per-subject recipes with the exact tool calls and proportions, and the flaws reviewers mark down. Read 'start' first in a new session, then 'kits' and the recipe for your subject (hard_surface_prop, vehicle, character, creature, furniture, container).</p>
 <p><em>read-only</em></p>
 <div class="tw"><table>
 <thead>
@@ -1351,7 +1353,7 @@
 <tbody>
 <tr>
 <td><code>topic</code></td>
-<td>one of <code>start</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code></td>
+<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code></td>
 <td></td>
 <td><code>"start"</code></td>
 <td>Which guide.</td>
@@ -8285,6 +8287,1564 @@
 <p><strong>Returns:</strong> {object, groups:[{name, vertices}]}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;vertex_group&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Cube&quot;, &quot;action&quot;: &quot;assign&quot;, &quot;name&quot;: &quot;Top&quot;, &quot;indices&quot;: [1, 3, 5, 7]}}
+</code></pre>
+<h2 id="kits">Kits</h2>
+<h3 id="create_housing">create_housing</h3>
+<p>Make the body of a device or appliance (radio, speaker, console, toaster, phone, box) as a finished rounded shell in one call, instead of a cube: real rounded corners and softened edges, an optional metal trim band round the front, and optional rubber feet, with finished materials. Then mount parts on it with create_grille, create_knob, create_handle and surface_panel (on=<body>). Sits on location (bottom centre) at ground level.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Housing"</code></td>
+<td>Name of the body object; parts get suffixes (_Trim, _Feet).</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>[number, number, number]</td>
+<td>yes</td>
+<td></td>
+<td>Width (X), depth (Y), height (Z) of the shell in meters, without feet.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Bottom centre of the housing (feet included).</td>
+</tr>
+<tr>
+<td><code>corner_radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Radius of the vertical corners in meters. Default: 12% of the smaller of width and depth.</td>
+</tr>
+<tr>
+<td><code>edge_radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Radius of the top and bottom edges in meters. Default: 8% of the smallest dimension.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Narrow the top by this fraction (0.05 is a slight lean-in).</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Segments per rounded edge.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"painted_metal"</code></td>
+<td>Look of the shell.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Shell colour as seen on screen (sRGB 0-1).</td>
+</tr>
+<tr>
+<td><code>trim</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Add a thin metal band round the front face.</td>
+</tr>
+<tr>
+<td><code>trim_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"chrome"</code></td>
+<td>Look of the trim band.</td>
+</tr>
+<tr>
+<td><code>feet</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Add four small rubber feet under the corners.</td>
+</tr>
+<tr>
+<td><code>foot_height</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.008</code></td>
+<td>Feet height in meters.</td>
+</tr>
+<tr>
+<td><code>foot_radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Feet radius in meters. Default: 6% of the smaller of width and depth.</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Put the parts in a collection named after the housing.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, body, dimensions, lowest_z, front_y, top_z, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_housing&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Radio&quot;, &quot;size&quot;: [0.3, 0.12, 0.17], &quot;corner_radius&quot;: 0.03, &quot;preset&quot;: &quot;painted_metal&quot;, &quot;color&quot;: [0.36, 0.62, 0.6], &quot;trim&quot;: true}}
+</code></pre>
+<h3 id="create_grille">create_grille</h3>
+<p>Make a speaker grille, vent or guard as a finished part mounted on a surface: a rounded frame, slats or bars or a perforated plate, and a dark backing so the openings read. Use for radios, speakers, heaters, fans, computer cases, car grilles. Give on=<object>, side and at to put it on that object's surface.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Grille"</code></td>
+<td>Object name.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>[number, number]</td>
+<td>yes</td>
+<td></td>
+<td>Width and height of the grille in meters.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>slats_horizontal</code>, <code>slats_vertical</code>, <code>bars</code>, <code>holes</code></td>
+<td></td>
+<td><code>"slats_horizontal"</code></td>
+<td>slats_horizontal or slats_vertical: flat rounded slats. bars: round rods. holes: a perforated plate.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td><code>9</code></td>
+<td>Number of slats or bars, or holes across for the perforated plate.</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.55</code></td>
+<td>How much of each pitch is solid (slat thickness or plate between holes).</td>
+</tr>
+<tr>
+<td><code>slat_angle_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Tilt of each slat, like louvres.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.008</code></td>
+<td>How far the grille stands out of the surface, in meters.</td>
+</tr>
+<tr>
+<td><code>frame_width</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Frame width in meters; 0 for no frame. Default: 7% of the smaller side.</td>
+</tr>
+<tr>
+<td><code>corner_ratio</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.15</code></td>
+<td>Frame corner radius as a fraction of the smaller side.</td>
+</tr>
+<tr>
+<td><code>frame_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"chrome"</code></td>
+<td>Look of the frame.</td>
+</tr>
+<tr>
+<td><code>frame_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Frame colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>slat_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"bakelite"</code></td>
+<td>Look of the slats, bars or plate.</td>
+</tr>
+<tr>
+<td><code>slat_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Slat colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>backing_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0.03, 0.03, 0.03]</code></td>
+<td>Colour behind the openings.</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>one of <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td>
+<td></td>
+<td><code>"front"</code></td>
+<td>Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.5, 0.5]</code></td>
+<td>Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Free placement when on is not given: the part's base point.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0005</code></td>
+<td>How far the part sinks into the surface, in meters, so no gap shows.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Parent the part to the on object so they move together.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, style, count, dimensions, placement, center}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_grille&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Grille&quot;, &quot;on&quot;: &quot;Radio&quot;, &quot;side&quot;: &quot;front&quot;, &quot;at&quot;: [0.33, 0.5], &quot;size&quot;: [0.14, 0.11], &quot;style&quot;: &quot;slats_horizontal&quot;, &quot;count&quot;: 8}}
+</code></pre>
+<h3 id="create_knob">create_knob</h3>
+<p>Make a control as a finished part mounted on a surface: knob (skirt, knurled body, domed cap, pointer), dial (bezel ring, face with tick marks, needle, glass), button or toggle switch. Use for radios, amplifiers, ovens, dashboards, machines, cabinet knobs. Give on=<object>, side and at to put it on that object's surface.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Knob"</code></td>
+<td>Object name.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>knob</code>, <code>dial</code>, <code>button</code>, <code>toggle</code></td>
+<td></td>
+<td><code>"knob"</code></td>
+<td>knob, dial, button or toggle.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Radius in meters (a dial's face radius).</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>How far it stands out, in meters. Default: 0.9 x radius for a knob, 0.25 x radius for a dial.</td>
+</tr>
+<tr>
+<td><code>flutes</code></td>
+<td>integer</td>
+<td></td>
+<td><code>24</code></td>
+<td>Knurling grooves round a knob; 0 for smooth.</td>
+</tr>
+<tr>
+<td><code>ticks</code></td>
+<td>integer</td>
+<td></td>
+<td><code>21</code></td>
+<td>Tick marks on a dial.</td>
+</tr>
+<tr>
+<td><code>needle_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>-30.0</code></td>
+<td>Dial needle angle, 0 straight up.</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>integer</td>
+<td></td>
+<td><code>40</code></td>
+<td>Round segments.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"bakelite"</code></td>
+<td>Look of the knob or the dial's bezel.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Main colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>accent_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"chrome"</code></td>
+<td>Look of the pointer, ticks or toggle base.</td>
+</tr>
+<tr>
+<td><code>accent_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Accent colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>face_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Dial face colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>glass</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Cover a dial with a clear glass dome (shows best in Cycles).</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>one of <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td>
+<td></td>
+<td><code>"front"</code></td>
+<td>Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.5, 0.5]</code></td>
+<td>Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Free placement when on is not given: the part's base point.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0005</code></td>
+<td>How far the part sinks into the surface, in meters, so no gap shows.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Parent the part to the on object so they move together.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, style, dimensions, placement, center}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_knob&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;TuningDial&quot;, &quot;on&quot;: &quot;Radio&quot;, &quot;side&quot;: &quot;front&quot;, &quot;at&quot;: [0.72, 0.6], &quot;style&quot;: &quot;dial&quot;, &quot;radius&quot;: 0.035, &quot;preset&quot;: &quot;chrome&quot;}}
+</code></pre>
+<h3 id="create_handle">create_handle</h3>
+<p>Make a carry handle, bail or pull as a finished part on top of (or on any side of) an object: arc (a curved bail), bar (a U-shaped pull with rounded bends) or strap (a flat leather band), with mounting blocks at both ends. Use for radios, cases, bags, drawers, doors, buckets, lanterns.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Handle"</code></td>
+<td>Object name.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>arc</code>, <code>bar</code>, <code>strap</code></td>
+<td></td>
+<td><code>"arc"</code></td>
+<td>arc, bar or strap.</td>
+</tr>
+<tr>
+<td><code>span</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Distance between the two ends, in meters.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>How high the handle rises above the surface, in meters.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.006</code></td>
+<td>Thickness (radius) of the grip in meters.</td>
+</tr>
+<tr>
+<td><code>mounts</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Add a rounded mounting block at each end.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"chrome"</code></td>
+<td>Look of the grip.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Grip colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>mount_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"chrome"</code></td>
+<td>Look of the mounting blocks.</td>
+</tr>
+<tr>
+<td><code>mount_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Mount colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>one of <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td>
+<td></td>
+<td><code>"top"</code></td>
+<td>Which side of the on object (top by default).</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.5, 0.5]</code></td>
+<td>Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Free placement when on is not given: the part's base point.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0005</code></td>
+<td>How far the part sinks into the surface, in meters, so no gap shows.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Parent the part to the on object so they move together.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, style, dimensions, placement}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_handle&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Handle&quot;, &quot;on&quot;: &quot;Radio&quot;, &quot;side&quot;: &quot;top&quot;, &quot;span&quot;: 0.2, &quot;height&quot;: 0.05, &quot;radius&quot;: 0.006, &quot;style&quot;: &quot;arc&quot;}}
+</code></pre>
+<h3 id="surface_panel">surface_panel</h3>
+<p>Lay a thin panel onto the real surface of an object, following its curves: windows and windscreens on a car body, a screen or label on a device, a glass face, a badge, a painted stripe or a decal-like patch. Give a rounded rectangle (size, corner_radius) or any outline. It sits offset mm above the surface so it never z-fights.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Panel"</code></td>
+<td>Object name.</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>Object to lay the panel on.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>one of <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td>
+<td></td>
+<td><code>"front"</code></td>
+<td>Which side of the on object.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.5, 0.5]</code></td>
+<td>Centre of the panel as (u, v) on that side, 0 to 1 (see create_grille).</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.1, 0.1]</code></td>
+<td>Width and height of the panel in meters (ignored when outline is given).</td>
+</tr>
+<tr>
+<td><code>corner_radius</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.005</code></td>
+<td>Corner radius in meters.</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>Optional outline as [x, y] points in meters around the at point, counter-clockwise, x to the right and y up as you face that side.</td>
+</tr>
+<tr>
+<td><code>normal</code></td>
+<td>one of <code>side</code>, <code>surface</code></td>
+<td></td>
+<td><code>"side"</code></td>
+<td>side: project straight along the side's direction (best for windows). surface: tilt to the surface at the centre.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0015</code></td>
+<td>Height above the surface in meters.</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Give the panel a thickness in meters (0 = a single sheet).</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>28</code></td>
+<td>Grid cells across; more follows curves more closely.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code>, <code>flat</code></td>
+<td></td>
+<td><code>"glass"</code></td>
+<td>Material look, or flat for a plain colour.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>roughness</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.4</code></td>
+<td>Roughness for preset=flat.</td>
+</tr>
+<tr>
+<td><code>emission</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Glow strength for preset=flat (screens, lamps).</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Parent the panel to the object.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, faces, dimensions, normal, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;surface_panel&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Screen&quot;, &quot;on&quot;: &quot;Console&quot;, &quot;side&quot;: &quot;front&quot;, &quot;at&quot;: [0.5, 0.6], &quot;size&quot;: [0.12, 0.07], &quot;preset&quot;: &quot;flat&quot;, &quot;color&quot;: [0.1, 0.4, 0.5], &quot;emission&quot;: 2}}
+</code></pre>
+<h3 id="snap_to_surface">snap_to_surface</h3>
+<p>Move an object until it touches another object's surface (or the ground) with no gap, optionally sinking it in a little. Fixes the commonest assembly mistake: parts floating next to what they belong to. With no target it sits the object on z = 0. The direction defaults to straight at the target's centre.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>Object to move.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Object to touch. Leave out to sit on the ground (z = 0).</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Direction to move in (world). Default: toward the target's centre, or down to the ground.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Sink this far into the target, in meters, so the joint has no visible seam.</td>
+</tr>
+<tr>
+<td><code>with_children</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Measure the object together with its children.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, moved, distance, onto, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;snap_to_surface&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Head&quot;, &quot;target&quot;: &quot;Body&quot;, &quot;direction&quot;: [0, 0, -1], &quot;embed&quot;: 0.01}}
+</code></pre>
+<h3 id="create_container">create_container</h3>
+<p>Make a barrel or a wooden crate as a finished prop in one call. barrel: bulging staves with real grooves between them and a little variation, recessed board lids, raised metal hoops with rivets. crate: planks with gaps, corner posts and diagonal braces. Materials included (wood with grain, worn metal).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Barrel"</code></td>
+<td>Name of the main object.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>barrel</code>, <code>crate</code></td>
+<td></td>
+<td><code>"barrel"</code></td>
+<td>barrel or crate.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Height in meters.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Barrel radius at the ends, or half the crate's width, in meters.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Crate depth in meters (default: same as width).</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Bottom centre.</td>
+</tr>
+<tr>
+<td><code>bulge</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.12</code></td>
+<td>Barrel belly radius as a multiple of the end radius.</td>
+</tr>
+<tr>
+<td><code>staves</code></td>
+<td>integer</td>
+<td></td>
+<td><code>18</code></td>
+<td>Number of barrel staves.</td>
+</tr>
+<tr>
+<td><code>stave_gap_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.5</code></td>
+<td>Groove between staves, in degrees.</td>
+</tr>
+<tr>
+<td><code>hoops</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Number of metal hoops.</td>
+</tr>
+<tr>
+<td><code>planks</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Crate planks per side.</td>
+</tr>
+<tr>
+<td><code>board</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Crate board thickness in meters.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Wood colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>metal_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"worn_metal"</code></td>
+<td>Look of the hoops.</td>
+</tr>
+<tr>
+<td><code>metal_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Hoop colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Variation seed.</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Put the parts in a collection.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, kind, dimensions, lowest_z, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_container&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Barrel&quot;, &quot;kind&quot;: &quot;barrel&quot;, &quot;height&quot;: 0.9, &quot;radius&quot;: 0.28, &quot;hoops&quot;: 4}}
+</code></pre>
+<h3 id="create_furniture">create_furniture</h3>
+<p>Make a piece of furniture as finished parts in one call: bookcase (sides, back, shelves with front lips, plinth, crown moulding, optionally filled with varied books), cupboard (panelled doors with knobs), drawers (a chest with panelled drawer fronts and knobs) or table (top, tapered legs, aprons). Every board is its own object, bevelled, with wood grain running along its length. Crown profiles: stepped, cove, ogee.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Bookcase"</code></td>
+<td>Name prefix of the parts.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>bookcase</code>, <code>cupboard</code>, <code>drawers</code>, <code>table</code></td>
+<td></td>
+<td><code>"bookcase"</code></td>
+<td>bookcase, cupboard, drawers or table.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>[number, number, number]</td>
+<td>yes</td>
+<td></td>
+<td>Width (X), depth (Y), height (Z) in meters, crown included.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Bottom centre.</td>
+</tr>
+<tr>
+<td><code>board</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.019</code></td>
+<td>Board thickness in meters.</td>
+</tr>
+<tr>
+<td><code>shelves</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Shelves between bottom and top (a bookcase with 5 shelves counting the bottom has shelves=4).</td>
+</tr>
+<tr>
+<td><code>plinth_height</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.08</code></td>
+<td>Height of the plinth (base) in meters; 0 for none.</td>
+</tr>
+<tr>
+<td><code>crown</code></td>
+<td>one of <code>none</code>, <code>stepped</code>, <code>cove</code>, <code>ogee</code></td>
+<td></td>
+<td><code>"cove"</code></td>
+<td>Crown moulding profile at the top.</td>
+</tr>
+<tr>
+<td><code>crown_height</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.08</code></td>
+<td>Crown moulding height in meters.</td>
+</tr>
+<tr>
+<td><code>crown_depth</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>How far the crown overhangs, in meters. Default: 0.9 x its height.</td>
+</tr>
+<tr>
+<td><code>fill</code></td>
+<td>one of <code>books</code>, <code>none</code></td>
+<td></td>
+<td><code>"books"</code></td>
+<td>Bookcase contents: books or none.</td>
+</tr>
+<tr>
+<td><code>fill_density</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.85</code></td>
+<td>How full the shelves are, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>doors</code></td>
+<td>integer</td>
+<td></td>
+<td><code>2</code></td>
+<td>Cupboard doors.</td>
+</tr>
+<tr>
+<td><code>drawers</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Number of drawers.</td>
+</tr>
+<tr>
+<td><code>leg_size</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Table leg thickness in meters.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Wood colour (sRGB). Warm brown by default.</td>
+</tr>
+<tr>
+<td><code>handle_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"brass"</code></td>
+<td>Look of knobs.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>3</code></td>
+<td>Variation seed for books.</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Put the parts in a collection.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, kind, dimensions, lowest_z, collection, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_furniture&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Bookcase&quot;, &quot;kind&quot;: &quot;bookcase&quot;, &quot;size&quot;: [0.9, 0.3, 2.0], &quot;shelves&quot;: 4, &quot;crown&quot;: &quot;cove&quot;, &quot;fill&quot;: &quot;books&quot;}}
+</code></pre>
+<h3 id="create_vehicle">create_vehicle</h3>
+<p>Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or pickup. A smooth lofted body with the right side profile for the kind, cab that leans in above the belt line, real cut wheel arches, recessed dark windows with pillars and frames, glowing head and tail lights, grille, number plates, dark bumpers and sills, door handles, mirrors, and four detailed wheels touching the ground. Front is -Y. Give size to match a brief; everything scales with it.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Car"</code></td>
+<td>Name of the body; parts get suffixes.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>hatchback</code>, <code>sedan</code>, <code>coupe</code>, <code>suv</code>, <code>van</code>, <code>pickup</code></td>
+<td></td>
+<td><code>"hatchback"</code></td>
+<td>Body style.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Length (Y), width (X), height (Z) in meters (a larger width is taken as the length), wheels and mirrors excluded from width. Default per kind (hatchback 3.9 x 1.75 x 1.48).</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Point on the ground under the middle of the car.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Paint colour (sRGB). Default red.</td>
+</tr>
+<tr>
+<td><code>paint_preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"car_paint"</code></td>
+<td>Look of the paint.</td>
+</tr>
+<tr>
+<td><code>glass_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Window colour (sRGB). Default near-black tint.</td>
+</tr>
+<tr>
+<td><code>wheel_radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Tyre radius in meters. Default from the height and kind.</td>
+</tr>
+<tr>
+<td><code>wheel_style</code></td>
+<td>one of <code>spokes</code>, <code>disc</code></td>
+<td></td>
+<td><code>"spokes"</code></td>
+<td>spokes (alloy) or disc (steel / hub cap).</td>
+</tr>
+<tr>
+<td><code>ground_clearance</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Gap under the body in meters. Default 0.42 x wheel radius.</td>
+</tr>
+<tr>
+<td><code>arch_ratio</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.14</code></td>
+<td>Wheel arch radius as a multiple of the tyre radius.</td>
+</tr>
+<tr>
+<td><code>tumblehome</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.2</code></td>
+<td>How much the cab leans in above the belt line, 0 to 0.4.</td>
+</tr>
+<tr>
+<td><code>boxiness</code></td>
+<td>number</td>
+<td></td>
+<td><code>5.0</code></td>
+<td>Cross-section squareness: 2.5 rounded, 5 a modern car, 8 very boxy.</td>
+</tr>
+<tr>
+<td><code>light_glow</code></td>
+<td>number</td>
+<td></td>
+<td><code>3.0</code></td>
+<td>Glow strength of head and tail lights; 0 for unlit.</td>
+</tr>
+<tr>
+<td><code>detail</code></td>
+<td>integer</td>
+<td></td>
+<td><code>36</code></td>
+<td>Body smoothness (stations along the length = 2 x detail).</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Put the parts in a collection.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, body, kind, dimensions, lowest_z, body_clearance, wheel_radius, axles_y, glass_faces, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_vehicle&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Hatchback&quot;, &quot;kind&quot;: &quot;hatchback&quot;, &quot;size&quot;: [3.6, 1.6, 1.5], &quot;color&quot;: [0.75, 0.05, 0.04]}}
+</code></pre>
+<h3 id="create_character">create_character</h3>
+<p>Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Character"</code></td>
+<td>Name of the body; parts get suffixes (_Face, _Hair, _Rig).</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.75</code></td>
+<td>Total height in meters.</td>
+</tr>
+<tr>
+<td><code>heads_tall</code></td>
+<td>number</td>
+<td></td>
+<td><code>7.5</code></td>
+<td>Proportion: 7.5 realistic adult, 6.5 heroic teen, 5.5 stylised, 4.5 cartoon, 3.5 chibi.</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>one of <code>slim</code>, <code>average</code>, <code>heavy</code>, <code>muscular</code></td>
+<td></td>
+<td><code>"average"</code></td>
+<td>Body build.</td>
+</tr>
+<tr>
+<td><code>body_type</code></td>
+<td>one of <code>neutral</code>, <code>masculine</code>, <code>feminine</code></td>
+<td></td>
+<td><code>"neutral"</code></td>
+<td>Body shape.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Point between the feet on the ground.</td>
+</tr>
+<tr>
+<td><code>arm_spread_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>12.0</code></td>
+<td>Arms out from the sides (an A-pose of 10 to 20 degrees skins best).</td>
+</tr>
+<tr>
+<td><code>sleeves</code></td>
+<td>one of <code>none</code>, <code>short</code>, <code>long</code></td>
+<td></td>
+<td><code>"short"</code></td>
+<td>Shirt sleeves.</td>
+</tr>
+<tr>
+<td><code>skin_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Skin colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>shirt_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Shirt colour (sRGB). Default blue.</td>
+</tr>
+<tr>
+<td><code>trousers_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Trousers colour (sRGB). Default brown.</td>
+</tr>
+<tr>
+<td><code>shoes_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Shoes colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>hair</code></td>
+<td>one of <code>none</code>, <code>short</code>, <code>long</code></td>
+<td></td>
+<td><code>"short"</code></td>
+<td>Hair style.</td>
+</tr>
+<tr>
+<td><code>hair_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Hair colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>eye_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Iris colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>max_tris</code></td>
+<td>integer</td>
+<td></td>
+<td><code>6000</code></td>
+<td>Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character.</td>
+</tr>
+<tr>
+<td><code>flat_shading</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Flat shading for a faceted low-poly look.</td>
+</tr>
+<tr>
+<td><code>voxel_size</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Detail size of the fused skin in meters. Default height / 120 (stylised / 95).</td>
+</tr>
+<tr>
+<td><code>rig</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Add an armature (hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand and thigh/shin/foot .L/.R) and skin the body to it.</td>
+</tr>
+<tr>
+<td><code>walk</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Also key a looping walk cycle (needs rig).</td>
+</tr>
+<tr>
+<td><code>walk_frames</code></td>
+<td>integer</td>
+<td></td>
+<td><code>24</code></td>
+<td>Frames for one walk cycle (two steps).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_character&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Hero&quot;, &quot;height&quot;: 1.0, &quot;heads_tall&quot;: 5.5, &quot;max_tris&quot;: 2500, &quot;shirt_color&quot;: [0.15, 0.3, 0.7], &quot;walk&quot;: true}}
+</code></pre>
+<h3 id="create_creature">create_creature</h3>
+<p>Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Creature"</code></td>
+<td>Name of the body.</td>
+</tr>
+<tr>
+<td><code>body_plan</code></td>
+<td>one of <code>toad</code>, <code>quadruped</code></td>
+<td></td>
+<td><code>"toad"</code></td>
+<td>Body plan.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.4</code></td>
+<td>Body length (nose to rump) in meters.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Point on the ground under the creature.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Main (back) colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>belly_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Belly colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>spot_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped.</td>
+</tr>
+<tr>
+<td><code>eye_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Iris colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>bumps</code></td>
+<td>integer</td>
+<td></td>
+<td><code>40</code></td>
+<td>Warts on a toad's back (each mirrored).</td>
+</tr>
+<tr>
+<td><code>bulk</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear.</td>
+</tr>
+<tr>
+<td><code>leg_length</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Quadruped leg length factor.</td>
+</tr>
+<tr>
+<td><code>snout</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox.</td>
+</tr>
+<tr>
+<td><code>roughness</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.45</code></td>
+<td>Skin roughness: 0.3 wet, 0.7 dry or furry.</td>
+</tr>
+<tr>
+<td><code>max_tris</code></td>
+<td>integer</td>
+<td></td>
+<td><code>30000</code></td>
+<td>Triangle budget.</td>
+</tr>
+<tr>
+<td><code>voxel_size</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Detail size in meters. Default size / 150.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>7</code></td>
+<td>Variation seed for warts.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_creature&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Toad&quot;, &quot;body_plan&quot;: &quot;toad&quot;, &quot;size&quot;: 0.4, &quot;color&quot;: [0.3, 0.45, 0.15], &quot;belly_color&quot;: [0.85, 0.8, 0.55]}}
+</code></pre>
+<h2 id="quality">Quality</h2>
+<h3 id="critique">critique</h3>
+<p>Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to review. Default: every visible mesh except the studio stage.</td>
+</tr>
+<tr>
+<td><code>expect_ground</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>The model should stand on z = 0.</td>
+</tr>
+<tr>
+<td><code>contact_tolerance</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Gap in meters that still counts as touching. Default 0.4% of the model's size (at least 1.5 mm).</td>
+</tr>
+<tr>
+<td><code>low_poly_style</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>The model is meant to be low-poly and faceted: don't report flat shading or low triangle counts.</td>
+</tr>
+<tr>
+<td><code>min_triangles</code></td>
+<td>integer</td>
+<td></td>
+<td><code>800</code></td>
+<td>Fewer triangles than this is reported as too simple.</td>
+</tr>
+<tr>
+<td><code>max_islands_per_object</code></td>
+<td>integer</td>
+<td></td>
+<td><code>400</code></td>
+<td>Skip the detached-piece check on objects with more separate pieces than this (scatter, particles).</td>
+</tr>
+<tr>
+<td><code>check_camera</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Check how the scene camera frames the model.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {score 0-100, issues: [{severity, problem, objects, why, fix: {tool, args}}], passed, dimensions, triangles, objects, framing, next}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;critique&quot;, &quot;args&quot;: {}}
 </code></pre>
 <h2 id="escape-hatch">Escape hatch</h2>
 <h3 id="execute_python">execute_python</h3>

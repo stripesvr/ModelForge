@@ -19,6 +19,11 @@ the tools: paste the sections you need into a system prompt if your client does 
 Generated from <code>addon/modelforge/tools_quality.py</code> by <code>scripts/build.py</code>; edit it there.</p>
 <h2 id="start">start</h2>
 <pre><code class="language-text">HOW TO WORK
+0. KITS FIRST. If the subject is (or contains) a device or appliance, vehicle, character, creature, furniture, barrel or
+   crate, build it with a kit: one call makes a finished, correctly proportioned assembly with real materials, and
+   mounting tools put parts on surfaces with no gaps. Read guide topic=kits (which kit for what) and the recipe topic
+   for your subject before modelling by hand. Low-level tools are for what no kit covers.
+   Before finishing ALWAYS call critique and fix every issue it lists, then studio_shot filepath=... for the picture.
 1. scene_summary first. Distances are meters, angles degrees, colours are sRGB 0-1 as seen on screen (hex / 255).
 2. Every result is data: ok, result, diff (what changed), checkpoint_id. On an error read error.hint; it says what to do next.
 3. Look at your work after every few changes. render_view mode=clay shows form, normals shows dents and flipped faces,
@@ -44,8 +49,125 @@ THE SHORT PATH (each is one call that encodes good practice)
 - studio_shot: backdrop, lights, framed camera, exposure and the render. Open the picture and judge it.
 - requirements action=check, then mark what you can only see; finalize_asset reports finished=true when nothing is open.
 Every result ends with &quot;next&quot;: the sensible following step.
-Topics: modeling, reference, texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects,
-anything_else, quality.
+Topics: kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
+texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.
+</code></pre>
+<h2 id="kits">kits</h2>
+<pre><code class="language-text">KITS: FINISHED PARTS IN ONE CALL (front is -Y, Z up, sizes in meters, colours sRGB 0-1)
+Whole subjects
+- create_vehicle kind=hatchback|sedan|coupe|suv|van|pickup size=[length, width, height] color=[...]: body with the right
+  profile, cut wheel arches, recessed dark glass with pillars, lights, grille, plates, bumpers, mirrors, handles, 4 wheels
+  on the ground.
+- create_character height heads_tall=7.5 (realistic) / 5.5 (stylised) / 3.5 (chibi) max_tris shirt_color trousers_color
+  sleeves hair rig=true walk=true: one fused skin with neck, hands, shoes, eyes, mouth, brows, hair; 19-bone rig, skinned,
+  looping walk.
+- create_creature body_plan=toad|quadruped size color belly_color: fused symmetric skin, lighter belly, mottling, eyes,
+  brow ridges, mouth line, warts (toad) or snout, ears, paws, tail (quadruped).
+- create_furniture kind=bookcase|cupboard|drawers|table size: separate bevelled boards with grain along their length,
+  plinth, crown moulding (stepped|cove|ogee), books, panelled doors and drawers with knobs.
+- create_container kind=barrel|crate: bulging staves with grooves, recessed lids, raised riveted hoops; or a plank crate.
+Parts that mount on another object (on=&lt;object&gt; side=front|back|left|right|top at=[u, v] from 0 to 1)
+- create_housing: the rounded shell of a device (radio, speaker, toaster, console) with trim band and feet.
+- create_grille: slats, bars or a perforated plate in a frame with a dark backing.
+- create_knob style=knob|dial|button|toggle: knurled knob with pointer, dial with bezel, ticks and needle, etc.
+- create_handle style=arc|bar|strap: carry handle or pull with mounting blocks.
+- surface_panel: a panel that follows any curved surface (screens, labels, windows, stripes, badges).
+- create_wheel: a tyre with tread, rim, spokes and lug nuts.
+Fixing placement
+- snap_to_surface object target [direction] [embed]: slide a part until it touches (or sinks a few mm into) another.
+Kit parts are ordinary objects: move, scale, recolour (material_preset) or edit them afterwards like any mesh.
+</code></pre>
+<h2 id="common_flaws">common_flaws</h2>
+<pre><code class="language-text">THE FLAWS REVIEWERS MARK DOWN MOST (critique detects most of these automatically)
+1. A pile of parts: pieces floating next to each other, gaps at joints, a head hovering over a neck. Every part must
+   touch or sink 1-3 mm into what holds it. Fix: snap_to_surface, or mount parts with on=... in the kits.
+2. Raw primitives: plain cubes and cylinders with knife edges. Real objects have rounded edges, lips, bezels, grooves.
+   Fix: kits (create_housing, create_knob...), bevel_hard_edges, create_profile_mesh with a real outline.
+3. Flat colour: one plain colour per part, no grain or wear. Fix: material_preset (wood, painted_metal, fabric...) or the
+   kits, which bring finished materials. Use 3+ distinct materials on anything with several parts.
+4. Wrong proportions: a car that is a box, a person with no neck and short legs, a creature that is one blob. Fix:
+   create_vehicle / create_character / create_creature, or follow the proportions in the recipe topics.
+5. Missing secondary detail: no feet, no trim, no fasteners, no handles, no panel lines, bare backs. Add 3-6 small parts
+   a viewer expects. Detail all sides, not only the front.
+6. Faceted curves: flat-shaded round parts. Fix: shade mode=auto.
+7. Floating or sunk model: lowest point must be z = 0. Fix: finalize_asset ground=true or snap_to_surface.
+8. A small, off-centre or badly lit beauty shot. Fix: studio_shot filepath=&lt;RUN&gt;/beauty.png (frames and lights the model);
+   never a hand-placed camera that leaves the subject tiny.
+9. Unmet brief items: count them. requirements action=check lists what is still open.
+Loop: critique -&gt; fix the top issue -&gt; critique again, until it reports no high or medium issues.
+</code></pre>
+<h2 id="hard_surface_prop">hard_surface_prop</h2>
+<pre><code class="language-text">RECIPE: A HARD-SURFACE PROP (radio, speaker, appliance, gadget, tool, console)
+1. requirements action=set with every size, part, colour from the brief.
+2. Body: create_housing size=[w, d, h] corner_radius=~12% of the smaller of w,d edge_radius=~6% preset=painted_metal
+   color=[...] trim=true (retro) feet=true. Note the body name it returns.
+3. Front face parts, each with on=&lt;body&gt; side=front at=[u, v]:
+   - speaker: create_grille size=[0.45w, 0.6h] at=[0.33, 0.5] style=slats_horizontal count=7-10
+   - tuning: create_knob style=dial radius=0.11h at=[0.75, 0.62]
+   - controls: create_knob style=knob radius=0.04-0.05h at=[0.68, 0.25] and [0.84, 0.25]
+   - screens and labels: surface_panel preset=flat emission=2 (screen) or preset=paper (label)
+4. Top: create_handle on=&lt;body&gt; side=top span=0.65w height=0.3h radius=0.02h.
+5. Back and sides are seen too: a vent (create_grille side=back style=holes), screws (create_knob style=button tiny).
+6. critique, fix, then studio_shot filepath=&lt;RUN&gt;/beauty.png.
+Proportions that read right: knobs 8-12% of the face height, grille frame 6-8% of the grille, handle grip 1.5-2.5% of
+the width thick, feet 4-6% of the height.
+</code></pre>
+<h2 id="vehicle">vehicle</h2>
+<pre><code class="language-text">RECIPE: A VEHICLE
+1. create_vehicle kind=&lt;closest body style&gt; size=[length, width, height] color=[...] (front is -Y; wheels touch z = 0).
+   Kinds: hatchback (short tail, rear hatch), sedan (separate boot), coupe (low, sloping roof), suv (tall, upright),
+   van (box), pickup (cab + open bed). wheel_style=spokes|disc, tumblehome 0.15-0.25, boxiness 3 rounded to 7 boxy.
+2. Brief asks for a part it has (mirrors, lights, dark glass, arches, bumpers): it is there; name them in requirements.
+3. Extras on the body: surface_panel on=&lt;body&gt; side=left (racing stripe, logo), create_grille on=&lt;body&gt; side=front
+   (bigger grille), roof rack from create_handle style=bar side=top.
+4. Toy or cartoon: boxiness=3, wheel_radius larger (0.25 x height), arch_ratio 1.25. Truck cab: kind=van shortened.
+5. critique, then studio_shot filepath=&lt;RUN&gt;/beauty.png azimuth_deg=35.
+Real proportions: wheel diameter about 0.4 x height for cars; wheelbase 60-65% of length; glass starts at about 64% of
+the height; ground clearance 12-20 cm (cars) to 25 cm (SUV).
+</code></pre>
+<h2 id="character">character</h2>
+<pre><code class="language-text">RECIPE: A CHARACTER
+1. create_character height=&lt;m&gt; heads_tall=&lt;7.5 realistic | 5.5 stylised | 3.5 chibi&gt; build max_tris shirt_color
+   trousers_color skin_color sleeves hair rig=true walk=&lt;true if animation is asked&gt;.
+   Game-ready low poly: max_tris=2500 (flat_shading=true for the faceted look).
+2. It returns 19 bones (hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand .L/.R, thigh/shin/foot .L/.R),
+   skinned smoothly; walk=true keys a looping walk (walk_frames=24).
+3. Outfit extras are separate parts mounted on the body: a hat (blob_blockout or create_primitive, then
+   snap_to_surface target=&lt;body&gt;), a belt (surface_panel side=front), a backpack (create_housing
+   then snap_to_surface target=&lt;body&gt; direction=[0,-1,0]). Parent extras to the rig's bones (bone parenting) if rigged.
+4. critique, then studio_shot filepath=&lt;RUN&gt;/beauty.png (it frames the whole figure).
+Canon: neck visible (about a third of a head); shoulders 1.5-2 heads wide (realistic); elbows at the waist, wrists at
+the crotch; legs half the height (realistic) or 40% (stylised); feet a little longer than a head is tall.
+</code></pre>
+<h2 id="creature">creature</h2>
+<pre><code class="language-text">RECIPE: A CREATURE
+1. Closest plan: create_creature body_plan=toad (frog, toad, squat amphibian) or quadruped (dog, cat, fox, bear, wolf,
+   horse-ish with leg_length) size=&lt;body length&gt; color belly_color [spot_color] [eye_color].
+   Quadruped variations: cat bulk=0.8 snout=0.6; fox bulk=0.8 snout=1.4; bear bulk=1.5 leg_length=0.7.
+2. Something else (dragon, insect, fish, monster): blob_blockout with overlapping spheres and capsules, mirror_x=true for
+   paired parts; a body, a head with a brow and jaw, limbs with joints, and eyes as separate spheres pressed into
+   sockets. Always overlap parts so they fuse; never leave a limb floating.
+3. Face sells a creature: eyes sit in the surface under a brow, a mouth line, nostrils. create_creature does this; by
+   hand use snap_to_surface for eyes.
+4. critique, then studio_shot filepath=&lt;RUN&gt;/beauty.png.
+Budgets: hero creature 20-60k triangles (max_tris); game 3-10k.
+</code></pre>
+<h2 id="furniture">furniture</h2>
+<pre><code class="language-text">RECIPE: FURNITURE
+1. create_furniture kind=bookcase|cupboard|drawers|table size=[w, d, h] board=0.018-0.025 color=&lt;warm wood&gt;.
+   Bookcase: shelves counts the shelves between bottom and top (a bookcase with 5 shelves including the bottom one:
+   shelves=4); fill=books; crown=cove|ogee|stepped; plinth_height=0.06-0.1.
+2. Each board is its own object with grain along its length; books are varied in height, thickness and colour, with
+   some leaning. Doors and drawers are panelled and have knobs.
+3. Room props: create_container kind=crate, create_housing for a lamp base, surface_panel for a picture frame.
+4. critique, then studio_shot filepath=&lt;RUN&gt;/beauty.png (a tall subject gets a portrait frame).
+</code></pre>
+<h2 id="container">container</h2>
+<pre><code class="language-text">RECIPE: BARRELS AND CRATES
+1. create_container kind=barrel height radius hoops=3-6 staves=16-24 bulge=1.08-1.18 color metal_preset=worn_metal.
+2. kind=crate height radius=&lt;half width&gt; depth planks=3-6.
+3. For a PBR export: auto_uv, then texture_bake so the procedural wood and metal become image maps, then pbr_export.
+4. critique, then studio_shot filepath=&lt;RUN&gt;/beauty.png.
 </code></pre>
 <h2 id="modeling">modeling</h2>
 <pre><code class="language-text">MODELING A GOOD MESH

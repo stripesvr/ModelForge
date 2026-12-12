@@ -1,8 +1,8 @@
 # ModelForge tool reference
 
-Generated from `schema/tools.json` (schema version 0.6.0) by `python scripts/build.py`. Do not edit by hand.
+Generated from `schema/tools.json` (schema version 0.7.0) by `python scripts/build.py`. Do not edit by hand.
 
-135 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -48,6 +48,8 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Lights, cameras and world**: [`light_create`](#light_create), [`lighting_preset`](#lighting_preset), [`camera_create`](#camera_create), [`world_set`](#world_set), [`render_settings`](#render_settings)
 - **Curves and text**: [`curve_create`](#curve_create), [`text_create`](#text_create), [`object_convert`](#object_convert)
 - **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group)
+- **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
+- **Quality**: [`critique`](#critique)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
 ## One-call good practice (start here)
@@ -352,7 +354,7 @@ Keep the user's request as an explicit checklist. action=set first, before model
 |---|---|---|---|---|
 | `action` | one of `set`, `check`, `mark`, `list`, `clear` |  | `"list"` | What to do. |
 | `request` | string |  |  | set: the user's request in their words. |
-| `items` | list of any |  |  | set: requirements, each {text, kind: style\|proportion\|color\|part\|scale\|other, check}. check is optional: {type:'dimension', axis:'x'\|'y'\|'z'\|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} \| {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) \| {type:'triangles_max', value} \| {type:'triangles_min', value} \| {type:'part', name:'wheel', count:4} \| {type:'rigged', min_bones} \| {type:'animated', frames}. |
+| `items` | list of any |  |  | set: requirements, each {text, kind: style\|proportion\|color\|part\|scale\|other, check}. check is optional: {type:'dimension', axis:'x'\|'y'\|'z'\|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} \| {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) \| {type:'triangles_max', value} \| {type:'triangles_min', value} \| {type:'part', name:'wheel', count:4} \| {type:'rigged', min_bones} \| {type:'animated', frames}. mark: several verdicts at once, each {id, status, evidence}. |
 | `id` | string |  |  | mark: requirement id, e.g. R3. |
 | `status` | one of `met`, `partly`, `not met` |  |  | mark: your verdict after looking at a render. |
 | `evidence` | string |  |  | mark: what shows it. |
@@ -488,13 +490,13 @@ One-call quality gate for finished assets: mesh health, scale, normals, UVs, mat
 
 ### guide
 
-How to do good work with these tools, written for any AI model: step-by-step workflows with the tool calls to make and the numbers that mean 'done'. Read 'start' first in a new session, then the topic for the job.
+How to do good work with these tools, written for any AI model: step-by-step workflows and per-subject recipes with the exact tool calls and proportions, and the flaws reviewers mark down. Read 'start' first in a new session, then 'kits' and the recipe for your subject (hard_surface_prop, vehicle, character, creature, furniture, container).
 
 *read-only*
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -3158,6 +3160,402 @@ Vertex groups and weights: assign a weight to the selected vertices (or all), re
 
 ```json
 {"tool": "vertex_group", "args": {"object": "Cube", "action": "assign", "name": "Top", "indices": [1, 3, 5, 7]}}
+```
+
+## Kits
+
+### create_housing
+
+Make the body of a device or appliance (radio, speaker, console, toaster, phone, box) as a finished rounded shell in one call, instead of a cube: real rounded corners and softened edges, an optional metal trim band round the front, and optional rubber feet, with finished materials. Then mount parts on it with create_grille, create_knob, create_handle and surface_panel (on=<body>). Sits on location (bottom centre) at ground level.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Housing"` | Name of the body object; parts get suffixes (_Trim, _Feet). |
+| `size` | [number, number, number] | yes |  | Width (X), depth (Y), height (Z) of the shell in meters, without feet. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Bottom centre of the housing (feet included). |
+| `corner_radius` | number |  |  | Radius of the vertical corners in meters. Default: 12% of the smaller of width and depth. |
+| `edge_radius` | number |  |  | Radius of the top and bottom edges in meters. Default: 8% of the smallest dimension. |
+| `taper` | number |  | `0.0` | Narrow the top by this fraction (0.05 is a slight lean-in). |
+| `segments` | integer |  | `4` | Segments per rounded edge. |
+| `preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"painted_metal"` | Look of the shell. |
+| `color` | [number, number, number] |  |  | Shell colour as seen on screen (sRGB 0-1). |
+| `trim` | boolean |  | `false` | Add a thin metal band round the front face. |
+| `trim_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"chrome"` | Look of the trim band. |
+| `feet` | boolean |  | `true` | Add four small rubber feet under the corners. |
+| `foot_height` | number |  | `0.008` | Feet height in meters. |
+| `foot_radius` | number |  |  | Feet radius in meters. Default: 6% of the smaller of width and depth. |
+| `collection` | boolean |  | `true` | Put the parts in a collection named after the housing. |
+
+**Returns:** {objects, body, dimensions, lowest_z, front_y, top_z, note}
+
+**Example:**
+
+```json
+{"tool": "create_housing", "args": {"name": "Radio", "size": [0.3, 0.12, 0.17], "corner_radius": 0.03, "preset": "painted_metal", "color": [0.36, 0.62, 0.6], "trim": true}}
+```
+
+### create_grille
+
+Make a speaker grille, vent or guard as a finished part mounted on a surface: a rounded frame, slats or bars or a perforated plate, and a dark backing so the openings read. Use for radios, speakers, heaters, fans, computer cases, car grilles. Give on=<object>, side and at to put it on that object's surface.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Grille"` | Object name. |
+| `size` | [number, number] | yes |  | Width and height of the grille in meters. |
+| `style` | one of `slats_horizontal`, `slats_vertical`, `bars`, `holes` |  | `"slats_horizontal"` | slats_horizontal or slats_vertical: flat rounded slats. bars: round rods. holes: a perforated plate. |
+| `count` | integer |  | `9` | Number of slats or bars, or holes across for the perforated plate. |
+| `fill` | number |  | `0.55` | How much of each pitch is solid (slat thickness or plate between holes). |
+| `slat_angle_deg` | number |  | `0.0` | Tilt of each slat, like louvres. |
+| `depth` | number |  | `0.008` | How far the grille stands out of the surface, in meters. |
+| `frame_width` | number |  |  | Frame width in meters; 0 for no frame. Default: 7% of the smaller side. |
+| `corner_ratio` | number |  | `0.15` | Frame corner radius as a fraction of the smaller side. |
+| `frame_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"chrome"` | Look of the frame. |
+| `frame_color` | [number, number, number] |  |  | Frame colour (sRGB). |
+| `slat_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"bakelite"` | Look of the slats, bars or plate. |
+| `slat_color` | [number, number, number] |  |  | Slat colour (sRGB). |
+| `backing_color` | [number, number, number] |  | `[0.03, 0.03, 0.03]` | Colour behind the openings. |
+| `on` | string |  |  | Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location. |
+| `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"front"` | Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z. |
+| `at` | [number, number] |  | `[0.5, 0.5]` | Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Free placement when on is not given: the part's base point. |
+| `embed` | number |  | `0.0005` | How far the part sinks into the surface, in meters, so no gap shows. |
+| `parent` | boolean |  | `true` | Parent the part to the on object so they move together. |
+
+**Returns:** {object, style, count, dimensions, placement, center}
+
+**Example:**
+
+```json
+{"tool": "create_grille", "args": {"name": "Grille", "on": "Radio", "side": "front", "at": [0.33, 0.5], "size": [0.14, 0.11], "style": "slats_horizontal", "count": 8}}
+```
+
+### create_knob
+
+Make a control as a finished part mounted on a surface: knob (skirt, knurled body, domed cap, pointer), dial (bezel ring, face with tick marks, needle, glass), button or toggle switch. Use for radios, amplifiers, ovens, dashboards, machines, cabinet knobs. Give on=<object>, side and at to put it on that object's surface.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Knob"` | Object name. |
+| `style` | one of `knob`, `dial`, `button`, `toggle` |  | `"knob"` | knob, dial, button or toggle. |
+| `radius` | number | yes |  | Radius in meters (a dial's face radius). |
+| `height` | number |  |  | How far it stands out, in meters. Default: 0.9 x radius for a knob, 0.25 x radius for a dial. |
+| `flutes` | integer |  | `24` | Knurling grooves round a knob; 0 for smooth. |
+| `ticks` | integer |  | `21` | Tick marks on a dial. |
+| `needle_deg` | number |  | `-30.0` | Dial needle angle, 0 straight up. |
+| `segments` | integer |  | `40` | Round segments. |
+| `preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"bakelite"` | Look of the knob or the dial's bezel. |
+| `color` | [number, number, number] |  |  | Main colour (sRGB). |
+| `accent_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"chrome"` | Look of the pointer, ticks or toggle base. |
+| `accent_color` | [number, number, number] |  |  | Accent colour (sRGB). |
+| `face_color` | [number, number, number] |  |  | Dial face colour (sRGB). |
+| `glass` | boolean |  | `false` | Cover a dial with a clear glass dome (shows best in Cycles). |
+| `on` | string |  |  | Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location. |
+| `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"front"` | Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z. |
+| `at` | [number, number] |  | `[0.5, 0.5]` | Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Free placement when on is not given: the part's base point. |
+| `embed` | number |  | `0.0005` | How far the part sinks into the surface, in meters, so no gap shows. |
+| `parent` | boolean |  | `true` | Parent the part to the on object so they move together. |
+
+**Returns:** {object, style, dimensions, placement, center}
+
+**Example:**
+
+```json
+{"tool": "create_knob", "args": {"name": "TuningDial", "on": "Radio", "side": "front", "at": [0.72, 0.6], "style": "dial", "radius": 0.035, "preset": "chrome"}}
+```
+
+### create_handle
+
+Make a carry handle, bail or pull as a finished part on top of (or on any side of) an object: arc (a curved bail), bar (a U-shaped pull with rounded bends) or strap (a flat leather band), with mounting blocks at both ends. Use for radios, cases, bags, drawers, doors, buckets, lanterns.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Handle"` | Object name. |
+| `style` | one of `arc`, `bar`, `strap` |  | `"arc"` | arc, bar or strap. |
+| `span` | number | yes |  | Distance between the two ends, in meters. |
+| `height` | number | yes |  | How high the handle rises above the surface, in meters. |
+| `radius` | number |  | `0.006` | Thickness (radius) of the grip in meters. |
+| `mounts` | boolean |  | `true` | Add a rounded mounting block at each end. |
+| `preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"chrome"` | Look of the grip. |
+| `color` | [number, number, number] |  |  | Grip colour (sRGB). |
+| `mount_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"chrome"` | Look of the mounting blocks. |
+| `mount_color` | [number, number, number] |  |  | Mount colour (sRGB). |
+| `on` | string |  |  | Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location. |
+| `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"top"` | Which side of the on object (top by default). |
+| `at` | [number, number] |  | `[0.5, 0.5]` | Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Free placement when on is not given: the part's base point. |
+| `embed` | number |  | `0.0005` | How far the part sinks into the surface, in meters, so no gap shows. |
+| `parent` | boolean |  | `true` | Parent the part to the on object so they move together. |
+
+**Returns:** {object, style, dimensions, placement}
+
+**Example:**
+
+```json
+{"tool": "create_handle", "args": {"name": "Handle", "on": "Radio", "side": "top", "span": 0.2, "height": 0.05, "radius": 0.006, "style": "arc"}}
+```
+
+### surface_panel
+
+Lay a thin panel onto the real surface of an object, following its curves: windows and windscreens on a car body, a screen or label on a device, a glass face, a badge, a painted stripe or a decal-like patch. Give a rounded rectangle (size, corner_radius) or any outline. It sits offset mm above the surface so it never z-fights.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Panel"` | Object name. |
+| `on` | string | yes |  | Object to lay the panel on. |
+| `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"front"` | Which side of the on object. |
+| `at` | [number, number] |  | `[0.5, 0.5]` | Centre of the panel as (u, v) on that side, 0 to 1 (see create_grille). |
+| `size` | [number, number] |  | `[0.1, 0.1]` | Width and height of the panel in meters (ignored when outline is given). |
+| `corner_radius` | number |  | `0.005` | Corner radius in meters. |
+| `outline` | list of [number, number] |  |  | Optional outline as [x, y] points in meters around the at point, counter-clockwise, x to the right and y up as you face that side. |
+| `normal` | one of `side`, `surface` |  | `"side"` | side: project straight along the side's direction (best for windows). surface: tilt to the surface at the centre. |
+| `offset` | number |  | `0.0015` | Height above the surface in meters. |
+| `thickness` | number |  | `0.0` | Give the panel a thickness in meters (0 = a single sheet). |
+| `resolution` | integer |  | `28` | Grid cells across; more follows curves more closely. |
+| `preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive`, `flat` |  | `"glass"` | Material look, or flat for a plain colour. |
+| `color` | [number, number, number] |  |  | Colour (sRGB). |
+| `roughness` | number |  | `0.4` | Roughness for preset=flat. |
+| `emission` | number |  | `0.0` | Glow strength for preset=flat (screens, lamps). |
+| `parent` | boolean |  | `true` | Parent the panel to the object. |
+
+**Returns:** {object, faces, dimensions, normal, note}
+
+**Example:**
+
+```json
+{"tool": "surface_panel", "args": {"name": "Screen", "on": "Console", "side": "front", "at": [0.5, 0.6], "size": [0.12, 0.07], "preset": "flat", "color": [0.1, 0.4, 0.5], "emission": 2}}
+```
+
+### snap_to_surface
+
+Move an object until it touches another object's surface (or the ground) with no gap, optionally sinking it in a little. Fixes the commonest assembly mistake: parts floating next to what they belong to. With no target it sits the object on z = 0. The direction defaults to straight at the target's centre.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Object to move. |
+| `target` | string |  |  | Object to touch. Leave out to sit on the ground (z = 0). |
+| `direction` | [number, number, number] |  |  | Direction to move in (world). Default: toward the target's centre, or down to the ground. |
+| `embed` | number |  | `0.0` | Sink this far into the target, in meters, so the joint has no visible seam. |
+| `with_children` | boolean |  | `true` | Measure the object together with its children. |
+
+**Returns:** {object, moved, distance, onto, note}
+
+**Example:**
+
+```json
+{"tool": "snap_to_surface", "args": {"object": "Head", "target": "Body", "direction": [0, 0, -1], "embed": 0.01}}
+```
+
+### create_container
+
+Make a barrel or a wooden crate as a finished prop in one call. barrel: bulging staves with real grooves between them and a little variation, recessed board lids, raised metal hoops with rivets. crate: planks with gaps, corner posts and diagonal braces. Materials included (wood with grain, worn metal).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Barrel"` | Name of the main object. |
+| `kind` | one of `barrel`, `crate` |  | `"barrel"` | barrel or crate. |
+| `height` | number | yes |  | Height in meters. |
+| `radius` | number | yes |  | Barrel radius at the ends, or half the crate's width, in meters. |
+| `depth` | number |  |  | Crate depth in meters (default: same as width). |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Bottom centre. |
+| `bulge` | number |  | `1.12` | Barrel belly radius as a multiple of the end radius. |
+| `staves` | integer |  | `18` | Number of barrel staves. |
+| `stave_gap_deg` | number |  | `0.5` | Groove between staves, in degrees. |
+| `hoops` | integer |  | `4` | Number of metal hoops. |
+| `planks` | integer |  | `4` | Crate planks per side. |
+| `board` | number |  |  | Crate board thickness in meters. |
+| `color` | [number, number, number] |  |  | Wood colour (sRGB). |
+| `metal_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"worn_metal"` | Look of the hoops. |
+| `metal_color` | [number, number, number] |  |  | Hoop colour (sRGB). |
+| `seed` | integer |  | `1` | Variation seed. |
+| `collection` | boolean |  | `true` | Put the parts in a collection. |
+
+**Returns:** {objects, kind, dimensions, lowest_z, note}
+
+**Example:**
+
+```json
+{"tool": "create_container", "args": {"name": "Barrel", "kind": "barrel", "height": 0.9, "radius": 0.28, "hoops": 4}}
+```
+
+### create_furniture
+
+Make a piece of furniture as finished parts in one call: bookcase (sides, back, shelves with front lips, plinth, crown moulding, optionally filled with varied books), cupboard (panelled doors with knobs), drawers (a chest with panelled drawer fronts and knobs) or table (top, tapered legs, aprons). Every board is its own object, bevelled, with wood grain running along its length. Crown profiles: stepped, cove, ogee.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Bookcase"` | Name prefix of the parts. |
+| `kind` | one of `bookcase`, `cupboard`, `drawers`, `table` |  | `"bookcase"` | bookcase, cupboard, drawers or table. |
+| `size` | [number, number, number] | yes |  | Width (X), depth (Y), height (Z) in meters, crown included. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Bottom centre. |
+| `board` | number |  | `0.019` | Board thickness in meters. |
+| `shelves` | integer |  | `4` | Shelves between bottom and top (a bookcase with 5 shelves counting the bottom has shelves=4). |
+| `plinth_height` | number |  | `0.08` | Height of the plinth (base) in meters; 0 for none. |
+| `crown` | one of `none`, `stepped`, `cove`, `ogee` |  | `"cove"` | Crown moulding profile at the top. |
+| `crown_height` | number |  | `0.08` | Crown moulding height in meters. |
+| `crown_depth` | number |  |  | How far the crown overhangs, in meters. Default: 0.9 x its height. |
+| `fill` | one of `books`, `none` |  | `"books"` | Bookcase contents: books or none. |
+| `fill_density` | number |  | `0.85` | How full the shelves are, 0 to 1. |
+| `doors` | integer |  | `2` | Cupboard doors. |
+| `drawers` | integer |  | `4` | Number of drawers. |
+| `leg_size` | number |  |  | Table leg thickness in meters. |
+| `color` | [number, number, number] |  |  | Wood colour (sRGB). Warm brown by default. |
+| `handle_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"brass"` | Look of knobs. |
+| `seed` | integer |  | `3` | Variation seed for books. |
+| `collection` | boolean |  | `true` | Put the parts in a collection. |
+
+**Returns:** {objects, kind, dimensions, lowest_z, collection, note}
+
+**Example:**
+
+```json
+{"tool": "create_furniture", "args": {"name": "Bookcase", "kind": "bookcase", "size": [0.9, 0.3, 2.0], "shelves": 4, "crown": "cove", "fill": "books"}}
+```
+
+### create_vehicle
+
+Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or pickup. A smooth lofted body with the right side profile for the kind, cab that leans in above the belt line, real cut wheel arches, recessed dark windows with pillars and frames, glowing head and tail lights, grille, number plates, dark bumpers and sills, door handles, mirrors, and four detailed wheels touching the ground. Front is -Y. Give size to match a brief; everything scales with it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Car"` | Name of the body; parts get suffixes. |
+| `kind` | one of `hatchback`, `sedan`, `coupe`, `suv`, `van`, `pickup` |  | `"hatchback"` | Body style. |
+| `size` | [number, number, number] |  |  | Length (Y), width (X), height (Z) in meters (a larger width is taken as the length), wheels and mirrors excluded from width. Default per kind (hatchback 3.9 x 1.75 x 1.48). |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Point on the ground under the middle of the car. |
+| `color` | [number, number, number] |  |  | Paint colour (sRGB). Default red. |
+| `paint_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"car_paint"` | Look of the paint. |
+| `glass_color` | [number, number, number] |  |  | Window colour (sRGB). Default near-black tint. |
+| `wheel_radius` | number |  |  | Tyre radius in meters. Default from the height and kind. |
+| `wheel_style` | one of `spokes`, `disc` |  | `"spokes"` | spokes (alloy) or disc (steel / hub cap). |
+| `ground_clearance` | number |  |  | Gap under the body in meters. Default 0.42 x wheel radius. |
+| `arch_ratio` | number |  | `1.14` | Wheel arch radius as a multiple of the tyre radius. |
+| `tumblehome` | number |  | `0.2` | How much the cab leans in above the belt line, 0 to 0.4. |
+| `boxiness` | number |  | `5.0` | Cross-section squareness: 2.5 rounded, 5 a modern car, 8 very boxy. |
+| `light_glow` | number |  | `3.0` | Glow strength of head and tail lights; 0 for unlit. |
+| `detail` | integer |  | `36` | Body smoothness (stations along the length = 2 x detail). |
+| `collection` | boolean |  | `true` | Put the parts in a collection. |
+
+**Returns:** {objects, body, kind, dimensions, lowest_z, body_clearance, wheel_radius, axles_y, glass_faces, note}
+
+**Example:**
+
+```json
+{"tool": "create_vehicle", "args": {"name": "Hatchback", "kind": "hatchback", "size": [3.6, 1.6, 1.5], "color": [0.75, 0.05, 0.04]}}
+```
+
+### create_character
+
+Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Character"` | Name of the body; parts get suffixes (_Face, _Hair, _Rig). |
+| `height` | number |  | `1.75` | Total height in meters. |
+| `heads_tall` | number |  | `7.5` | Proportion: 7.5 realistic adult, 6.5 heroic teen, 5.5 stylised, 4.5 cartoon, 3.5 chibi. |
+| `build` | one of `slim`, `average`, `heavy`, `muscular` |  | `"average"` | Body build. |
+| `body_type` | one of `neutral`, `masculine`, `feminine` |  | `"neutral"` | Body shape. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Point between the feet on the ground. |
+| `arm_spread_deg` | number |  | `12.0` | Arms out from the sides (an A-pose of 10 to 20 degrees skins best). |
+| `sleeves` | one of `none`, `short`, `long` |  | `"short"` | Shirt sleeves. |
+| `skin_color` | [number, number, number] |  |  | Skin colour (sRGB). |
+| `shirt_color` | [number, number, number] |  |  | Shirt colour (sRGB). Default blue. |
+| `trousers_color` | [number, number, number] |  |  | Trousers colour (sRGB). Default brown. |
+| `shoes_color` | [number, number, number] |  |  | Shoes colour (sRGB). |
+| `hair` | one of `none`, `short`, `long` |  | `"short"` | Hair style. |
+| `hair_color` | [number, number, number] |  |  | Hair colour (sRGB). |
+| `eye_color` | [number, number, number] |  |  | Iris colour (sRGB). |
+| `max_tris` | integer |  | `6000` | Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character. |
+| `flat_shading` | boolean |  | `false` | Flat shading for a faceted low-poly look. |
+| `voxel_size` | number |  |  | Detail size of the fused skin in meters. Default height / 120 (stylised / 95). |
+| `rig` | boolean |  | `true` | Add an armature (hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand and thigh/shin/foot .L/.R) and skin the body to it. |
+| `walk` | boolean |  | `false` | Also key a looping walk cycle (needs rig). |
+| `walk_frames` | integer |  | `24` | Frames for one walk cycle (two steps). |
+
+**Returns:** {objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}
+
+**Example:**
+
+```json
+{"tool": "create_character", "args": {"name": "Hero", "height": 1.0, "heads_tall": 5.5, "max_tris": 2500, "shirt_color": [0.15, 0.3, 0.7], "walk": true}}
+```
+
+### create_creature
+
+Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Creature"` | Name of the body. |
+| `body_plan` | one of `toad`, `quadruped` |  | `"toad"` | Body plan. |
+| `size` | number |  | `0.4` | Body length (nose to rump) in meters. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Point on the ground under the creature. |
+| `color` | [number, number, number] |  |  | Main (back) colour (sRGB). |
+| `belly_color` | [number, number, number] |  |  | Belly colour (sRGB). |
+| `spot_color` | [number, number, number] |  |  | Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped. |
+| `eye_color` | [number, number, number] |  |  | Iris colour (sRGB). |
+| `bumps` | integer |  | `40` | Warts on a toad's back (each mirrored). |
+| `bulk` | number |  | `1.0` | Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear. |
+| `leg_length` | number |  | `1.0` | Quadruped leg length factor. |
+| `snout` | number |  | `1.0` | Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox. |
+| `roughness` | number |  | `0.45` | Skin roughness: 0.3 wet, 0.7 dry or furry. |
+| `max_tris` | integer |  | `30000` | Triangle budget. |
+| `voxel_size` | number |  |  | Detail size in meters. Default size / 150. |
+| `seed` | integer |  | `7` | Variation seed for warts. |
+
+**Returns:** {objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}
+
+**Example:**
+
+```json
+{"tool": "create_creature", "args": {"name": "Toad", "body_plan": "toad", "size": 0.4, "color": [0.3, 0.45, 0.15], "belly_color": [0.85, 0.8, 0.55]}}
+```
+
+## Quality
+
+### critique
+
+Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to review. Default: every visible mesh except the studio stage. |
+| `expect_ground` | boolean |  | `true` | The model should stand on z = 0. |
+| `contact_tolerance` | number |  |  | Gap in meters that still counts as touching. Default 0.4% of the model's size (at least 1.5 mm). |
+| `low_poly_style` | boolean |  | `false` | The model is meant to be low-poly and faceted: don't report flat shading or low triangle counts. |
+| `min_triangles` | integer |  | `800` | Fewer triangles than this is reported as too simple. |
+| `max_islands_per_object` | integer |  | `400` | Skip the detached-piece check on objects with more separate pieces than this (scatter, particles). |
+| `check_camera` | boolean |  | `true` | Check how the scene camera frames the model. |
+
+**Returns:** {score 0-100, issues: [{severity, problem, objects, why, fix: {tool, args}}], passed, dimensions, triangles, objects, framing, next}
+
+**Example:**
+
+```json
+{"tool": "critique", "args": {}}
 ```
 
 ## Escape hatch

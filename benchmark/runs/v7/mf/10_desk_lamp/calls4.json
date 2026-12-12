@@ -1,0 +1,5 @@
+[["curve_create",{"name":"Bulb_Socket","points":[[0,-0.1235,0.34],[0,-0.06,0.43]],"kind":"poly","bevel_depth":0.008,"bevel_resolution":6}],
+ ["object_convert",{"object":"Bulb_Socket","target":"MESH"}],
+ ["material_assign",{"object":"Bulb_Socket","material":"Joint_Dark"}],
+ ["bevel_hard_edges",{"objects":["Base_Yoke","Joint_Base","Joint_Elbow","Joint_Wrist","Base"]}],
+ ["critique",{}]]

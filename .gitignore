@@ -26,3 +26,5 @@ demo/**/*.blend
 examples/**/*.blend
 examples/**/calibration.json
 work/
+benchmark/runs/**/*.glb
+benchmark/runs/v7pilot/

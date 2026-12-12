@@ -1,0 +1,10 @@
+[
+ ["texture_fill", {"object": "Barrel", "where": "box", "box_min": [-0.4, -0.4, 0.05], "box_max": [0.4, 0.4, 0.11], "color": [0.72, 0.73, 0.76], "roughness": 0.45, "metallic": 1.0, "noise": 0.08, "noise_scale": 0.03}],
+ ["texture_fill", {"object": "Barrel", "where": "box", "box_min": [-0.4, -0.4, 0.247], "box_max": [0.4, 0.4, 0.307], "color": [0.72, 0.73, 0.76], "roughness": 0.45, "metallic": 1.0, "noise": 0.08, "noise_scale": 0.03}],
+ ["texture_fill", {"object": "Barrel", "where": "box", "box_min": [-0.4, -0.4, 0.6], "box_max": [0.4, 0.4, 0.66], "color": [0.72, 0.73, 0.76], "roughness": 0.45, "metallic": 1.0, "noise": 0.08, "noise_scale": 0.03}],
+ ["texture_fill", {"object": "Barrel", "where": "box", "box_min": [-0.4, -0.4, 0.8], "box_max": [0.4, 0.4, 0.86], "color": [0.72, 0.73, 0.76], "roughness": 0.45, "metallic": 1.0, "noise": 0.08, "noise_scale": 0.03}],
+ ["delete_object", {"object": "Barrel_High_Hoops"}],
+ ["delete_object", {"object": "Barrel_High"}],
+ ["pbr_inspect", {"object": "Barrel"}],
+ ["validate_mesh", {"object": "Barrel"}]
+]

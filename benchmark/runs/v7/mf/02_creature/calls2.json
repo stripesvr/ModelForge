@@ -1,0 +1,14 @@
+[
+["requirements", {"action":"check"}],
+["requirements", {"action":"mark","id":"R3","status":"met","evidence":"Head and body fused in one skin, front view shows wide head blending into the body"}],
+["requirements", {"action":"mark","id":"R4","status":"met","evidence":"Brow ridges above each eye visible in front and three-quarter renders"}],
+["requirements", {"action":"mark","id":"R5","status":"met","evidence":"Two domed eye spheres with yellow irises pressed into sockets"}],
+["requirements", {"action":"mark","id":"R6","status":"met","evidence":"Mouth line visible across the front of the head in front view"}],
+["requirements", {"action":"mark","id":"R7","status":"met","evidence":"Front legs forward, back thighs folded outward with feet tucked, top view"}],
+["requirements", {"action":"mark","id":"R8","status":"met","evidence":"Wart bumps across the back plus mottled skin detail"}],
+["requirements", {"action":"mark","id":"R9","status":"met","evidence":"Top and front views are mirror-symmetric"}],
+["requirements", {"action":"mark","id":"R10","status":"met","evidence":"Green back with darker mottling"}],
+["requirements", {"action":"mark","id":"R11","status":"met","evidence":"Pale yellow-green belly in front and three-quarter views"}],
+["finalize_asset", {}],
+["studio_shot", {"filepath":"<repo>/benchmark/runs/v7/mf/02_creature/out/studio.png"}]
+]

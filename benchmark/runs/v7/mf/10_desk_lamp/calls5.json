@@ -1,0 +1,6 @@
+[["shade",{"object":"Bulb","mode":"auto"}],
+ ["shade",{"object":"Spring_Lower","mode":"auto"}],
+ ["shade",{"object":"Spring_Upper","mode":"auto"}],
+ ["material_preset",{"name":"Paint_Lamp","preset":"painted_metal"}],
+ ["material_preset",{"name":"Joint_Dark","preset":"painted_metal"}],
+ ["critique",{}]]

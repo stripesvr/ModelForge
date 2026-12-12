@@ -1,0 +1,8 @@
+[
+ ["create_grille", {"name":"Grille","on":"Radio","side":"front","at":[0.32,0.5],"size":[0.16,0.11],"style":"slats_horizontal","count":9,"fill":0.5,"depth":0.006,"frame_preset":"chrome","slat_preset":"bakelite","slat_color":[0.04,0.04,0.04],"backing_color":[0.02,0.02,0.02]}],
+ ["create_knob", {"name":"TuningDial","on":"Radio","side":"front","at":[0.78,0.6],"style":"dial","radius":0.04,"preset":"bakelite","color":[0.9,0.87,0.78],"accent_preset":"chrome","face_color":[0.92,0.9,0.84],"glass":true,"needle_deg":-30}],
+ ["create_knob", {"name":"VolumeKnob","on":"Radio","side":"front","at":[0.66,0.2],"style":"knob","radius":0.015,"preset":"bakelite","color":[0.05,0.05,0.05],"flutes":20}],
+ ["create_knob", {"name":"ToneKnob","on":"Radio","side":"front","at":[0.9,0.2],"style":"knob","radius":0.015,"preset":"bakelite","color":[0.05,0.05,0.05],"flutes":20}],
+ ["create_handle", {"name":"CarryHandle","on":"Radio","side":"top","span":0.16,"height":0.035,"radius":0.006,"style":"arc","preset":"chrome"}],
+ ["render_view", {"mode":"shaded"}]
+]

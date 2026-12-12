@@ -1,0 +1,128 @@
+[
+ [
+  "object_convert",
+  {
+   "object": "Arm_Lower",
+   "target": "MESH"
+  }
+ ],
+ [
+  "object_convert",
+  {
+   "object": "Arm_Upper",
+   "target": "MESH"
+  }
+ ],
+ [
+  "object_convert",
+  {
+   "object": "Spring_Lower",
+   "target": "MESH"
+  }
+ ],
+ [
+  "object_convert",
+  {
+   "object": "Spring_Upper",
+   "target": "MESH"
+  }
+ ],
+ [
+  "object_convert",
+  {
+   "object": "Cable",
+   "target": "MESH"
+  }
+ ],
+ [
+  "material_create",
+  {
+   "name": "Paint_Lamp",
+   "base_color": [
+    0.8,
+    0.3,
+    0.12
+   ],
+   "metallic": 0.35,
+   "roughness": 0.4,
+   "assign_to": [
+    "Base",
+    "Arm_Lower",
+    "Arm_Upper",
+    "Shade"
+   ]
+  }
+ ],
+ [
+  "material_create",
+  {
+   "name": "Joint_Dark",
+   "base_color": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "metallic": 0.8,
+   "roughness": 0.35,
+   "assign_to": [
+    "Base_Yoke",
+    "Joint_Base",
+    "Joint_Elbow",
+    "Joint_Wrist"
+   ]
+  }
+ ],
+ [
+  "material_create",
+  {
+   "name": "Spring_Steel",
+   "base_color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "metallic": 1.0,
+   "roughness": 0.25,
+   "assign_to": [
+    "Spring_Lower",
+    "Spring_Upper"
+   ]
+  }
+ ],
+ [
+  "material_create",
+  {
+   "name": "Cable_Black",
+   "base_color": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "metallic": 0,
+   "roughness": 0.6,
+   "assign_to": [
+    "Cable"
+   ]
+  }
+ ],
+ [
+  "material_create",
+  {
+   "name": "Bulb_Glass",
+   "base_color": [
+    1,
+    0.95,
+    0.85
+   ],
+   "emission_color": [
+    1,
+    0.9,
+    0.7
+   ],
+   "emission_strength": 8,
+   "assign_to": [
+    "Bulb"
+   ]
+  }
+ ]
+]

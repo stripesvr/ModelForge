@@ -1,0 +1,14 @@
+[
+ ["requirements", {"action":"mark","id":"R1","status":"met","evidence":"dimensions 1.6 x 3.608 x 1.505 m from create_vehicle"}],
+ ["requirements", {"action":"mark","id":"R2","status":"met","evidence":"height 1.505 m"}],
+ ["requirements", {"action":"mark","id":"R3","status":"met","evidence":"hood, raised cabin, sloped rear in renders"}],
+ ["requirements", {"action":"mark","id":"R4","status":"met","evidence":"red car paint on body"}],
+ ["requirements", {"action":"mark","id":"R5","status":"met","evidence":"4 wheels, dark tyres, grey spoked hubs"}],
+ ["requirements", {"action":"mark","id":"R6","status":"met","evidence":"arches visible in side and three-quarter renders"}],
+ ["requirements", {"action":"mark","id":"R7","status":"met","evidence":"dark glass windscreen and side windows"}],
+ ["requirements", {"action":"mark","id":"R8","status":"partly","evidence":"white headlights clearly visible; tail lights are small plates, less prominent"}],
+ ["requirements", {"action":"mark","id":"R9","status":"met","evidence":"two mirrors visible"}],
+ ["requirements", {"action":"mark","id":"R10","status":"met","evidence":"wheels at z=0, body clearance 0.146 m"}],
+ ["requirements", {"action":"mark","id":"R11","status":"met","evidence":"finalize_asset applied transforms and merged duplicates"}],
+ ["requirements", {"action":"mark","id":"R12","status":"met","evidence":"lowest_z 0, front -Y"}]
+]

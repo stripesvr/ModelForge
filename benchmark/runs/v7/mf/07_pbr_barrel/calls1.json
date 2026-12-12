@@ -1,0 +1,7 @@
+[
+ ["delete_object", {"object": "Barrel"}],
+ ["delete_object", {"object": "Barrel_Hoops"}],
+ ["create_container", {"name": "Barrel_High", "kind": "barrel", "height": 0.9, "radius": 0.27, "bulge": 1.12, "staves": 24, "hoops": 4, "collection": false}],
+ ["create_profile_mesh", {"method": "lathe", "name": "Barrel", "segments": 24, "points": [[0.22,0.0],[0.26,0.03],[0.29,0.2],[0.30,0.45],[0.29,0.7],[0.26,0.87],[0.22,0.9]]}],
+ ["scene_summary", {}]
+]

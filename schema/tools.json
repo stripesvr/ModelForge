@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "defs": {
     "vec3": {
       "type": "array",
@@ -1060,7 +1060,7 @@
         },
         "items": {
           "type": "array",
-          "description": "set: requirements, each {text, kind: style|proportion|color|part|scale|other, check}. check is optional: {type:'dimension', axis:'x'|'y'|'z'|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} | {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) | {type:'triangles_max', value} | {type:'triangles_min', value} | {type:'part', name:'wheel', count:4} | {type:'rigged', min_bones} | {type:'animated', frames}."
+          "description": "set: requirements, each {text, kind: style|proportion|color|part|scale|other, check}. check is optional: {type:'dimension', axis:'x'|'y'|'z'|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} | {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) | {type:'triangles_max', value} | {type:'triangles_min', value} | {type:'part', name:'wheel', count:4} | {type:'rigged', min_bones} | {type:'animated', frames}. mark: several verdicts at once, each {id, status, evidence}."
         },
         "id": {
           "type": "string",
@@ -7202,6 +7202,1698 @@
       }
     },
     {
+      "name": "create_housing",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make the body of a device or appliance (radio, speaker, console, toaster, phone, box) as a finished rounded shell in one call, instead of a cube: real rounded corners and softened edges, an optional metal trim band round the front, and optional rubber feet, with finished materials. Then mount parts on it with create_grille, create_knob, create_handle and surface_panel (on=<body>). Sits on location (bottom centre) at ground level.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Housing",
+          "description": "Name of the body object; parts get suffixes (_Trim, _Feet)."
+        },
+        "size": {
+          "$ref": "vec3",
+          "description": "Width (X), depth (Y), height (Z) of the shell in meters, without feet."
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Bottom centre of the housing (feet included).",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "corner_radius": {
+          "type": "number",
+          "description": "Radius of the vertical corners in meters. Default: 12% of the smaller of width and depth.",
+          "minimum": 0
+        },
+        "edge_radius": {
+          "type": "number",
+          "description": "Radius of the top and bottom edges in meters. Default: 8% of the smallest dimension.",
+          "minimum": 0
+        },
+        "taper": {
+          "type": "number",
+          "description": "Narrow the top by this fraction (0.05 is a slight lean-in).",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 0.4
+        },
+        "segments": {
+          "type": "integer",
+          "default": 4,
+          "description": "Segments per rounded edge.",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "preset": {
+          "type": "string",
+          "default": "painted_metal",
+          "description": "Look of the shell.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Shell colour as seen on screen (sRGB 0-1)."
+        },
+        "trim": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add a thin metal band round the front face."
+        },
+        "trim_preset": {
+          "type": "string",
+          "default": "chrome",
+          "description": "Look of the trim band.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "feet": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add four small rubber feet under the corners."
+        },
+        "foot_height": {
+          "type": "number",
+          "description": "Feet height in meters.",
+          "default": 0.008,
+          "minimum": 0
+        },
+        "foot_radius": {
+          "type": "number",
+          "description": "Feet radius in meters. Default: 6% of the smaller of width and depth.",
+          "minimum": 0
+        },
+        "collection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Put the parts in a collection named after the housing."
+        }
+      },
+      "required": [
+        "size"
+      ],
+      "returns": "{objects, body, dimensions, lowest_z, front_y, top_z, note}",
+      "example": {
+        "name": "Radio",
+        "size": [
+          0.3,
+          0.12,
+          0.17
+        ],
+        "corner_radius": 0.03,
+        "preset": "painted_metal",
+        "color": [
+          0.36,
+          0.62,
+          0.6
+        ],
+        "trim": true
+      }
+    },
+    {
+      "name": "create_grille",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a speaker grille, vent or guard as a finished part mounted on a surface: a rounded frame, slats or bars or a perforated plate, and a dark backing so the openings read. Use for radios, speakers, heaters, fans, computer cases, car grilles. Give on=<object>, side and at to put it on that object's surface.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Grille",
+          "description": "Object name."
+        },
+        "size": {
+          "$ref": "vec2",
+          "description": "Width and height of the grille in meters."
+        },
+        "style": {
+          "type": "string",
+          "default": "slats_horizontal",
+          "description": "slats_horizontal or slats_vertical: flat rounded slats. bars: round rods. holes: a perforated plate.",
+          "enum": [
+            "slats_horizontal",
+            "slats_vertical",
+            "bars",
+            "holes"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "default": 9,
+          "description": "Number of slats or bars, or holes across for the perforated plate.",
+          "minimum": 2,
+          "maximum": 200
+        },
+        "fill": {
+          "type": "number",
+          "description": "How much of each pitch is solid (slat thickness or plate between holes).",
+          "default": 0.55,
+          "minimum": 0.1,
+          "maximum": 0.9
+        },
+        "slat_angle_deg": {
+          "type": "number",
+          "description": "Tilt of each slat, like louvres.",
+          "default": 0.0
+        },
+        "depth": {
+          "type": "number",
+          "description": "How far the grille stands out of the surface, in meters.",
+          "default": 0.008,
+          "exclusiveMinimum": 0
+        },
+        "frame_width": {
+          "type": "number",
+          "description": "Frame width in meters; 0 for no frame. Default: 7% of the smaller side.",
+          "minimum": 0
+        },
+        "corner_ratio": {
+          "type": "number",
+          "description": "Frame corner radius as a fraction of the smaller side.",
+          "default": 0.15,
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "frame_preset": {
+          "type": "string",
+          "default": "chrome",
+          "description": "Look of the frame.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "frame_color": {
+          "$ref": "vec3",
+          "description": "Frame colour (sRGB)."
+        },
+        "slat_preset": {
+          "type": "string",
+          "default": "bakelite",
+          "description": "Look of the slats, bars or plate.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "slat_color": {
+          "$ref": "vec3",
+          "description": "Slat colour (sRGB)."
+        },
+        "backing_color": {
+          "$ref": "vec3",
+          "description": "Colour behind the openings.",
+          "default": [
+            0.03,
+            0.03,
+            0.03
+          ]
+        },
+        "on": {
+          "type": "string",
+          "description": "Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location."
+        },
+        "side": {
+          "type": "string",
+          "default": "front",
+          "description": "Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z.",
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "at": {
+          "$ref": "vec2",
+          "description": "Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Free placement when on is not given: the part's base point.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "embed": {
+          "type": "number",
+          "description": "How far the part sinks into the surface, in meters, so no gap shows.",
+          "default": 0.0005,
+          "minimum": 0
+        },
+        "parent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Parent the part to the on object so they move together."
+        }
+      },
+      "required": [
+        "size"
+      ],
+      "returns": "{object, style, count, dimensions, placement, center}",
+      "example": {
+        "name": "Grille",
+        "on": "Radio",
+        "side": "front",
+        "at": [
+          0.33,
+          0.5
+        ],
+        "size": [
+          0.14,
+          0.11
+        ],
+        "style": "slats_horizontal",
+        "count": 8
+      }
+    },
+    {
+      "name": "create_knob",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a control as a finished part mounted on a surface: knob (skirt, knurled body, domed cap, pointer), dial (bezel ring, face with tick marks, needle, glass), button or toggle switch. Use for radios, amplifiers, ovens, dashboards, machines, cabinet knobs. Give on=<object>, side and at to put it on that object's surface.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Knob",
+          "description": "Object name."
+        },
+        "style": {
+          "type": "string",
+          "default": "knob",
+          "description": "knob, dial, button or toggle.",
+          "enum": [
+            "knob",
+            "dial",
+            "button",
+            "toggle"
+          ]
+        },
+        "radius": {
+          "type": "number",
+          "description": "Radius in meters (a dial's face radius).",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "description": "How far it stands out, in meters. Default: 0.9 x radius for a knob, 0.25 x radius for a dial."
+        },
+        "flutes": {
+          "type": "integer",
+          "default": 24,
+          "description": "Knurling grooves round a knob; 0 for smooth.",
+          "minimum": 0,
+          "maximum": 96
+        },
+        "ticks": {
+          "type": "integer",
+          "default": 21,
+          "description": "Tick marks on a dial.",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "needle_deg": {
+          "type": "number",
+          "description": "Dial needle angle, 0 straight up.",
+          "default": -30.0
+        },
+        "segments": {
+          "type": "integer",
+          "default": 40,
+          "description": "Round segments.",
+          "minimum": 8,
+          "maximum": 128
+        },
+        "preset": {
+          "type": "string",
+          "default": "bakelite",
+          "description": "Look of the knob or the dial's bezel.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Main colour (sRGB)."
+        },
+        "accent_preset": {
+          "type": "string",
+          "default": "chrome",
+          "description": "Look of the pointer, ticks or toggle base.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "accent_color": {
+          "$ref": "vec3",
+          "description": "Accent colour (sRGB)."
+        },
+        "face_color": {
+          "$ref": "vec3",
+          "description": "Dial face colour (sRGB)."
+        },
+        "glass": {
+          "type": "boolean",
+          "default": false,
+          "description": "Cover a dial with a clear glass dome (shows best in Cycles)."
+        },
+        "on": {
+          "type": "string",
+          "description": "Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location."
+        },
+        "side": {
+          "type": "string",
+          "default": "front",
+          "description": "Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z.",
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "at": {
+          "$ref": "vec2",
+          "description": "Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Free placement when on is not given: the part's base point.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "embed": {
+          "type": "number",
+          "description": "How far the part sinks into the surface, in meters, so no gap shows.",
+          "default": 0.0005,
+          "minimum": 0
+        },
+        "parent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Parent the part to the on object so they move together."
+        }
+      },
+      "required": [
+        "radius"
+      ],
+      "returns": "{object, style, dimensions, placement, center}",
+      "example": {
+        "name": "TuningDial",
+        "on": "Radio",
+        "side": "front",
+        "at": [
+          0.72,
+          0.6
+        ],
+        "style": "dial",
+        "radius": 0.035,
+        "preset": "chrome"
+      }
+    },
+    {
+      "name": "create_handle",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a carry handle, bail or pull as a finished part on top of (or on any side of) an object: arc (a curved bail), bar (a U-shaped pull with rounded bends) or strap (a flat leather band), with mounting blocks at both ends. Use for radios, cases, bags, drawers, doors, buckets, lanterns.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Handle",
+          "description": "Object name."
+        },
+        "style": {
+          "type": "string",
+          "default": "arc",
+          "description": "arc, bar or strap.",
+          "enum": [
+            "arc",
+            "bar",
+            "strap"
+          ]
+        },
+        "span": {
+          "type": "number",
+          "description": "Distance between the two ends, in meters.",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "description": "How high the handle rises above the surface, in meters.",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "description": "Thickness (radius) of the grip in meters.",
+          "default": 0.006,
+          "exclusiveMinimum": 0
+        },
+        "mounts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add a rounded mounting block at each end."
+        },
+        "preset": {
+          "type": "string",
+          "default": "chrome",
+          "description": "Look of the grip.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Grip colour (sRGB)."
+        },
+        "mount_preset": {
+          "type": "string",
+          "default": "chrome",
+          "description": "Look of the mounting blocks.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "mount_color": {
+          "$ref": "vec3",
+          "description": "Mount colour (sRGB)."
+        },
+        "on": {
+          "type": "string",
+          "description": "Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location."
+        },
+        "side": {
+          "type": "string",
+          "default": "top",
+          "description": "Which side of the on object (top by default).",
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "at": {
+          "$ref": "vec2",
+          "description": "Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle.",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Free placement when on is not given: the part's base point.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "embed": {
+          "type": "number",
+          "description": "How far the part sinks into the surface, in meters, so no gap shows.",
+          "default": 0.0005,
+          "minimum": 0
+        },
+        "parent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Parent the part to the on object so they move together."
+        }
+      },
+      "required": [
+        "span",
+        "height"
+      ],
+      "returns": "{object, style, dimensions, placement}",
+      "example": {
+        "name": "Handle",
+        "on": "Radio",
+        "side": "top",
+        "span": 0.2,
+        "height": 0.05,
+        "radius": 0.006,
+        "style": "arc"
+      }
+    },
+    {
+      "name": "surface_panel",
+      "group": "kits",
+      "mutates": true,
+      "description": "Lay a thin panel onto the real surface of an object, following its curves: windows and windscreens on a car body, a screen or label on a device, a glass face, a badge, a painted stripe or a decal-like patch. Give a rounded rectangle (size, corner_radius) or any outline. It sits offset mm above the surface so it never z-fights.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Panel",
+          "description": "Object name."
+        },
+        "on": {
+          "type": "string",
+          "description": "Object to lay the panel on."
+        },
+        "side": {
+          "type": "string",
+          "default": "front",
+          "description": "Which side of the on object.",
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "at": {
+          "$ref": "vec2",
+          "description": "Centre of the panel as (u, v) on that side, 0 to 1 (see create_grille).",
+          "default": [
+            0.5,
+            0.5
+          ]
+        },
+        "size": {
+          "$ref": "vec2",
+          "description": "Width and height of the panel in meters (ignored when outline is given).",
+          "default": [
+            0.1,
+            0.1
+          ]
+        },
+        "corner_radius": {
+          "type": "number",
+          "description": "Corner radius in meters.",
+          "default": 0.005,
+          "minimum": 0
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "vec2"
+          },
+          "description": "Optional outline as [x, y] points in meters around the at point, counter-clockwise, x to the right and y up as you face that side."
+        },
+        "normal": {
+          "type": "string",
+          "default": "side",
+          "description": "side: project straight along the side's direction (best for windows). surface: tilt to the surface at the centre.",
+          "enum": [
+            "side",
+            "surface"
+          ]
+        },
+        "offset": {
+          "type": "number",
+          "description": "Height above the surface in meters.",
+          "default": 0.0015,
+          "minimum": 0
+        },
+        "thickness": {
+          "type": "number",
+          "description": "Give the panel a thickness in meters (0 = a single sheet).",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "resolution": {
+          "type": "integer",
+          "default": 28,
+          "description": "Grid cells across; more follows curves more closely.",
+          "minimum": 4,
+          "maximum": 200
+        },
+        "preset": {
+          "type": "string",
+          "default": "glass",
+          "description": "Material look, or flat for a plain colour.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive",
+            "flat"
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Colour (sRGB)."
+        },
+        "roughness": {
+          "type": "number",
+          "description": "Roughness for preset=flat.",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emission": {
+          "type": "number",
+          "description": "Glow strength for preset=flat (screens, lamps).",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "parent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Parent the panel to the object."
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "returns": "{object, faces, dimensions, normal, note}",
+      "example": {
+        "name": "Screen",
+        "on": "Console",
+        "side": "front",
+        "at": [
+          0.5,
+          0.6
+        ],
+        "size": [
+          0.12,
+          0.07
+        ],
+        "preset": "flat",
+        "color": [
+          0.1,
+          0.4,
+          0.5
+        ],
+        "emission": 2
+      }
+    },
+    {
+      "name": "snap_to_surface",
+      "group": "kits",
+      "mutates": true,
+      "description": "Move an object until it touches another object's surface (or the ground) with no gap, optionally sinking it in a little. Fixes the commonest assembly mistake: parts floating next to what they belong to. With no target it sits the object on z = 0. The direction defaults to straight at the target's centre.",
+      "args": {
+        "object": {
+          "type": "string",
+          "description": "Object to move."
+        },
+        "target": {
+          "type": "string",
+          "description": "Object to touch. Leave out to sit on the ground (z = 0)."
+        },
+        "direction": {
+          "$ref": "vec3",
+          "description": "Direction to move in (world). Default: toward the target's centre, or down to the ground."
+        },
+        "embed": {
+          "type": "number",
+          "description": "Sink this far into the target, in meters, so the joint has no visible seam.",
+          "default": 0.0,
+          "minimum": 0
+        },
+        "with_children": {
+          "type": "boolean",
+          "default": true,
+          "description": "Measure the object together with its children."
+        }
+      },
+      "required": [
+        "object"
+      ],
+      "returns": "{object, moved, distance, onto, note}",
+      "example": {
+        "object": "Head",
+        "target": "Body",
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "embed": 0.01
+      }
+    },
+    {
+      "name": "create_container",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a barrel or a wooden crate as a finished prop in one call. barrel: bulging staves with real grooves between them and a little variation, recessed board lids, raised metal hoops with rivets. crate: planks with gaps, corner posts and diagonal braces. Materials included (wood with grain, worn metal).",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Barrel",
+          "description": "Name of the main object."
+        },
+        "kind": {
+          "type": "string",
+          "default": "barrel",
+          "description": "barrel or crate.",
+          "enum": [
+            "barrel",
+            "crate"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "description": "Height in meters.",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "description": "Barrel radius at the ends, or half the crate's width, in meters.",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "description": "Crate depth in meters (default: same as width).",
+          "exclusiveMinimum": 0
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Bottom centre.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "bulge": {
+          "type": "number",
+          "description": "Barrel belly radius as a multiple of the end radius.",
+          "default": 1.12,
+          "minimum": 1.0,
+          "maximum": 1.4
+        },
+        "staves": {
+          "type": "integer",
+          "default": 18,
+          "description": "Number of barrel staves.",
+          "minimum": 6,
+          "maximum": 60
+        },
+        "stave_gap_deg": {
+          "type": "number",
+          "description": "Groove between staves, in degrees.",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 4
+        },
+        "hoops": {
+          "type": "integer",
+          "default": 4,
+          "description": "Number of metal hoops.",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "planks": {
+          "type": "integer",
+          "default": 4,
+          "description": "Crate planks per side.",
+          "minimum": 2,
+          "maximum": 12
+        },
+        "board": {
+          "type": "number",
+          "description": "Crate board thickness in meters.",
+          "exclusiveMinimum": 0
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Wood colour (sRGB)."
+        },
+        "metal_preset": {
+          "type": "string",
+          "default": "worn_metal",
+          "description": "Look of the hoops.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "metal_color": {
+          "$ref": "vec3",
+          "description": "Hoop colour (sRGB)."
+        },
+        "seed": {
+          "type": "integer",
+          "default": 1,
+          "description": "Variation seed.",
+          "minimum": 0
+        },
+        "collection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Put the parts in a collection."
+        }
+      },
+      "required": [
+        "height",
+        "radius"
+      ],
+      "returns": "{objects, kind, dimensions, lowest_z, note}",
+      "example": {
+        "name": "Barrel",
+        "kind": "barrel",
+        "height": 0.9,
+        "radius": 0.28,
+        "hoops": 4
+      }
+    },
+    {
+      "name": "create_furniture",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a piece of furniture as finished parts in one call: bookcase (sides, back, shelves with front lips, plinth, crown moulding, optionally filled with varied books), cupboard (panelled doors with knobs), drawers (a chest with panelled drawer fronts and knobs) or table (top, tapered legs, aprons). Every board is its own object, bevelled, with wood grain running along its length. Crown profiles: stepped, cove, ogee.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Bookcase",
+          "description": "Name prefix of the parts."
+        },
+        "kind": {
+          "type": "string",
+          "default": "bookcase",
+          "description": "bookcase, cupboard, drawers or table.",
+          "enum": [
+            "bookcase",
+            "cupboard",
+            "drawers",
+            "table"
+          ]
+        },
+        "size": {
+          "$ref": "vec3",
+          "description": "Width (X), depth (Y), height (Z) in meters, crown included."
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Bottom centre.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "board": {
+          "type": "number",
+          "description": "Board thickness in meters.",
+          "default": 0.019,
+          "exclusiveMinimum": 0
+        },
+        "shelves": {
+          "type": "integer",
+          "default": 4,
+          "description": "Shelves between bottom and top (a bookcase with 5 shelves counting the bottom has shelves=4).",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "plinth_height": {
+          "type": "number",
+          "description": "Height of the plinth (base) in meters; 0 for none.",
+          "default": 0.08,
+          "minimum": 0
+        },
+        "crown": {
+          "type": "string",
+          "default": "cove",
+          "description": "Crown moulding profile at the top.",
+          "enum": [
+            "none",
+            "stepped",
+            "cove",
+            "ogee"
+          ]
+        },
+        "crown_height": {
+          "type": "number",
+          "description": "Crown moulding height in meters.",
+          "default": 0.08,
+          "minimum": 0
+        },
+        "crown_depth": {
+          "type": "number",
+          "description": "How far the crown overhangs, in meters. Default: 0.9 x its height.",
+          "minimum": 0
+        },
+        "fill": {
+          "type": "string",
+          "default": "books",
+          "description": "Bookcase contents: books or none.",
+          "enum": [
+            "books",
+            "none"
+          ]
+        },
+        "fill_density": {
+          "type": "number",
+          "description": "How full the shelves are, 0 to 1.",
+          "default": 0.85,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "doors": {
+          "type": "integer",
+          "default": 2,
+          "description": "Cupboard doors.",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "drawers": {
+          "type": "integer",
+          "default": 4,
+          "description": "Number of drawers.",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "leg_size": {
+          "type": "number",
+          "description": "Table leg thickness in meters.",
+          "exclusiveMinimum": 0
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Wood colour (sRGB). Warm brown by default."
+        },
+        "handle_preset": {
+          "type": "string",
+          "default": "brass",
+          "description": "Look of knobs.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "default": 3,
+          "description": "Variation seed for books.",
+          "minimum": 0
+        },
+        "collection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Put the parts in a collection."
+        }
+      },
+      "required": [
+        "size"
+      ],
+      "returns": "{objects, kind, dimensions, lowest_z, collection, note}",
+      "example": {
+        "name": "Bookcase",
+        "kind": "bookcase",
+        "size": [
+          0.9,
+          0.3,
+          2.0
+        ],
+        "shelves": 4,
+        "crown": "cove",
+        "fill": "books"
+      }
+    },
+    {
+      "name": "create_vehicle",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or pickup. A smooth lofted body with the right side profile for the kind, cab that leans in above the belt line, real cut wheel arches, recessed dark windows with pillars and frames, glowing head and tail lights, grille, number plates, dark bumpers and sills, door handles, mirrors, and four detailed wheels touching the ground. Front is -Y. Give size to match a brief; everything scales with it.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Car",
+          "description": "Name of the body; parts get suffixes."
+        },
+        "kind": {
+          "type": "string",
+          "default": "hatchback",
+          "description": "Body style.",
+          "enum": [
+            "hatchback",
+            "sedan",
+            "coupe",
+            "suv",
+            "van",
+            "pickup"
+          ]
+        },
+        "size": {
+          "$ref": "vec3",
+          "description": "Length (Y), width (X), height (Z) in meters (a larger width is taken as the length), wheels and mirrors excluded from width. Default per kind (hatchback 3.9 x 1.75 x 1.48)."
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Point on the ground under the middle of the car.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Paint colour (sRGB). Default red."
+        },
+        "paint_preset": {
+          "type": "string",
+          "default": "car_paint",
+          "description": "Look of the paint.",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ]
+        },
+        "glass_color": {
+          "$ref": "vec3",
+          "description": "Window colour (sRGB). Default near-black tint."
+        },
+        "wheel_radius": {
+          "type": "number",
+          "description": "Tyre radius in meters. Default from the height and kind.",
+          "exclusiveMinimum": 0
+        },
+        "wheel_style": {
+          "type": "string",
+          "default": "spokes",
+          "description": "spokes (alloy) or disc (steel / hub cap).",
+          "enum": [
+            "spokes",
+            "disc"
+          ]
+        },
+        "ground_clearance": {
+          "type": "number",
+          "description": "Gap under the body in meters. Default 0.42 x wheel radius.",
+          "exclusiveMinimum": 0
+        },
+        "arch_ratio": {
+          "type": "number",
+          "description": "Wheel arch radius as a multiple of the tyre radius.",
+          "default": 1.14,
+          "minimum": 1.02,
+          "maximum": 1.5
+        },
+        "tumblehome": {
+          "type": "number",
+          "description": "How much the cab leans in above the belt line, 0 to 0.4.",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 0.45
+        },
+        "boxiness": {
+          "type": "number",
+          "description": "Cross-section squareness: 2.5 rounded, 5 a modern car, 8 very boxy.",
+          "default": 5.0,
+          "minimum": 2,
+          "maximum": 12
+        },
+        "light_glow": {
+          "type": "number",
+          "description": "Glow strength of head and tail lights; 0 for unlit.",
+          "default": 3.0,
+          "minimum": 0
+        },
+        "detail": {
+          "type": "integer",
+          "default": 36,
+          "description": "Body smoothness (stations along the length = 2 x detail).",
+          "minimum": 12,
+          "maximum": 100
+        },
+        "collection": {
+          "type": "boolean",
+          "default": true,
+          "description": "Put the parts in a collection."
+        }
+      },
+      "required": [],
+      "returns": "{objects, body, kind, dimensions, lowest_z, body_clearance, wheel_radius, axles_y, glass_faces, note}",
+      "example": {
+        "name": "Hatchback",
+        "kind": "hatchback",
+        "size": [
+          3.6,
+          1.6,
+          1.5
+        ],
+        "color": [
+          0.75,
+          0.05,
+          0.04
+        ]
+      }
+    },
+    {
+      "name": "create_character",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Character",
+          "description": "Name of the body; parts get suffixes (_Face, _Hair, _Rig)."
+        },
+        "height": {
+          "type": "number",
+          "description": "Total height in meters.",
+          "default": 1.75,
+          "exclusiveMinimum": 0
+        },
+        "heads_tall": {
+          "type": "number",
+          "description": "Proportion: 7.5 realistic adult, 6.5 heroic teen, 5.5 stylised, 4.5 cartoon, 3.5 chibi.",
+          "default": 7.5,
+          "minimum": 2.5,
+          "maximum": 9
+        },
+        "build": {
+          "type": "string",
+          "default": "average",
+          "description": "Body build.",
+          "enum": [
+            "slim",
+            "average",
+            "heavy",
+            "muscular"
+          ]
+        },
+        "body_type": {
+          "type": "string",
+          "default": "neutral",
+          "description": "Body shape.",
+          "enum": [
+            "neutral",
+            "masculine",
+            "feminine"
+          ]
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Point between the feet on the ground.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "arm_spread_deg": {
+          "type": "number",
+          "description": "Arms out from the sides (an A-pose of 10 to 20 degrees skins best).",
+          "default": 12.0,
+          "minimum": 0,
+          "maximum": 80
+        },
+        "sleeves": {
+          "type": "string",
+          "default": "short",
+          "description": "Shirt sleeves.",
+          "enum": [
+            "none",
+            "short",
+            "long"
+          ]
+        },
+        "skin_color": {
+          "$ref": "vec3",
+          "description": "Skin colour (sRGB)."
+        },
+        "shirt_color": {
+          "$ref": "vec3",
+          "description": "Shirt colour (sRGB). Default blue."
+        },
+        "trousers_color": {
+          "$ref": "vec3",
+          "description": "Trousers colour (sRGB). Default brown."
+        },
+        "shoes_color": {
+          "$ref": "vec3",
+          "description": "Shoes colour (sRGB)."
+        },
+        "hair": {
+          "type": "string",
+          "default": "short",
+          "description": "Hair style.",
+          "enum": [
+            "none",
+            "short",
+            "long"
+          ]
+        },
+        "hair_color": {
+          "$ref": "vec3",
+          "description": "Hair colour (sRGB)."
+        },
+        "eye_color": {
+          "$ref": "vec3",
+          "description": "Iris colour (sRGB)."
+        },
+        "max_tris": {
+          "type": "integer",
+          "default": 6000,
+          "description": "Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character.",
+          "minimum": 300,
+          "maximum": 500000
+        },
+        "flat_shading": {
+          "type": "boolean",
+          "default": false,
+          "description": "Flat shading for a faceted low-poly look."
+        },
+        "voxel_size": {
+          "type": "number",
+          "description": "Detail size of the fused skin in meters. Default height / 120 (stylised / 95).",
+          "exclusiveMinimum": 0
+        },
+        "rig": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add an armature (hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand and thigh/shin/foot .L/.R) and skin the body to it."
+        },
+        "walk": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also key a looping walk cycle (needs rig)."
+        },
+        "walk_frames": {
+          "type": "integer",
+          "default": 24,
+          "description": "Frames for one walk cycle (two steps).",
+          "minimum": 8,
+          "maximum": 240
+        }
+      },
+      "required": [],
+      "returns": "{objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}",
+      "example": {
+        "name": "Hero",
+        "height": 1.0,
+        "heads_tall": 5.5,
+        "max_tris": 2500,
+        "shirt_color": [
+          0.15,
+          0.3,
+          0.7
+        ],
+        "walk": true
+      }
+    },
+    {
+      "name": "create_creature",
+      "group": "kits",
+      "mutates": true,
+      "description": "Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Creature",
+          "description": "Name of the body."
+        },
+        "body_plan": {
+          "type": "string",
+          "default": "toad",
+          "description": "Body plan.",
+          "enum": [
+            "toad",
+            "quadruped"
+          ]
+        },
+        "size": {
+          "type": "number",
+          "description": "Body length (nose to rump) in meters.",
+          "default": 0.4,
+          "exclusiveMinimum": 0
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Point on the ground under the creature.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Main (back) colour (sRGB)."
+        },
+        "belly_color": {
+          "$ref": "vec3",
+          "description": "Belly colour (sRGB)."
+        },
+        "spot_color": {
+          "$ref": "vec3",
+          "description": "Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped."
+        },
+        "eye_color": {
+          "$ref": "vec3",
+          "description": "Iris colour (sRGB)."
+        },
+        "bumps": {
+          "type": "integer",
+          "default": 40,
+          "description": "Warts on a toad's back (each mirrored).",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "bulk": {
+          "type": "number",
+          "description": "Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear.",
+          "default": 1.0,
+          "minimum": 0.5,
+          "maximum": 2.0
+        },
+        "leg_length": {
+          "type": "number",
+          "description": "Quadruped leg length factor.",
+          "default": 1.0,
+          "minimum": 0.4,
+          "maximum": 2.0
+        },
+        "snout": {
+          "type": "number",
+          "description": "Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox.",
+          "default": 1.0,
+          "minimum": 0.3,
+          "maximum": 2.0
+        },
+        "roughness": {
+          "type": "number",
+          "description": "Skin roughness: 0.3 wet, 0.7 dry or furry.",
+          "default": 0.45,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_tris": {
+          "type": "integer",
+          "default": 30000,
+          "description": "Triangle budget.",
+          "minimum": 500,
+          "maximum": 1000000
+        },
+        "voxel_size": {
+          "type": "number",
+          "description": "Detail size in meters. Default size / 150.",
+          "exclusiveMinimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "default": 7,
+          "description": "Variation seed for warts.",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "returns": "{objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}",
+      "example": {
+        "name": "Toad",
+        "body_plan": "toad",
+        "size": 0.4,
+        "color": [
+          0.3,
+          0.45,
+          0.15
+        ],
+        "belly_color": [
+          0.85,
+          0.8,
+          0.55
+        ]
+      }
+    },
+    {
+      "name": "critique",
+      "group": "quality",
+      "mutates": false,
+      "description": "Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to review. Default: every visible mesh except the studio stage."
+        },
+        "expect_ground": {
+          "type": "boolean",
+          "default": true,
+          "description": "The model should stand on z = 0."
+        },
+        "contact_tolerance": {
+          "type": "number",
+          "description": "Gap in meters that still counts as touching. Default 0.4% of the model's size (at least 1.5 mm).",
+          "exclusiveMinimum": 0
+        },
+        "low_poly_style": {
+          "type": "boolean",
+          "default": false,
+          "description": "The model is meant to be low-poly and faceted: don't report flat shading or low triangle counts."
+        },
+        "min_triangles": {
+          "type": "integer",
+          "default": 800,
+          "description": "Fewer triangles than this is reported as too simple.",
+          "minimum": 0
+        },
+        "max_islands_per_object": {
+          "type": "integer",
+          "default": 400,
+          "description": "Skip the detached-piece check on objects with more separate pieces than this (scatter, particles).",
+          "minimum": 1
+        },
+        "check_camera": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check how the scene camera frames the model."
+        }
+      },
+      "required": [],
+      "returns": "{score 0-100, issues: [{severity, problem, objects, why, fix: {tool, args}}], passed, dimensions, triangles, objects, framing, next}",
+      "example": {}
+    },
+    {
       "name": "asset_check",
       "group": "inspect",
       "mutates": false,
@@ -7243,12 +8935,20 @@
       "name": "guide",
       "group": "inspect",
       "mutates": false,
-      "description": "How to do good work with these tools, written for any AI model: step-by-step workflows with the tool calls to make and the numbers that mean 'done'. Read 'start' first in a new session, then the topic for the job.",
+      "description": "How to do good work with these tools, written for any AI model: step-by-step workflows and per-subject recipes with the exact tool calls and proportions, and the flaws reviewers mark down. Read 'start' first in a new session, then 'kits' and the recipe for your subject (hard_surface_prop, vehicle, character, creature, furniture, container).",
       "args": {
         "topic": {
           "type": "string",
           "enum": [
             "start",
+            "kits",
+            "common_flaws",
+            "hard_surface_prop",
+            "vehicle",
+            "character",
+            "creature",
+            "furniture",
+            "container",
             "modeling",
             "reference",
             "texturing",

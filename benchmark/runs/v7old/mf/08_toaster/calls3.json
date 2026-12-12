@@ -1,0 +1,8 @@
+[
+ ["set_transform", {"object":"Body","scale":[1,0.9,1]}],
+ ["set_transform", {"object":"Slot_Interior_A","scale":[1,0.9,1]}],
+ ["set_transform", {"object":"Slot_Interior_B","scale":[1,0.9,1]}],
+ ["set_transform", {"object":"Knob","location":[0.06,-0.072,0.10]}],
+ ["finalize_asset", {}],
+ ["render_view", {"mode":"shaded"}]
+]

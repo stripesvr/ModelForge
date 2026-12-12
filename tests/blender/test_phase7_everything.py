@@ -552,7 +552,14 @@ class Quality(Case):
                     "pixel_art", "high_poly", "clay_strips", "three_point", "studio_soft", "outdoor_sun", "three_quarter", "checkpoint_id",
                     "can_run_now", "unweighted_vertices", "collision_shape", "rigid_body_passive", "rigid_body_active", "chain_count",
                     "key_blocks", "shape_keys", "use_raytracing", "default_value", "node_tree", "anything_else", "lighting_rendering",
-                    "convex_hull", "track_to", "follow_path", "metal_plates", "rusty_metal", "subject_px", "bbox_px"}
+                    "convex_hull", "track_to", "follow_path", "metal_plates", "rusty_metal", "subject_px", "bbox_px",
+                    "upper_arm", "mirror_x"}
+        # topic names, argument names and option values are fine too (the recipes quote real calls)
+        words_ok |= set(topics)
+        for spec in core.TOOLS.values():
+            for an, ad in spec["args"].items():
+                words_ok.add(an)
+                words_ok |= {str(e) for e in ad.get("enum", [])}
         for topic in topics:
             text = self.ok("guide", topic=topic)["text"]
             self.assertGreater(len(text), 300, topic)

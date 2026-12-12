@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 135 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 147 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 135, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 147, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -68,6 +68,14 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Kits: finished subjects in one call** (0.7.0): `create_vehicle` (hatchback, sedan, coupe, SUV, van, pickup with
+  cut arches, recessed glass, lights, mirrors, wheels), `create_character` (proportioned by head count, one fused
+  skin, eyes, hair, a 19-bone rig and a looping walk), `create_creature` (toad or four-legged animal with a lighter
+  belly), `create_furniture` (bookcase with books, cupboard, chest of drawers, table) and `create_container` (barrel,
+  crate). Parts that mount on another object's real surface with no gap: `create_housing`, `create_grille`,
+  `create_knob` (knob, dial, button, toggle), `create_handle`, `surface_panel`; `snap_to_surface` closes gaps.
+  `critique` measures a model for the flaws reviewers mark down (floating parts, raw primitives, flat materials,
+  a small or off-centre beauty shot) and returns the call that fixes each. The `guide` tool has a recipe per subject.
 - **One-call good practice**: `requirements` turns the request into a checklist and measures it;
   `blob_blockout`, `bevel_hard_edges`, `cut_details` (windows, panels and door lines as real geometry),
   `retopologize` (a light mesh from a sculpt, detail baked), `auto_uv` and `walk_cycle` each do a craft step the way

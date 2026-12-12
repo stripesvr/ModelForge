@@ -1,0 +1,7 @@
+[
+ ["material_preset", {"name":"Chrome","preset":"chrome","assign_to":["Body","Knob"]}],
+ ["material_preset", {"name":"BlackPlastic","preset":"plastic","color":[0.02,0.02,0.022],"assign_to":["Foot_FL","Foot_FR","Foot_BL","Foot_BR","CrumbTray","Lever"]}],
+ ["material_create", {"name":"SlotInterior","base_color":[0.015,0.015,0.015,1.0],"roughness":0.9,"metallic":0,"assign_to":["Slot_Interior_A","Slot_Interior_B"]}],
+ ["finalize_asset", {}],
+ ["render_view", {"mode":"shaded"}]
+]

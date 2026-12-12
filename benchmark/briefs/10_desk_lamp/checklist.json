@@ -1,0 +1,59 @@
+{
+ "id": "10_desk_lamp",
+ "title": "Mechanical prop: articulated desk lamp",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "About 0.45 m tall",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 0.35,
+    "max": 0.6
+   },
+   "id": "10-01"
+  },
+  {
+   "text": "Round weighted base",
+   "id": "10-02"
+  },
+  {
+   "text": "Two arm segments",
+   "id": "10-03"
+  },
+  {
+   "text": "Visible hinge joints between base, arms and shade",
+   "id": "10-04"
+  },
+  {
+   "text": "A spring along an arm",
+   "id": "10-05"
+  },
+  {
+   "text": "Conical shade angled down",
+   "id": "10-06"
+  },
+  {
+   "text": "Bulb visible inside the shade",
+   "id": "10-07"
+  },
+  {
+   "text": "Power cable leaving the base",
+   "id": "10-08"
+  },
+  {
+   "text": "Painted metal with darker joints",
+   "id": "10-09"
+  },
+  {
+   "text": "Clean mesh with applied transforms",
+   "check": {
+    "type": "clean_mesh",
+    "min": 85
+   },
+   "id": "10-10"
+  }
+ ]
+}

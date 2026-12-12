@@ -1,0 +1,39 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "create_profile_mesh", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_profile_mesh", "ok": true, "seconds": 0.01}
+{"tool": "set_transform", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "curve_create", "ok": true, "seconds": 0.01}
+{"tool": "curve_create", "ok": true, "seconds": 0.01}
+{"tool": "scene_summary", "ok": true, "seconds": 0.03}
+{"tool": "render_view", "ok": false, "seconds": 0.01, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_view", "ok": true, "seconds": 0.76}
+{"tool": "material_create", "ok": true, "seconds": 0.01}
+{"tool": "material_create", "ok": true, "seconds": 0.01}
+{"tool": "material_create", "ok": false, "seconds": 0.01, "error": "NOT_A_MESH"}
+{"tool": "object_convert", "ok": true, "seconds": 0.01}
+{"tool": "object_convert", "ok": true, "seconds": 0.01}
+{"tool": "material_create", "ok": true, "seconds": 0.01}
+{"tool": "material_create", "ok": false, "seconds": 0.01, "error": "BAD_ARGUMENT"}
+{"tool": "material_create", "ok": true, "seconds": 0.04}
+{"tool": "material_create", "ok": true, "seconds": 0.01}
+{"tool": "material_create", "ok": true, "seconds": 0.01}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.04}
+{"tool": "asset_check", "ok": true, "seconds": 0.48}
+{"tool": "asset_check", "ok": true, "seconds": 0.03}
+{"tool": "auto_uv", "ok": true, "seconds": 0.74}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.04}
+{"tool": "studio_shot", "ok": true, "seconds": 1.65}
+{"tool": "set_transform", "ok": true, "seconds": 0.02}
+{"tool": "render_view", "ok": true, "seconds": 0.38}
+{"tool": "set_transform", "ok": true, "seconds": 0.02}
+{"tool": "studio_shot", "ok": true, "seconds": 1.37}
+{"tool": "render_final", "ok": false, "seconds": 0.01, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "save_blend", "ok": true, "seconds": 0}

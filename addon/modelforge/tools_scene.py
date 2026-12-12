@@ -414,7 +414,37 @@ def render_final(a):
     out["images"] = [files[0]] if fmt != "FFMPEG" else []
     if picture:
         out["picture"] = picture
+    framing = _framing_warning(cam)
+    if framing:
+        out["warning"] = framing
     return out
+
+
+def _framing_warning(cam):
+    """A beauty render where the subject is small or off-centre is the commonest presentation mark-down."""
+    try:
+        from bpy_extras.object_utils import world_to_camera_view
+        from .tools_craft import subjects
+        cam = cam or core.scene().camera
+        objs = [o for o in subjects(None) if o.type == "MESH" and o.visible_get() and not o.name.startswith("MF_Stage")]
+        if cam is None or not objs:
+            return None
+        lo, hi = core.world_bbox(objs)
+        pts = [world_to_camera_view(core.scene(), cam, Vector((x, y, z))) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+        if any(p.z <= 0 for p in pts):
+            return "Part of the model is behind the camera. studio_shot filepath=... frames it properly."
+        xs, ys = [p.x for p in pts], [p.y for p in pts]
+        fill = max(min(1, max(xs)) - max(0, min(xs)), min(1, max(ys)) - max(0, min(ys)))
+        cx = (max(0, min(xs)) + min(1, max(xs))) / 2 - 0.5
+        cy = (max(0, min(ys)) + min(1, max(ys))) / 2 - 0.5
+        if min(xs) < -0.02 or max(xs) > 1.02 or min(ys) < -0.02 or max(ys) > 1.02:
+            return "The model is cut off at the frame edge. studio_shot filepath=... frames the whole model."
+        if fill < 0.5 or abs(cx) > 0.15 or abs(cy) > 0.15:
+            return ("The model fills only %d%% of the frame%s: reviewers mark that down. Use studio_shot filepath=... instead, "
+                    "which frames and lights it." % (round(fill * 100), " and is off-centre" if abs(cx) > 0.15 or abs(cy) > 0.15 else ""))
+    except Exception:
+        return None
+    return None
 
 
 @tool("import_model")

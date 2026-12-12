@@ -1,0 +1,9 @@
+[
+ ["requirements", {"action":"mark","id":"R4","status":"met","evidence":"render: rounded chrome shell with radiused corners and edges"}],
+ ["requirements", {"action":"mark","id":"R5","status":"met","evidence":"render: two dark recessed slots in top"}],
+ ["requirements", {"action":"mark","id":"R6","status":"met","evidence":"render right view: black lever on +X end"}],
+ ["requirements", {"action":"mark","id":"R7","status":"met","evidence":"render: knurled black browning knob on front"}],
+ ["requirements", {"action":"mark","id":"R8","status":"met","evidence":"four small black feet under corners (Toaster_Feet)"}],
+ ["finalize_asset", {}],
+ ["studio_shot", {"filepath":"<repo>/benchmark/runs/v7/mf/08_toaster/beauty.png","style":"studio","azimuth_deg":35,"elevation_deg":20}]
+]

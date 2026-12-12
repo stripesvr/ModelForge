@@ -1,0 +1,8 @@
+{"grades":{"form":7,"proportion":7,"surface_quality":7,"materials":7,"lighting":7,"appeal":7},
+"flaws":["Wood grain is stretched and streaky, and the sides look flat","Books are uniform, packed tight and fairly simple blocks","Crown moulding is small and its profile is hard to read"],
+"checklist":[
+{"id":"05-04","verdict":"met","evidence":"Side panels and a solid back panel are visible in the side and back views."},
+{"id":"05-05","verdict":"met","evidence":"Five shelf levels of books are visible."},
+{"id":"05-06","verdict":"met","evidence":"A plinth band sits at the base."},
+{"id":"05-07","verdict":"partly","evidence":"There is a stepped cornice at the top, but it is thin and hard to read."},
+{"id":"05-08","verdict":"met","evidence":"Many books in varied colours and heights, well over eight."}]}
