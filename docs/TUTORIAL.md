@@ -49,6 +49,9 @@ python scripts/build.py
 
 When it finishes there is a file `dist/modelforge-0.4.0.zip`. That is the Blender add-on.
 
+The same zip is on the [Releases page](https://github.com/stripesvr/ModelForge/releases/latest) if you only want the add-on file. You still need the
+steps above for the bridge, which is what your AI client talks to.
+
 ## Step 3. Put the add-on in Blender
 
 1. Open Blender.

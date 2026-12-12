@@ -35,6 +35,7 @@ python scripts/build.py
 ```
 
 1. In Blender: Edit > Preferences > Add-ons > Install from Disk > `dist/modelforge-0.4.0.zip`, and tick it.
+   (The same zip is on the [Releases page](https://github.com/stripesvr/ModelForge/releases/latest).)
 2. Press `N` in the 3D view. The ModelForge tab should say `Listening on 127.0.0.1:9876`.
 3. Register the bridge with your AI client. For Claude Code:
 
