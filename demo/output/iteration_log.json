@@ -1,0 +1,274 @@
+{
+ "iterations": [
+  {
+   "iteration": 1,
+   "label": "block-out: bounding box",
+   "why": "Primary volume first. Size taken from the calibrated silhouette bounds.",
+   "iou": {
+    "front": 0.61286,
+    "right": 0.60513,
+    "top": 0.87517
+   },
+   "worst": {
+    "front": "model_only near [-0.0292, 0.0, 0.17048]: Model sticks out past the reference here by about 0.043 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +X/+Z.",
+    "right": "model_only near [0.0, -0.00518, 0.16987]: Model sticks out past the reference here by about 0.062 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +Y/+Z.",
+    "top": "model_only near [-0.06483, -0.01128, 0.0]: Model sticks out past the reference here by about 0.014 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +X/+Y."
+   },
+   "done_front": false,
+   "done_right": false,
+   "done_top": false,
+   "mean": 0.6977
+  },
+  {
+   "iteration": 2,
+   "label": "wheels + ground clearance",
+   "why": "Front and right views showed empty space under the body between the wheels.",
+   "iou": {
+    "front": 0.67567,
+    "right": 0.67114,
+    "top": 0.87517
+   },
+   "worst": {
+    "front": "model_only near [-0.0292, 0.0, 0.17048]: Model sticks out past the reference here by about 0.043 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +X/+Z.",
+    "right": "model_only near [0.0, -0.00518, 0.16987]: Model sticks out past the reference here by about 0.062 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +Y/+Z.",
+    "top": "model_only near [-0.06483, -0.01128, 0.0]: Model sticks out past the reference here by about 0.014 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +X/+Y."
+   },
+   "done_front": false,
+   "done_right": false,
+   "done_top": false,
+   "mean": 0.7407
+  },
+  {
+   "iteration": 3,
+   "label": "primary volumes: chassis, cab, cargo",
+   "why": "Right view showed three separate masses with different heights.",
+   "iou": {
+    "front": 0.84952,
+    "right": 0.95516,
+    "top": 0.92975
+   },
+   "worst": {
+    "front": "reference_only near [-0.05501, 0.0, 0.11003]: Reference is not covered here; about 0.010 m is missing. Move this part of the outline outward, extrude, or add a primitive to fill the area.",
+    "right": "reference_only near [0.0, -0.04981, 0.17994]: Reference is not covered here; about 0.016 m is missing. Move this part of the outline outward, extrude, or add a primitive to fill the area.",
+    "top": "reference_only near [-0.05501, 0.0101, 0.0]: Reference is not covered here; about 0.010 m is missing. Move this part of the outline outward, extrude, or add a primitive to fill the area."
+   },
+   "done_front": false,
+   "done_right": true,
+   "done_top": true,
+   "mean": 0.9115
+  },
+  {
+   "iteration": 4,
+   "label": "secondary: widths, windshield slope",
+   "why": "Regions named 1 cm strips beside cargo and cab and a wedge in front of the cab.",
+   "iou": {
+    "front": 0.95713,
+    "right": 0.97177,
+    "top": 1.0
+   },
+   "worst": {
+    "front": "reference_only near [0.04008, 0.0, 0.18501]: Reference is not covered here; about 0.016 m is missing. Move this part of the outline outward, extrude, or add a primitive to fill the area.",
+    "right": "reference_only near [0.0, -0.04981, 0.17994]: Reference is not covered here; about 0.016 m is missing. Move this part of the outline outward, extrude, or add a primitive to fill the area."
+   },
+   "done_front": true,
+   "done_right": true,
+   "done_top": true,
+   "mean": 0.9763
+  },
+  {
+   "iteration": 5,
+   "label": "tertiary: exhaust stack",
+   "why": "The largest remaining region in every view was a thin post behind the cab.",
+   "iou": {
+    "front": 1.0,
+    "right": 0.99649,
+    "top": 1.0
+   },
+   "worst": {
+    "right": "model_only near [0.0, 0.05003, 0.15997]: Model sticks out past the reference here by about 0.000 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +Y/+Z."
+   },
+   "done_front": true,
+   "done_right": true,
+   "done_top": true,
+   "mean": 0.9988
+  },
+  {
+   "iteration": 6,
+   "label": "finish: bevels, shading",
+   "why": "Hard edges get a 2 mm bevel and 30 degree auto smooth; checked for regressions.",
+   "iou": {
+    "front": 0.99974,
+    "right": 0.99629,
+    "top": 0.99972
+   },
+   "worst": {
+    "right": "model_only near [0.0, 0.05003, 0.15997]: Model sticks out past the reference here by about 0.000 m. Pull this part of the outline inward (select_elements by box around center_world, then edit_transform) or shrink the object along +Y/+Z."
+   },
+   "done_front": true,
+   "done_right": true,
+   "done_top": true,
+   "mean": 0.9986
+  }
+ ],
+ "validation": {
+  "Truck": {
+   "ok": true,
+   "watertight": true,
+   "score": 100.0,
+   "stats": {
+    "verts": 56,
+    "edges": 108,
+    "faces": 54,
+    "tris": 0,
+    "quads": 54,
+    "ngons": 0,
+    "quad_ratio": 1.0
+   },
+   "problems": {}
+  },
+  "Cab": {
+   "ok": true,
+   "watertight": true,
+   "score": 100.0,
+   "stats": {
+    "verts": 76,
+    "edges": 148,
+    "faces": 74,
+    "tris": 0,
+    "quads": 74,
+    "ngons": 0,
+    "quad_ratio": 1.0
+   },
+   "problems": {}
+  },
+  "Cargo": {
+   "ok": true,
+   "watertight": true,
+   "score": 100.0,
+   "stats": {
+    "verts": 56,
+    "edges": 108,
+    "faces": 54,
+    "tris": 0,
+    "quads": 54,
+    "ngons": 0,
+    "quad_ratio": 1.0
+   },
+   "problems": {}
+  },
+  "Stack": {
+   "ok": true,
+   "watertight": true,
+   "score": 98.3,
+   "stats": {
+    "verts": 32,
+    "edges": 48,
+    "faces": 18,
+    "tris": 0,
+    "quads": 16,
+    "ngons": 2,
+    "quad_ratio": 0.8889
+   },
+   "problems": {
+    "ngons": 2
+   }
+  },
+  "Wheel0": {
+   "ok": true,
+   "watertight": true,
+   "score": 99.1,
+   "stats": {
+    "verts": 64,
+    "edges": 96,
+    "faces": 34,
+    "tris": 0,
+    "quads": 32,
+    "ngons": 2,
+    "quad_ratio": 0.9412
+   },
+   "problems": {
+    "ngons": 2
+   }
+  },
+  "Wheel1": {
+   "ok": true,
+   "watertight": true,
+   "score": 99.1,
+   "stats": {
+    "verts": 64,
+    "edges": 96,
+    "faces": 34,
+    "tris": 0,
+    "quads": 32,
+    "ngons": 2,
+    "quad_ratio": 0.9412
+   },
+   "problems": {
+    "ngons": 2
+   }
+  },
+  "Wheel2": {
+   "ok": true,
+   "watertight": true,
+   "score": 99.1,
+   "stats": {
+    "verts": 64,
+    "edges": 96,
+    "faces": 34,
+    "tris": 0,
+    "quads": 32,
+    "ngons": 2,
+    "quad_ratio": 0.9412
+   },
+   "problems": {
+    "ngons": 2
+   }
+  },
+  "Wheel3": {
+   "ok": true,
+   "watertight": true,
+   "score": 99.1,
+   "stats": {
+    "verts": 64,
+    "edges": 96,
+    "faces": 34,
+    "tris": 0,
+    "quads": 32,
+    "ngons": 2,
+    "quad_ratio": 0.9412
+   },
+   "problems": {
+    "ngons": 2
+   }
+  }
+ },
+ "bounds": {
+  "objects": [
+   "Truck",
+   "Cab",
+   "Cargo",
+   "Stack",
+   "Wheel0",
+   "Wheel1",
+   "Wheel2",
+   "Wheel3"
+  ],
+  "axes": {
+   "y": {
+    "actual": 0.3,
+    "target": 0.3,
+    "error": 0.0,
+    "ratio": 1.0,
+    "scale_to_fix": 1.0
+   },
+   "z": {
+    "actual": 0.21,
+    "target": 0.21,
+    "error": 0.0,
+    "ratio": 1.0,
+    "scale_to_fix": 1.0
+   }
+  },
+  "max_abs_error": 0.0
+ }
+}

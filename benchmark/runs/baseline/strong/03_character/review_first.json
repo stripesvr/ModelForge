@@ -1,0 +1,6 @@
+{"grades":{"form":4,"proportion":4,"surface_quality":5,"materials":5,"lighting":5,"appeal":4},
+"flaws":["Head is a huge plain cube with no face and is nearly white in the beauty shot","Arms are thin flat slabs, torso is thin and the body is very primitive","Beauty shot head and arm colour washes out to white, not matching skin"],
+"checklist":[
+{"id":"03-03","verdict":"met","evidence":"Big cube head, torso, arms and two legs visible."},
+{"id":"03-10","verdict":"partly","evidence":"Legs alternate across frames and arm swings, but only one arm is visible in side views so opposition is hard to confirm."},
+{"id":"03-11","verdict":"partly","evidence":"Legs bend with some shearing at the hips and arm looks slightly distorted, but no major collapse."}]}

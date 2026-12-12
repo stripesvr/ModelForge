@@ -1,0 +1,11 @@
+{"grades":{"form":3,"proportion":3,"surface_quality":3,"materials":3,"lighting":4,"appeal":3},
+"flaws":["Reads as a green blob or turtle: hard horizontal cut where belly colour starts, jagged edge","No visible eyes, brow ridges or mouth; only two horn-like cone bumps","Legs are lumpy pale ovals, no folded back legs and belly colour covers lower half"],
+"checklist":[
+{"id":"02-03","verdict":"partly","evidence":"Body and head are rounded blobs, but they stack as separate masses."},
+{"id":"02-04","verdict":"not met","evidence":"No brow ridges visible."},
+{"id":"02-05","verdict":"partly","evidence":"Two cone-like bumps on the head could be eyes but are not bulging eyeballs."},
+{"id":"02-06","verdict":"not met","evidence":"No mouth line visible except faint marks in front view."},
+{"id":"02-07","verdict":"partly","evidence":"Four pale lobes at the bottom could be legs, not clearly folded."},
+{"id":"02-08","verdict":"partly","evidence":"Slight lumps on back in side view, very subtle."},
+{"id":"02-09","verdict":"met","evidence":"Front and back views look symmetric."},
+{"id":"02-11","verdict":"met","evidence":"Pale yellow-green belly versus darker green back."}]}

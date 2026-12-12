@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 5
+ },
+ "flaws": [
+  "Rear is a flat boxy slab",
+  "Wheel arches shallow",
+  "Large flat windscreen"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "met",
+   "evidence": "Sloped bonnet, cabin and short hatch rear"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Dark tyres with grey hubs"
+  },
+  {
+   "id": "04-06",
+   "verdict": "partly",
+   "evidence": "Dark ring around wheels suggests arches but not clearly modelled"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Dark glass front and sides"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "White headlights and red tail lights"
+  },
+  {
+   "id": "04-09",
+   "verdict": "met",
+   "evidence": "Mirrors at both sides"
+  },
+  {
+   "id": "04-10",
+   "verdict": "met",
+   "evidence": "Wheels lower than body"
+  }
+ ]
+}

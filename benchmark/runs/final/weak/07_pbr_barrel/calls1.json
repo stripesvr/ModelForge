@@ -1,0 +1,31 @@
+[
+ ["requirements", {"action":"set","request":"Wooden barrel with metal hoops, 0.9 m tall, 0.6 m across, under 2500 tris, one UV-unwrapped mesh, PBR image maps, baked normal from high-poly planks.","items":[
+   {"text":"0.9 m tall","kind":"scale","check":{"type":"dimension","axis":"z","value":0.9}},
+   {"text":"0.6 m across","kind":"scale","check":{"type":"dimension","axis":"x","value":0.6}},
+   {"text":"under 2500 triangles","kind":"other","check":{"type":"triangles_max","value":2500}},
+   {"text":"brown wood","kind":"color","check":{"type":"colour","families":["brown"]}},
+   {"text":"barrel shape bulging middle, flat top and bottom","kind":"proportion"},
+   {"text":"plank gaps baked into normal map","kind":"other"},
+   {"text":"raised grey metal hoops","kind":"part"}
+ ]}],
+ ["create_profile_mesh", {"method":"lathe","name":"Barrel","segments":24,"points":[[0.19,0],[0.24,0.02],[0.28,0.07],[0.3,0.1],[0.315,0.11],[0.315,0.15],[0.3,0.16],[0.31,0.3],[0.31,0.6],[0.3,0.74],[0.315,0.75],[0.315,0.79],[0.3,0.8],[0.28,0.86],[0.24,0.89],[0.19,0.9]]}],
+ ["create_primitive", {"type":"cube","name":"Plank_01","dimensions":[0.14,0.03,0.8],"location":[0.285,0,0.45],"rotation_deg":[0,0,90],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_02","dimensions":[0.14,0.03,0.8],"location":[0.2468,0.1425,0.45],"rotation_deg":[0,0,120],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_03","dimensions":[0.14,0.03,0.8],"location":[0.1425,0.2468,0.45],"rotation_deg":[0,0,150],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_04","dimensions":[0.14,0.03,0.8],"location":[0,0.285,0.45],"rotation_deg":[0,0,180],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_05","dimensions":[0.14,0.03,0.8],"location":[-0.1425,0.2468,0.45],"rotation_deg":[0,0,210],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_06","dimensions":[0.14,0.03,0.8],"location":[-0.2468,0.1425,0.45],"rotation_deg":[0,0,240],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_07","dimensions":[0.14,0.03,0.8],"location":[-0.285,0,0.45],"rotation_deg":[0,0,270],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_08","dimensions":[0.14,0.03,0.8],"location":[-0.2468,-0.1425,0.45],"rotation_deg":[0,0,300],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_09","dimensions":[0.14,0.03,0.8],"location":[-0.1425,-0.2468,0.45],"rotation_deg":[0,0,330],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_10","dimensions":[0.14,0.03,0.8],"location":[0,-0.285,0.45],"rotation_deg":[0,0,0],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_11","dimensions":[0.14,0.03,0.8],"location":[0.1425,-0.2468,0.45],"rotation_deg":[0,0,30],"origin":"center"}],
+ ["create_primitive", {"type":"cube","name":"Plank_12","dimensions":[0.14,0.03,0.8],"location":[0.2468,-0.1425,0.45],"rotation_deg":[0,0,60],"origin":"center"}],
+ ["join_objects", {"objects":["Plank_01","Plank_02","Plank_03","Plank_04","Plank_05","Plank_06","Plank_07","Plank_08","Plank_09","Plank_10","Plank_11","Plank_12"],"name":"Barrel_High"}],
+ ["auto_uv", {"objects":["Barrel"],"texture_size":1024,"method":"smart_project"}],
+ ["pbr_create", {"object":"Barrel","name":"Barrel","size":1024,"color":[0.42,0.25,0.12],"roughness":0.8,"metallic":0.0}],
+ ["texture_fill", {"object":"Barrel","where":"all","color":[0.42,0.25,0.12],"color_b":[0.3,0.17,0.08],"gradient_axis":"x","noise":0.25,"noise_scale":0.05,"roughness":0.8,"metallic":0.0,"height":0.5}],
+ ["texture_fill", {"object":"Barrel","where":"box","box_min":[-1,-1,0.105],"box_max":[1,1,0.155],"color":[0.45,0.46,0.48],"noise":0.05,"roughness":0.3,"metallic":1.0}],
+ ["texture_fill", {"object":"Barrel","where":"box","box_min":[-1,-1,0.745],"box_max":[1,1,0.795],"color":[0.45,0.46,0.48],"noise":0.05,"roughness":0.3,"metallic":1.0}],
+ ["texture_bake", {"object":"Barrel","type":"normal","size":1024,"samples":16,"cage_extrusion":0.05,"high_poly":["Barrel_High"],"connect":true}]
+]

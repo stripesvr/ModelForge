@@ -1,0 +1,13 @@
+[["requirements", {"action": "mark", "id": "R1", "status": "met", "evidence": "dimensions 0.399 x 0.399 x 0.191 m"}],
+ ["requirements", {"action": "mark", "id": "R2", "status": "met", "evidence": "41966 faces, about 84k triangles"}],
+ ["requirements", {"action": "mark", "id": "R3", "status": "met", "evidence": "body and head fused by blob_blockout"}],
+ ["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "brow capsules above eyes, mirrored"}],
+ ["requirements", {"action": "mark", "id": "R5", "status": "met", "evidence": "two spherical eyes, mirrored"}],
+ ["requirements", {"action": "mark", "id": "R6", "status": "partly", "evidence": "crease stroke across front of head; groove is shallow"}],
+ ["requirements", {"action": "mark", "id": "R7", "status": "met", "evidence": "four legs, back thighs folded"}],
+ ["requirements", {"action": "mark", "id": "R8", "status": "met", "evidence": "bumps drawn along back"}],
+ ["requirements", {"action": "mark", "id": "R9", "status": "met", "evidence": "mirror_x parts on both sides"}],
+ ["requirements", {"action": "mark", "id": "R10", "status": "met", "evidence": "green base colour texture"}],
+ ["requirements", {"action": "mark", "id": "R11", "status": "met", "evidence": "pale band painted on lower body"}],
+ ["requirements", {"action": "mark", "id": "R12", "status": "met", "evidence": "finalize_asset grounded, lowest z about 0"}],
+ ["requirements", {"action": "mark", "id": "R13", "status": "met", "evidence": "beauty.png rendered with render_final"}]]

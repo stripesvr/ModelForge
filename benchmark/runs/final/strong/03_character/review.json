@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 5, "proportion": 6, "surface_quality": 5, "materials": 6, "lighting": 6, "appeal": 6},
+ "flaws": ["Torso and shirt look lumpy and distorted in the walk frames, with shoulders and arms collapsing into the torso", "Arms are short and barely read as swinging; the head is a plain block with a flat face", "Walk poses look stiff; feet are flat dark wedges and the legs shear at the hips"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "Big blocky head, torso, two arms and two legs clearly visible in the front view."},
+  {"id": "03-10", "verdict": "partly", "evidence": "Legs scissor in the side frames and arms shift slightly, but arm swing is small and hard to confirm as opposite."},
+  {"id": "03-11", "verdict": "partly", "evidence": "Legs bend acceptably, but the torso/shoulder area deforms and looks bulged and collapsed in several frames."}
+ ]
+}

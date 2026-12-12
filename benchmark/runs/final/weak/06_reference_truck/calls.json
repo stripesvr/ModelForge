@@ -1,0 +1,10 @@
+[
+ ["requirements", {"action": "mark", "id": "R1", "status": "met", "evidence": "silhouette_compare IoU front 0.986, right 0.994, top 0.967"}],
+ ["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "contact sheet: slanted-nose cab, raised cargo bed, chimney, four wheels"}],
+ ["requirements", {"action": "mark", "id": "R6", "status": "met", "evidence": "Wheel_Black material (0.02 sRGB) on the four wheels"}],
+ ["requirements", {"action": "mark", "id": "R8", "status": "met", "evidence": "finalize_asset applied rotation and scale, validate_mesh had no critical issues"}],
+ ["lighting_preset", {"preset": "three_point"}],
+ ["camera_create", {"name": "Beauty_Cam", "view": "three_quarter", "lens": 50}],
+ ["render_final", {"filepath": "<repo>/benchmark/runs/final/weak/06_reference_truck/beauty.png"}],
+ ["finalize_asset", {}]
+]

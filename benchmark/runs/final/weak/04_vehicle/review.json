@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 4
+ },
+ "flaws": [
+  "Windscreen huge and roof flat and boxy",
+  "Wheel arches are just grey discs behind wheels",
+  "Overall primitive blocks"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "met",
+   "evidence": "Bonnet, cabin, sloped rear visible in side view"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Dark tyres with grey hubs"
+  },
+  {
+   "id": "04-06",
+   "verdict": "partly",
+   "evidence": "Lighter ring behind wheels reads as arch but not carved"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Black glass windscreen and side windows"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "White headlights and red tail lights"
+  },
+  {
+   "id": "04-09",
+   "verdict": "met",
+   "evidence": "Small mirror blocks at both sides"
+  },
+  {
+   "id": "04-10",
+   "verdict": "met",
+   "evidence": "Wheels reach z=0, body raised above"
+  }
+ ]
+}

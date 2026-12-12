@@ -1,0 +1,288 @@
+{
+ "objects": [
+  "CarBody",
+  "SideGlass",
+  "Windscreen",
+  "Wheel0",
+  "Hub0",
+  "Wheel1",
+  "Hub1",
+  "Wheel2",
+  "Hub2",
+  "Wheel3",
+  "Hub3",
+  "WheelWell0",
+  "WheelWell1",
+  "HeadlightR",
+  "TaillightR",
+  "MirrorR",
+  "HeadlightL",
+  "TaillightL",
+  "MirrorL"
+ ],
+ "stage_objects": [
+  "Ground"
+ ],
+ "dimensions": [
+  1.86,
+  3.63,
+  1.4975
+ ],
+ "bbox": {
+  "min": [
+   -0.93,
+   -1.815,
+   -0.0
+  ],
+  "max": [
+   0.93,
+   1.815,
+   1.4975
+  ]
+ },
+ "triangles": 1540,
+ "validate": {
+  "CarBody": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "SideGlass": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Windscreen": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Wheel0": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub0": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel1": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub1": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel2": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub2": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel3": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub3": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "WheelWell0": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "WheelWell1": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "HeadlightR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "TaillightR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "MirrorR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "HeadlightL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "TaillightL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "MirrorL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "19 failed, 30 warnings, 77 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9942,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8492
+ },
+ "rubric_score": 96.9,
+ "colour_families": [
+  "black",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "04-01",
+   "requirement": "About 3.6 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 3.630 m (wanted 3.2-4)"
+  },
+  {
+   "id": "04-02",
+   "requirement": "About 1.5 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 1.498 m (wanted 1.3-1.7)"
+  },
+  {
+   "id": "04-03",
+   "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-04",
+   "requirement": "Red body",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+  },
+  {
+   "id": "04-05",
+   "requirement": "Four wheels with dark tyres and lighter hubs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-06",
+   "requirement": "Wheel arches around the wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-07",
+   "requirement": "Dark glass windscreen and side windows",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-08",
+   "requirement": "Headlights and tail lights",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-09",
+   "requirement": "Two side mirrors",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-10",
+   "requirement": "Wheels touch the ground and the body does not",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-11",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 98.8; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

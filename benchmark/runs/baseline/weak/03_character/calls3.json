@@ -1,0 +1,12 @@
+[
+ ["select_elements", {"object": "Character", "domain": "VERT", "by": "all"}],
+ ["edit_merge_by_distance", {"object": "Character", "distance": 0.0005}],
+ ["frame_set", {"frame": 1, "frame_start": 1, "frame_end": 24, "fps": 24}],
+ ["keyframe_insert", {"object": "Rig", "bone": "UpperLeg.L", "property": "rotation_euler", "keys": [{"frame": 1, "value": [-25, 0, 0]}, {"frame": 13, "value": [25, 0, 0]}, {"frame": 24, "value": [-25, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "UpperLeg.R", "property": "rotation_euler", "keys": [{"frame": 1, "value": [25, 0, 0]}, {"frame": 13, "value": [-25, 0, 0]}, {"frame": 24, "value": [25, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "UpperArm.L", "property": "rotation_euler", "keys": [{"frame": 1, "value": [20, 0, 0]}, {"frame": 13, "value": [-20, 0, 0]}, {"frame": 24, "value": [20, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "UpperArm.R", "property": "rotation_euler", "keys": [{"frame": 1, "value": [-20, 0, 0]}, {"frame": 13, "value": [20, 0, 0]}, {"frame": 24, "value": [-20, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "LowerLeg.L", "property": "rotation_euler", "keys": [{"frame": 1, "value": [0, 0, 0]}, {"frame": 7, "value": [18, 0, 0]}, {"frame": 13, "value": [0, 0, 0]}, {"frame": 19, "value": [18, 0, 0]}, {"frame": 24, "value": [0, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "LowerLeg.R", "property": "rotation_euler", "keys": [{"frame": 1, "value": [18, 0, 0]}, {"frame": 7, "value": [0, 0, 0]}, {"frame": 13, "value": [18, 0, 0]}, {"frame": 19, "value": [0, 0, 0]}, {"frame": 24, "value": [18, 0, 0]}]}],
+ ["keyframe_insert", {"object": "Rig", "bone": "Hips", "property": "location", "keys": [{"frame": 1, "value": [0, 0, 0]}, {"frame": 7, "value": [0, 0, 0.01]}, {"frame": 13, "value": [0, 0, 0]}, {"frame": 19, "value": [0, 0, 0.01]}, {"frame": 24, "value": [0, 0, 0]}]}]
+]

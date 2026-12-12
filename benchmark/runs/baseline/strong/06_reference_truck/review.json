@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 4, "proportion": 4, "surface_quality": 5, "materials": 5, "lighting": 5, "appeal": 4},
+ "flaws": ["Only the beauty shot and one neutral view rendered, so the model could not be checked from the front or side", "Crude stacked boxes with a stray thin chimney pole above the cargo box that a toy truck would not have", "Wheels are flat black cylinders with no hubs, and the cab is a plain wedge"],
+ "checklist": [
+  {"id": "06-04", "verdict": "met", "evidence": "Beauty shot shows a red cab, blue cargo box and four dark wheels on a dark chassis."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red cab, blue bed and black wheels are distinct in the beauty shot."}
+ ]
+}

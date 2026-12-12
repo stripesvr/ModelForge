@@ -1,0 +1,4 @@
+[["auto_uv", {"object": "Toad", "texture_size": 1024}],
+ ["texture_create", {"name": "Toad_Skin", "width": 1024, "color": [0.22, 0.45, 0.16], "object": "Toad", "channel": "base_color"}],
+ ["texture_fill", {"object": "Toad", "image": "Toad_Skin", "where": "box", "box_min": [-0.3, -0.3, -0.05], "box_max": [0.3, 0.3, 0.06], "color": [0.78, 0.8, 0.5], "noise": 0.05}],
+ ["texture_fill", {"object": "Toad", "image": "Toad_Skin", "where": "box", "box_min": [-0.3, -0.3, -0.05], "box_max": [0.3, 0.3, 0.06], "color": [0.78, 0.8, 0.5], "noise": 0.05}]]

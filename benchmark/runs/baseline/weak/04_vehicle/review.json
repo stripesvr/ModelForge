@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 3, "appeal": 5},
+ "flaws": ["Very faceted low-poly slab body with a flat sloping roof and an abrupt, wedge-like hatch rear that is not a convincing hatchback", "Beauty shot is on a black background with a blown-out windscreen reflection; the car is cropped low and dark on the left", "Details are flat: grey disc hubs, tiny box mirrors and flat lamp rectangles, with the front bumper and grille undefined"],
+ "checklist": [
+  {"id": "04-03", "verdict": "met", "evidence": "Side view shows a low bonnet, raked windscreen, cabin and a sloped rear, reading as a hatchback."},
+  {"id": "04-05", "verdict": "partly", "evidence": "Four wheels with dark tyres and light grey flat hubs are visible, but they are plain discs."},
+  {"id": "04-06", "verdict": "met", "evidence": "Dark arch rims are visible around the front and rear wheels in the side view."},
+  {"id": "04-07", "verdict": "met", "evidence": "Dark windscreen and side window glass are visible in the beauty, front and side views."},
+  {"id": "04-08", "verdict": "met", "evidence": "White headlights are visible on the front and red tail lights on the back."},
+  {"id": "04-09", "verdict": "met", "evidence": "Small box mirrors stick out on both sides in the front and back views."},
+  {"id": "04-10", "verdict": "met", "evidence": "The tyres extend below the body in the side view, with the body sill clearly above the ground."}
+ ]
+}

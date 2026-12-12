@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Shelves are irregular, with partial-depth blocks and uneven heights",
+  "Only a few books, bunched at shelf ends",
+  "Crown moulding is a plain slab with a tiny step; beauty perspective looks skewed"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Two sides and a back panel visible in front and side views"
+  },
+  {
+   "id": "05-05",
+   "verdict": "partly",
+   "evidence": "Five or six compartments but shelves look uneven and broken by blocks"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth band at base in front view"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Crown is a slab with one small step, little profile"
+  },
+  {
+   "id": "05-08",
+   "verdict": "partly",
+   "evidence": "About eight books in a few colours but clumped and sparse"
+  }
+ ]
+}

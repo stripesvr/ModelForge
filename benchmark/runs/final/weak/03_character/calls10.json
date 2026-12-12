@@ -1,0 +1,7 @@
+[
+ ["camera_create", {"name": "Shot", "view": "three_quarter", "objects": ["Head", "Torso", "Legs", "Arms"], "lens": 70}],
+ ["lighting_preset", {"preset": "three_point", "objects": ["Head", "Torso", "Legs", "Arms"]}],
+ ["render_final", {"filepath": "benchmark/runs/final/weak/03_character/beauty.png", "frame": 1}],
+ ["animation_contact_sheet", {"frames": [1, 4, 7, 10, 13, 16, 19, 24], "view": "front", "mode": "shaded", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_front2.png"}],
+ ["animation_contact_sheet", {"frames": [1, 7, 13, 19], "view": "right", "mode": "shaded", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_side3.png"}]
+]

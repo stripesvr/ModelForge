@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 4,
+  "appeal": 4
+ },
+ "flaws": [
+  "Shelves look like partial ledges, not full-width; interior shows odd steps",
+  "Beauty shot has black background, dark and murky, books tiny",
+  "Books are few thin slabs; flat unshaded wood"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Sides and solid back panel visible"
+  },
+  {
+   "id": "05-05",
+   "verdict": "partly",
+   "evidence": "Shelf boards appear partial-depth and inconsistent; about four-five levels"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth block at base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Simple stepped slab on top, minimal profile"
+  },
+  {
+   "id": "05-08",
+   "verdict": "partly",
+   "evidence": "About 8-10 small books, but cramped on few shelves; colours vary"
+  }
+ ]
+}

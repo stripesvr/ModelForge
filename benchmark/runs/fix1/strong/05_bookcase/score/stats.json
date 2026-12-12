@@ -1,0 +1,580 @@
+{
+ "objects": [
+  "SideL",
+  "SideR",
+  "Back",
+  "Plinth",
+  "Top",
+  "Shelf0",
+  "Shelf1",
+  "Shelf2",
+  "Shelf3",
+  "Shelf4",
+  "Crown",
+  "Book_00",
+  "Book_01",
+  "Book_02",
+  "Book_03",
+  "Book_04",
+  "Book_05",
+  "Book_06",
+  "Book_07",
+  "Book_08",
+  "Book_09",
+  "Book_10",
+  "Book_11",
+  "Book_12",
+  "Book_13",
+  "Book_14",
+  "Book_15",
+  "Book_16",
+  "Book_17",
+  "Book_18",
+  "Book_19",
+  "Book_20",
+  "Book_21",
+  "Book_22",
+  "Book_23",
+  "Book_24",
+  "Book_25",
+  "Book_26",
+  "Book_27",
+  "Book_28",
+  "Book_29",
+  "Book_30",
+  "Book_31",
+  "Book_32",
+  "Book_33",
+  "Book_34",
+  "Book_35",
+  "Book_36",
+  "Book_37",
+  "Book_38",
+  "Book_39",
+  "Book_40",
+  "Book_41",
+  "Book_42",
+  "Book_43",
+  "Book_44",
+  "Book_45",
+  "Book_46",
+  "Book_47",
+  "Book_48",
+  "Book_49",
+  "Book_50",
+  "Book_51",
+  "Book_52",
+  "Book_53",
+  "Book_54",
+  "Book_55",
+  "Book_56",
+  "Book_57",
+  "LeaningBook",
+  "Vase"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.96,
+  0.33,
+  2.0
+ ],
+ "bbox": {
+  "min": [
+   -0.48,
+   -0.18,
+   0.0
+  ],
+  "max": [
+   0.48,
+   0.15,
+   2.0
+  ]
+ },
+ "triangles": 3152,
+ "validate": {
+  "SideL": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "SideR": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Back": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Plinth": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Top": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf0": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf1": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf2": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf3": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf4": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Crown": {
+   "score": 96.7,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Book_00": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_01": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_02": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_03": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_04": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_05": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_06": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_07": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_08": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_09": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_10": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_11": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_12": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_13": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_14": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_15": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_16": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_17": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_18": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_19": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_20": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_21": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_22": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_23": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_24": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_25": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_26": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_27": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_28": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_29": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_30": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_31": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_32": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_33": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_34": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_35": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_36": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_37": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_38": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_39": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_40": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_41": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_42": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_43": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_44": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_45": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_46": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_47": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_48": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_49": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_50": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_51": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_52": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_53": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_54": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_55": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_56": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_57": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "LeaningBook": {
+   "score": 96.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Vase": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "71 failed, 73 warnings, 285 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9692,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8345
+ },
+ "rubric_score": 96.1,
+ "colour_families": [
+  "black",
+  "blue",
+  "brown",
+  "green",
+  "orange",
+  "purple",
+  "red",
+  "white",
+  "yellow"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "05-01",
+   "requirement": "2.0 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+  },
+  {
+   "id": "05-02",
+   "requirement": "0.9 m wide (moulding may overhang a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.960 m (wanted 0.85-1.02)"
+  },
+  {
+   "id": "05-03",
+   "requirement": "0.3 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.330 m (wanted 0.27-0.4)"
+  },
+  {
+   "id": "05-04",
+   "requirement": "Two sides and a back panel",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-05",
+   "requirement": "Five shelves",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-06",
+   "requirement": "Plinth at the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-07",
+   "requirement": "Crown moulding with a stepped or curved profile",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-08",
+   "requirement": "At least eight books in different colours and sizes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-09",
+   "requirement": "Warm brown wood",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red', 'white', 'yellow']"
+  },
+  {
+   "id": "05-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 96.7; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

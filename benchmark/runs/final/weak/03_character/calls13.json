@@ -1,0 +1,9 @@
+[
+ ["checkpoint", {"label": "pre_scale"}],
+ ["set_transform", {"object": "Rig", "scale": [1.066, 1.066, 1.066]}],
+ ["apply_transforms", {"object": "Rig", "location": false, "rotation": true, "scale": true}],
+ ["frame_set", {"frame": 1}],
+ ["object_info", {"name": "Head"}],
+ ["object_info", {"name": "Legs"}],
+ ["animation_contact_sheet", {"frames": [1, 7, 13, 19], "view": "right", "mode": "shaded", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_side5.png"}]
+]

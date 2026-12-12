@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 3,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 4,
+  "appeal": 3
+ },
+ "flaws": [
+  "Odd vertical stick through the cab and bed",
+  "Cab and cargo bed are blocky boxes with little differentiation",
+  "Wheels hidden/tiny; flat shading"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab and bed boxes with wheels, but vertical stick confuses the read"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body and black wheels"
+  }
+ ]
+}

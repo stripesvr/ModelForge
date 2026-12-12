@@ -1,0 +1,13 @@
+[
+["create_primitive", {"type": "ico_sphere", "name": "Body", "dimensions": [0.26, 0.30, 0.18], "location": [0, 0.04, 0.09], "origin": "center", "segments": 32}],
+["create_primitive", {"type": "ico_sphere", "name": "Head", "dimensions": [0.24, 0.17, 0.15], "location": [0, -0.13, 0.08], "origin": "center", "segments": 32}],
+["create_primitive", {"type": "ico_sphere", "name": "FrontLegL", "dimensions": [0.10, 0.12, 0.08], "location": [0.13, -0.10, 0.04], "origin": "center", "segments": 24}],
+["create_primitive", {"type": "ico_sphere", "name": "FrontLegR", "dimensions": [0.10, 0.12, 0.08], "location": [-0.13, -0.10, 0.04], "origin": "center", "segments": 24}],
+["create_primitive", {"type": "ico_sphere", "name": "BackLegL", "dimensions": [0.14, 0.16, 0.10], "location": [0.15, 0.10, 0.04], "origin": "center", "segments": 24}],
+["create_primitive", {"type": "ico_sphere", "name": "BackLegR", "dimensions": [0.14, 0.16, 0.10], "location": [-0.15, 0.10, 0.04], "origin": "center", "segments": 24}],
+["create_primitive", {"type": "ico_sphere", "name": "EyeL", "dimensions": [0.065, 0.065, 0.065], "location": [0.065, -0.19, 0.15], "origin": "center", "segments": 16}],
+["create_primitive", {"type": "ico_sphere", "name": "EyeR", "dimensions": [0.065, 0.065, 0.065], "location": [-0.065, -0.19, 0.15], "origin": "center", "segments": 16}],
+["join_objects", {"objects": ["Body", "Head", "FrontLegL", "FrontLegR", "BackLegL", "BackLegR", "EyeL", "EyeR"], "name": "Toad"}],
+["voxel_remesh", {"object": "Toad", "voxel_size": 0.006, "smooth_shading": true}],
+["scene_summary", {}]
+]

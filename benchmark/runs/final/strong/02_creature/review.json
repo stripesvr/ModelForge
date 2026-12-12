@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 5, "materials": 6, "lighting": 6, "appeal": 6},
+ "flaws": ["Gradient belly colouring with jagged, noisy dark-green speckle patches on legs and feet looks like a texture artifact", "Mouth line is faint and brow ridges are weak; face reads as a blob with eyes", "Bumps on the back are sparse, uniform domes; legs are simple tubes, back legs not clearly folded"],
+ "checklist": [
+  {"id": "02-03", "verdict": "met", "evidence": "Head and body flow into one smooth mass in the side and three-quarter views."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Slight raised area above the eyes in the front view, but no distinct brow ridges."},
+  {"id": "02-05", "verdict": "met", "evidence": "Two large bulging yellow eyes with black pupils visible front and side."},
+  {"id": "02-06", "verdict": "partly", "evidence": "A faint horizontal mouth crease is visible in the front view, very subtle."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four legs are visible; back haunches are bulky and somewhat folded in the side view but not clearly articulated."},
+  {"id": "02-08", "verdict": "met", "evidence": "Domed warts are scattered across the back in the side, back and beauty views."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views appear symmetric."},
+  {"id": "02-11", "verdict": "met", "evidence": "Belly and underside fade to pale yellow-green versus darker green back."}
+ ]
+}

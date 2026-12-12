@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 5, "appeal": 5},
+ "flaws": ["Primitive box construction with a stray chimney-like pipe poking up behind the cab", "Cab and cargo box look disconnected; cab sits low with gap/step between cab and bed", "Wheels are plain dark cylinders partly hidden under the chassis, no hubs or detail"],
+ "checklist": [
+  {"id": "06-04", "verdict": "met", "evidence": "Red cab, blue cargo bed and four dark wheels are all visible in the side and three-quarter views."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red cab, blue bed and dark chassis and wheels give at least body and wheel colours."}
+ ]
+}

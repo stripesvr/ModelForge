@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 5,
+  "appeal": 5
+ },
+ "flaws": [
+  "Crown is a tilted plain board with little profile",
+  "Books are small and sparse",
+  "Beauty framing cuts off and distorts the unit"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Sides and back panel visible"
+  },
+  {
+   "id": "05-05",
+   "verdict": "met",
+   "evidence": "Five shelves"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth at base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Crown is a single overhanging slab, weak profile"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "About fifteen books in varied colours"
+  }
+ ]
+}

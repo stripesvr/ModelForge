@@ -1,0 +1,15 @@
+00:03.610  blend            | Read blend: "<repo>\benchmark\runs\baseline\strong\05_bookcase\result.blend"
+BlenderMCP addon registered
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+<repo>\benchmark\_score_blender.py:185: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes:
+<repo>\benchmark\_score_blender.py:232: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m is not None and m.use_nodes:
+SCORED rubric=96.5
+BlenderMCP addon unregistered
+Blender 5.1.1 (hash b70da489d7f4 built 2026-04-14 01:37:22)
+
+Blender quit

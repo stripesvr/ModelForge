@@ -1,0 +1,5 @@
+[
+ ["edit_normals", {"object":"Glass_Rear","action":"flip"}],
+ ["finalize_asset", {}],
+ ["auto_uv", {}]
+]

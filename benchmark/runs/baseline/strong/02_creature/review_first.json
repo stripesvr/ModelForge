@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 5
+ },
+ "flaws": [
+  "Built from joined primitives: ellipsoid body, blobs for legs",
+  "Skin texture patchy with jagged belly/back boundary",
+  "No clear brow ridges or mouth line, bumps weak"
+ ],
+ "checklist": [
+  {
+   "id": "02-03",
+   "verdict": "partly",
+   "evidence": "Head and body are distinct blobs, joined with a neck dip"
+  },
+  {
+   "id": "02-04",
+   "verdict": "not met",
+   "evidence": "No brow ridges visible"
+  },
+  {
+   "id": "02-05",
+   "verdict": "met",
+   "evidence": "Two bulging yellow eyes"
+  },
+  {
+   "id": "02-06",
+   "verdict": "not met",
+   "evidence": "No mouth line visible"
+  },
+  {
+   "id": "02-07",
+   "verdict": "partly",
+   "evidence": "Four legs present; back legs read as blobs, folded vaguely"
+  },
+  {
+   "id": "02-08",
+   "verdict": "partly",
+   "evidence": "Faint bumps on back in beauty shot only"
+  },
+  {
+   "id": "02-09",
+   "verdict": "met",
+   "evidence": "Symmetric left and right"
+  },
+  {
+   "id": "02-11",
+   "verdict": "met",
+   "evidence": "Cream belly vs green back"
+  }
+ ]
+}

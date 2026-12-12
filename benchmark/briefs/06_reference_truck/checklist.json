@@ -1,0 +1,69 @@
+{
+ "id": "06_reference_truck",
+ "title": "Model built from front, side and top reference images",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [
+  {
+   "file": "front.png",
+   "axis": "front",
+   "length": 0.21
+  },
+  {
+   "file": "right.png",
+   "axis": "right",
+   "length": 0.21
+  },
+  {
+   "file": "top.png",
+   "axis": "top",
+   "length": 0.3
+  }
+ ],
+ "checklist": [
+  {
+   "text": "Silhouette matches each view (IoU at least 0.85)",
+   "check": {
+    "type": "iou",
+    "min": 0.85
+   },
+   "id": "06-01"
+  },
+  {
+   "text": "0.21 m tall",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 0.195,
+    "max": 0.225
+   },
+   "id": "06-02"
+  },
+  {
+   "text": "0.30 m long",
+   "check": {
+    "type": "dimension",
+    "axis": "max",
+    "min": 0.28,
+    "max": 0.32
+   },
+   "id": "06-03"
+  },
+  {
+   "text": "Reads as a toy truck with a cab, a cargo bed and wheels",
+   "id": "06-04"
+  },
+  {
+   "text": "At least two colours: body and wheels",
+   "id": "06-05"
+  },
+  {
+   "text": "Clean mesh with applied transforms",
+   "check": {
+    "type": "clean_mesh",
+    "min": 85
+   },
+   "id": "06-06"
+  }
+ ]
+}

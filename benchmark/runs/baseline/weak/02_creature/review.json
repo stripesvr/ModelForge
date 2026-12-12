@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 3, "proportion": 3, "surface_quality": 3, "materials": 3, "lighting": 3, "appeal": 3},
+ "flaws": ["No eyes or mouth are visible, so it does not read as a toad; the head has only two small horn-like bumps", "Legs are pale blobs at body level with no clear folded back legs, and the belly colour covers the whole lower half with a hard cut line", "Beauty shot is tiny, off-centre, black-backed and washed out; surface is a smooth blob with jagged edges at the colour boundary"],
+ "checklist": [
+  {"id": "02-03", "verdict": "partly", "evidence": "A smaller head blob sits against the larger body ellipsoid, but they read as two joined shapes."},
+  {"id": "02-04", "verdict": "not met", "evidence": "Only two pointed horn bumps are on top of the head; no brow ridges over eyes are visible."},
+  {"id": "02-05", "verdict": "not met", "evidence": "No eyes are visible in any view."},
+  {"id": "02-06", "verdict": "not met", "evidence": "No mouth line is visible; the front view shows only a faint smudge."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four pale blob legs are visible, but they are shapeless lumps and the back legs are not clearly folded."},
+  {"id": "02-08", "verdict": "partly", "evidence": "The back has slight lumpy undulation in the side view but it is very subtle."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views are symmetric left to right."},
+  {"id": "02-11", "verdict": "met", "evidence": "The lower half and legs are a much lighter yellow-green than the dark green upper body."}
+ ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "finding": "Non-metal (dielectric) albedo should stay within about 50-240 sRGB; Adobe's strict dark floor is 50 sRGB (30 tolerated) and bright albedo must not exceed 240 sRGB.",
+    "source_url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2?ntd=1",
+    "confidence": "high",
+    "change": "pbr_inspect should warn on dielectric base colour pixels below 50 sRGB (error below 30) or above 240 sRGB, and pbr_generate/pbr_create should clamp generated albedo to that band."
+  },
+  {
+    "finding": "Dielectric specular F0 defaults to 0.04 linear (plastic), with common dielectrics in 0.02-0.05 linear, roughly 40-75 sRGB; gemstones 0.05-0.17 and liquids 0.02-0.04 linear.",
+    "source_url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2?ntd=1",
+    "confidence": "medium",
+    "change": "pbr_create and material_create should default non-metal specular to 0.04 linear (IOR 1.5) and expose a per-material F0 range check instead of a single generic 0-1 range."
+  },
+  {
+    "finding": "Metal base colour is reflectance: raw metal sits at roughly 70-100% reflectance, which is 180-255 sRGB; a metal's base colour is its specular tint, not a diffuse colour, so it must not be checked against the dielectric albedo band.",
+    "source_url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2?ntd=1",
+    "confidence": "high",
+    "change": "pbr_inspect should apply a separate albedo band (180-255 sRGB) to pixels with metallic at 1 and the dielectric band to pixels at 0, instead of one global range."
+  },
+  {
+    "finding": "Metallic should be treated as binary: pure surfaces use 0 or 1, and only hybrid surfaces such as corroded or rusty metal use in-between values.",
+    "source_url": "https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?lang=en-US",
+    "confidence": "high",
+    "change": "texture_paint and pbr_generate should default metallic to 0 or 1 and require an explicit mask for any mid value, and pbr_inspect should flag mid-grey metallic regions that are not wear, dirt or oxidation masks."
+  },
+  {
+    "finding": "In Adobe's metallic maps, raw metal reads 235-255 sRGB; if a metal region is grey below 235, its base colour reflectance should be lowered, and oxidation, paint and dirt must be authored as dielectric.",
+    "source_url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2?ntd=1",
+    "confidence": "medium",
+    "change": "texture_paint metallic painting should snap to 235-255 for metal and 0 for paint/dirt, and pbr_inspect should flag metal regions whose metallic value is below 235 without a matching base-colour reduction."
+  },
+  {
+    "finding": "Texel density is px/m = texture pixels divided by the real-world metres covered by the UVs; a 256 px texture spanning 1 m over 2 UV units gives 512 px/m, and the same density on a 1024 texture needs half the UV units.",
+    "source_url": "https://learn.foundry.com/modo/Content/help/pages/uving/texel_density.html",
+    "confidence": "high",
+    "change": "uv_unwrap texel_density should be defined and reported as px/m = texture_size / (UV span x real size in metres), and texture_inspect should output the measured px/m per island so scale can be checked against a target."
+  },
+  {
+    "finding": "Common density targets are 512 px/m for background props, 1024 px/m for hero assets, and character faces at roughly 2-3x the density of the rest of the body.",
+    "source_url": "https://rebusfarm.net/blog/texel-density-basics-every-artist-should-know",
+    "confidence": "medium",
+    "change": "uv_unwrap should accept a preset per asset class (background 512, hero 1024, character face 2-3x body) and texture_inspect should warn when a face island's px/m is below its body island's by a 2x margin."
+  },
+  {
+    "finding": "Padding (dilation) fills the empty space around UV islands by extending border pixels outward so lower mip levels do not pull in wrong colours from neighbouring islands; the bake step must include this pass.",
+    "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/technical-support/workflow-issues/export-issues/texture-dilation-or-padding",
+    "confidence": "high",
+    "change": "texture_bake and texture_fill should run a dilation pass after baking or painting by default, and a new bleed test should check mip-downsampled output for colour leaking across island borders."
+  },
+  {
+    "finding": "A padding-scaling formula is given as (BasicResolution / MinimumResolution) x PaddingOnMinText; with 1 px at 256 this extrapolates to about 2 px at 512, 4 px at 1024, 8 px at 2048 and 16 px at 4096, though the article gives no fixed values.",
+    "source_url": "https://company.plarium.com/en/articles/pixel-padding-and-bleeding-detection-in-3d-modeling",
+    "confidence": "low",
+    "change": "uv_unwrap island_margin should default to scale with texture size (about 2/4/8/16 px at 512/1024/2048/4096) as a starting point to be tested with a bleed check, not as a settled rule."
+  },
+  {
+    "finding": "OpenGL normal maps use Y+ with the origin at the bottom-left, and DirectX normal maps use Y- with the origin at the top-left; the difference is only in the green channel, so converting requires inverting G.",
+    "source_url": "https://experienceleague.adobe.com/en/docs/substance-3d/bakers/common-questions/what-is-the-difference-between-the-opengl-and-directx-normal-format",
+    "confidence": "high",
+    "change": "texture_bake normal output and pbr_export DirectX/OpenGL should explicitly invert the green channel when switching convention, and the export report should name which convention was written."
+  },
+  {
+    "finding": "Ambient occlusion should not be baked into the base colour texture; it should be supplied as its own channel to the shader, and for real-time height a blurred height map is recommended so the normal map carries high-frequency detail.",
+    "source_url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2",
+    "confidence": "medium",
+    "change": "texture_bake ao should write a separate AO map and pbr_export should keep it as its own channel, not multiply it into albedo, and a guide rule should say to blur height before using it as a bump source."
+  },
+  {
+    "finding": "A procedural edge-wear layer should drive roughness and metalness together, not colour alone, so worn edges read as bare metal with changed gloss.",
+    "source_url": "https://80.lv/articles/how-to-quickly-get-game-ready-edge-wear-in-blender/",
+    "confidence": "low",
+    "change": "material_procedural edge wear should write the same mask into roughness and metallic channels, with a test that the wear mask affects both inputs."
+  }
+]

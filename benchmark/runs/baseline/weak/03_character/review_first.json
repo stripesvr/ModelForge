@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 4
+ },
+ "flaws": [
+  "Blocky boxes; arms are detached-looking slabs",
+  "Head is bare sphere floating above the torso, tiny neck gap",
+  "Beauty shot black background, character small"
+ ],
+ "checklist": [
+  {
+   "id": "03-03",
+   "verdict": "partly",
+   "evidence": "Big head, torso, two arms, two legs, very crude"
+  },
+  {
+   "id": "03-10",
+   "verdict": "partly",
+   "evidence": "Legs alternate in frames; arms barely visible in side views, swing not clear"
+  },
+  {
+   "id": "03-11",
+   "verdict": "partly",
+   "evidence": "Torso skews to a trapezoid during walk, legs bend sharply but no tearing visible"
+  }
+ ]
+}

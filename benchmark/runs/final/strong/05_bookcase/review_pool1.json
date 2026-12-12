@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Crown moulding still fairly simple",
+  "Top shelf nearly empty with a lone blue book",
+  "Flat texture-free wood"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Two sides and back panel visible"
+  },
+  {
+   "id": "05-05",
+   "verdict": "met",
+   "evidence": "Five shelves with compartments"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth at base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "met",
+   "evidence": "Stepped crown moulding with overhang"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "Many books in varied colours and sizes"
+  }
+ ]
+}

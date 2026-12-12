@@ -1,0 +1,6 @@
+[
+ ["frame_set", {"frame": 1}],
+ ["object_info", {"name": "Legs"}],
+ ["object_info", {"name": "Head"}],
+ ["measure", {"object": "Legs"}]
+]

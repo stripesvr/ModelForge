@@ -1,0 +1,355 @@
+{
+ "objects": [
+  "Body",
+  "Grille",
+  "Slat0",
+  "Slat1",
+  "Slat2",
+  "Slat3",
+  "Slat4",
+  "Slat5",
+  "Slat6",
+  "Dial",
+  "DialRing",
+  "Needle",
+  "GrilleFrame",
+  "Tick0",
+  "Tick1",
+  "Tick2",
+  "Tick3",
+  "Tick4",
+  "Tick5",
+  "Tick6",
+  "Tick7",
+  "Tick8",
+  "BackPanel",
+  "Badge",
+  "Knob0",
+  "Knob1",
+  "Handle",
+  "Foot0",
+  "Foot1",
+  "Foot2",
+  "Foot3"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.3,
+  0.1395,
+  0.222
+ ],
+ "bbox": {
+  "min": [
+   -0.15,
+   -0.077,
+   0.0
+  ],
+  "max": [
+   0.15,
+   0.0625,
+   0.222
+  ]
+ },
+ "triangles": 1948,
+ "validate": {
+  "Body": {
+   "score": 99.2,
+   "problems": {},
+   "ngons": 0
+  },
+  "Grille": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat0": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat4": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat5": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Slat6": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Dial": {
+   "score": 99.4,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "DialRing": {
+   "score": 99.4,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Needle": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleFrame": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick0": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick4": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick5": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick6": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick7": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick8": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "BackPanel": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Badge": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Knob0": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Knob1": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Handle": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Foot0": {
+   "score": 98.3,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Foot1": {
+   "score": 98.3,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Foot2": {
+   "score": 98.3,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Foot3": {
+   "score": 98.3,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "31 failed, 39 warnings, 125 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.997,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.841
+ },
+ "rubric_score": 96.8,
+ "colour_families": [
+  "black",
+  "brown",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "01-01",
+   "requirement": "Body about 0.30 m wide",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+  },
+  {
+   "id": "01-02",
+   "requirement": "About 0.12 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.140 m (wanted 0.1-0.16)"
+  },
+  {
+   "id": "01-03",
+   "requirement": "About 0.18 m tall (handle and feet may add a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.222 m (wanted 0.16-0.26)"
+  },
+  {
+   "id": "01-04",
+   "requirement": "Speaker grille with visible slats on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-05",
+   "requirement": "Round tuning dial on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-06",
+   "requirement": "Two knobs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-07",
+   "requirement": "Carry handle on top",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-08",
+   "requirement": "Four small feet",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-09",
+   "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-10",
+   "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-11",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

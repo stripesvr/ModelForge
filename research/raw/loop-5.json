@@ -1,0 +1,62 @@
+[
+  {
+    "finding": "Three-point key light sits 30 to 45 degrees to one side of the camera-subject axis and 30 to 45 degrees above it. The fill sits on the opposite side at 30 to 45 degrees, generally lower near camera height, and is often up to half the key's brightness. Too much fill flattens the image.",
+    "source_url": "https://en.wikipedia.org/wiki/Three-point_lighting",
+    "confidence": "medium",
+    "change": "Set lighting_preset three_point key to about 30-45 degrees side and elevation, and fill to the opposite side at camera height with intensity no more than about 0.5x key."
+  },
+  {
+    "finding": "Fill power is typically 1 to 2 stops below the key, which is a key-to-fill ratio of about 2:1 to 4:1. A lower fill raises the ratio and gives a more dramatic look. One worked example used about 2.5:1 key to fill.",
+    "source_url": "https://www.modelmayhem.com/education/?p=8923",
+    "confidence": "medium",
+    "change": "Make the three_point preset fill default 2:1 to 4:1 below key (not equal), and expose the fill ratio as a parameter for test renders."
+  },
+  {
+    "finding": "The fill is placed from a side angle relative to the key and usually lower than the key, around face level. The backlight comes from behind the subject at a side or top angle, and the rim light is leveled at upper-body height. No rim-to-key intensity ratio is given in this source.",
+    "source_url": "https://www.modelmayhem.com/education/?p=8923",
+    "confidence": "medium",
+    "change": "Place the rim light behind the subject at upper-body height from one side, and check the silhouette with render_view silhouette before render_final rather than setting a fixed power."
+  },
+  {
+    "finding": "Softness is controlled by the light's size relative to the subject: the larger the softbox is relative to the subject, the softer the light. Softbox shape also matters; strip softboxes suit rim lights and long soft highlights.",
+    "source_url": "https://en.wikipedia.org/wiki/Softbox",
+    "confidence": "medium",
+    "change": "Scale key and fill light size from the subject's world_bounding_box (larger area for product, smaller for hard accent) inside lighting_preset, and use a strip shape for the rim light."
+  },
+  {
+    "finding": "Standard reference colour temperatures: studio tungsten 3200 K, daylight about 5500 to 6500 K, overcast near 6500 K. The sRGB display white point is D65, 6500 K. Mixed light sources should be balanced to one white point.",
+    "source_url": "https://en.wikipedia.org/wiki/Color_temperature",
+    "confidence": "high",
+    "change": "Default lamp colour for product and asset presets to neutral 5500-6500 K (about white) and only use warm 3200 K for a deliberate stylised look; keep HDRI and lamps on the same white point."
+  },
+  {
+    "finding": "A normal lens on a full-frame 35 mm camera is about 50 mm, with an angle of view near 53 degrees diagonally. Telephoto lenses start around 85 mm and up. Short focal lengths foreshorten the subject, and long focal lengths flatten it and narrow the angle of view.",
+    "source_url": "https://en.wikipedia.org/wiki/Focal_length",
+    "confidence": "medium",
+    "change": "In camera_create, avoid wide lenses (35 mm and under) for products and characters; default to a telephoto-leaning 70-85 mm lens, since the source supports the perspective effect but the 70-85 mm choice is a common convention rather than a stated rule."
+  },
+  {
+    "finding": "Depth of field grows with the f-number and shrinks as focal length increases and as subject distance decreases. For a fixed framing, DoF scales roughly with the f-number. So a product shot needs a high f-number (for example f/8 to f/11) to keep the whole object sharp, while a long lens and close distance give a shallow look.",
+    "source_url": "https://en.wikipedia.org/wiki/Depth_of_field",
+    "confidence": "high",
+    "change": "Default depth of field off for product renders, or set f/8 or higher; enable a shallow DoF only for character portraits and keep focus on the subject's eyes or centre of mass."
+  },
+  {
+    "finding": "The rule of thirds is a guideline, not a requirement: place the subject on a third line or intersection and put a horizon on a horizontal third line. For people, line the eyes up with a horizontal line, and leave more room in front of a moving subject or one not facing the camera. A 2014 study found the rule plays only a minor role in large sets of high-quality photographs.",
+    "source_url": "https://en.wikipedia.org/wiki/Rule_of_thirds",
+    "confidence": "medium",
+    "change": "In the framing step, keep products centred with even margin, and offset characters off centre with extra room in the direction they face, instead of always centring the bounding box."
+  },
+  {
+    "finding": "Ambient occlusion estimates how sheltered each surface point is from ambient light and darkens tight or enclosed areas, such as where a model touches a ground. It is diffuse and non-directional and is often applied as a post-processing step.",
+    "source_url": "https://en.wikipedia.org/wiki/Ambient_occlusion",
+    "confidence": "medium",
+    "change": "Enable an AO or contact-shadow term for asset renders (and check it in render_view shaded) so the model grounds on the backdrop; add it as a compositing or pass option rather than a light."
+  },
+  {
+    "finding": "AgX became the default view transform for new files in Blender 4.0, replacing Filmic. It handles very bright, saturated highlights better than Filmic, and it avoids the hue shifts associated with ACES. The article gives no exposure or look settings for AgX, so exposure must still be tuned by test render.",
+    "source_url": "https://www.blendernation.com/2023/09/05/filmics-successor-new-agx-view-transform-in-blender-4-0/",
+    "confidence": "medium",
+    "change": "Keep render_settings view_transform on AgX as the default for final renders and use Standard only for clay or albedo debug checks; add a test-render exposure check instead of a fixed exposure value."
+  }
+]

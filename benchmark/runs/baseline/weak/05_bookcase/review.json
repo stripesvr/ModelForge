@@ -1,0 +1,11 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 4, "lighting": 3, "appeal": 4},
+ "flaws": ["Beauty shot is tiny, tilted and on a black background, and the interior is dark and muddy so the shelves barely read", "Dark brown ledge-like blocks sit in the shelf bays in the front view, which look like stray geometry", "Wood is one flat brown with no grain and no variation; books are plain boxes, mostly bunched at the bottom of the shelves; the crown moulding is a thin slab"],
+ "checklist": [
+  {"id": "05-04", "verdict": "met", "evidence": "Two side panels are visible in the front and side views, and the back view shows a solid back panel."},
+  {"id": "05-05", "verdict": "partly", "evidence": "The front view shows about four visible shelf boards plus the base, so a count of five is not clear."},
+  {"id": "05-06", "verdict": "met", "evidence": "A recessed plinth band runs along the base in the front and side views."},
+  {"id": "05-07", "verdict": "partly", "evidence": "A stepped cap overhangs the top, but it is shallow, with only one or two thin steps."},
+  {"id": "05-08", "verdict": "met", "evidence": "About a dozen books in red, blue, green, yellow, orange and cream are visible in different sizes."}
+ ]
+}

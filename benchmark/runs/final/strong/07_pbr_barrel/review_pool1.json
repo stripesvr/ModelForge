@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "No plank gaps visible",
+  "Surface looks smooth and generic",
+  "Texture noise"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "not met",
+   "evidence": "No plank gaps seen in any view"
+  },
+  {
+   "id": "07-07",
+   "verdict": "met",
+   "evidence": "Four metallic grey hoops against rough brown wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Barrel bulge with flat ends"
+  }
+ ]
+}

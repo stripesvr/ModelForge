@@ -1,0 +1,14 @@
+[
+  {
+    "finding": "A sculpting crash course lists the stage order as Blockout (Blobout), Basic Shapes, Silhouette, Sculpted Details, Texture Details. Reading this as primary, secondary and tertiary forms is the reviewer's interpretation, not the article's claim: blockout through silhouette is primary, sculpted details is secondary, texture details is tertiary.",
+    "source_url": "https://mipmap.substack.com/p/crash-course-digital-sculpting-in",
+    "confidence": "medium",
+    "change": "The sculpting guide topic should state this stage order and say to lock the primary silhouette before adding secondary detail, and to leave tertiary texture-level detail to the last stage."
+  },
+  {
+    "finding": "The same article says Dyntopo adapts geometry continuously in the area under the brush, while Remesh is applied after a number of sculpt strokes. It gives no numeric detail sizes or voxel values.",
+    "source_url": "https://mipmap.substack.com/p/crash-course-digital-sculpting-in",
+    "confidence": "low",
+    "change": "Document sculpt_dyntopo as the local-edit tool and voxel_remesh as a periodic topology reset between stages, and test whether the toolset's ordering matches that split."
+  }
+]

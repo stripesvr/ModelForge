@@ -1,0 +1,31 @@
+[
+ ["create_primitive", {"type": "uv_sphere", "name": "Head", "dimensions": [0.24, 0.24, 0.24], "location": [0, 0, 0.76], "segments": 12, "rings": 8, "origin": "bottom_center"}],
+ ["create_primitive", {"type": "cube", "name": "Torso", "dimensions": [0.30, 0.16, 0.34], "location": [0, 0, 0.42]}],
+ ["create_primitive", {"type": "cube", "name": "ArmL", "dimensions": [0.08, 0.08, 0.36], "location": [0.21, 0, 0.40]}],
+ ["create_primitive", {"type": "cube", "name": "ArmR", "dimensions": [0.08, 0.08, 0.36], "location": [-0.21, 0, 0.40]}],
+ ["create_primitive", {"type": "cube", "name": "LegL", "dimensions": [0.11, 0.12, 0.44], "location": [0.08, 0, 0]}],
+ ["create_primitive", {"type": "cube", "name": "LegR", "dimensions": [0.11, 0.12, 0.44], "location": [-0.08, 0, 0]}],
+ ["material_create", {"name": "Skin", "base_color": [0.96, 0.8, 0.65], "roughness": 0.6, "assign_to": "Head"}],
+ ["material_create", {"name": "Shirt", "base_color": [0.15, 0.35, 0.85], "roughness": 0.6, "assign_to": "Torso"}],
+ ["material_create", {"name": "Trousers", "base_color": [0.4, 0.25, 0.12], "roughness": 0.7, "assign_to": "LegL"}],
+ ["material_create", {"name": "Shirt_Arm", "base_color": [0.15, 0.35, 0.85], "roughness": 0.6, "assign_to": "ArmL"}],
+ ["material_create", {"name": "Shirt_Arm", "base_color": [0.15, 0.35, 0.85], "roughness": 0.6, "assign_to": "ArmR"}],
+ ["material_create", {"name": "Trousers", "base_color": [0.4, 0.25, 0.12], "roughness": 0.7, "assign_to": "LegR"}],
+ ["join_objects", {"objects": ["Torso", "Head", "ArmL", "ArmR", "LegL", "LegR"], "name": "Character"}],
+ ["armature_create", {"name": "Rig", "bones": [
+   {"name": "Hips", "head": [0, 0, 0.44], "tail": [0, 0, 0.6]},
+   {"name": "Spine", "head": [0, 0, 0.6], "tail": [0, 0, 0.76], "parent": "Hips", "connect": true},
+   {"name": "Head", "head": [0, 0, 0.76], "tail": [0, 0, 0.98], "parent": "Spine", "connect": true},
+   {"name": "UpperArm.L", "head": [0.21, 0, 0.74], "tail": [0.21, 0, 0.56], "parent": "Spine"},
+   {"name": "LowerArm.L", "head": [0.21, 0, 0.56], "tail": [0.21, 0, 0.40], "parent": "UpperArm.L", "connect": true},
+   {"name": "UpperArm.R", "head": [-0.21, 0, 0.74], "tail": [-0.21, 0, 0.56], "parent": "Spine"},
+   {"name": "LowerArm.R", "head": [-0.21, 0, 0.56], "tail": [-0.21, 0, 0.40], "parent": "UpperArm.R", "connect": true},
+   {"name": "UpperLeg.L", "head": [0.08, 0, 0.44], "tail": [0.08, 0, 0.22], "parent": "Hips"},
+   {"name": "LowerLeg.L", "head": [0.08, 0, 0.22], "tail": [0.08, 0, 0.03], "parent": "UpperLeg.L", "connect": true},
+   {"name": "UpperLeg.R", "head": [-0.08, 0, 0.44], "tail": [-0.08, 0, 0.22], "parent": "Hips"},
+   {"name": "LowerLeg.R", "head": [-0.08, 0, 0.22], "tail": [-0.08, 0, 0.03], "parent": "UpperLeg.R", "connect": true}
+ ]}],
+ ["armature_bind", {"object": "Character", "armature": "Rig", "method": "automatic"}],
+ ["validate_mesh", {"object": "Character"}],
+ ["asset_check", {"object": "Character"}]
+]

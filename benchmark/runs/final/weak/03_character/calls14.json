@@ -1,0 +1,7 @@
+[
+ ["frame_set", {"frame": 1}],
+ ["finalize_asset", {"name_prefix": "Character", "ground": true, "objects": ["Head", "Torso", "Legs", "Arms"]}],
+ ["animation_contact_sheet", {"frames": [1, 7, 13, 19], "view": "right", "mode": "shaded", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_side6.png"}],
+ ["render_final", {"filepath": "benchmark/runs/final/weak/03_character/beauty.png", "frame": 1, "camera": "Shot2"}],
+ ["requirements", {"action": "check"}]
+]

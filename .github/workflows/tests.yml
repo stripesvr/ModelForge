@@ -1,0 +1,64 @@
+# Headless test suite on Linux with Blender 4.2 LTS. The windowed sculpt tests run under xvfb.
+# Not yet run on a real runner: see BLOCKERS.md.
+name: tests
+
+# Manual only until it has passed once on a runner (Actions tab > tests > Run workflow).
+on:
+  workflow_dispatch:
+
+env:
+  BLENDER_VERSION: "4.2.3"
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System libraries for Blender and a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+
+      - name: Cache Blender
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Download Blender
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -fsSL "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+
+      - name: Python dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install ./bridge
+
+      - name: Tests
+        env:
+          BLENDER: /home/runner/blender/blender
+        run: xvfb-run -a -s "-screen 0 1280x800x24" python scripts/run_tests.py
+
+      - name: Demo
+        env:
+          BLENDER: /home/runner/blender/blender
+        run: python demo/run_demo.py
+
+      - name: Keep renders and logs when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            tests/_artifacts
+            demo/output

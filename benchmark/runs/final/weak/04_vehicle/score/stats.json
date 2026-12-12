@@ -1,0 +1,388 @@
+{
+ "objects": [
+  "Body",
+  "Tyre_Front_L",
+  "Tyre_Front_R",
+  "Tyre_Rear_L",
+  "Tyre_Rear_R",
+  "Hub_Front_L",
+  "Hub_Front_R",
+  "Hub_Rear_L",
+  "Hub_Rear_R",
+  "Glass_Windscreen",
+  "Glass_Rear",
+  "Glass_Side_L",
+  "Glass_Side_R",
+  "Mirror_L",
+  "Mirror_R",
+  "Headlight_L",
+  "Taillight_L",
+  "Headlight_R",
+  "Taillight_R"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  1.86,
+  3.68,
+  1.51
+ ],
+ "bbox": {
+  "min": [
+   -0.93,
+   -1.84,
+   0.0
+  ],
+  "max": [
+   0.93,
+   1.84,
+   1.51
+  ]
+ },
+ "triangles": 1812,
+ "validate": {
+  "Body": {
+   "score": 99.7,
+   "problems": {
+    "ngons": 7
+   },
+   "ngons": 7
+  },
+  "Tyre_Front_L": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Tyre_Front_R": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Tyre_Rear_L": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Tyre_Rear_R": {
+   "score": 99.1,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub_Front_L": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub_Front_R": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub_Rear_L": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hub_Rear_R": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Glass_Windscreen": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Glass_Rear": {
+   "score": 85.0,
+   "problems": {
+    "flipped_normals": 6
+   },
+   "ngons": 0
+  },
+  "Glass_Side_L": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Glass_Side_R": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Mirror_L": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Mirror_R": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Headlight_L": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Taillight_L": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Headlight_R": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Taillight_R": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Body": {
+   "overlap": 0.0,
+   "stretch": 1.24,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Tyre_Front_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Tyre_Front_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Tyre_Rear_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Tyre_Rear_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Hub_Front_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Hub_Front_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Hub_Rear_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Hub_Rear_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Glass_Windscreen": {
+   "overlap": 0.0,
+   "stretch": 1.01,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Glass_Rear": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Glass_Side_L": {
+   "overlap": 0.0,
+   "stretch": 1.1,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Glass_Side_R": {
+   "overlap": 0.0,
+   "stretch": 1.1,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Mirror_L": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Mirror_R": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Headlight_L": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Taillight_L": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Headlight_R": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Taillight_R": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "1 failed, 28 warnings, 95 passed",
+  "fails": [
+   "normals: 6 faces point inward"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9875,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.9919
+ },
+ "rubric_score": 99.6,
+ "colour_families": [
+  "black",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "04-01",
+   "requirement": "About 3.6 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 3.680 m (wanted 3.2-4)"
+  },
+  {
+   "id": "04-02",
+   "requirement": "About 1.5 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 1.510 m (wanted 1.3-1.7)"
+  },
+  {
+   "id": "04-03",
+   "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-04",
+   "requirement": "Red body",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+  },
+  {
+   "id": "04-05",
+   "requirement": "Four wheels with dark tyres and lighter hubs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-06",
+   "requirement": "Wheel arches around the wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-07",
+   "requirement": "Dark glass windscreen and side windows",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-08",
+   "requirement": "Headlights and tail lights",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-09",
+   "requirement": "Two side mirrors",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-10",
+   "requirement": "Wheels touch the ground and the body does not",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "04-11",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 85.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

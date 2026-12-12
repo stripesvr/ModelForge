@@ -1,0 +1,10 @@
+{"grades":{"form":5,"proportion":5,"surface_quality":5,"materials":5,"lighting":5,"appeal":5},
+"flaws":["Very boxy, faceted body with flat panels; windscreen reflects a harsh white hotspot","Hatchback rear is a plain flat slope with no distinct tailgate shape; windows are a single dark slab","Wheel arches are thin dark outlines and mirrors are tiny blocks"],
+"checklist":[
+{"id":"04-03","verdict":"met","evidence":"Side view shows low bonnet, cabin and sloped rear roofline."},
+{"id":"04-05","verdict":"met","evidence":"Side view shows dark tyres with lighter grey hubs on four wheels (two visible per side)."},
+{"id":"04-06","verdict":"met","evidence":"Dark arch rims visible around both wheels in side view."},
+{"id":"04-07","verdict":"met","evidence":"Windscreen and side glass are dark; rear window dark in rear view."},
+{"id":"04-08","verdict":"met","evidence":"White headlights on front, red tail lights on rear view."},
+{"id":"04-09","verdict":"met","evidence":"Small mirror blocks visible on both sides in front and rear views."},
+{"id":"04-10","verdict":"met","evidence":"Wheels extend below the body bottom in front and side views, body floats above ground."}]}

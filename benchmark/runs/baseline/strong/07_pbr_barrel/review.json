@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "No plank gaps visible",
+  "Hoops are the only detail, bulge is smooth and generic",
+  "Textures blurry and noisy"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "not met",
+   "evidence": "Body is smooth with no visible plank gaps; hoops barely raised"
+  },
+  {
+   "id": "07-07",
+   "verdict": "met",
+   "evidence": "Four grey hoops with highlights against rough brown wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Bulging middle, flat ends"
+  }
+ ]
+}

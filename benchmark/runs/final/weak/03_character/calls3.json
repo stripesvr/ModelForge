@@ -1,0 +1,22 @@
+[
+ ["armature_create", {"name": "Rig", "bones": [
+   {"name": "Hips", "head": [0, 0, 0.5], "tail": [0, 0, 0.6]},
+   {"name": "Spine", "head": [0, 0, 0.6], "tail": [0, 0, 0.8], "parent": "Hips", "connect": true},
+   {"name": "Head", "head": [0, 0, 0.8], "tail": [0, 0, 1.0], "parent": "Spine", "connect": true},
+   {"name": "Thigh.L", "head": [0.07, 0, 0.5], "tail": [0.07, 0, 0.28], "parent": "Hips"},
+   {"name": "Shin.L", "head": [0.07, 0, 0.28], "tail": [0.07, 0, 0.06], "parent": "Thigh.L", "connect": true},
+   {"name": "Foot.L", "head": [0.07, 0, 0.06], "tail": [0.07, -0.12, 0.03], "parent": "Shin.L", "connect": true},
+   {"name": "Thigh.R", "head": [-0.07, 0, 0.5], "tail": [-0.07, 0, 0.28], "parent": "Hips"},
+   {"name": "Shin.R", "head": [-0.07, 0, 0.28], "tail": [-0.07, 0, 0.06], "parent": "Thigh.R", "connect": true},
+   {"name": "Foot.R", "head": [-0.07, 0, 0.06], "tail": [-0.07, -0.12, 0.03], "parent": "Shin.R", "connect": true},
+   {"name": "UpperArm.L", "head": [0.14, 0, 0.76], "tail": [0.19, 0, 0.63], "parent": "Spine"},
+   {"name": "Forearm.L", "head": [0.19, 0, 0.63], "tail": [0.22, 0, 0.5], "parent": "UpperArm.L", "connect": true},
+   {"name": "UpperArm.R", "head": [-0.14, 0, 0.76], "tail": [-0.19, 0, 0.63], "parent": "Spine"},
+   {"name": "Forearm.R", "head": [-0.19, 0, 0.63], "tail": [-0.22, 0, 0.5], "parent": "UpperArm.R", "connect": true}
+ ]}],
+ ["armature_bind", {"object": "Head", "armature": "Rig", "method": "automatic"}],
+ ["armature_bind", {"object": "Torso", "armature": "Rig", "method": "automatic"}],
+ ["armature_bind", {"object": "Legs", "armature": "Rig", "method": "automatic"}],
+ ["armature_bind", {"object": "Arms", "armature": "Rig", "method": "automatic"}],
+ ["walk_cycle", {"armature": "Rig", "cycle_frames": 24, "start_frame": 1}]
+]

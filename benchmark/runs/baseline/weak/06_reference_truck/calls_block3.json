@@ -1,0 +1,16 @@
+[
+ ["material_create", {"name":"Mat_Body_Red","base_color":[0.75,0.1,0.08],"roughness":0.45,"assign_to":"Cab"}],
+ ["material_create", {"name":"Mat_Body_Red","base_color":[0.75,0.1,0.08],"roughness":0.45,"assign_to":"CargoBed"}],
+ ["material_create", {"name":"Mat_Grey","base_color":[0.45,0.45,0.48],"roughness":0.6,"assign_to":"Chassis"}],
+ ["material_create", {"name":"Mat_Grey","base_color":[0.45,0.45,0.48],"roughness":0.6,"assign_to":"Chimney"}],
+ ["material_create", {"name":"Mat_Grey","base_color":[0.45,0.45,0.48],"roughness":0.6,"assign_to":"Axle_Front"}],
+ ["material_create", {"name":"Mat_Grey","base_color":[0.45,0.45,0.48],"roughness":0.6,"assign_to":"Axle_Rear"}],
+ ["material_create", {"name":"Mat_Wheel_Black","base_color":[0.03,0.03,0.03],"roughness":0.8,"assign_to":"Wheel_F_L"}],
+ ["material_create", {"name":"Mat_Wheel_Black","base_color":[0.03,0.03,0.03],"roughness":0.8,"assign_to":"Wheel_F_R"}],
+ ["material_create", {"name":"Mat_Wheel_Black","base_color":[0.03,0.03,0.03],"roughness":0.8,"assign_to":"Wheel_R_L"}],
+ ["material_create", {"name":"Mat_Wheel_Black","base_color":[0.03,0.03,0.03],"roughness":0.8,"assign_to":"Wheel_R_R"}],
+ ["apply_transforms", {"object":"Wheel_F_L"}],
+ ["apply_transforms", {"object":"Wheel_F_R"}],
+ ["apply_transforms", {"object":"Wheel_R_L"}],
+ ["apply_transforms", {"object":"Wheel_R_R"}]
+]

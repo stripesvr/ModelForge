@@ -1,0 +1,72 @@
+{
+ "01": [
+  "fix1",
+  "strong",
+  "03_character"
+ ],
+ "02": [
+  "final",
+  "strong",
+  "01_radio"
+ ],
+ "03": [
+  "fix1",
+  "strong",
+  "06_reference_truck"
+ ],
+ "04": [
+  "final",
+  "strong",
+  "04_vehicle"
+ ],
+ "05": [
+  "fix1",
+  "strong",
+  "07_pbr_barrel"
+ ],
+ "06": [
+  "final",
+  "strong",
+  "06_reference_truck"
+ ],
+ "07": [
+  "fix1",
+  "strong",
+  "05_bookcase"
+ ],
+ "08": [
+  "fix1",
+  "strong",
+  "02_creature"
+ ],
+ "09": [
+  "final",
+  "strong",
+  "07_pbr_barrel"
+ ],
+ "10": [
+  "fix1",
+  "strong",
+  "04_vehicle"
+ ],
+ "11": [
+  "final",
+  "strong",
+  "05_bookcase"
+ ],
+ "12": [
+  "final",
+  "strong",
+  "02_creature"
+ ],
+ "13": [
+  "final",
+  "strong",
+  "03_character"
+ ],
+ "14": [
+  "fix1",
+  "strong",
+  "01_radio"
+ ]
+}

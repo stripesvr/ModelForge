@@ -1,0 +1,395 @@
+# ModelForge
+
+**Let an AI model in Blender, and check its own work.**
+
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 133 typed
+tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
+and measure every result.
+
+| | |
+|---|---|
+| ![Clown monster, three-quarter view](docs/images/clown.png) | ![Clown monster, front view](docs/images/clown_front.png) |
+
+*A game monster Claude modelled, textured and rigged in Blender. To be clear about what made it: this one was
+built with Python scripts through a general-purpose Blender add-on, not with ModelForge's tools. It is here to
+show what an AI can do in Blender.*
+
+![A pistol built by Claude from one side picture](docs/images/pistol.png)
+
+*This one was built with ModelForge tools only, from one side-view picture. [How it was made](examples/pistol/).*
+
+| | |
+|---|---|
+| ![Painted crate](docs/images/crate.png) | ![Generated materials](docs/images/materials.png) |
+| Painted with PBR maps: paint, rust, bare edges, rivets | Eight generated tiling materials |
+
+## Start here
+
+| I want to... | Read |
+|---|---|
+| Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
+| Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
+| See a full worked example | [examples/pistol](examples/pistol/) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 133, with arguments and examples) |
+| Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
+| Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
+| Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
+
+## Install in short
+
+```
+git clone https://github.com/stripesvr/ModelForge.git
+cd ModelForge
+python -m venv .venv
+.venv\Scripts\activate            (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+pip install ./bridge
+python scripts/build.py
+```
+
+1. In Blender: Edit > Preferences > Add-ons > Install from Disk > `dist/modelforge-0.4.0.zip`, and tick it.
+2. Press `N` in the 3D view. The ModelForge tab should say `Listening on 127.0.0.1:9876`.
+3. Register the bridge with your AI client. For Claude Code:
+
+   ```
+   claude mcp add modelforge --scope user -- "C:\path\to\ModelForge\.venv\Scripts\modelforge-bridge.exe"
+   ```
+
+4. Ask for something:
+
+   > Using ModelForge, make a coffee mug 9.5 cm tall with a handle. Follow the guide and show me a render.
+
+The [tutorial](docs/TUTORIAL.md) explains each step and what to do when one fails.
+
+## How it works
+
+```
+AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + token -->  add-on inside Blender
+```
+
+- **Typed tools, not free-form code.** Every argument is checked. A failed call is rolled back and comes back
+  with an error code, a hint and Blender's own messages, so the AI can fix it without you looking.
+- **It can see.** Renders come back to the AI as pictures: clay, shaded, normals, contact sheets.
+- **It can measure.** Outline score against a reference picture, colour score, mesh validation, real-world
+  size checks, a finish gate.
+- **It has a method.** The `guide` tool returns step-by-step workflows with the numbers that mean "done".
+- **You can undo.** Every change is checkpointed; `restore` puts things back.
+- **Nothing leaves your machine.** Localhost only, with a token. See [Safety](#safety).
+
+## What the tools cover
+
+- **One-call good practice**: `requirements` turns the request into a checklist and measures it;
+  `blob_blockout`, `bevel_hard_edges`, `cut_details` (windows, panels and door lines as real geometry),
+  `retopologize` (a light mesh from a sculpt, detail baked), `auto_uv` and `walk_cycle` each do a craft step the way
+  an artist would;
+  `finalize_asset` cleans the model and says whether it is finished; `studio_shot` lights, frames, exposes and
+  renders it. Every result ends with `next`, the sensible following step.
+- **Modeling**: primitives, edit-mode tools, modifiers, curves, text; `validate_mesh` scores the topology.
+- **From reference images**: `subject_facts` records the real size and flags guesses; `shape_section` gives
+  extruded parts a real cross-section; `silhouette_compare` scores the shape per view and says where it is
+  wrong; `surface_pattern` puts checkering, ribs and stippling in the normal map.
+- **Texturing**: paint by 3D position (`texture_fill`, `texture_paint`), project reference images onto the
+  model (`texture_project`), procedural materials, PBR maps, baking; `color_compare` scores the colours
+  against a reference and returns the exact paint call that fixes each wrong area.
+- **PBR textures**: `pbr_generate` makes complete tiling materials (bricks, tiles, planks, stone, concrete, metal
+  plates, rusty metal, fabric) with matching base colour, roughness, metallic, height, normal and AO maps;
+  `pbr_create` gives an object a paintable set, after which one paint call writes colour, roughness, metallic
+  and height together and the normal map follows; `pbr_inspect` checks the set and shows it lit; `pbr_export`
+  writes the maps for game engines (separate or packed ORM, OpenGL or DirectX normals).
+- **Sculpting**: ten brushes, dyntopo, multires, voxel remesh.
+- **Scene and output**: lighting presets, cameras, world, final renders and animations to files.
+- **Animation, rigging, physics**: keyframes, shape keys, constraints, armatures and skinning, rigid bodies
+  and cloth; `animation_contact_sheet` shows motion as a strip of frames.
+- **Video, tracking, effects**: video editing (`sequence_add`, `sequence_edit`, `sequence_info` with a rendered
+  preview of the cut), animation-curve and NLA editing, camera tracking from footage (`motion_track`), grease
+  pencil drawing, hair and fur, smoke, fire and liquid with measurements, add-ons, preferences, GPU rendering.
+- **Everything else in Blender**: `blender_search`, `operator_call`, `data_set` and `node_edit` reach any
+  operator, any setting and any node graph, with arguments checked against Blender's own definitions.
+- **Knowing when it is done**: `asset_check` is a one-call quality gate; `guide` returns step-by-step
+  workflows with the numbers that mean "done", so a model that has never used Blender has a method to follow.
+
+Tested on Blender 5.1.1, Windows 11. Written to work on Blender 4.2 LTS and later, and on Linux and
+macOS, but those were not run. See BLOCKERS.md.
+
+## Install in full
+
+You need Blender 4.2 or newer and Python 3.10 or newer.
+
+1. Set up Python and build the add-on zip, from this folder:
+
+   ```
+   python -m venv .venv
+   .venv\Scripts\activate            (macOS/Linux: source .venv/bin/activate)
+   pip install -r requirements.txt
+   pip install ./bridge
+   python scripts/build.py
+   ```
+
+   This writes `dist/modelforge-0.4.0.zip`.
+
+2. In Blender: Edit > Preferences > Add-ons > the arrow menu at the top right > Install from Disk, pick
+   the zip, and tick **ModelForge MCP**.
+
+3. In the 3D view press `N` and open the **ModelForge** tab. It should say
+   `Listening on 127.0.0.1:9876`.
+
+   ![The ModelForge sidebar tab](docs/npanel.png)
+
+4. Tell Claude about the bridge. Copy `.mcp.json.example` to `.mcp.json` in the folder where you run
+   Claude Code. If `modelforge-bridge` is not on your PATH, use the full path to it inside the virtual
+   environment (`.venv\Scripts\modelforge-bridge.exe` or `.venv/bin/modelforge-bridge`).
+
+5. To give Claude the workflow as well, copy `skills/reference-modeling` into `.claude/skills/` of that
+   folder.
+
+The [tutorial](docs/TUTORIAL.md) covers the same steps in more detail, including Claude Desktop.
+
+The first time the server starts it creates a random token, stores it in the add-on preferences and
+writes a copy to `~/.modelforge/token`. The bridge reads that file, so there is nothing to paste.
+
+## Five-minute quickstart
+
+With Blender open and the tab showing "Listening":
+
+1. Check the connection from a terminal:
+
+   ```
+   modelforge ping
+   modelforge call create_primitive "{\"type\": \"cube\", \"name\": \"Crate\", \"dimensions\": [1, 1, 0.5]}"
+   modelforge call validate_mesh "{\"object\": \"Crate\"}"
+   ```
+
+   The cube appears in Blender and the calls show up in the sidebar tab.
+
+2. Start Claude Code in the folder with `.mcp.json` and ask for something small:
+
+   > Make a mug 9.5 cm tall with a handle, check it from the front and side, and show me a render.
+
+   Claude will call `create_profile_mesh`, `validate_mesh`, `render_view` and so on. Renders come back to
+   it as images.
+
+3. With reference images:
+
+   > Model this from front.png, side.png and top.png. It is 80 cm tall.
+
+   Claude records the real size, loads the images, sets the scale, blocks the shape out part by part, gives
+   each part its cross-section, and then loops: compare, fix the biggest mismatch, compare again, until each
+   view scores 0.92 or the score stops improving. Detail tools stay locked until the outline scores 0.85.
+
+To undo anything Claude did, ask it to restore a checkpoint, or call `modelforge call restore`.
+
+### Without opening Blender
+
+The add-on also runs in a background Blender, straight from this folder:
+
+```
+blender -b --factory-startup --python scripts/blender_boot.py -- --serve --empty
+```
+
+Everything works there except `viewport_capture`, and sculpt strokes use the built-in engine instead of
+Blender's brushes (see "Sculpting" below).
+
+## The demo
+
+```
+python demo/run_demo.py
+```
+
+Takes about 20 seconds. It starts a background Blender, loads `demo/references/front.png`, `right.png`
+and `top.png`, and builds a toy truck through the same tools Claude uses. Results go to `demo/output/`:
+`iteration_log.md` (score per view per step, validation, final size), an overlay image per view per step,
+final renders, `truck.blend` and `truck.glb`.
+
+| # | Step | Front | Right | Top |
+|---|---|---|---|---|
+| 1 | block-out: bounding box | 0.613 | 0.605 | 0.875 |
+| 2 | wheels + ground clearance | 0.676 | 0.671 | 0.875 |
+| 3 | primary volumes: chassis, cab, cargo | 0.850 | 0.955 | 0.930 |
+| 4 | secondary: widths, windshield slope | 0.957 | 0.972 | 1.000 |
+| 5 | tertiary: exhaust stack | 1.000 | 0.996 | 1.000 |
+| 6 | finish: bevels, shading | 1.000 | 0.996 | 1.000 |
+
+No reference art came with the project, so the three images are silhouettes of a known test mesh, made
+by `demo/make_references.py`. That is why the score gets so close to 1: the target is built from the
+same kinds of shapes. Real drawings or photos will level off lower.
+
+### Texturing, lighting and physics
+
+```
+python demo/run_texture_demo.py
+```
+
+About a minute. It models a crate, unwraps it, paints a wood texture with a darker frame, plank gaps and
+iron bolts, bakes ambient occlusion, runs the quality gate, lights and renders it, then drops it onto the
+ground with rigid-body physics. It uses 25 different tools and no free-form Python. Results go to
+`demo/output_textured/`: `final_render.png`, `albedo_contact_sheet.png` (unlit, four views),
+`drop_contact_sheet.png` (six frames of the fall), `crate_color.png`, `crate_ao.png`, `uv_layout.png`,
+`report.md`, `crate.blend` and `crate.glb`.
+
+## Quality and coverage
+
+- [QUALITY.md](QUALITY.md): benchmark scores before and after the quality pass, for a strong and a weaker model,
+  with what still looks weak.
+- [COVERAGE.md](COVERAGE.md): which parts of Blender have a dedicated tool, which are partial, which are not covered.
+- `benchmark/`: the seven briefs, the scorer and the runs. `benchmark/compare/` has before-and-after pictures.
+- [CHANGELOG.md](CHANGELOG.md). Licence: GPL-3.0-or-later ([LICENSE](LICENSE)), as Blender add-ons must be.
+
+## Tests
+
+```
+python scripts/run_tests.py            everything this machine can run
+python scripts/run_tests.py --no-gui   skip the suites that open a Blender window
+```
+
+Run it with the virtual environment's Python. Blender is found through the `BLENDER` environment
+variable, then PATH, then the usual install folders.
+
+| Suite | What it covers |
+|---|---|
+| generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
+| headless Blender (265 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
+| add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
+| native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |
+
+The last suite and the screenshot need a display. On a Linux machine without one, run the whole thing
+under `xvfb-run -a python scripts/run_tests.py`; otherwise they are skipped and the summary says why.
+
+## Sculpting
+
+`sculpt_stroke` has two engines:
+
+- **native**: Blender's sculpt brushes (Clay Strips, Draw, Inflate, Grab, Smooth, Crease, Pinch, Flatten,
+  Snake Hook, Mask). Needs a Blender window, because the brush operator works through a 3D view. Supports
+  dyntopo and multires.
+- **numpy**: a built-in version of the same ten brushes that moves existing vertices. Works in a
+  background Blender and gives the same result every run. It cannot add geometry, so use `voxel_remesh`
+  for more detail.
+
+`engine: "auto"` (the default) picks native when a window exists and numpy otherwise, and the result says
+which one ran.
+
+### PBR textures
+
+```
+python demo/run_pbr_demo.py
+```
+
+About two minutes. Part one generates all eight tiling materials and renders them on spheres
+(`demo/output_pbr/library.png`, with a `maps_<name>.png` per material showing every map). Part two paints a
+steel crate material by material: green paint, pressed panel grooves, rust along the bottom, bare steel on
+worn edges, raised rivets, smoother scuffs on the lid (`crate_render.png`, `crate_maps.png`, exported maps in
+`crate_maps/`, `crate_pbr.glb`).
+
+## Reaching all of Blender
+
+Dedicated tools cover the common jobs. For anything else there are four general tools, and none of them
+runs text as code:
+
+| Tool | What it does |
+|---|---|
+| `blender_search` | Finds operators, node types, modifiers, constraints and tools by keyword. |
+| `operator_describe`, `operator_call` | Runs any Blender operator by id with arguments checked against its definition, in the mode and on the object you name. |
+| `data_describe`, `data_get`, `data_set` | Reads or changes any property by path, e.g. `objects["Cube"].modifiers["Bevel"].width` or `scene.cycles.samples`. Values are checked against the property's type, range and choices. |
+| `node_edit`, `node_inspect` | Builds shader, Geometry Nodes, world and compositor graphs node by node. |
+
+Operators that run scripts, change preferences, or read and write files are refused, as are properties
+that can carry a script (driver expressions, text blocks, script nodes). Files go through `save_blend`,
+`export_model`, `import_model`, `texture_save` and `render_final`, which make backups first.
+
+Units are the same everywhere: meters, degrees, and colours as seen on screen (sRGB 0-1, a hex colour
+divided by 255). Note that this changed `material_create`: its colours used to be linear values.
+
+## Safety
+
+- **No data leaves the machine.** The add-on listens on 127.0.0.1 and makes no outgoing connections; the bridge
+  talks only to that local socket and to the MCP client that started it. There is no telemetry, no update check
+  and no download. (What your AI client sends to its own provider is that client's business, not ModelForge's.)
+
+- The server binds to 127.0.0.1 only and every request must carry the token.
+- Checkpoints: before every tool that changes the scene, the affected objects are copied in memory (the
+  last 50 are kept). `restore` puts them back exactly; a tool that fails is rolled back on its own.
+  Blender's undo stack is not used. Checkpoints are not saved into .blend files and are cleared when
+  another file is opened.
+- Files: before `save_blend` or `export_model` overwrites a file, the old one is copied to a `backups`
+  folder next to it.
+- `execute_python` runs arbitrary Python inside Blender. It is off, and hidden from Claude, unless
+  `MODELFORGE_ENABLE_PYTHON=1` is set for both Blender and the bridge. Every call is appended to
+  `~/.modelforge/python_calls.log` with its code.
+
+## Settings
+
+| Environment variable | Used by | Meaning |
+|---|---|---|
+| `MODELFORGE_PORT` | both | Port, default 9876. In Blender it overrides the port saved in the add-on preferences. |
+| `MODELFORGE_TOKEN` | both | Use this token instead of the stored one. |
+| `MODELFORGE_HOME` | both | Folder for the token file and the Python call log. Default `~/.modelforge`. |
+| `MODELFORGE_OUT` | Blender | Folder for renders and overlays. Default: `modelforge_out` in the temp folder. |
+| `MODELFORGE_BACKUPS` | Blender | Folder for backups. Default: `backups` next to the file being overwritten. |
+| `MODELFORGE_ENABLE_PYTHON` | both | Set to `1` to enable `execute_python`. |
+| `BLENDER` | tests, demo | Path to the Blender executable. |
+
+## Troubleshooting
+
+Every failed call returns `error.code`, a message, a hint, the arguments, Blender's own reports and a
+traceback. `modelforge call tool_log` shows the last calls. Start with the code.
+
+### Socket errors
+
+| What you see | Cause and fix |
+|---|---|
+| `BLENDER_UNAVAILABLE`, "connection refused" | Blender is not running, or the server is stopped. Open the ModelForge tab and press Start Server. |
+| `UNAUTHORIZED` | The bridge's token differs from Blender's. Usually `MODELFORGE_TOKEN` is set on one side only: unset it, or set the same value for both. Otherwise delete `~/.modelforge/token` and restart Blender to make a new one. |
+| The tab says "Server stopped" with an error about the address being in use | Another program, or a second Blender, has port 9876. Change the port in the add-on preferences and set `MODELFORGE_PORT` to the same number in `.mcp.json`. |
+| A call never returns | Blender is busy or showing a dialog (a file prompt, a crash report). Tools run on Blender's main thread, so they wait for it. Close the dialog. A call that takes longer than 15 minutes comes back as `TIMEOUT`. |
+| Claude does not list the tools | Run `modelforge-bridge` in a terminal: it should start and wait silently. If the command is not found, put the full path in `.mcp.json`. |
+
+### Sculpt context errors
+
+| What you see | Cause and fix |
+|---|---|
+| `NO_GUI` from `sculpt_stroke` with `engine: "native"` | Blender has no window. Use `engine: "auto"`, or start Blender with a window. On a Linux server: `xvfb-run -a blender --python scripts/blender_boot.py -- --serve`. |
+| `NO_GUI` from `viewport_capture` | Same cause. Use `render_view`, which works everywhere. |
+| `STROKE_MISSED` | The stroke points are not near the surface, or the radius is smaller than the spacing of the vertices there. Check the object's bounds with `measure`, use a larger radius, or `voxel_remesh` finer. |
+| `DRAG_ALONG_NORMAL` | A native grab or snake hook was asked to pull straight out of the surface, which a screen-space brush cannot do. `engine: "auto"` switches to the built-in engine for that stroke. |
+| The mesh turned into triangles | Dyntopo was on. Run `voxel_remesh` to get quads back. |
+| Strokes on a multires object change nothing with `engine: "numpy"` | The built-in engine moves the base cage only. Use the native engine, or apply the modifier first. |
+| The 3D view jumps during a stroke | Expected: the view is pointed at the stroke while it runs and put back afterwards. |
+
+### Headless render issues
+
+| What you see | Cause and fix |
+|---|---|
+| `RENDER_FAILED`, or an error mentioning EGL, GPU or OpenGL | No usable GPU in the background session. `render_view` tries Workbench, then EEVEE, then Cycles on the CPU, and the error lists what each one said. Pass `engine: "cycles"` to go straight to the one that needs no GPU. On Linux, install `libegl1` and `libgl1`. |
+| Black or empty image | The objects are hidden from render, or `objects` names something that is not a mesh. `scene_summary` shows visibility. |
+| `shaded` renders are slow | That mode uses EEVEE with materials. `clay`, `normals` and `silhouette` use Workbench and take a fraction of a second. |
+| `silhouette_compare` gives a low score on a model that looks right | The reference is at the wrong scale or position. Run `reference_calibrate` again and check `extents.delta`, which shows the offset on each side in meters. |
+| Reference loaded but `extractable: false` | The image has no clean outline: busy background, or the subject touches the border. Give it a plain background or an alpha channel. The view can still be judged by eye. |
+| Golden render tests fail on another machine | Different Blender versions and GPUs shade slightly differently. Look at the images in `tests/_artifacts`; if they are right, regenerate with `MODELFORGE_UPDATE_GOLDEN=1`. |
+
+### Installing
+
+| What you see | Cause and fix |
+|---|---|
+| "Add-on not loaded ... No module named modelforge" after installing the zip on Windows | Blender's user folder is under a very long path and the zip could not be fully unpacked (the 260-character limit). Move the user folder or enable long paths in Windows. |
+| The add-on is enabled but there is no tab | Press `N` in the 3D view; the tab is on the right edge of the sidebar. |
+
+## Layout
+
+```
+schema/tools.json          the one definition of every tool; both sides and the docs come from it
+addon/modelforge/          the Blender add-on (socket server, dispatcher, tools, sidebar panel)
+bridge/modelforge_bridge/  the MCP server and the `modelforge` command line
+scripts/build.py           builds the add-on zip, syncs the schema copy, writes docs/tools.md
+scripts/run_tests.py       runs every test suite
+scripts/blender_boot.py    runs the add-on from this folder without installing it
+skills/reference-modeling/ the workflow skill for Claude
+examples/pistol/           a worked example from one reference picture
+docs/TUTORIAL.md           step-by-step setup and first model
+docs/PROMPTING.md          how to ask for things
+demo/                      reference-driven demo and its output
+tests/                     test suites and golden files
+```
+
+To add or change a tool: edit `schema/tools.json`, write the handler in `addon/modelforge/` with
+`@core.tool("name")`, run `python scripts/build.py`, and add a test.

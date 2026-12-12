@@ -1,0 +1,7 @@
+[
+ ["camera_create", {"name": "Shot", "view": "three_quarter", "objects": ["Character"], "lens": 50}],
+ ["lighting_preset", {"preset": "three_point", "objects": ["Character"]}],
+ ["frame_set", {"frame": 7}],
+ ["render_final", {"filepath": "<repo>/benchmark/runs/baseline/weak/03_character/beauty.png"}],
+ ["asset_check", {"objects": ["Character"], "target": "game", "needs_texture": false}]
+]

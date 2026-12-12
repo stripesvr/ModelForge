@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 4, "materials": 5, "lighting": 4, "appeal": 5},
+ "flaws": ["Reads as a smooth inflated toy frog from blobby ellipsoids, not a sculpt with secondary detail", "Jagged noisy colour boundary between green back and pale belly", "Beauty shot is small and under-framed in a large empty frame; back legs are fat blobs with no clear folded structure"],
+ "checklist": [
+  {"id": "02-03", "verdict": "partly", "evidence": "Head and body are visibly separate ellipsoids with a pinch at the neck in the side view."},
+  {"id": "02-04", "verdict": "not met", "evidence": "No brow ridges are visible above the eyes in any view."},
+  {"id": "02-05", "verdict": "met", "evidence": "Two bulging yellow eyes with black pupils protrude from the top of the head."},
+  {"id": "02-06", "verdict": "not met", "evidence": "No mouth line is visible on the face in the front or side views."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four legs are present and the rear legs are blobby and roughly folded, but they read as lumps."},
+  {"id": "02-08", "verdict": "partly", "evidence": "The beauty shot shows a faint mottled bumpy texture on the back, but the neutral views look smooth."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views are visibly symmetric left to right."},
+  {"id": "02-11", "verdict": "met", "evidence": "The belly and underside are a clearly lighter cream-green than the darker green back."}
+ ]
+}

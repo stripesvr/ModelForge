@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 5, "lighting": 6, "appeal": 6},
+ "flaws": ["Little visible metal or chrome trim: handle is black in the beauty shot and the dial bezel is the only grey, so the material set is thin", "Back and sides are completely plain; handle is a thin flat bar", "Beauty body reads nearly white and washed out, with a hard dark gradient in the background"],
+ "checklist": [
+  {"id": "01-04", "verdict": "met", "evidence": "Dark grille with seven visible horizontal slats on the front-left."},
+  {"id": "01-05", "verdict": "met", "evidence": "Large round cream dial with a grey bezel and needle on the front right."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two brown round knobs are below the dial."},
+  {"id": "01-07", "verdict": "met", "evidence": "A bar handle arches over the top in the beauty and neutral views."},
+  {"id": "01-08", "verdict": "met", "evidence": "Four small black feet are visible under the body in the front, back and three-quarter views."},
+  {"id": "01-09", "verdict": "met", "evidence": "Body edges are rounded with soft highlights and the shading is smooth."},
+  {"id": "01-10", "verdict": "partly", "evidence": "Cream body and a dark grille are clear, but metal or chrome trim is limited to a thin grey dial ring and handle, which look matte."}
+ ]
+}

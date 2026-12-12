@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Hoops only at extreme ends and float outside body",
+  "Black beauty background",
+  "Faceted silhouette"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "met",
+   "evidence": "Plank gaps clearly visible as dark lines"
+  },
+  {
+   "id": "07-07",
+   "verdict": "partly",
+   "evidence": "Hoops grey/chrome but thin"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Bulging middle with flat top and bottom"
+  }
+ ]
+}

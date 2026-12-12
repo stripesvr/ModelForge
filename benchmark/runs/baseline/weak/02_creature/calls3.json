@@ -1,0 +1,17 @@
+[
+["set_transform", {"object": "Toad", "location": [0, 0.04, 0.0996]}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[0.03, -0.2, 0.168], [0.12, -0.2, 0.168]], "radius": 0.02, "strength": 0.6, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.03, -0.2, 0.168], [-0.12, -0.2, 0.168]], "radius": 0.02, "strength": 0.6, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "crease", "direction": "subtract", "points": [[-0.09, -0.212, 0.075], [0, -0.214, 0.072], [0.09, -0.212, 0.075]], "radius": 0.01, "strength": 0.8, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.09, 0.0, 0.167], [-0.05, 0.0, 0.167]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.02, 0.0, 0.19], [0.02, 0.0, 0.19]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[0.05, 0.0, 0.167], [0.09, 0.0, 0.167]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.09, 0.06, 0.17], [-0.05, 0.06, 0.17]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.02, 0.06, 0.184], [0.02, 0.06, 0.184]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[0.05, 0.06, 0.17], [0.09, 0.06, 0.17]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.09, 0.12, 0.154], [-0.05, 0.12, 0.154]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.02, 0.12, 0.172], [0.02, 0.12, 0.172]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[0.05, 0.12, 0.154], [0.09, 0.12, 0.154]], "radius": 0.02, "strength": 0.35, "engine": "numpy"}],
+["render_view", {"view": "front", "mode": "clay", "resolution": 600, "filepath": "<repo>/benchmark/runs/baseline/weak/02_creature/view_front2.png"}],
+["render_view", {"view": "three_quarter_back", "mode": "clay", "resolution": 600, "filepath": "<repo>/benchmark/runs/baseline/weak/02_creature/view_3qb2.png"}]
+]

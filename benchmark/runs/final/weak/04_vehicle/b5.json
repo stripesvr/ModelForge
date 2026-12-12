@@ -1,0 +1,5 @@
+[
+ ["edit_normals", {"object":"Glass_Rear","action":"recalculate_outside"}],
+ ["finalize_asset", {}],
+ ["scene_summary", {}]
+]

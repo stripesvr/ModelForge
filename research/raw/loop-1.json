@@ -1,0 +1,44 @@
+[
+  {
+    "finding": "Catmull-Clark subdivision keeps the number of extraordinary vertices (valence not equal to 4) constant after the first iteration, so every pole in the base mesh survives into every subdivided level. Poles should therefore be placed on flat or low-curvature areas, and a count of valence-3 and valence-5+ vertices is a useful pre-subdivision check.",
+    "source_url": "https://en.wikipedia.org/wiki/Catmull%E2%80%93Clark_subdivision_surface",
+    "confidence": "high",
+    "change": "Make validate_mesh report the count and location of non-4-valence interior vertices on any mesh that will receive a subdivision modifier, as a topology note rather than an error."
+  },
+  {
+    "finding": "Each subdivision pass typically multiplies face count by about 4, and the page says iteration is typically limited to no more than five passes. Predicted render face count is roughly base quad count x 4^levels (level 3 is 64x the base), so levels above 3 are rarely justified for game or prop assets.",
+    "source_url": "https://en.wikipedia.org/wiki/Subdivision_surface",
+    "confidence": "high",
+    "change": "Have modifier_add subdivision report the predicted face count for the chosen level before applying it and warn above level 3 when the asset class is game or prop."
+  },
+  {
+    "finding": "The Subdivision Surface page states Catmull-Clark is C2 continuous at regular vertices (valence 4) but only C1 at extraordinary vertices, and that G1 continuity holds at valence not equal to 4. Shading artifacts and pinching therefore concentrate at valence-3 and valence-5+ vertices.",
+    "source_url": "https://en.wikipedia.org/wiki/Subdivision_surface",
+    "confidence": "medium",
+    "change": "Add a shading-risk check to validate_mesh that flags valence-3 vertices sitting on curved or smooth-shaded surfaces."
+  },
+  {
+    "finding": "Repeated Catmull-Clark subdivision produces progressively rounder meshes, so sharp features lose their edge as levels increase. Holding a hard edge requires an added support loop close to the edge or an edge crease, not a higher level count.",
+    "source_url": "https://en.wikipedia.org/wiki/Catmull%E2%80%93Clark_subdivision_surface",
+    "confidence": "medium",
+    "change": "Add a guide rule under the subdivision topic: for a hard edge, add a support loop or crease first and only raise levels when the whole form needs more rounding."
+  },
+  {
+    "finding": "Catmull-Clark accepts an arbitrary polyhedron as input, and each face of any size gets a face point, so n-gons are valid subdivision input. The resulting quads are generally not planar, which means n-gons are a shading concern rather than a hard error when the target is a subdivision surface.",
+    "source_url": "https://en.wikipedia.org/wiki/Catmull%E2%80%93Clark_subdivision_surface",
+    "confidence": "medium",
+    "change": "Have validate_mesh downgrade n-gon findings to informational when a subdivision modifier is present, and keep them as warnings only at export time."
+  },
+  {
+    "finding": "A polygon mesh is made of triangles, quads, or n-gons, and some renderers accept only triangles and must split every larger face, while others convert polygons on the fly. Because n-gons triangulate in a renderer-dependent way, an export that is meant to have a fixed triangle budget should count the triangles it will actually produce.",
+    "source_url": "https://en.wikipedia.org/wiki/Polygon_mesh",
+    "confidence": "medium",
+    "change": "Have asset_check report the exported triangle count (after triangulating n-gons) against the asset class budget, and list the n-gon count separately."
+  },
+  {
+    "finding": "Polygon meshes are described as containing concave polygons and polygons with holes, which a renderer may not handle the same way as convex faces. Concave or holed faces are a triangulation risk for export even when the mesh is otherwise manifold.",
+    "source_url": "https://en.wikipedia.org/wiki/Polygon_mesh",
+    "confidence": "low",
+    "change": "Add a concave-face check to validate_mesh so the export warning can name faces that triangulate ambiguously, not only n-gons by vertex count."
+  }
+]

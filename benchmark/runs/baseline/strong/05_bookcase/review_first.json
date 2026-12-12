@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Shelves appear as partial ledges in front view",
+  "Wood flat, uniform brown, no grain",
+  "Books clustered at left, small and few"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Sides and back panel visible"
+  },
+  {
+   "id": "05-05",
+   "verdict": "met",
+   "evidence": "Five shelf levels visible"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth at base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Thin stepped cap, modest profile"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "About 15 books in varied colours and heights"
+  }
+ ]
+}

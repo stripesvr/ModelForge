@@ -1,0 +1,11 @@
+[
+ ["create_profile_mesh", {"method": "lathe", "name": "Barrel", "points": [[0.22, 0], [0.25, 0.04], [0.28, 0.15], [0.3, 0.45], [0.28, 0.75], [0.25, 0.86], [0.22, 0.9]], "segments": 24}],
+ ["create_primitive", {"type": "torus", "name": "Hoop_Low", "dimensions": [0.64, 0.64, 0.04], "location": [0, 0, 0.12], "origin": "center", "segments": 24, "rings": 8}],
+ ["create_primitive", {"type": "torus", "name": "Hoop_High", "dimensions": [0.64, 0.64, 0.04], "location": [0, 0, 0.78], "origin": "center", "segments": 24, "rings": 8}],
+ ["join_objects", {"objects": ["Barrel", "Hoop_Low", "Hoop_High"], "name": "Barrel"}],
+ ["apply_transforms", {"object": "Barrel"}],
+ ["validate_mesh", {"object": "Barrel"}],
+ ["uv_unwrap", {"object": "Barrel", "method": "smart_project", "island_margin": 0.02}],
+ ["pbr_create", {"object": "Barrel", "size": 1024, "color": [0.45, 0.28, 0.14], "roughness": 0.7, "metallic": 0}],
+ ["render_view", {"mode": "clay"}]
+]

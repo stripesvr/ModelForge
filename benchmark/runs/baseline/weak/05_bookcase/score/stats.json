@@ -1,0 +1,434 @@
+{
+ "objects": [
+  "Plinth",
+  "Side_Left",
+  "Side_Right",
+  "Back_Panel",
+  "Top_Board",
+  "Shelf_1",
+  "Shelf_2",
+  "Shelf_3",
+  "Shelf_4",
+  "Shelf_5",
+  "Crown_Step_1",
+  "Crown_Step_2",
+  "Book_Red",
+  "Book_Blue",
+  "Book_Green",
+  "Book_Yellow",
+  "Book_Cream",
+  "Book_Black",
+  "Book_Teal",
+  "Book_Orange",
+  "Book_Red_2",
+  "Book_Blue_2",
+  "Book_Cream_2",
+  "Book_Green_2",
+  "Book_Yellow_2"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  0.94,
+  0.3,
+  2.0
+ ],
+ "bbox": {
+  "min": [
+   -0.47,
+   -0.15,
+   0.0
+  ],
+  "max": [
+   0.47,
+   0.15,
+   2.0
+  ]
+ },
+ "triangles": 300,
+ "validate": {
+  "Plinth": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Side_Left": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Side_Right": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Back_Panel": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Top_Board": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_4": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_5": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Crown_Step_1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Crown_Step_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Red": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Blue": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Green": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Yellow": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Cream": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Black": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Teal": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Orange": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Red_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Blue_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Cream_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Green_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_Yellow_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Plinth": {
+   "overlap": 0.995,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Side_Left": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Side_Right": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Back_Panel": {
+   "overlap": 0.9922,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Top_Board": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Shelf_1": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Shelf_2": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Shelf_3": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Shelf_4": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Shelf_5": {
+   "overlap": 0.9927,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Crown_Step_1": {
+   "overlap": 0.9935,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Crown_Step_2": {
+   "overlap": 0.9936,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Red": {
+   "overlap": 0.9937,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Blue": {
+   "overlap": 0.9933,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Green": {
+   "overlap": 0.994,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Yellow": {
+   "overlap": 0.9936,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Cream": {
+   "overlap": 0.9938,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Black": {
+   "overlap": 0.9934,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Teal": {
+   "overlap": 0.9935,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Orange": {
+   "overlap": 0.9944,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Red_2": {
+   "overlap": 0.9934,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Blue_2": {
+   "overlap": 0.9938,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Cream_2": {
+   "overlap": 0.9933,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Green_2": {
+   "overlap": 0.9999,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Book_Yellow_2": {
+   "overlap": 1.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "0 failed, 50 warnings, 101 passed",
+  "fails": []
+ },
+ "rubric": {
+  "mesh": 1.0,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 1.0
+ },
+ "rubric_score": 100.0,
+ "colour_families": [
+  "black",
+  "blue",
+  "brown",
+  "green",
+  "orange",
+  "red",
+  "yellow"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "05-01",
+   "requirement": "2.0 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+  },
+  {
+   "id": "05-02",
+   "requirement": "0.9 m wide (moulding may overhang a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.940 m (wanted 0.85-1.02)"
+  },
+  {
+   "id": "05-03",
+   "requirement": "0.3 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.300 m (wanted 0.27-0.4)"
+  },
+  {
+   "id": "05-04",
+   "requirement": "Two sides and a back panel",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-05",
+   "requirement": "Five shelves",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-06",
+   "requirement": "Plinth at the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-07",
+   "requirement": "Crown moulding with a stepped or curved profile",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-08",
+   "requirement": "At least eight books in different colours and sizes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-09",
+   "requirement": "Warm brown wood",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'red', 'yellow']"
+  },
+  {
+   "id": "05-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 100.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

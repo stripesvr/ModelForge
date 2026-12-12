@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
+ "flaws": ["Front and back views show black slabs below the body that look like detached bumper blocks and wheels reading as black columns", "Body is a boxy wagon-like shell; the rear is nearly vertical rather than a sloped hatch", "Mirrors are flat red tabs and glass is a single flat black panel with no pillars or frames"],
+ "checklist": [
+  {"id": "04-03", "verdict": "partly", "evidence": "Bonnet and cabin are clear but the rear roofline drops to a nearly vertical tail, so it reads more as a wagon than a sloped hatchback."},
+  {"id": "04-05", "verdict": "met", "evidence": "Side view shows dark tyres with lighter grey hubs."},
+  {"id": "04-06", "verdict": "met", "evidence": "Pale arch cut-outs ring both wheels in the side view."},
+  {"id": "04-07", "verdict": "met", "evidence": "Dark windscreen, side windows and rear window are visible."},
+  {"id": "04-08", "verdict": "met", "evidence": "White headlights on the front and red tail lights on the back."},
+  {"id": "04-09", "verdict": "met", "evidence": "Two small red mirrors stick out from the sides at the windscreen base."},
+  {"id": "04-10", "verdict": "partly", "evidence": "Wheels reach the floor and the body sits above, but the beauty shot shows the near wheels slightly raised and the chassis blocks look close to the ground."}
+ ]
+}

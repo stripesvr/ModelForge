@@ -1,0 +1,5 @@
+[
+ ["animation_contact_sheet", {"frames": [1, 4, 7, 10, 13, 16, 19, 24], "view": "front", "mode": "clay", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_front.png"}],
+ ["animation_contact_sheet", {"frames": [1, 7, 13, 19], "view": "right", "mode": "clay", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_side.png"}],
+ ["render_contact_sheet", {"views": ["front", "right", "back", "three_quarter"], "mode": "albedo", "tile_resolution": 320, "filepath": "benchmark/runs/final/weak/03_character/views_albedo.png"}]
+]

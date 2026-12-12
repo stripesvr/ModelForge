@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Only two hoops, at the very ends, and they float near the edges",
+  "Top is faceted and blurry texture",
+  "Black background with dark framing"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "met",
+   "evidence": "Vertical plank lines and gaps visible on the body"
+  },
+  {
+   "id": "07-07",
+   "verdict": "partly",
+   "evidence": "Hoops are grey and darker metal but only slightly shinier than wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Bulging middle with flat top and bottom"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "objects": [
+  "Toad"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  0.4389,
+  0.4194,
+  0.1915
+ ],
+ "bbox": {
+  "min": [
+   -0.2195,
+   -0.2298,
+   -0.0
+  ],
+  "max": [
+   0.2195,
+   0.1895,
+   0.1915
+  ]
+ },
+ "triangles": 33628,
+ "validate": {
+  "Toad": {
+   "score": 80.0,
+   "problems": {
+    "non_manifold_edges": 2
+   },
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Toad": {
+   "overlap": 0.0003,
+   "stretch": 16.09,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "1 failed, 2 warnings, 4 passed",
+  "fails": [
+   "mesh_health: Broken geometry: {'non_manifold_edges': 2}"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.8,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8571
+ },
+ "rubric_score": 93.1,
+ "colour_families": [
+  "green",
+  "yellow"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "02-01",
+   "requirement": "About 0.40 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.439 m (wanted 0.32-0.5)"
+  },
+  {
+   "id": "02-02",
+   "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+   "type": "triangles_min",
+   "verdict": "met",
+   "evidence": "33628 triangles (at least 8000)"
+  },
+  {
+   "id": "02-03",
+   "requirement": "Rounded body and a wide head that blend into each other",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-04",
+   "requirement": "Brow ridges over the eyes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-05",
+   "requirement": "Two bulging eyes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-06",
+   "requirement": "Wide mouth line",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-07",
+   "requirement": "Four legs, back legs folded",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-08",
+   "requirement": "Bumpy back (secondary surface detail)",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-09",
+   "requirement": "Left and right sides match",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "02-10",
+   "requirement": "Green skin",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['green', 'yellow']"
+  },
+  {
+   "id": "02-11",
+   "requirement": "Lighter belly than back",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

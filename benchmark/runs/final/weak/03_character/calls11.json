@@ -1,0 +1,9 @@
+[
+ ["delete_object", {"name": "Legs"}],
+ ["blob_blockout", {"name": "Legs", "voxel_size": 0.038, "smooth": 3, "parts": [{"shape": "capsule", "start": [0.092, 0, 0.56], "end": [0.092, 0, 0.076], "radius": 0.065, "mirror_x": true}, {"shape": "sphere", "center": [0.092, -0.032, 0.043], "size": [0.097, 0.173, 0.076], "mirror_x": true}]}],
+ ["material_create", {"name": "TrousersBrown", "base_color": [0.4, 0.25, 0.12, 1.0], "roughness": 0.6, "assign_to": "Legs"}],
+ ["armature_bind", {"object": "Legs", "armature": "Rig", "method": "automatic"}],
+ ["frame_set", {"frame": 1}],
+ ["animation_contact_sheet", {"frames": [1, 7, 13, 19], "view": "right", "mode": "shaded", "resolution": 256, "filepath": "benchmark/runs/final/weak/03_character/walk_side4.png"}],
+ ["asset_check", {}]
+]

@@ -1,0 +1,15 @@
+[["delete_object", {"object": "Toad"}],
+ ["blob_blockout", {"name": "Toad", "smooth": 3, "parts": [
+ {"shape": "sphere", "center": [0, 0.01, 0.10], "size": [0.25, 0.28, 0.19]},
+ {"shape": "sphere", "center": [0, -0.12, 0.09], "size": [0.29, 0.14, 0.15]},
+ {"shape": "sphere", "center": [0.085, -0.185, 0.14], "size": [0.075, 0.075, 0.075], "mirror_x": true},
+ {"shape": "capsule", "start": [0.03, -0.18, 0.17], "end": [0.10, -0.18, 0.165], "radius": 0.02, "end_radius": 0.018, "mirror_x": true},
+ {"shape": "capsule", "start": [0.11, -0.08, 0.07], "end": [0.17, -0.13, 0.02], "radius": 0.04, "end_radius": 0.03, "mirror_x": true},
+ {"shape": "sphere", "center": [0.18, -0.145, 0.025], "size": [0.07, 0.08, 0.04], "mirror_x": true},
+ {"shape": "sphere", "center": [0.15, 0.09, 0.075], "size": [0.14, 0.16, 0.13], "mirror_x": true},
+ {"shape": "capsule", "start": [0.12, 0.12, 0.04], "end": [0.2, 0.2, 0.02], "radius": 0.03, "end_radius": 0.022, "mirror_x": true},
+ {"shape": "sphere", "center": [0.0, -0.01, 0.175], "size": [0.04, 0.04, 0.04]},
+ {"shape": "sphere", "center": [0.0, 0.08, 0.17], "size": [0.04, 0.04, 0.04]},
+ {"shape": "sphere", "center": [0.04, 0.16, 0.16], "size": [0.04, 0.04, 0.04], "mirror_x": true}
+]}],
+ ["render_contact_sheet", {"object": "Toad", "mode": "clay"}]]

@@ -1,0 +1,12 @@
+[
+["sculpt_stroke", {"object": "Toad", "brush": "crease", "direction": "subtract", "points": [[-0.115, -0.2, 0.08], [-0.06, -0.212, 0.075], [0, -0.214, 0.072], [0.06, -0.212, 0.075], [0.115, -0.2, 0.08]], "radius": 0.012, "strength": 0.9, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[0.03, -0.2, 0.176], [0.12, -0.2, 0.176]], "radius": 0.025, "strength": 0.9, "engine": "numpy"}],
+["sculpt_stroke", {"object": "Toad", "brush": "draw", "points": [[-0.03, -0.2, 0.176], [-0.12, -0.2, 0.176]], "radius": 0.025, "strength": 0.9, "engine": "numpy"}],
+["material_create", {"name": "Toad_Skin", "base_color": [0.22, 0.55, 0.16], "roughness": 0.6, "assign_to": "Toad"}],
+["select_elements", {"object": "Toad", "domain": "FACE", "by": "box", "box_min": [-1, -1, -1], "box_max": [1, 1, 0.09]}],
+["material_create", {"name": "Toad_Belly", "base_color": [0.78, 0.82, 0.55], "roughness": 0.6, "assign_to": "Toad", "selected_faces": true}],
+["select_elements", {"object": "Toad", "domain": "FACE", "by": "none"}],
+["asset_check", {"object": "Toad"}],
+["render_view", {"view": "front", "mode": "albedo", "resolution": 600, "filepath": "<repo>/benchmark/runs/baseline/weak/02_creature/view_albedo_front.png"}],
+["render_view", {"view": "three_quarter", "mode": "clay", "resolution": 600, "filepath": "<repo>/benchmark/runs/baseline/weak/02_creature/view_clay_3q_v2.png"}]
+]

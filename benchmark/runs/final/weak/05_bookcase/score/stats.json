@@ -1,0 +1,270 @@
+{
+ "objects": [
+  "Side_Left",
+  "Side_Right",
+  "Top",
+  "Back",
+  "Plinth",
+  "Shelf_1",
+  "Shelf_2",
+  "Shelf_3",
+  "Shelf_4",
+  "Shelf_5",
+  "Crown",
+  "Book_1",
+  "Book_2",
+  "Book_3",
+  "Book_4",
+  "Book_5",
+  "Book_6",
+  "Book_7",
+  "Book_8",
+  "Book_9"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.92,
+  0.31,
+  2.0
+ ],
+ "bbox": {
+  "min": [
+   -0.46,
+   -0.16,
+   0.0
+  ],
+  "max": [
+   0.46,
+   0.15,
+   2.0
+  ]
+ },
+ "triangles": 1352,
+ "validate": {
+  "Side_Left": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Side_Right": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Top": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Back": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Plinth": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_4": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shelf_5": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Crown": {
+   "score": 99.6,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Book_1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_4": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_5": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_6": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_7": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_8": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Book_9": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "20 failed, 21 warnings, 81 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9998,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8361
+ },
+ "rubric_score": 96.7,
+ "colour_families": [
+  "black",
+  "blue",
+  "brown",
+  "green",
+  "orange",
+  "purple",
+  "red"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "05-01",
+   "requirement": "2.0 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+  },
+  {
+   "id": "05-02",
+   "requirement": "0.9 m wide (moulding may overhang a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.920 m (wanted 0.85-1.02)"
+  },
+  {
+   "id": "05-03",
+   "requirement": "0.3 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.310 m (wanted 0.27-0.4)"
+  },
+  {
+   "id": "05-04",
+   "requirement": "Two sides and a back panel",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-05",
+   "requirement": "Five shelves",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-06",
+   "requirement": "Plinth at the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-07",
+   "requirement": "Crown moulding with a stepped or curved profile",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-08",
+   "requirement": "At least eight books in different colours and sizes",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "05-09",
+   "requirement": "Warm brown wood",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red']"
+  },
+  {
+   "id": "05-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 99.6; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

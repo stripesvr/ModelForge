@@ -1,0 +1,9 @@
+[
+ ["join_objects", {"objects":["ArchCutter_Front","ArchCutter_Rear"],"name":"ArchCutter"}],
+ ["modifier_add", {"object":"Body_Lower","type":"BOOLEAN","name":"ArchCut","settings":{"operation":"DIFFERENCE","object":"ArchCutter","solver":"EXACT"}}],
+ ["modifier_add", {"object":"Body_Lower","type":"BOOLEAN","name":"AddCabin","settings":{"operation":"UNION","object":"Cabin","solver":"EXACT"}}],
+ ["modifier_apply", {"object":"Body_Lower","modifier":"ALL"}],
+ ["delete_object", {"object":"ArchCutter"}],
+ ["delete_object", {"object":"Cabin"}],
+ ["validate_mesh", {"object":"Body_Lower"}]
+]

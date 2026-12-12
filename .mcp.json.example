@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "modelforge": {
+      "command": "modelforge-bridge",
+      "env": {
+        "MODELFORGE_PORT": "9876"
+      }
+    }
+  }
+}

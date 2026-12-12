@@ -1,0 +1,15 @@
+[["texture_save", {"image": "Toad_Skin", "filepath": "benchmark/runs/final/weak/02_creature/Toad_Skin.png"}],
+ ["requirements", {"action": "mark", "items": [
+  {"id": "R1", "status": "met", "evidence": "dimensions 0.399 x 0.399 x 0.191 m"},
+  {"id": "R2", "status": "met", "evidence": "41966 faces, about 84k triangles"},
+  {"id": "R3", "status": "met", "evidence": "body and head fused by blob_blockout"},
+  {"id": "R4", "status": "met", "evidence": "brow capsules above eyes, mirrored"},
+  {"id": "R5", "status": "met", "evidence": "two spherical eyes, mirrored"},
+  {"id": "R6", "status": "partly", "evidence": "crease stroke across the front of head; groove is shallow"},
+  {"id": "R7", "status": "met", "evidence": "four legs, back thighs folded"},
+  {"id": "R8", "status": "met", "evidence": "bumps drawn along back"},
+  {"id": "R9", "status": "met", "evidence": "mirror_x parts on both sides"},
+  {"id": "R10", "status": "met", "evidence": "green base colour texture"},
+  {"id": "R11", "status": "met", "evidence": "pale band painted on lower body"},
+  {"id": "R12", "status": "met", "evidence": "finalize_asset grounded, lowest z about 0"},
+  {"id": "R13", "status": "met", "evidence": "beauty.png rendered with render_final"}]}]]

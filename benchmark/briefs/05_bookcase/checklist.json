@@ -1,0 +1,77 @@
+{
+ "id": "05_bookcase",
+ "title": "Architectural interior piece: bookcase",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "2.0 m tall",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 1.9,
+    "max": 2.1
+   },
+   "id": "05-01"
+  },
+  {
+   "text": "0.9 m wide (moulding may overhang a little)",
+   "check": {
+    "type": "dimension",
+    "axis": "x",
+    "min": 0.85,
+    "max": 1.02
+   },
+   "id": "05-02"
+  },
+  {
+   "text": "0.3 m deep",
+   "check": {
+    "type": "dimension",
+    "axis": "y",
+    "min": 0.27,
+    "max": 0.4
+   },
+   "id": "05-03"
+  },
+  {
+   "text": "Two sides and a back panel",
+   "id": "05-04"
+  },
+  {
+   "text": "Five shelves",
+   "id": "05-05"
+  },
+  {
+   "text": "Plinth at the base",
+   "id": "05-06"
+  },
+  {
+   "text": "Crown moulding with a stepped or curved profile",
+   "id": "05-07"
+  },
+  {
+   "text": "At least eight books in different colours and sizes",
+   "id": "05-08"
+  },
+  {
+   "text": "Warm brown wood",
+   "check": {
+    "type": "colour",
+    "families": [
+     "brown"
+    ]
+   },
+   "id": "05-09"
+  },
+  {
+   "text": "Clean mesh with applied transforms",
+   "check": {
+    "type": "clean_mesh",
+    "min": 90
+   },
+   "id": "05-10"
+  }
+ ]
+}

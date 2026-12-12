@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Flat front, dial and grille are simple stuck-on shapes",
+  "Handle is a thin bar, grey in neutral views",
+  "Back and side are blank; little trim detail"
+ ],
+ "checklist": [
+  {
+   "id": "01-04",
+   "verdict": "met",
+   "evidence": "Dark grille with seven light slats on front"
+  },
+  {
+   "id": "01-05",
+   "verdict": "met",
+   "evidence": "Round cream dial with grey ring and pointer"
+  },
+  {
+   "id": "01-06",
+   "verdict": "met",
+   "evidence": "Two brown knobs at bottom right"
+  },
+  {
+   "id": "01-07",
+   "verdict": "met",
+   "evidence": "Handle bar on top"
+  },
+  {
+   "id": "01-08",
+   "verdict": "met",
+   "evidence": "Four dark feet under body"
+  },
+  {
+   "id": "01-09",
+   "verdict": "met",
+   "evidence": "Body corners rounded and smooth shading"
+  },
+  {
+   "id": "01-10",
+   "verdict": "met",
+   "evidence": "Cream body, metal/grey trim, dark grille, brown knobs"
+  }
+ ]
+}

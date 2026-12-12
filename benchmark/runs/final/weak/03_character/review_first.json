@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 4, "proportion": 3, "surface_quality": 5, "materials": 5, "lighting": 3, "appeal": 4},
+ "flaws": ["Head is not big relative to body and sits as a bare ball on the torso with no neck or face; torso is a capsule", "Beauty shot is on a near-black background with washed-out white head and light blue shirt, poorly exposed and cropped", "Legs are long thin tubes with pointed feet and the arms are thin sausages; the walk reads stiff"],
+ "checklist": [
+  {"id": "03-03", "verdict": "partly", "evidence": "Head, torso, two arms and two legs are all present, but the head is only slightly larger than the torso width and the figure is very crude."},
+  {"id": "03-10", "verdict": "met", "evidence": "Animation strip shows legs scissoring between frames while the arms swing in the opposite direction."},
+  {"id": "03-11", "verdict": "partly", "evidence": "Legs bend smoothly with no visible tearing, but the bends are soft tube deformations and the arms intersect the torso in some frames."}
+ ]
+}

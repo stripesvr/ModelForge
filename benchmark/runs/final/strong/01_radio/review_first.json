@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 6, "lighting": 6, "appeal": 7},
+ "flaws": ["Back panel is a flat brown rectangle with no detail and the grille slats are only flat stripes", "Handle is a thin flat bar, and the knobs are plain brown cylinders", "Beauty shot is cropped tightly at the left with a harsh dark gradient background"],
+ "checklist": [
+  {"id": "01-04", "verdict": "met", "evidence": "Front view shows a framed grille with seven distinct horizontal slats."},
+  {"id": "01-05", "verdict": "met", "evidence": "A round cream dial with tick marks, a needle and a grey bezel sits on the front right."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two brown round knobs are visible below the dial in the front view."},
+  {"id": "01-07", "verdict": "met", "evidence": "A chrome U-shaped handle is on top in the beauty and neutral views."},
+  {"id": "01-08", "verdict": "met", "evidence": "Four small dark feet are visible underneath in the front, back and three-quarter views."},
+  {"id": "01-09", "verdict": "met", "evidence": "Body corners are rounded and catch highlights; shading is smooth and clean."},
+  {"id": "01-10", "verdict": "met", "evidence": "Cream body, grey or chrome trim and handle, and a dark grille are visible as distinct materials."}
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ ["rename_object", {"object":"Body_Lower","name":"Body"}],
+ ["material_create", {"name":"Paint_Red","base_color":[0.75,0.04,0.03],"roughness":0.35,"assign_to":["Body","Mirror_L","Mirror_R"]}],
+ ["material_create", {"name":"Tyre_Black","base_color":[0.02,0.02,0.02],"roughness":0.85,"assign_to":["Tyre_Front_L","Tyre_Front_R","Tyre_Rear_L","Tyre_Rear_R"]}],
+ ["material_create", {"name":"Hub_Silver","base_color":[0.7,0.72,0.75],"metallic":1.0,"roughness":0.25,"assign_to":["Hub_Front_L","Hub_Front_R","Hub_Rear_L","Hub_Rear_R"]}],
+ ["material_create", {"name":"Glass_Dark","base_color":[0.02,0.03,0.04],"metallic":0.0,"roughness":0.05,"assign_to":["Glass_Windscreen","Glass_Rear","Glass_Side_L","Glass_Side_R"]}],
+ ["material_create", {"name":"Light_Head","base_color":[1.0,0.95,0.8],"emission_color":[1.0,0.95,0.8],"emission_strength":3.0,"roughness":0.2,"assign_to":["Headlight_L","Headlight_R"]}],
+ ["material_create", {"name":"Light_Tail","base_color":[0.9,0.0,0.0],"emission_color":[1.0,0.0,0.0],"emission_strength":0.8,"roughness":0.3,"assign_to":["Taillight_L","Taillight_R"]}],
+ ["bevel_hard_edges", {"objects":["Body"],"width":0.02,"segments":2}],
+ ["scene_summary", {}]
+]

@@ -1,0 +1,11 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 6},
+ "flaws": ["Flat, uniform brown with no wood grain; side and back panels read as plain slabs", "Odd extra block/shelf fragment in the top compartment and a single blue cylinder; top compartment looks unfinished", "Books are plain boxes of saturated colour, very uniform in height and arrangement; the books are tightly packed with little variation"],
+ "checklist": [
+  {"id": "05-04", "verdict": "met", "evidence": "Side view shows a solid side panel, rear view shows a full back panel, front shows two uprights."},
+  {"id": "05-05", "verdict": "partly", "evidence": "Front view shows four book shelves plus top and base; the count of five is roughly plausible but the top compartment has a stray block rather than a clean shelf."},
+  {"id": "05-06", "verdict": "met", "evidence": "A darker base band/plinth is visible at the bottom of the front and beauty views."},
+  {"id": "05-07", "verdict": "met", "evidence": "Stepped crown moulding with overhang visible at the top in the front and side views."},
+  {"id": "05-08", "verdict": "met", "evidence": "Dozens of books in varied colours and heights across four shelves."}
+ ]
+}

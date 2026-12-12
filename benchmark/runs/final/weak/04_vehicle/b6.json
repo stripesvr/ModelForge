@@ -1,0 +1,5 @@
+[
+ ["requirements", {"action":"check"}],
+ ["render_view", {"mode":"shaded","view":"back"}],
+ ["render_view", {"mode":"shaded","view":"right"}]
+]

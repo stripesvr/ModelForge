@@ -1,0 +1,3121 @@
+# ModelForge tool reference
+
+Generated from `schema/tools.json` (schema version 0.4.0) by `python scripts/build.py`. Do not edit by hand.
+
+133 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+
+## Every response
+
+Each call returns one JSON object:
+
+| Field | Meaning |
+|---|---|
+| `ok` | `true` or `false` |
+| `result` | The tool's own return value (when `ok`) |
+| `error` | `code`, `type`, `message`, `hint`, `details`, `traceback`, `arguments` (when not `ok`) |
+| `diff` | For tools that change the scene: objects added, removed and changed, with before and after counts, bounds and transforms |
+| `checkpoint_id` | The automatic checkpoint taken before a change; pass it to `restore` to undo the call |
+| `rolled_back` | `true` when a failed change was undone automatically |
+| `reports` | Blender's own info, warning and error reports raised during the call |
+| `stdout`, `stderr` | Anything Blender printed during the call |
+| `mode`, `active_object` | Blender's mode and active object after the call |
+| `duration_ms` | Time spent inside Blender |
+
+Tools that render also list the PNG paths in `result.images`; the MCP bridge attaches those images to the reply.
+
+## Contents
+
+- **One-call good practice (start here)**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset)
+- **Inspection**: [`scene_summary`](#scene_summary), [`object_info`](#object_info), [`validate_mesh`](#validate_mesh), [`measure`](#measure), [`asset_check`](#asset_check), [`guide`](#guide)
+- **Creating objects**: [`create_primitive`](#create_primitive), [`create_profile_mesh`](#create_profile_mesh)
+- **Objects, transforms and hierarchy**: [`delete_object`](#delete_object), [`duplicate_object`](#duplicate_object), [`join_objects`](#join_objects), [`set_transform`](#set_transform), [`apply_transforms`](#apply_transforms), [`set_origin`](#set_origin), [`rename_object`](#rename_object), [`set_parent`](#set_parent), [`collection_manage`](#collection_manage), [`shade`](#shade)
+- **Edit-mode geometry**: [`select_elements`](#select_elements), [`edit_extrude`](#edit_extrude), [`edit_inset`](#edit_inset), [`edit_bevel`](#edit_bevel), [`edit_loop_cut`](#edit_loop_cut), [`edit_subdivide`](#edit_subdivide), [`edit_bridge`](#edit_bridge), [`edit_fill`](#edit_fill), [`edit_merge_by_distance`](#edit_merge_by_distance), [`edit_dissolve`](#edit_dissolve), [`edit_delete`](#edit_delete), [`edit_transform`](#edit_transform), [`edit_normals`](#edit_normals), [`edit_convert_faces`](#edit_convert_faces)
+- **Modifiers**: [`modifier_add`](#modifier_add), [`modifier_configure`](#modifier_configure), [`modifier_apply`](#modifier_apply), [`modifier_reorder`](#modifier_reorder), [`modifier_remove`](#modifier_remove)
+- **UVs and materials**: [`uv_unwrap`](#uv_unwrap), [`material_create`](#material_create), [`material_assign`](#material_assign)
+- **Sculpting**: [`sculpt_mode`](#sculpt_mode), [`sculpt_dyntopo`](#sculpt_dyntopo), [`multires_setup`](#multires_setup), [`voxel_remesh`](#voxel_remesh), [`sculpt_stroke`](#sculpt_stroke), [`sculpt_mask`](#sculpt_mask)
+- **Reference images**: [`reference_load`](#reference_load), [`reference_calibrate`](#reference_calibrate), [`subject_facts`](#subject_facts), [`reference_list`](#reference_list), [`reference_remove`](#reference_remove), [`camera_preset`](#camera_preset)
+- **Rendering and comparison**: [`render_view`](#render_view), [`viewport_capture`](#viewport_capture), [`silhouette_compare`](#silhouette_compare), [`compare_history`](#compare_history), [`render_contact_sheet`](#render_contact_sheet), [`color_compare`](#color_compare), [`animation_contact_sheet`](#animation_contact_sheet)
+- **Checkpoints and log**: [`checkpoint`](#checkpoint), [`restore`](#restore), [`checkpoint_list`](#checkpoint_list), [`tool_log`](#tool_log)
+- **Files**: [`save_blend`](#save_blend), [`export_model`](#export_model), [`render_final`](#render_final), [`import_model`](#import_model)
+- **Textures**: [`texture_create`](#texture_create), [`material_set_texture`](#material_set_texture), [`material_procedural`](#material_procedural), [`texture_paint`](#texture_paint), [`texture_fill`](#texture_fill), [`texture_project`](#texture_project), [`texture_adjust`](#texture_adjust), [`texture_inspect`](#texture_inspect), [`texture_save`](#texture_save), [`texture_bake`](#texture_bake), [`pbr_generate`](#pbr_generate), [`pbr_create`](#pbr_create), [`texture_height_to_normal`](#texture_height_to_normal), [`pbr_inspect`](#pbr_inspect), [`pbr_export`](#pbr_export)
+- **Video editing**: [`sequence_add`](#sequence_add), [`sequence_edit`](#sequence_edit), [`sequence_info`](#sequence_info)
+- **Animation**: [`fcurve_edit`](#fcurve_edit), [`nla_edit`](#nla_edit), [`frame_set`](#frame_set), [`keyframe_insert`](#keyframe_insert), [`keyframe_delete`](#keyframe_delete), [`animation_info`](#animation_info), [`shape_key`](#shape_key), [`constraint_add`](#constraint_add)
+- **Motion tracking**: [`motion_track`](#motion_track)
+- **Grease pencil**: [`grease_pencil_draw`](#grease_pencil_draw)
+- **Physics**: [`hair_create`](#hair_create), [`fluid_setup`](#fluid_setup), [`physics_add`](#physics_add), [`simulation_run`](#simulation_run)
+- **Add-ons and preferences**: [`addon_manage`](#addon_manage), [`preferences`](#preferences)
+- **Anything else in Blender**: [`blender_search`](#blender_search), [`operator_describe`](#operator_describe), [`operator_call`](#operator_call), [`data_describe`](#data_describe), [`data_get`](#data_get), [`data_set`](#data_set), [`node_edit`](#node_edit), [`node_inspect`](#node_inspect)
+- **Lights, cameras and world**: [`light_create`](#light_create), [`lighting_preset`](#lighting_preset), [`camera_create`](#camera_create), [`world_set`](#world_set), [`render_settings`](#render_settings)
+- **Curves and text**: [`curve_create`](#curve_create), [`text_create`](#text_create), [`object_convert`](#object_convert)
+- **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group)
+- **Escape hatch**: [`execute_python`](#execute_python)
+
+## One-call good practice (start here)
+
+### bevel_hard_edges
+
+Bevel every hard edge of the objects and fix the shading, in one call. Use on hard-surface parts (boxes, panels, machined shapes) once their shape is final; razor-sharp edges look fake. Not for organic or already smooth meshes. Width defaults to 2% of each object's smallest side.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Object names. Defaults to every visible mesh. |
+| `width` | number |  |  | Bevel width in meters. Default: 2% of the object's smallest dimension. |
+| `segments` | integer |  | `2` | 2 for most props, 3 for close-ups, 1 for background props. |
+| `angle_deg` | number |  | `30` | Edges sharper than this are bevelled. |
+
+**Returns:** {objects:[{object, width, sharp_edges, new_faces}], segments}
+
+**Example:**
+
+```json
+{"tool": "bevel_hard_edges", "args": {"objects": ["Body"], "segments": 2}}
+```
+
+### shape_section
+
+Give a flat extruded part a real cross-section. A profile traced from a side view and extruded is a slab with square edges; real parts are rounded, chamfered or tapered across their thickness. This rounds or chamfers the rim between the part's two flat faces and its sides, on all sides or only the ones named (top for a chamfered top, front and back for an oval handle), optionally only inside a box, and can taper the thickness along another axis. Use it on every create_profile_mesh part during the block-out, before details.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `axis` | one of `auto`, `x`, `y`, `z` |  | `"auto"` | Thickness axis: the one the two flat faces point along. auto picks the thinnest. |
+| `shape` | one of `round`, `chamfer` |  | `"round"` | round is a curved edge, chamfer a single flat cut. |
+| `width` | number |  |  | How far the shaping reaches in from the edge, in meters. Default a quarter of the thickness. Close to half the thickness gives an oval section. |
+| `segments` | integer |  | `4` | Steps in a round edge. |
+| `sides` | list of string |  |  | Which sides of the rim to shape: all (default), or any of top, bottom, front, back, left, right. |
+| `face` | one of `both`, `plus`, `minus` |  | `"both"` | Shape the rim of both flat faces, or only the one on the + or - end of the thickness axis. |
+| `box_min` | [number, number, number] |  |  | Only shape rim edges inside this world-space box (with box_max). |
+| `box_max` | [number, number, number] |  |  | See box_min. |
+| `taper_axis` | one of `x`, `y`, `z` |  |  | Scale the thickness along this world axis, from taper_start at its low end to taper_end at its high end. |
+| `taper_start` | number |  | `1.0` | Thickness factor at the low end of taper_axis. |
+| `taper_end` | number |  | `1.0` | Thickness factor at the high end of taper_axis. |
+
+**Returns:** {object, thickness_axis, shape, sides, width, edges_shaped, new_faces, tapered, open_edges, dimensions, warning}
+
+**Example:**
+
+```json
+{"tool": "shape_section", "args": {"object": "Handle", "shape": "round", "width": 0.012, "sides": ["front", "back"]}}
+```
+
+### surface_pattern
+
+Put fine repeating surface detail where it belongs: in the normal map, not the mesh. diamond is checkering or knurling (rows of small pyramids), ribs are parallel raised ridges, dots are stippling, grooves are thin sunk lines. Draw the area in a view plane like cut_details (rect, circle or points; omit for the whole side) and give the repeat size and depth in real meters. The object gets UVs and a PBR set if it has none. Use this for anything smaller than about 2 mm at hand scale or repeated more than a few times; use cut_details for the few details large enough to change the outline.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom` |  | `"front"` | Side of the object the pattern is applied to. front is -Y, right is +X, top is +Z. |
+| `pattern` | one of `diamond`, `ribs`, `dots`, `grooves` |  | `"diamond"` | Pattern. |
+| `pitch` | number | yes |  | Size of one repeat in meters. |
+| `depth` | number |  |  | Peak-to-valley depth in meters. Default a quarter of pitch. |
+| `angle_deg` | number |  | `0.0` | Rotation of the pattern in the view plane. 45 turns diamond into classic diagonal checkering. |
+| `rect` | [number, number, number, number] |  |  | Area as [u0, v0, u1, v1] in world meters on the view plane. |
+| `corner_radius` | number |  |  | Round the rect's corners by this radius. |
+| `circle` | [number, number, number] |  |  | Area as [u, v, radius]. |
+| `points` | list of [number, number] |  |  | Area as polygon corners. |
+| `size` | one of `512`, `1024`, `2048` |  | `2048` | Texture size if the object has no PBR set yet. |
+| `feather` | number |  | `2.0` | Softness of the area's edge in texels. |
+| `darken` | number |  | `0.25` | How much the valleys darken the colour, which helps the pattern read at a distance. 0 is off. |
+| `facing` | number |  | `0.35` | How squarely a surface must face the view to take the pattern (cosine): lower wraps further around curved edges. |
+| `skip_blockout_check` | boolean |  | `false` | Add detail even though the block-out has not been matched to the loaded reference. |
+
+**Returns:** {object, pattern, view, texels, texture_size, surface_fraction, pitch, depth, texels_per_pitch, steepest_slope_deg, maps, made_uvs, made_pbr_set, note, warning}
+
+**Example:**
+
+```json
+{"tool": "surface_pattern", "args": {"object": "Grip", "view": "right", "pattern": "diamond", "pitch": 0.0016, "angle_deg": 45, "points": [[0.02, 0.01], [0.06, 0.01], [0.05, 0.08], [0.01, 0.08]]}}
+```
+
+### cut_details
+
+Cut windows, panels, door lines, vents and holes into a hard-surface part as real geometry, in one call. Draw each shape in a view plane; it is pressed into the surface seen from that side. recess sinks the shape (windows, grilles, panels; give material for glass or a dark inset), groove cuts a thin line along its outline (door and panel lines), hole goes right through (wheel arches, handles). Use this instead of sticking thin boxes on a body. When a reference is loaded, the block-out must first pass silhouette_compare (IoU 0.85): form before detail. For fine repeating texture use surface_pattern instead.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object to cut. Defaults to the active object. |
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom` |  | `"front"` | Side of the object the shapes are pressed into. front is -Y, right is +X, top is +Z. |
+| `shapes` | list of object | yes |  | Shapes in world meters on the view plane: front/back [x, z], left/right [y, z], top/bottom [x, y]. |
+| `skip_blockout_check` | boolean |  | `false` | Add detail even though the block-out has not been matched to the loaded reference. |
+
+**Returns:** {object, view, cuts_made, shapes:[{shape, kind, cut, depth, volume_removed, note}], faces, plane_axes, advice}
+
+**Example:**
+
+```json
+{"tool": "cut_details", "args": {"object": "Body", "view": "front", "shapes": [{"kind": "recess", "rect": [-0.3, -0.3, 0.3, 0.3], "depth": 0.05}, {"kind": "groove", "circle": [0, 0, 0.6]}]}}
+```
+
+### retopologize
+
+Turn a dense sculpt into a clean low-poly mesh of about target_faces quads, in one call: remesh, pull the new surface onto the sculpt, unwrap it, and bake the sculpt's detail into a normal map and its colours into a texture. Call after sculpting and before painting or export; a raw sculpt is far too heavy to ship. The object keeps its name.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | The sculpted mesh. Defaults to the active object. |
+| `target_faces` | integer |  | `5000` | Faces in the new mesh. 2000-5000 for a game prop or creature, 10000-20000 for a hero character. |
+| `method` | one of `auto`, `quads`, `decimate` |  | `"auto"` | quads: even quad flow (needs a closed mesh). decimate: triangle reduction, works on anything. auto tries quads first. |
+| `symmetry` | boolean |  | `false` | Keep the quad flow mirrored left to right. |
+| `bake_normal` | boolean |  | `true` | Bake the sculpt's surface detail into a normal map on the new mesh. |
+| `bake_color` | boolean |  | `true` | Bake the sculpt's materials and textures into a colour texture on the new mesh. |
+| `texture_size` | integer |  | `1024` | Size of the baked textures in pixels. |
+| `cage_extrusion` | number |  |  | How far outward bake rays start, in meters. Default 2% of the object's size. |
+| `keep_original` | boolean |  | `false` | Keep the sculpt as a hidden object named <name>_High instead of deleting it. |
+
+**Returns:** {object, method, faces_before, triangles_before, faces, triangles, reduction, surface_deviation:{mean, max, relative_max}, maps, original, note, warning}
+
+**Example:**
+
+```json
+{"tool": "retopologize", "args": {"object": "Cube", "target_faces": 300, "bake_normal": false}}
+```
+
+### blob_blockout
+
+Make one smooth sculpt-ready mesh from overlapping spheres and capsules (body, head, limbs), fused and smoothed. Use to start any organic form (creature, character, rock, fruit) instead of joining primitives by hand; then refine with sculpt_stroke. Not for hard-surface parts. mirror_x on a part adds its twin on the other side.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Blockout"` | Name of the new object. |
+| `parts` | list of object | yes |  | Shapes: {shape:'sphere', center:[x,y,z], size:[x,y,z] or number, rotation_deg, mirror_x} or {shape:'capsule', start:[x,y,z], end:[x,y,z], radius, end_radius, mirror_x}. Overlap them so they fuse. |
+| `voxel_size` | number |  |  | Detail size in meters. Default: 1/110 of the largest dimension. |
+| `smooth` | integer |  | `3` | Smoothing passes that blend the joins. 0 keeps creases between parts. |
+
+**Returns:** {object, verts, faces, voxel_size, dimensions, lowest_z, parts}
+
+**Example:**
+
+```json
+{"tool": "blob_blockout", "args": {"name": "Creature", "parts": [{"shape": "sphere", "center": [0, 0, 0.1], "size": [0.2, 0.3, 0.18]}, {"shape": "capsule", "start": [0.08, -0.08, 0.08], "end": [0.1, -0.1, 0.0], "radius": 0.03, "mirror_x": true}]}}
+```
+
+### auto_uv
+
+Unwrap objects and pack the islands with the right padding for the texture size, in one call, and report overlap, stretch and texel density. Use before any texture painting, pbr_create or baking. Use uv_unwrap instead only when you need a specific projection.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Object names. Defaults to every visible mesh. |
+| `texture_size` | integer |  | `1024` | Texture size in pixels the UVs are meant for. |
+| `texel_density` | number |  |  | Target pixels per meter (512 background prop, 1024 hero prop). Omit to fill the UV square. |
+| `margin_px` | integer |  |  | Padding between islands in pixels. Default: 4 at 512, 8 at 1024, 16 at 2048. |
+| `method` | one of `smart_project`, `angle_based`, `conformal`, `cube`, `cylinder`, `sphere` |  | `"smart_project"` | Projection. smart_project suits hard-surface shapes; angle_based suits organic shapes with seams. |
+
+**Returns:** {objects:[{object, coverage, overlap_fraction, stretch_ratio, texel_density_px_per_m, warning}], texture_size, margin_px}
+
+**Example:**
+
+```json
+{"tool": "auto_uv", "args": {"objects": ["Crate"], "texture_size": 1024}}
+```
+
+### walk_cycle
+
+Animate a looping walk in place on a biped armature: contact, down, passing and up poses for both legs, arms swinging opposite the legs, hips bobbing, curves set to repeat. Finds thigh, shin, upper arm, forearm and hips bones by name (.L/.R). Use instead of posing each frame by hand; check the result with animation_contact_sheet.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `armature` | string | yes |  | Armature object. |
+| `cycle_frames` | integer |  | `24` | Frames for two steps. 24 at 24 fps is a normal walk; 16 is brisk; 32 is a stroll. |
+| `start_frame` | integer |  | `1` | First frame of the cycle. |
+| `stride_deg` | number |  | `30` | How far each thigh swings forward and back. |
+| `arm_swing_deg` | number |  | `25` | How far each upper arm swings. |
+| `knee_bend_deg` | number |  | `50` | Knee bend while the leg swings through. |
+| `elbow_bend_deg` | number |  | `12` | Constant elbow bend. |
+| `bounce` | number |  | `0.04` | Hip drop on the down pose as a fraction of leg length. |
+| `forward` | [number, number, number] |  | `[0, -1, 0]` | World direction the character faces. The front is -Y by convention. |
+| `bones` | object |  |  | Bone names when they are not recognised: {thigh_l, thigh_r, shin_l, shin_r, upper_arm_l, upper_arm_r, forearm_l, forearm_r, hips}. |
+| `set_scene_range` | boolean |  | `true` | Set the scene frame range to exactly one cycle. |
+
+**Returns:** {armature, bones_used, not_found, cycle_frames, frame_range, poses:{contact, down, passing, up, contact_other_foot}, looping_curves, keyed_bones}
+
+**Example:**
+
+```json
+{"tool": "walk_cycle", "args": {"armature": "Rig", "cycle_frames": 24}}
+```
+
+### studio_shot
+
+Take a presentable picture of the model in one call: a seamless backdrop, key, fill and rim lights sized to the subject, a camera that frames it with a margin in a picture shape that suits it, exposure set automatically, then a render. Use for every beauty shot and to show the user the result. Not for checking shape (use render_view or render_contact_sheet, which are neutral).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Object names. Defaults to every visible mesh. |
+| `filepath` | string |  |  | Where to save the PNG. Defaults to the session output folder. |
+| `style` | one of `studio`, `light`, `dark` |  | `"studio"` | studio: mid-grey backdrop, suits most models. light: near-white, for dark models. dark: near-black, for bright or glowing models. |
+| `azimuth_deg` | number |  | `35` | Camera angle around the subject from its front (-Y). 35 is a three-quarter view; negative shows the other side. |
+| `elevation_deg` | number |  | `18` | Camera height angle. 15 to 30 suits most models. |
+| `lens` | number |  | `70` | Focal length in mm. 50 to 85 keeps proportions natural. |
+| `margin` | number |  | `0.1` | Empty border around the subject as a fraction of the frame. |
+| `resolution` | [integer, integer] |  |  | [width, height]. Default: 1280x960, or 960x1280 for a tall subject. |
+| `engine` | one of `eevee`, `cycles` |  | `"eevee"` | eevee is fast; cycles is slower and more accurate. |
+| `strength` | number |  | `1.0` | Light strength multiplier. |
+| `backdrop` | boolean |  | `true` | Add the curved backdrop. |
+| `auto_exposure` | boolean |  | `true` | Set exposure from a quick test render. |
+| `frame` | integer |  |  | Frame to render (for animated models). |
+
+**Returns:** {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, warning}
+
+**Example:**
+
+```json
+{"tool": "studio_shot", "args": {"objects": ["Radio"], "style": "studio"}}
+```
+
+### requirements
+
+Keep the user's request as an explicit checklist. action=set first, before modelling: one item per thing asked for (style, proportions, colours, parts, scale), with a measurable check where one fits. action=check measures what can be measured; look at renders for the rest and record each with action=mark. finalize_asset will not report finished while items are open or not met.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `set`, `check`, `mark`, `list`, `clear` |  | `"list"` | What to do. |
+| `request` | string |  |  | set: the user's request in their words. |
+| `items` | list of any |  |  | set: requirements, each {text, kind: style\|proportion\|color\|part\|scale\|other, check}. check is optional: {type:'dimension', axis:'x'\|'y'\|'z'\|'max', value, tolerance (a fraction, default 0.08), object (measure this one part; default the whole model)} \| {type:'colour', families:['red']} (red, orange, yellow, brown, green, blue, purple, white, grey, black) \| {type:'triangles_max', value} \| {type:'triangles_min', value} \| {type:'part', name:'wheel', count:4} \| {type:'rigged', min_bones} \| {type:'animated', frames}. |
+| `id` | string |  |  | mark: requirement id, e.g. R3. |
+| `status` | one of `met`, `partly`, `not met` |  |  | mark: your verdict after looking at a render. |
+| `evidence` | string |  |  | mark: what shows it. |
+| `objects` | list of string |  |  | Object names. Defaults to every visible mesh. |
+
+**Returns:** {request, items:[{id, text, kind, status, evidence}], counts:{met, partly, not met, open}, all_met, look_and_mark:[ids]}
+
+**Example:**
+
+```json
+{"tool": "requirements", "args": {"action": "set", "request": "a red toy car 0.2 m long with four wheels", "items": [{"text": "red body", "kind": "color", "check": {"type": "colour", "families": ["red"]}}, {"text": "0.2 m long", "kind": "scale", "check": {"type": "dimension", "axis": "max", "value": 0.2}}, {"text": "four wheels", "kind": "part", "check": {"type": "part", "name": "wheel", "count": 4}}]}}
+```
+
+### finalize_asset
+
+Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Object names. Defaults to every visible mesh. |
+| `name_prefix` | string |  |  | Rename parts still called Cube, Sphere.001 and so on to <prefix>_Part01. |
+| `ground` | boolean |  | `true` | Move the model so its lowest point is at z = 0. |
+| `merge_distance` | number |  | `1e-05` | Vertices closer than this are merged. |
+
+**Returns:** {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], blocked_because}
+
+**Example:**
+
+```json
+{"tool": "finalize_asset", "args": {"name_prefix": "Radio"}}
+```
+
+## Inspection
+
+### scene_summary
+
+List every object with its type, parent, collection, dimensions and vertex count, plus units, the active object, the current mode, the selection mode and loaded references. Call this first in a session.
+
+*read-only*
+
+No arguments.
+
+**Returns:** {units, unit_scale, mode, active_object, mesh_select_mode, object_count, objects:[{name,type,parent,collections,location,dimensions,verts,faces,visible}], collections:[{name,parent,objects}], references:[names]}
+
+**Example:**
+
+```json
+{"tool": "scene_summary", "args": {}}
+```
+
+### object_info
+
+Full detail for one object: transforms, world bounding box, mesh statistics (verts, edges, faces, tris, quads, n-gons), material slots, modifier stack with settings, and whether scale or rotation are unapplied.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+
+**Returns:** {name,type,location,rotation_deg,scale,dimensions,bbox_world:{min,max,center},mesh:{verts,edges,faces,tris,quads,ngons,uv_layers,selected:{verts,edges,faces}},materials:[names],modifiers:[{name,type,settings}],unapplied:{scale,rotation},parent,children,collections}
+
+**Example:**
+
+```json
+{"tool": "object_info", "args": {"object": "Cube"}}
+```
+
+### validate_mesh
+
+Check a mesh for non-manifold edges, loose vertices, zero-area faces, flipped normals, duplicate vertices, degenerate triangles, n-gons and unapplied transforms. Every problem lists element indices and world coordinates so it can be fixed directly. Returns a 0-100 topology score.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object name. Defaults to the active object. |
+| `max_report` | integer |  | `20` | Most elements listed per problem type (counts are always complete). |
+| `merge_distance` | number |  | `1e-05` | Distance in meters under which two vertices count as duplicates. |
+
+**Returns:** {ok, score, stats:{verts,edges,faces,tris,quads,ngons,quad_ratio}, problems:{<kind>:{count, items:[{index, co:[x,y,z]}]}}, unapplied:{scale,rotation}, notes:[text]}. Kinds: non_manifold_edges, boundary_edges, loose_verts, loose_edges, zero_area_faces, flipped_normals, duplicate_verts, degenerate_tris, ngons.
+
+**Example:**
+
+```json
+{"tool": "validate_mesh", "args": {"object": "Cube"}}
+```
+
+### measure
+
+Measure in meters and degrees. distance: between two points. angle: at the middle of three points. bounds: world bounding box of an object. bounds_vs_target: compare an object's dimensions with reference measurements and report the error per axis.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `kind` | one of `distance`, `angle`, `bounds`, `bounds_vs_target` | yes |  | What to measure. |
+| `points` | list of object |  |  | Point specs: {"object":"Name"} (its origin), {"object":"Name","vertex":12}, or {"point":[x,y,z]} in world space. Two for distance, three for angle. |
+| `object` | string |  |  | Object for bounds and bounds_vs_target. |
+| `objects` | list of string |  |  | Several objects measured as one model (their combined bounds), instead of object. |
+| `target_dimensions` | object |  |  | Reference size in meters for bounds_vs_target, any of {"x":..,"y":..,"z":..}. |
+
+**Returns:** distance: {distance, delta:[x,y,z], points}. angle: {angle_deg}. bounds: {min,max,center,dimensions}. bounds_vs_target: {axes:{x:{actual,target,error,ratio}}, max_abs_error}
+
+**Example:**
+
+```json
+{"tool": "measure", "args": {"kind": "distance", "points": [{"object": "Cube", "vertex": 0}, {"object": "Cube", "vertex": 7}]}}
+```
+
+### asset_check
+
+One-call quality gate for finished assets: mesh health, scale, normals, UVs, materials and textures, each as pass, warn or fail with the tool call that fixes it. Run before exporting or calling the work done.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to check. Defaults to all visible meshes. |
+| `target` | one of `game`, `film`, `print` |  | `"game"` | What the asset is for; sets the budgets. |
+| `max_triangles` | integer |  |  | Triangle budget for the whole asset. Defaults: game 50000, film and print none. |
+| `needs_texture` | boolean |  | `true` | Fail when a mesh has no UVs, material or texture. |
+
+**Returns:** {ready, score, summary, checks:[{object, check, status, detail, fix}], totals:{objects, triangles, materials, textures}}
+
+**Example:**
+
+```json
+{"tool": "asset_check", "args": {"objects": ["Cube"], "needs_texture": false}}
+```
+
+### guide
+
+How to do good work with these tools, written for any AI model: step-by-step workflows with the tool calls to make and the numbers that mean 'done'. Read 'start' first in a new session, then the topic for the job.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `topic` | one of `start`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
+
+**Returns:** {topic, text, topics:[names]}
+
+**Example:**
+
+```json
+{"tool": "guide", "args": {"topic": "texturing"}}
+```
+
+## Creating objects
+
+### create_primitive
+
+Add a mesh primitive whose bounding box has exactly the given size in meters. The origin is placed at the bottom center by default, so location is where the object stands.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `type` | one of `cube`, `plane`, `circle`, `uv_sphere`, `ico_sphere`, `cylinder`, `cone`, `torus` | yes |  | Primitive shape. |
+| `name` | string |  |  | Object name. |
+| `dimensions` | [number, number, number] |  | `[1, 1, 1]` | Bounding box size [x, y, z] in meters. For a torus z is the tube diameter. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | World position of the origin. |
+| `rotation_deg` | [number, number, number] |  | `[0, 0, 0]` | Euler XYZ rotation in degrees. |
+| `segments` | integer |  | `32` | Radial segments for round shapes; ico_sphere detail is derived from it. |
+| `rings` | integer |  | `16` | Rings for uv_sphere, tube segments for torus. |
+| `origin` | one of `bottom_center`, `center` |  | `"bottom_center"` | Where the origin sits. |
+| `collection` | string |  |  | Collection to link into. Created if missing. Defaults to the scene collection. |
+
+**Returns:** {object, dimensions, location, verts, faces}
+
+**Example:**
+
+```json
+{"tool": "create_primitive", "args": {"type": "cylinder", "name": "Leg", "dimensions": [0.05, 0.05, 0.7], "location": [0.4, 0.3, 0], "segments": 16}}
+```
+
+### create_profile_mesh
+
+Build a mesh from a 2D outline. lathe: revolve (radius, height) points around Z, for vases, bottles, wheels. extrude: extrude a closed outline drawn in a view plane to a depth, centered on that plane. With reference, the outline is traced from a loaded reference image's silhouette, so the part has the reference's real shape instead of a box; region traces one part of it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `method` | one of `lathe`, `extrude` | yes |  | How the outline becomes a solid. |
+| `points` | list of [number, number] |  |  | lathe: [radius, z] pairs from bottom to top. extrude: outline corners in view-plane meters (front: [x, z], right: [y, z], top: [x, y]). |
+| `name` | string |  |  | Object name. |
+| `segments` | integer |  | `32` | Radial segments for lathe. |
+| `view` | one of `front`, `right`, `top` |  | `"front"` | Plane the extrude outline is drawn in. |
+| `depth` | number |  | `1.0` | Extrude thickness in meters. |
+| `cap_ends` | boolean |  | `true` | Close the lathe at top and bottom. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | World offset. |
+| `reference` | string |  |  | extrude only: trace the outline from this loaded reference's silhouette instead of points. The view is the reference's. |
+| `region` | [number, number, number, number] |  |  | With reference: trace only the silhouette inside [u0, v0, u1, v1], in the view plane's meters (front: x, z; right: y, z; top: x, y). Use it to make the cab, the bed and each wheel as separate parts. |
+| `detail` | number |  |  | With reference: outline tolerance in meters; smaller keeps more corners. Default: about 1.6 pixels of the reference. |
+
+**Returns:** {object, dimensions, verts, faces; with reference also view, points, other_outlines_ignored}
+
+**Example:**
+
+```json
+{"tool": "create_profile_mesh", "args": {"method": "lathe", "name": "Vase", "points": [[0.05, 0], [0.09, 0.08], [0.06, 0.2], [0.04, 0.3]], "segments": 24}}
+```
+
+## Objects, transforms and hierarchy
+
+### delete_object
+
+Delete an object and its mesh data. Restorable with restore.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Object name. |
+| `delete_children` | boolean |  | `false` | Also delete all descendants. |
+
+**Returns:** {deleted:[names]}
+
+**Example:**
+
+```json
+{"tool": "delete_object", "args": {"object": "Cube"}}
+```
+
+### duplicate_object
+
+Copy an object. With linked=false the mesh is copied too.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Object to copy. |
+| `name` | string |  |  | Name for the copy. |
+| `linked` | boolean |  | `false` | Share mesh data with the original. |
+| `offset` | [number, number, number] |  | `[0, 0, 0]` | World translation applied to the copy. |
+
+**Returns:** {object, location}
+
+**Example:**
+
+```json
+{"tool": "duplicate_object", "args": {"object": "Cube", "name": "Cube.R", "offset": [-0.8, 0, 0]}}
+```
+
+### join_objects
+
+Join mesh objects into the first one in the list. Geometry is not merged; follow with edit_merge_by_distance or a boolean when the parts must be one surface.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string | yes |  | Objects to join; the first survives. |
+| `name` | string |  |  | Optional new name for the result. |
+
+**Returns:** {object, verts, faces}
+
+**Example:**
+
+```json
+{"tool": "join_objects", "args": {"objects": ["Cube", "Cube.R"]}}
+```
+
+### set_transform
+
+Set or offset an object's location, rotation, scale or dimensions.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `location` | [number, number, number] |  |  | Location in meters. |
+| `rotation_deg` | [number, number, number] |  |  | Euler XYZ rotation in degrees. |
+| `scale` | [number, number, number] |  |  | Scale factors. |
+| `dimensions` | [number, number, number] |  |  | Target bounding size in meters (sets scale). Not valid with relative. |
+| `relative` | boolean |  | `false` | Add location and rotation to the current values and multiply scale. |
+
+**Returns:** {object, location, rotation_deg, scale, dimensions}
+
+**Example:**
+
+```json
+{"tool": "set_transform", "args": {"object": "Cube", "location": [0, 0, 0.5], "rotation_deg": [0, 0, 45]}}
+```
+
+### apply_transforms
+
+Bake rotation and scale (optionally location) into the mesh so the object reads scale 1 and rotation 0. Do this before bevels, UVs and export.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `location` | boolean |  | `false` | Apply location. |
+| `rotation` | boolean |  | `true` | Apply rotation. |
+| `scale` | boolean |  | `true` | Apply scale. |
+
+**Returns:** {object, location, rotation_deg, scale}
+
+**Example:**
+
+```json
+{"tool": "apply_transforms", "args": {"object": "Cube"}}
+```
+
+### set_origin
+
+Move the object's origin without moving its geometry in the world.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `to` | one of `bottom_center`, `center`, `top_center`, `center_of_mass`, `world_origin`, `point` |  | `"bottom_center"` | Target position, based on the world bounding box. |
+| `point` | [number, number, number] |  |  | World point, used when to=point. |
+
+**Returns:** {object, origin}
+
+**Example:**
+
+```json
+{"tool": "set_origin", "args": {"object": "Cube", "to": "bottom_center"}}
+```
+
+### rename_object
+
+Rename an object and, by default, its mesh data.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Current name. |
+| `name` | string | yes |  | New name. |
+| `rename_data` | boolean |  | `true` | Rename the mesh data to match. |
+
+**Returns:** {object, previous}
+
+**Example:**
+
+```json
+{"tool": "rename_object", "args": {"object": "Cube", "name": "Crate_Body"}}
+```
+
+### set_parent
+
+Parent an object to another, or clear its parent, keeping its world position by default.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Child object. |
+| `parent` | string |  |  | Parent object. Omit or pass an empty string to clear. |
+| `keep_transform` | boolean |  | `true` | Keep the world transform. |
+
+**Returns:** {object, parent}
+
+**Example:**
+
+```json
+{"tool": "set_parent", "args": {"object": "Cube.R", "parent": "Cube"}}
+```
+
+### collection_manage
+
+Create a collection, move objects into one, or remove a collection (its objects go to the scene collection).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `create`, `move`, `remove` | yes |  | What to do. |
+| `collection` | string | yes |  | Collection name. |
+| `objects` | list of string |  |  | Objects to move (action=move). |
+| `parent_collection` | string |  |  | Parent for a created collection. Defaults to the scene collection. |
+
+**Returns:** {collection, objects:[names]}
+
+**Example:**
+
+```json
+{"tool": "collection_manage", "args": {"action": "move", "collection": "Props", "objects": ["Cube"]}}
+```
+
+### shade
+
+Set shading. auto smooths faces and keeps edges sharper than angle_deg hard, the right default for hard-surface work. weighted_normals adds a Weighted Normal modifier for clean bevel shading.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `mode` | one of `smooth`, `flat`, `auto` |  | `"auto"` | Shading mode. |
+| `angle_deg` | number |  | `30` | Sharp-edge angle for auto. |
+| `weighted_normals` | boolean |  | `false` | Add a Weighted Normal modifier. |
+
+**Returns:** {object, mode, smooth_faces, sharp_edges}
+
+**Example:**
+
+```json
+{"tool": "shade", "args": {"object": "Cube", "mode": "auto", "angle_deg": 30, "weighted_normals": true}}
+```
+
+## Edit-mode geometry
+
+### select_elements
+
+Select vertices, edges or faces by a criterion. Edit tools act on this selection. Coordinates are world space unless space=local.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `domain` | one of `VERT`, `EDGE`, `FACE` |  | `"FACE"` | Element type to select. |
+| `by` | one of `all`, `none`, `invert`, `indices`, `plane_side`, `normal_direction`, `box`, `radius`, `boundary`, `sharp_edges`, `edge_loop`, `edge_ring` | yes |  | Criterion. plane_side: elements whose center is on the positive side of a plane. normal_direction: normals within angle_deg of direction. box / radius: element centers inside. sharp_edges: edges whose face angle exceeds angle_deg. edge_loop / edge_ring: grow from the edges in indices. |
+| `action` | one of `replace`, `add`, `remove`, `intersect` |  | `"replace"` | How to combine with the current selection. |
+| `indices` | list of integer |  |  | Element indices for by=indices, edge_loop, edge_ring. |
+| `plane_point` | [number, number, number] |  |  | A point on the plane. |
+| `plane_normal` | [number, number, number] |  |  | Plane normal; the positive side is selected. |
+| `direction` | [number, number, number] |  |  | Direction for normal_direction. |
+| `angle_deg` | number |  | `30` | Angle tolerance for normal_direction, threshold for sharp_edges. |
+| `box_min` | [number, number, number] |  |  | Box minimum corner. |
+| `box_max` | [number, number, number] |  |  | Box maximum corner. |
+| `center` | [number, number, number] |  |  | Sphere center for radius. |
+| `radius` | number |  |  | Sphere radius in meters. |
+| `space` | one of `world`, `local` |  | `"world"` | Coordinate space of the inputs. |
+
+**Returns:** {domain, selected:{verts,edges,faces}, indices:[first 50 of the domain], bbox_world:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "select_elements", "args": {"object": "Cube", "domain": "FACE", "by": "normal_direction", "direction": [0, 0, 1], "angle_deg": 10}}
+```
+
+### edit_extrude
+
+Extrude the selected faces. Give vector to move the new faces along a world vector, or distance to move them along their normals. The new faces stay selected.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `distance` | number |  |  | Distance along normals in meters. |
+| `vector` | [number, number, number] |  |  | World-space offset; overrides distance. |
+| `individual` | boolean |  | `false` | Extrude every face separately along its own normal. |
+
+**Returns:** {new_faces, verts, faces, selected:{verts,edges,faces}}
+
+**Example:**
+
+```json
+{"tool": "edit_extrude", "args": {"object": "Cube", "distance": 0.2}}
+```
+
+### edit_inset
+
+Inset the selected faces, optionally pushing the inner faces in or out by depth.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `thickness` | number | yes |  | Inset width in meters. |
+| `depth` | number |  | `0` | Offset of the inner faces along the normal. |
+| `individual` | boolean |  | `false` | Inset every face separately. |
+
+**Returns:** {new_faces, verts, faces, selected:{verts,edges,faces}}
+
+**Example:**
+
+```json
+{"tool": "edit_inset", "args": {"object": "Cube", "thickness": 0.05, "depth": -0.02}}
+```
+
+### edit_bevel
+
+Bevel the selected edges (or vertices). Use 2-3 segments on hard edges of hero assets, 1 on background props.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `width` | number | yes |  | Bevel width in meters. |
+| `segments` | integer |  | `1` | Number of segments. |
+| `profile` | number |  | `0.5` | 0.5 is round; lower is concave, higher is squarer. |
+| `affect` | one of `EDGES`, `VERTICES` |  | `"EDGES"` | Bevel edges or vertices. |
+| `clamp_overlap` | boolean |  | `true` | Stop the bevel before it overlaps itself. |
+
+**Returns:** {new_faces, verts, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_bevel", "args": {"object": "Cube", "width": 0.02, "segments": 2}}
+```
+
+### edit_loop_cut
+
+Insert an edge loop across the ring of edges that contains the given edge. fraction places the loop along that edge, measured in the world direction given by toward. With cuts > 1 the loops are evenly spaced. The new loop is selected.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `edge` | integer | yes |  | Index of an edge the new loop should cross. |
+| `fraction` | number |  | `0.5` | Position along the edge, 0-1. |
+| `toward` | [number, number, number] |  |  | World direction that fraction increases along. Defaults to the edge's own vertex order. |
+| `cuts` | integer |  | `1` | Number of loops. |
+
+**Returns:** {ring_edges, new_verts, loop_center:[x,y,z], verts, faces, selected:{verts,edges,faces}}
+
+**Example:**
+
+```json
+{"tool": "edit_loop_cut", "args": {"object": "Cube", "edge": 0, "fraction": 0.25, "toward": [0, 0, 1]}}
+```
+
+### edit_subdivide
+
+Subdivide the selected edges and the faces between them.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `cuts` | integer |  | `1` | Cuts per edge. |
+| `smoothness` | number |  | `0` | 0 keeps the shape; 1 rounds it. |
+
+**Returns:** {verts, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_subdivide", "args": {"object": "Cube", "cuts": 2}}
+```
+
+### edit_bridge
+
+Bridge two selected open edge loops with faces.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+
+**Returns:** {new_faces, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_bridge", "args": {"object": "Tube"}}
+```
+
+### edit_fill
+
+Fill a hole bounded by the selected edges. grid gives quads on an even loop; ngon gives one face; triangles triangulates; holes fills every open hole in the mesh.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `method` | one of `ngon`, `grid`, `triangles`, `holes` |  | `"ngon"` | Fill method. |
+
+**Returns:** {new_faces, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_fill", "args": {"object": "Tube", "method": "ngon"}}
+```
+
+### edit_merge_by_distance
+
+Weld vertices closer than distance. Fixes duplicate vertices and seams after joins and mirrors.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `distance` | number |  | `0.0001` | Merge distance in meters. |
+| `selected_only` | boolean |  | `false` | Only weld selected vertices. |
+
+**Returns:** {removed_verts, verts}
+
+**Example:**
+
+```json
+{"tool": "edit_merge_by_distance", "args": {"object": "Cube", "distance": 0.0001}}
+```
+
+### edit_dissolve
+
+Dissolve selected vertices, edges or faces without leaving holes. LIMITED dissolves everything flatter than angle_deg across the selected faces.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `domain` | one of `VERT`, `EDGE`, `FACE`, `LIMITED` |  | `"EDGE"` | What to dissolve. |
+| `angle_deg` | number |  | `5` | Angle limit for LIMITED. |
+
+**Returns:** {verts, edges, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_dissolve", "args": {"object": "Cube", "domain": "EDGE"}}
+```
+
+### edit_delete
+
+Delete the selected elements. ONLY_FACE removes faces and keeps their edges.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `domain` | one of `VERT`, `EDGE`, `FACE`, `ONLY_FACE` |  | `"FACE"` | What to delete. |
+
+**Returns:** {verts, edges, faces}
+
+**Example:**
+
+```json
+{"tool": "edit_delete", "args": {"object": "Cube", "domain": "FACE"}}
+```
+
+### edit_transform
+
+Move, scale or rotate the selected elements. With falloff_radius, nearby unselected vertices follow with a smooth falloff, which is the main tool for nudging a silhouette toward a reference.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `translate` | [number, number, number] |  |  | Offset in meters. |
+| `scale` | [number, number, number] |  |  | Scale factors about the pivot. |
+| `rotate_deg` | [number, number, number] |  |  | Euler XYZ rotation about the pivot, degrees. |
+| `pivot` | one of `selection_center`, `origin`, `point` |  | `"selection_center"` | Pivot for scale and rotation. |
+| `pivot_point` | [number, number, number] |  |  | Pivot when pivot=point. |
+| `falloff_radius` | number |  | `0` | Proportional editing radius in meters; 0 turns it off. |
+| `space` | one of `world`, `local` |  | `"world"` | Coordinate space. |
+
+**Returns:** {moved_verts, bbox_world:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "edit_transform", "args": {"object": "Cube", "translate": [0, 0, 0.1]}}
+```
+
+### edit_normals
+
+Recalculate face normals to point outside (or inside), or flip them.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `action` | one of `recalculate_outside`, `recalculate_inside`, `flip` |  | `"recalculate_outside"` | What to do. |
+| `selected_only` | boolean |  | `false` | Only affect selected faces. |
+
+**Returns:** {faces_changed}
+
+**Example:**
+
+```json
+{"tool": "edit_normals", "args": {"object": "Cube"}}
+```
+
+### edit_convert_faces
+
+Triangulate faces, or join triangles back into quads where the result is reasonably flat and square.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `to` | one of `triangles`, `quads` | yes |  | Target face type. |
+| `selected_only` | boolean |  | `false` | Only affect selected faces. |
+
+**Returns:** {tris, quads, ngons}
+
+**Example:**
+
+```json
+{"tool": "edit_convert_faces", "args": {"object": "Cube", "to": "triangles"}}
+```
+
+## Modifiers
+
+### modifier_add
+
+Add a modifier and set its properties. Object-valued settings take an object name. An unknown setting returns the list of valid ones.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `type` | one of `SUBSURF`, `MIRROR`, `BOOLEAN`, `BEVEL`, `SOLIDIFY`, `ARRAY`, `REMESH`, `DECIMATE`, `SHRINKWRAP`, `WEIGHTED_NORMAL`, `TRIANGULATE` | yes |  | Modifier type. |
+| `name` | string |  |  | Modifier name. Defaults to the type's usual name. |
+| `settings` | object |  | `{}` | Property values by Blender property name, e.g. {"levels": 2} for SUBSURF, {"operation": "DIFFERENCE", "object": "Cutter"} for BOOLEAN, {"width": 0.01, "segments": 2} for BEVEL, {"use_axis": [true, false, false]} for MIRROR. |
+
+**Returns:** {object, modifier, type, settings, stack:[names]}
+
+**Example:**
+
+```json
+{"tool": "modifier_add", "args": {"object": "Cube", "type": "BEVEL", "settings": {"width": 0.02, "segments": 2, "limit_method": "ANGLE"}}}
+```
+
+### modifier_configure
+
+Change properties of an existing modifier.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `modifier` | string | yes |  | Modifier name. |
+| `settings` | object | yes |  | Property values by Blender property name. |
+
+**Returns:** {object, modifier, settings}
+
+**Example:**
+
+```json
+{"tool": "modifier_configure", "args": {"object": "Cube", "modifier": "Bevel", "settings": {"segments": 3}}}
+```
+
+### modifier_apply
+
+Apply one modifier, or all of them in stack order with modifier="ALL".
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `modifier` | string |  | `"ALL"` | Modifier name or ALL. |
+
+**Returns:** {object, applied:[names], verts, faces}
+
+**Example:**
+
+```json
+{"tool": "modifier_apply", "args": {"object": "Cube", "modifier": "Bevel"}}
+```
+
+### modifier_reorder
+
+Move a modifier to a position in the stack (0 is first).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `modifier` | string | yes |  | Modifier name. |
+| `index` | integer | yes |  | New position. |
+
+**Returns:** {object, stack:[names]}
+
+**Example:**
+
+```json
+{"tool": "modifier_reorder", "args": {"object": "Cube", "modifier": "Bevel", "index": 0}}
+```
+
+### modifier_remove
+
+Remove a modifier without applying it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `modifier` | string | yes |  | Modifier name. |
+
+**Returns:** {object, stack:[names]}
+
+**Example:**
+
+```json
+{"tool": "modifier_remove", "args": {"object": "Cube", "modifier": "Bevel"}}
+```
+
+## UVs and materials
+
+### uv_unwrap
+
+Unwrap the whole mesh with a named method and optionally scale the UVs to a texel density. angle_based and conformal use seams; pass seam_angle_deg to mark seams on sharp edges first.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `method` | one of `smart_project`, `angle_based`, `conformal`, `cube`, `cylinder`, `sphere` |  | `"smart_project"` | Unwrap method. |
+| `angle_limit_deg` | number |  | `66` | Smart project angle limit. |
+| `island_margin` | number |  | `0.02` | Space between islands, 0-1. |
+| `seam_angle_deg` | number |  |  | Mark edges sharper than this as seams before unwrapping. |
+| `texel_density` | number |  |  | Target pixels per meter. UVs are scaled to match and may leave the 0-1 square (reported). |
+| `texture_size` | integer |  | `1024` | Texture width in pixels the density refers to. |
+
+**Returns:** {object, uv_layer, method, texel_density, uv_bounds:{min,max}, fits_unit_square, uv_area}
+
+**Example:**
+
+```json
+{"tool": "uv_unwrap", "args": {"object": "Cube", "method": "smart_project", "texel_density": 512, "texture_size": 1024}}
+```
+
+### material_create
+
+Create (or update) a Principled BSDF material and optionally assign it to an object.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string | yes |  | Material name. |
+| `base_color` | list of number |  | `[0.8, 0.8, 0.8, 1.0]` | RGB or RGBA 0-1, as seen on screen (sRGB, the same numbers as a hex colour divided by 255). |
+| `metallic` | number |  | `0` | Metallic. |
+| `roughness` | number |  | `0.5` | Roughness. |
+| `emission_color` | [number, number, number] |  |  | Emission RGB, as seen on screen. |
+| `emission_strength` | number |  | `0` | Emission strength. |
+| `alpha` | number |  | `1` | Opacity. |
+| `assign_to` | any |  |  | Object name, or a list of object names, to assign the material to. |
+| `selected_faces` | boolean |  | `false` | With assign_to: only the selected faces get the material (in a new slot). |
+
+**Returns:** {material, created, assigned_to, slot}
+
+**Example:**
+
+```json
+{"tool": "material_create", "args": {"name": "Paint_Red", "base_color": [0.6, 0.05, 0.04], "roughness": 0.4, "assign_to": "Cube"}}
+```
+
+### material_assign
+
+Assign an existing material to an object's slot or to its selected faces.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object name. Defaults to the active object. |
+| `material` | string | yes |  | Material name. |
+| `slot` | integer |  |  | Slot to replace. Defaults to slot 0, or a new slot when selected_faces is set. |
+| `selected_faces` | boolean |  | `false` | Only the selected faces get the material. |
+
+**Returns:** {object, material, slot, faces_assigned}
+
+**Example:**
+
+```json
+{"tool": "material_assign", "args": {"object": "Cube", "material": "Paint_Red"}}
+```
+
+## Sculpting
+
+### sculpt_mode
+
+Enter or leave sculpt mode on an object. sculpt_stroke enters it on its own; use this to leave sculpt mode when done.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `action` | one of `enter`, `exit` |  | `"enter"` | Enter or exit. |
+
+**Returns:** {object, mode, dyntopo}
+
+**Example:**
+
+```json
+{"tool": "sculpt_mode", "args": {"object": "Cube", "action": "enter"}}
+```
+
+### sculpt_dyntopo
+
+Turn dynamic topology on or off for an object. While on, native strokes add geometry at detail_size (and the mesh becomes triangles), which suits going from block-out to sculpt. Follow with voxel_remesh to clean up.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `enabled` | boolean |  | `true` | On or off. |
+| `detail_size` | number |  | `0.02` | Constant detail edge length in meters. |
+
+**Returns:** {object, dyntopo, detail_size}
+
+**Example:**
+
+```json
+{"tool": "sculpt_dyntopo", "args": {"object": "Cube", "enabled": true, "detail_size": 0.015}}
+```
+
+### multires_setup
+
+Add a Multiresolution modifier and subdivide it, for sculpting detail on a clean base mesh without destroying it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `levels` | integer |  | `2` | Subdivision levels to add. |
+
+**Returns:** {object, modifier, total_levels, sculpt_level}
+
+**Example:**
+
+```json
+{"tool": "multires_setup", "args": {"object": "Cube", "levels": 2}}
+```
+
+### voxel_remesh
+
+Rebuild the mesh as an even, mostly-quad surface at voxel_size. Use after block-out joins and after dyntopo sculpting. Discards UVs.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `voxel_size` | number | yes |  | Voxel edge length in meters. About 1/50 to 1/100 of the object's size is a good start. |
+| `smooth_shading` | boolean |  | `true` | Shade the result smooth. |
+
+**Returns:** {object, voxel_size, verts, faces, method}
+
+**Example:**
+
+```json
+{"tool": "voxel_remesh", "args": {"object": "Cube", "voxel_size": 0.1}}
+```
+
+### sculpt_stroke
+
+Apply one brush stroke through world-space points on or near the surface. engine=native uses Blender's sculpt brushes and needs a visible 3D view; engine=numpy is a built-in deterministic brush that works headless on the existing vertices; auto picks native when a 3D view exists.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `brush` | one of `clay_strips`, `draw`, `inflate`, `grab`, `smooth`, `crease`, `pinch`, `flatten`, `snake_hook`, `mask` |  | `"draw"` | Brush preset. |
+| `points` | list of [number, number, number] | yes |  | Stroke path in world space. For grab and snake_hook the surface under the first point is dragged to the last. |
+| `pressures` | list of number |  |  | Optional pressure 0-1 per point. |
+| `radius` | number |  | `0.05` | Brush radius in meters. |
+| `strength` | number |  | `0.5` | Brush strength. |
+| `auto_smooth` | number |  | `0` | Smoothing blended into the stroke. |
+| `symmetry` | list of X/Y/Z |  | `[]` | Local axes to mirror the stroke across. |
+| `direction` | one of `add`, `subtract` |  | `"add"` | Push out or carve in. |
+| `engine` | one of `auto`, `native`, `numpy` |  | `"auto"` | Which brush implementation to use. |
+
+**Returns:** {object, engine, brush, points, moved_verts, max_displacement, verts, bbox_world:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "sculpt_stroke", "args": {"object": "Cube", "brush": "draw", "points": [[0, 0, 1.0], [0.1, 0, 1.0]], "radius": 0.4, "strength": 0.6, "engine": "numpy"}}
+```
+
+### sculpt_mask
+
+Clear, fill or invert the sculpt mask.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `action` | one of `clear`, `fill`, `invert` |  | `"clear"` | Mask operation. |
+
+**Returns:** {object, masked_verts, verts}
+
+**Example:**
+
+```json
+{"tool": "sculpt_mask", "args": {"object": "Cube", "action": "clear"}}
+```
+
+## Reference images
+
+### reference_load
+
+Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string | yes |  | Path to the image file. |
+| `axis` | one of `front`, `back`, `right`, `left`, `top`, `bottom` | yes |  | View the image was drawn or photographed from. |
+| `name` | string |  |  | Reference name. Defaults to Ref_<axis>. |
+| `height` | number |  | `1.0` | World height of the full image in meters (for top and bottom: its extent along Y). |
+| `center` | [number, number, number] |  | `[0, 0, 0]` | World position of the image center. |
+| `opacity` | number |  | `0.5` | Display opacity. |
+| `camera_background` | boolean |  | `false` | Also add it as the background image of a matching orthographic camera. |
+| `subject_px` | [number, number, number, number] |  |  | Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text. |
+
+**Returns:** {reference, axis, image_size:[w,h], world_size:[w,h], center, silhouette:{extractable, method, coverage, bbox_px, aspect, parts, stray_fraction, bbox_world}, inventory_note, check}
+
+**Example:**
+
+```json
+{"tool": "reference_load", "args": {"filepath": "refs/front.png", "axis": "front", "height": 1.2, "center": [0, 0, 0.6]}}
+```
+
+### reference_calibrate
+
+Rescale a reference so a known measurement matches. Give two image pixels and the real distance between them, or omit the pixels to use the silhouette's full extent along measure_axis. Without target_length the size is estimated from category and recorded as an assumption. Check subject_px in the result against the picture: a wrong box means a wrong scale.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string | yes |  | Reference name. |
+| `target_length` | number |  |  | Real length in meters. |
+| `pixel_a` | [number, number] |  |  | First image point [x, y], origin top-left. |
+| `pixel_b` | [number, number] |  |  | Second image point [x, y]. |
+| `measure_axis` | one of `vertical`, `horizontal` |  | `"vertical"` | Silhouette extent to use when no pixels are given. |
+| `category` | string |  |  | Object category used to estimate a size when target_length is missing, e.g. chair, table, mug, car, human, door, bottle, sword, tree, house. |
+| `ground` | boolean |  | `true` | For front, back and side views, move the image so the silhouette's bottom sits on Z=0 and its horizontal center on the axis. |
+| `apply_to_all` | boolean |  | `false` | Apply the same meters-per-pixel scale to every loaded reference. |
+| `subject_px` | [number, number, number, number] |  |  | Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text. |
+
+**Returns:** {reference, meters_per_pixel, world_size:[w,h], center, measured_px, target_length, assumption, subject_px, subject_aspect, also_scaled:[names]}
+
+**Example:**
+
+```json
+{"tool": "reference_calibrate", "args": {"reference": "Ref_front", "target_length": 0.9, "measure_axis": "vertical"}}
+```
+
+### subject_facts
+
+Record what is really known about the thing being modelled before building it: its name, real width (X), depth (Y, front to back) and height (Z) in meters, and where the numbers came from. A single picture never shows all three dimensions, so look the missing ones up (maker's specifications, a manual, other photos) rather than inventing them; list any that are still guesses in guessed. get reports what is unknown and whether each loaded picture's proportions agree with the numbers. check compares the model's size with them.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `set`, `get`, `check` |  | `"get"` | set records facts, get reports them, check also measures the model against them. |
+| `name` | string |  |  | What the subject is, as exactly as known (make and model). |
+| `width` | number |  |  | Real size along X in meters. |
+| `depth` | number |  |  | Real size along Y (front to back) in meters. For a side view this is the picture's horizontal size. |
+| `height` | number |  |  | Real size along Z in meters. |
+| `guessed` | list of string |  |  | Dimensions that are estimates, not looked up: any of width, depth, height. |
+| `source` | string |  |  | Where the dimensions came from. |
+| `notes` | string |  |  | Other facts worth keeping: cross-section shapes, materials, what the unseen sides look like. |
+| `objects` | list of string |  |  | For check: objects to measure. Defaults to every visible mesh. |
+| `tolerance` | number |  | `0.03` | For check: allowed relative error per dimension. |
+
+**Returns:** {name, source, notes, dimensions:{width, depth, height}, guessed, unknown, pictures:[{reference, axis, shows, picture_aspect, facts_aspect, mismatch, warning}], not_shown_in_any_picture, todo, model_check:[{dimension, model, fact, error, ok, guessed}], model_matches}
+
+**Example:**
+
+```json
+{"tool": "subject_facts", "args": {"action": "set", "name": "Office chair", "width": 0.62, "depth": 0.6, "height": 1.1, "source": "maker's specification sheet"}}
+```
+
+### reference_list
+
+Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing.
+
+*read-only*
+
+No arguments.
+
+**Returns:** {references:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
+
+**Example:**
+
+```json
+{"tool": "reference_list", "args": {}}
+```
+
+### reference_remove
+
+Remove a loaded reference.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string | yes |  | Reference name. |
+
+**Returns:** {removed}
+
+**Example:**
+
+```json
+{"tool": "reference_remove", "args": {"reference": "Ref_front"}}
+```
+
+### camera_preset
+
+Create or update a camera for a standard view, framed to the given objects. Orthographic by default.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` | yes |  | View direction. |
+| `objects` | list of string |  |  | Objects to frame. Defaults to all visible meshes. |
+| `name` | string |  |  | Camera name. Defaults to Cam_<view>. |
+| `orthographic` | boolean |  | `true` | Orthographic or perspective. |
+| `margin` | number |  | `1.15` | Framing margin factor. |
+| `set_active` | boolean |  | `true` | Make it the scene camera. |
+
+**Returns:** {camera, view, location, ortho_scale, framed:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "camera_preset", "args": {"view": "three_quarter", "objects": ["Cube"]}}
+```
+
+## Rendering and comparison
+
+### render_view
+
+Render the model offscreen and return the image. clay is best for judging form, normals for surface direction and dents, silhouette for outline, shaded for materials under light, albedo for textures and colours with no lighting.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  | `"three_quarter"` | Standard view to render, framed to the objects. Ignored when camera is given. |
+| `camera` | string |  |  | Existing camera to render from. |
+| `objects` | list of string |  |  | Objects to frame. Defaults to all visible meshes. |
+| `isolate` | boolean |  | `false` | Hide everything except objects. |
+| `mode` | one of `clay`, `shaded`, `silhouette`, `normals`, `albedo` |  | `"clay"` | Render style. albedo is the surface colour and textures with no lighting. |
+| `resolution` | integer |  | `1024` | Long side in pixels. |
+| `orthographic` | boolean |  | `true` | Orthographic view; set false for a perspective beauty shot. |
+| `engine` | one of `auto`, `eevee`, `workbench`, `cycles` |  | `"auto"` | Render engine; auto falls back if one fails. |
+| `filepath` | string |  |  | Output PNG path. Defaults to the session output folder. |
+
+**Returns:** {filepath, view, mode, engine, resolution:[w,h], coverage, images:[filepath]}
+
+**Example:**
+
+```json
+{"tool": "render_view", "args": {"view": "front", "objects": ["Cube"], "mode": "clay", "resolution": 256}}
+```
+
+### viewport_capture
+
+Capture the 3D viewport as it is on screen, with wireframe overlay if wanted, to inspect topology. Needs Blender running with a window; in background mode it returns error code NO_GUI and render_view should be used.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  |  | Optionally snap the viewport to a standard view first. |
+| `objects` | list of string |  |  | Objects to frame when view is given. |
+| `shading` | one of `keep`, `solid`, `wireframe`, `material` |  | `"keep"` | Viewport shading. |
+| `wireframe_overlay` | boolean |  | `false` | Draw mesh wires over the shading. |
+| `resolution` | integer |  | `1024` | Long side in pixels. |
+| `filepath` | string |  |  | Output PNG path. |
+
+**Returns:** {filepath, resolution:[w,h], images:[filepath]}
+
+**Example:**
+
+```json
+{"tool": "viewport_capture", "args": {"view": "three_quarter", "shading": "solid", "wireframe_overlay": true}}
+```
+
+### silhouette_compare
+
+Render the model's silhouette from a reference's view, pixel-aligned with the reference, and score the overlap (IoU). Returns an overlay image (green match, red model-only, blue reference-only), the largest mismatch regions with world coordinates and a proposed fix, and the edge-by-edge extent difference. Each call is logged so convergence can be judged.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string | yes |  | Reference name. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to all visible meshes. |
+| `resolution` | integer |  | `512` | Long side of the comparison in pixels. |
+| `max_regions` | integer |  | `5` | Mismatch regions to report. |
+| `threshold` | number |  | `0.92` | IoU at which the view counts as done. |
+| `label` | string |  |  | Note stored with this iteration in the log. |
+| `log` | boolean |  | `true` | Record this call in the iteration log. |
+| `filepath` | string |  |  | Overlay PNG path. |
+
+**Returns:** {reference, axis, iou, iteration, reached_threshold, flattened, done, areas:{reference_px, model_px, intersection_px, model_only_px, reference_only_px}, extents:{axes:[h,v], reference:{min,max}, model:{min,max}, delta:{left,right,bottom,top}}, regions:[{kind, area_px, area_fraction, center_world, bbox_world:{min,max}, fix}], overlay, images:[overlay]}
+
+**Example:**
+
+```json
+{"tool": "silhouette_compare", "args": {"reference": "Ref_front", "objects": ["Cube"]}}
+```
+
+### compare_history
+
+The IoU log of silhouette_compare calls per reference, with the convergence verdict. Use it to write the iteration log.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string |  |  | Limit to one reference. |
+| `clear` | boolean |  | `false` | Clear the log after reading. |
+
+**Returns:** {history:{<reference>:[{iteration, iou, label, time}]}, verdict:{<reference>:{best, last, reached_threshold, flattened}}}
+
+**Example:**
+
+```json
+{"tool": "compare_history", "args": {}}
+```
+
+### render_contact_sheet
+
+Render several standard views into one grid image, for a final review or a turntable-style check.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to frame. Defaults to all visible meshes. |
+| `views` | list of front/back/right/left/top/bottom/three_quarter/three_quarter_back |  | `["front", "right", "back", "left", "top", "three_quarter"]` | Views, in grid order (left to right, top to bottom). |
+| `mode` | one of `clay`, `shaded`, `silhouette`, `normals`, `albedo` |  | `"clay"` | Render style. albedo is the surface colour and textures with no lighting. |
+| `tile_resolution` | integer |  | `384` | Size of each tile. |
+| `isolate` | boolean |  | `false` | Hide everything except objects. |
+| `filepath` | string |  |  | Output PNG path. |
+
+**Returns:** {filepath, views, grid:[cols,rows], images:[filepath]}
+
+**Example:**
+
+```json
+{"tool": "render_contact_sheet", "args": {"objects": ["Cube"], "views": ["front", "right", "top", "three_quarter"], "tile_resolution": 128}}
+```
+
+### color_compare
+
+Score how well the model's colours match a reference image, seen from the reference's direction with no lighting. Returns a 0-1 score, the worst-matching areas with the colour the reference has there, the 3D point on the surface and a ready texture_paint fix, plus a side-by-side overlay. Use after silhouette_compare says the shape matches.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string | yes |  | A loaded, calibrated reference. |
+| `objects` | list of string |  |  | Objects to compare. Defaults to all visible meshes. |
+| `resolution` | integer |  | `256` | Long side of the comparison in pixels. |
+| `grid` | integer |  | `6` | The view is split into grid x grid areas. |
+| `tolerance` | number |  | `0.08` | Areas differing less than this (0-1) are not reported. |
+| `max_regions` | integer |  | `8` | Most areas returned. |
+| `threshold` | number |  | `0.9` | Score that counts as done. |
+| `log` | boolean |  | `true` | Record this comparison in the history. |
+| `label` | string |  |  | Note stored with the history entry. |
+| `filepath` | string |  |  | Overlay PNG path. |
+
+**Returns:** {reference, axis, score, mean_difference, iteration, history:[score], reached_threshold, flattened, done, compared_px, regions:[{difference, reference_rgb, model_rgb, plane_point, surface_point, object, size_m, fix}], overlay, images:[overlay], warning}
+
+**Example:**
+
+```json
+{"tool": "color_compare", "args": {"reference": "Ref_front", "objects": ["Cube"]}}
+```
+
+### animation_contact_sheet
+
+See motion: render several frames of the animation side by side in one image, in frame order left to right, top to bottom, and report how far each object moved between the first and last frame. Rigid-body motion is shown as simulated.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `frames` | list of integer |  |  | Frames to show. Defaults to 6 spread over the scene range. |
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  | `"front"` | View direction. |
+| `objects` | list of string |  |  | Objects to frame. Defaults to all visible meshes. |
+| `mode` | one of `clay`, `shaded`, `silhouette`, `normals`, `albedo` |  | `"clay"` | Render style. |
+| `resolution` | integer |  | `256` | Pixels per tile. |
+| `filepath` | string |  |  | Output PNG path. |
+
+**Returns:** {filepath, frames, columns, rows, moved:{object: distance}, images:[filepath]}
+
+**Example:**
+
+```json
+{"tool": "animation_contact_sheet", "args": {"frames": [1, 12, 24], "objects": ["Cube"]}}
+```
+
+## Checkpoints and log
+
+### checkpoint
+
+Save a named restore point. Every mutating tool also saves one automatically before it runs; at most 50 are kept.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `label` | string |  | `"manual"` | Label for the checkpoint. |
+| `objects` | list of string |  |  | Objects to snapshot. Defaults to every object in the scene. |
+
+**Returns:** {checkpoint_id, label, objects:[names], kept}
+
+**Example:**
+
+```json
+{"tool": "checkpoint", "args": {"label": "before bevels"}}
+```
+
+### restore
+
+Return the snapshotted objects to a checkpoint exactly: mesh, transforms, modifiers, materials, parenting. Objects created after the checkpoint are removed and deleted ones come back.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `checkpoint_id` | integer |  |  | Checkpoint to restore. Defaults to the most recent. |
+| `remove_new_objects` | boolean |  | `true` | Remove objects created after the checkpoint. |
+
+**Returns:** {checkpoint_id, label, restored:[names], removed:[names], recreated:[names]}
+
+**Example:**
+
+```json
+{"tool": "restore", "args": {}}
+```
+
+### checkpoint_list
+
+List the stored checkpoints, newest last.
+
+*read-only*
+
+No arguments.
+
+**Returns:** {checkpoints:[{checkpoint_id, label, auto, objects:[names], time}], max}
+
+**Example:**
+
+```json
+{"tool": "checkpoint_list", "args": {}}
+```
+
+### tool_log
+
+The most recent tool calls with arguments, outcome and duration.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `limit` | integer |  | `20` | Number of calls. |
+
+**Returns:** {calls:[{tool, args, ok, error, duration_ms, time}]}
+
+**Example:**
+
+```json
+{"tool": "tool_log", "args": {"limit": 5}}
+```
+
+## Files
+
+### save_blend
+
+Save the scene to a .blend file. If the file already exists a timestamped copy is written to backups/ first.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string |  |  | Target .blend path. Defaults to the currently open file. |
+
+**Returns:** {filepath, backup, size_bytes, textures_packed:[names]}
+
+**Example:**
+
+```json
+{"tool": "save_blend", "args": {"filepath": "out/scene.blend"}}
+```
+
+### export_model
+
+Export objects to glTF (.glb/.gltf), FBX, OBJ or STL, chosen by file extension. An existing file is copied to backups/ first.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string | yes |  | Target path with extension. |
+| `objects` | list of string |  |  | Objects to export. Defaults to all visible meshes. |
+| `apply_modifiers` | boolean |  | `true` | Export with modifiers applied. |
+| `allow_issues` | boolean |  | `false` | Export even when critical issues remain (inward normals, unapplied scale, zero-area faces). |
+
+**Returns:** {filepath, format, objects:[names], backup (copy of the file that was overwritten, or null), scene_backup (.blend of the scene saved before exporting), size_bytes}
+
+**Example:**
+
+```json
+{"tool": "export_model", "args": {"filepath": "out/model.glb", "objects": ["Cube"]}}
+```
+
+### render_final
+
+Render the scene through its camera with its own lights and materials and write the result: one image, or with animation a numbered image sequence or an MP4. An existing file is copied to backups/ first. For a presentation picture of a model prefer studio_shot (backdrop, lights, framing, exposure in one call). Use render_view for quick looks while working.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string | yes |  | Output path: .png, .jpg, .exr, or .mp4 (animation only). For an image sequence, frame numbers are added before the extension. |
+| `frame` | integer |  |  | Frame to render. Defaults to the current frame. |
+| `animation` | boolean |  | `false` | Render frame_start to frame_end. |
+| `frame_start` | integer |  |  | First frame. Defaults to the scene's. |
+| `frame_end` | integer |  |  | Last frame. Defaults to the scene's. |
+| `camera` | string |  |  | Camera to use. Defaults to the scene camera. |
+| `auto_exposure` | boolean |  | `true` | For a single PNG: if the picture comes out blown out or very dark, correct the scene's exposure and render again (a few times at most). The result's picture field reports clipped and black fractions. |
+| `auto_background` | boolean |  | `true` | For a single PNG: if over 30% of the picture is black or near-black because the world is, set the world to a neutral grey and render again. The result's picture.background_changed says so. |
+
+**Returns:** {filepath | files:[paths], frames, engine, resolution, backup, seconds, images:[first path]}
+
+**Example:**
+
+```json
+{"tool": "render_final", "args": {"filepath": "out/render.png"}}
+```
+
+### import_model
+
+Bring a model file into the scene: glTF/GLB, FBX, OBJ, STL, PLY, or objects from another .blend. Reports what arrived and its size, since imports come in at arbitrary scale.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string | yes |  | File to import. |
+| `scale_to_height` | number |  |  | Uniformly scale the import so it is this tall in meters. |
+| `on_ground` | boolean |  | `false` | Move the import so it rests on z=0. |
+
+**Returns:** {filepath, format, objects:[names], bounds:{min,max,dimensions}}
+
+**Example:**
+
+```json
+{"tool": "import_model", "args": {"filepath": "assets/chair.glb"}}
+```
+
+## Textures
+
+### texture_create
+
+Create a blank texture image and, when object is given, plug it into that object's material (a material is made if there is none). Do this after uv_unwrap; then paint with texture_fill, texture_paint and texture_project.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string | yes |  | Name of the new image. |
+| `width` | integer |  | `1024` | Width in pixels. |
+| `height` | integer |  |  | Height in pixels. Defaults to width. |
+| `color` | list of number |  | `[0.5, 0.5, 0.5, 1.0]` | Starting colour. RGB 0-1 as seen on screen (a hex colour divided by 255). |
+| `object` | string |  |  | Mesh object to give the texture to. |
+| `channel` | one of `base_color`, `roughness`, `metallic`, `normal`, `emission`, `alpha`, `ao` |  | `"base_color"` | Material channel the image drives. |
+| `pixel_art` | boolean |  | `false` | Show hard pixels (nearest filtering) instead of smooth ones. |
+
+**Returns:** {image, size:[w,h], assigned:{object, material, channel, material_created}|null, texel_size_m, uv_coverage, notes:[text]}
+
+**Example:**
+
+```json
+{"tool": "texture_create", "args": {"name": "Crate_Color", "width": 256, "object": "Cube", "color": [0.4, 0.3, 0.2]}}
+```
+
+### material_set_texture
+
+Plug an image (a texture made here, or an image file such as a PBR map) into one channel of a material. Roughness, metallic, normal and ao maps are set to non-colour data automatically; a normal map gets its Normal Map node.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string | yes |  | Material name. |
+| `channel` | one of `base_color`, `roughness`, `metallic`, `normal`, `emission`, `alpha`, `ao` | yes |  | Channel to drive. |
+| `image` | string |  |  | Name of a texture already in Blender. |
+| `filepath` | string |  |  | Image file to load instead. |
+| `interpolation` | one of `linear`, `closest` |  | `"linear"` | Texture filtering; closest gives hard pixels. |
+| `uv_scale` | [number, number] |  | `[1.0, 1.0]` | Repeat the image this many times across the UVs. |
+| `strength` | number |  | `1.0` | Normal map strength, emission strength, or ao amount. |
+
+**Returns:** {material, channel, image, size, colorspace, interpolation}
+
+**Example:**
+
+```json
+{"tool": "material_set_texture", "args": {"material": "Crate", "channel": "roughness", "image": "Crate_Rough"}}
+```
+
+### material_procedural
+
+Build a procedural material: a pattern (noise, voronoi, wave, brick, checker, gradient, magic) coloured through a ramp of your colours, with optional roughness variation and bump. Needs no UVs when coordinates=object. Shows in shaded renders; bake it with texture_bake to turn it into an image.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string | yes |  | Material name; created or rebuilt. |
+| `pattern` | one of `noise`, `voronoi`, `wave`, `brick`, `checker`, `gradient`, `magic` | yes |  | Pattern. |
+| `colors` | list of [number, number, number] | yes |  | Two or more colours, as seen on screen, spread across the pattern from its low to its high values. |
+| `scale` | number |  | `5.0` | Pattern repeats per meter (object coordinates) or per UV square. |
+| `detail` | number |  | `2.0` | Fine detail for noise and wave. |
+| `distortion` | number |  | `0.0` | Warp for noise and wave. |
+| `roughness` | number |  | `0.5` | Roughness. |
+| `roughness_range` | [number, number] |  |  | Roughness from the pattern's low to high values, instead of one roughness. |
+| `metallic` | number |  | `0.0` | Metallic. |
+| `bump` | number |  | `0.0` | Bump strength driven by the pattern; 0 is off. |
+| `coordinates` | one of `object`, `uv`, `generated` |  | `"object"` | Where the pattern is anchored. |
+| `object` | string |  |  | Mesh object to assign the material to. |
+
+**Returns:** {material, created, pattern, assigned_to, note}
+
+**Example:**
+
+```json
+{"tool": "material_procedural", "args": {"material": "Stone", "pattern": "noise", "colors": [[0.3, 0.3, 0.32], [0.6, 0.58, 0.55]], "bump": 0.3}}
+```
+
+### texture_paint
+
+Paint a brush stroke onto a texture through world-space points on the surface. The stroke is a soft tube around the path; only the side of the surface the points are on is painted unless through is set. Works in a background Blender. With a PBR set (pbr_create) one call can write colour, roughness, metallic and height together.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `image` | string |  |  | Texture to change. Defaults to the object's base colour texture. |
+| `points` | list of [number, number, number] | yes |  | Stroke path in world space, on or near the surface. One point paints a dot. |
+| `color` | list of number |  |  | Paint colour. RGB 0-1 as seen on screen (a hex colour divided by 255). Optional when painting only roughness, metallic or height. |
+| `radius` | number |  | `0.02` | Brush radius in meters. |
+| `hardness` | number |  | `0.5` | 0 is a soft edge, 1 a hard edge. |
+| `strength` | number |  | `1.0` | Opacity of the stroke. |
+| `blend` | one of `mix`, `multiply`, `add` |  | `"mix"` | How the colour is applied. |
+| `through` | boolean |  | `false` | Paint every surface inside the brush, including back faces. |
+| `margin` | integer |  | `4` | Pixels the paint is grown past UV island edges, to hide seams. |
+| `roughness` | number |  |  | PBR: also write this roughness where the paint goes (0 mirror-smooth, 1 matte). Needs pbr_create. |
+| `metallic` | number |  |  | PBR: also write this metallic value (1 bare metal, 0 everything else). Needs pbr_create. |
+| `height` | number |  |  | PBR: also write this height (0.5 is the surface, lower is a dent or groove, higher a bump). The normal map is rebuilt from the height map. Needs pbr_create. |
+
+**Returns:** {object, image, channels, texels_painted, surface_fraction, bbox_world:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "texture_paint", "args": {"object": "Cube", "points": [[0, -1, 0.2], [0.4, -1, 0.2]], "color": [0.9, 0.1, 0.1], "radius": 0.15}}
+```
+
+### texture_fill
+
+Fill part of a texture chosen in 3D: everything, the selected faces, a material slot, faces pointing one way, or a world-space box. Optional gradient along an axis and noise for natural variation. With a PBR set (pbr_create) one call can write colour, roughness, metallic and height together.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `image` | string |  |  | Texture to change. Defaults to the object's base colour texture. |
+| `color` | list of number |  |  | Fill colour. RGB 0-1 as seen on screen (a hex colour divided by 255). Optional when painting only roughness, metallic or height. |
+| `where` | one of `all`, `selected_faces`, `material_slot`, `normal_direction`, `box` |  | `"all"` | Which part of the surface. |
+| `slot` | integer |  |  | Material slot for where=material_slot. |
+| `direction` | [number, number, number] |  |  | World direction for where=normal_direction, e.g. [0,0,1] for faces pointing up. |
+| `angle_deg` | number |  | `45.0` | Faces within this angle of direction are filled. |
+| `box_min` | [number, number, number] |  |  | Lower corner for where=box. |
+| `box_max` | [number, number, number] |  |  | Upper corner for where=box. |
+| `color_b` | list of number |  |  | Second colour: makes a gradient from color to color_b. RGB 0-1 as seen on screen (a hex colour divided by 255). |
+| `gradient_axis` | one of `x`, `y`, `z` |  | `"z"` | World axis of the gradient. |
+| `gradient_range` | [number, number] |  |  | World coordinates where the gradient starts and ends. Defaults to the filled area's extent. |
+| `noise` | number |  | `0.0` | Brightness variation, 0 to 1. |
+| `noise_scale` | number |  | `0.1` | Size of the noise blotches in meters. |
+| `opacity` | number |  | `1.0` | Opacity of the fill. |
+| `blend` | one of `mix`, `multiply`, `add` |  | `"mix"` | How the colour is applied. |
+| `margin` | integer |  | `4` | Pixels the paint is grown past UV island edges. |
+| `roughness` | number |  |  | PBR: also write this roughness where the paint goes (0 mirror-smooth, 1 matte). Needs pbr_create. |
+| `metallic` | number |  |  | PBR: also write this metallic value (1 bare metal, 0 everything else). Needs pbr_create. |
+| `height` | number |  |  | PBR: also write this height (0.5 is the surface, lower is a dent or groove, higher a bump). The normal map is rebuilt from the height map. Needs pbr_create. |
+| `feather` | number |  |  | Softness of the filled region's edge in texels. Default: 1/256 of the texture width (4 at 1024), which hides pixel steps. 0 for a hard edge. |
+
+**Returns:** {object, image, channels, texels_filled, surface_fraction, bbox_world:{min,max}}
+
+**Example:**
+
+```json
+{"tool": "texture_fill", "args": {"object": "Cube", "color": [0.2, 0.5, 0.2], "where": "normal_direction", "direction": [0, 0, 1]}}
+```
+
+### texture_project
+
+Project a reference image onto the texture from the direction the reference was taken, like a slide projector. Only surfaces that face that view and are not hidden behind other geometry are painted. Project front, side and top references in turn to texture a model from photos or drawings.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `image` | string |  |  | Texture to change. Defaults to the object's base colour texture. |
+| `reference` | string |  |  | A loaded, calibrated reference to project. |
+| `filepath` | string |  |  | Or: an image file, stretched over the object's extent as seen from view. |
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  |  | View the image file is seen from; needed with filepath. |
+| `use_silhouette` | boolean |  | `true` | Only project the subject of the reference, not its background. |
+| `facing_limit_deg` | number |  | `75.0` | Surfaces turned further than this from the view are left alone. |
+| `occlusion` | boolean |  | `true` | Skip surfaces hidden behind other geometry. |
+| `opacity` | number |  | `1.0` | Opacity. |
+| `margin` | integer |  | `4` | Pixels the paint is grown past UV island edges. |
+
+**Returns:** {object, image, source, texels_projected, surface_fraction, note}
+
+**Example:**
+
+```json
+{"tool": "texture_project", "args": {"object": "Cube", "filepath": "refs/front.png", "view": "front"}}
+```
+
+### texture_adjust
+
+Change a whole texture: brightness, contrast, saturation, hue, gamma, blur, pixelate, reduce to a palette, posterize, invert. Pixelate plus palette gives a low-resolution retro look.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `image` | string | yes |  | Texture name. |
+| `brightness` | number |  | `0.0` | Added to every channel. |
+| `contrast` | number |  | `1.0` | 1 is unchanged. |
+| `saturation` | number |  | `1.0` | 1 is unchanged, 0 is grey. |
+| `hue_shift_deg` | number |  | `0.0` | Rotate hues. |
+| `gamma` | number |  | `1.0` | 1 is unchanged; above 1 brightens midtones. |
+| `blur` | integer |  | `0` | Box blur radius in pixels. |
+| `pixelate` | integer |  | `0` | Block size in pixels; 0 or 1 is off. |
+| `palette` | integer |  | `0` | Reduce to this many colours; 0 is off. |
+| `posterize` | integer |  | `0` | Levels per channel; 0 is off. |
+| `invert` | boolean |  | `false` | Invert colours. |
+
+**Returns:** {image, applied:[text]}
+
+**Example:**
+
+```json
+{"tool": "texture_adjust", "args": {"image": "Crate_Color", "pixelate": 8, "palette": 12}}
+```
+
+### texture_inspect
+
+Look at a texture: saves a preview PNG (with the UV layout drawn over it when object is given) and reports its colours, whether it is still one flat colour, whether it is saved, and UV quality: coverage, overlap, texel density and stretch.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object whose UVs and texture to inspect. |
+| `image` | string |  |  | Texture name. Defaults to the object's base colour texture. |
+| `uv_overlay` | boolean |  | `true` | Draw the UV wireframe over the preview. |
+| `resolution` | integer |  | `512` | Long side of the preview. |
+| `filepath` | string |  |  | Output PNG path. Defaults to the session output folder. |
+
+**Returns:** {image, size, mean_color, distinct_colors, is_flat, saved, colorspace, object, uv:{coverage, overlap_fraction, out_of_bounds_loops, texel_density_px_per_m:{min,median,max}, stretch_ratio, unmapped_triangles}, texel_size_m, filepath, images:[filepath]}
+
+**Example:**
+
+```json
+{"tool": "texture_inspect", "args": {"object": "Cube"}}
+```
+
+### texture_save
+
+Keep a painted texture: write it to a PNG file (an existing file is copied to backups/ first), or with no filepath pack it inside the .blend. Textures that were never saved are also packed automatically by save_blend.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `image` | string | yes |  | Texture name. |
+| `filepath` | string |  |  | Target PNG path. Omit to pack into the .blend. |
+
+**Returns:** {image, filepath, backup, packed, size_bytes}
+
+**Example:**
+
+```json
+{"tool": "texture_save", "args": {"image": "Crate_Color", "filepath": "out/crate_color.png"}}
+```
+
+### texture_bake
+
+Bake lighting or surface detail into a texture with Cycles: ambient occlusion, a normal map from high-poly objects onto a low-poly one, or a material's colour, roughness or emission. A normal bake from high_poly also darkens the creases in the object's colour texture (cavity) so the detail shows at render size, and reports how much detail arrived.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object that receives the bake; needs UVs. Defaults to the active object. |
+| `type` | one of `color`, `ao`, `normal`, `roughness`, `emission`, `combined` |  | `"ao"` | What to bake. |
+| `image` | string |  |  | Image to bake into; created if missing. Defaults to <object>_<type>. |
+| `size` | integer |  | `1024` | Size of a new image in pixels. |
+| `samples` | integer |  | `16` | Cycles samples. |
+| `margin` | integer |  | `8` | Pixels of bleed around UV islands. |
+| `high_poly` | list of string |  |  | High-detail objects to bake from onto object (for normal maps and detail transfer). |
+| `cage_extrusion` | number |  | `0.05` | How far outward rays start when baking from high_poly, in meters. |
+| `connect` | boolean |  | `true` | Plug the result into the object's material. |
+| `strength` | number |  | `1.0` | Normal bakes: how strongly the normal map bends the light. Raise to 1.5-2 for shallow detail. |
+| `cavity` | number |  |  | Normal bakes: how much to darken creases and grooves in the colour, roughness and AO textures, 0-1. Default 0.6 when baking from high_poly, else 0. |
+
+**Returns:** {object, image, type, size, connected, mean_color, seconds; normal bakes add detail, cavity:{amount, covered_fraction, darkened}, warning}
+
+**Example:**
+
+```json
+{"tool": "texture_bake", "args": {"object": "Cube", "type": "ao", "size": 128, "samples": 4}}
+```
+
+### pbr_generate
+
+Generate a complete, seamlessly tiling PBR material: base colour, roughness, metallic, height, normal and ambient-occlusion maps that agree with each other, wired into a material. Patterns: bricks, tiles, planks, stone, concrete, metal_plates, rusty_metal, fabric. Works in a background Blender; the same seed gives the same texture.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `pattern` | one of `bricks`, `tiles`, `planks`, `stone`, `concrete`, `metal_plates`, `rusty_metal`, `fabric` | yes |  | Surface type. |
+| `name` | string |  |  | Name of the material and prefix of its images. Defaults to the pattern name. |
+| `size` | one of `64`, `128`, `256`, `512`, `1024`, `2048` |  | `512` | Pixels per side. |
+| `colors` | list of [number, number, number] |  |  | Main and secondary colour as seen on screen (e.g. brick and mortar, wood dark and light, steel and rust). Defaults suit the pattern. |
+| `scale` | integer |  |  | Pattern repeats across the texture (e.g. bricks per row). Defaults suit the pattern. |
+| `seed` | integer |  | `0` | Random seed. |
+| `normal_strength` | number |  |  | Depth of the surface relief in the normal map. Defaults suit the pattern. |
+| `roughness_offset` | number |  |  | Shift the whole roughness map, e.g. -0.3 for a wet or polished look. |
+| `uv_scale` | [number, number] |  | `[1.0, 1.0]` | How many times the texture repeats across the UV square. |
+| `pixel_art` | boolean |  | `false` | Hard pixels instead of smooth filtering. |
+| `object` | string |  |  | Mesh object to assign the material to. |
+
+**Returns:** {material, pattern, size, tileable, seed, maps:{base_color, roughness, metallic, height, ao, normal}, assigned_to, stats, note}
+
+**Example:**
+
+```json
+{"tool": "pbr_generate", "args": {"pattern": "bricks", "object": "Wall", "size": 512, "uv_scale": [2, 2]}}
+```
+
+### pbr_create
+
+Give an object a paintable PBR set: roughness, metallic, height, normal and AO maps beside its colour texture (which is kept, or created), all one size and wired into its material. After this, texture_fill and texture_paint accept roughness, metallic and height.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `name` | string |  |  | Prefix for the new images. Defaults to the object name. |
+| `size` | one of `64`, `128`, `256`, `512`, `1024`, `2048` |  | `512` | Pixels per side when there is no colour texture yet; otherwise the colour texture's size is used. |
+| `color` | [number, number, number] |  | `[0.6, 0.6, 0.6]` | Starting colour when a colour texture is created. |
+| `roughness` | number |  | `0.6` | Starting roughness. |
+| `metallic` | number |  | `0.0` | Starting metallic. |
+| `normal_strength` | number |  | `1.0` | How strongly painted height shows in the normal map. |
+| `pixel_art` | boolean |  | `false` | Hard pixels instead of smooth filtering. |
+
+**Returns:** {object, material, size, maps, kept, created, paint_with, note}
+
+**Example:**
+
+```json
+{"tool": "pbr_create", "args": {"object": "Crate", "roughness": 0.7}}
+```
+
+### texture_height_to_normal
+
+Build a tangent-space normal map from a height (bump) image, and optionally connect it to a material. OpenGL convention (green up), which Blender and glTF use.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `height` | string | yes |  | Height image name: white is high, black is low. |
+| `normal` | string |  |  | Name for the normal map. Defaults to the height name with Normal. |
+| `strength` | number |  | `1.0` | Depth of the relief. |
+| `tileable` | boolean |  | `false` | Treat the image as wrapping at its edges. |
+| `invert` | boolean |  | `false` | Swap high and low. |
+| `material` | string |  |  | Material to connect the normal map to. |
+
+**Returns:** {height, normal, size, connected, flatness}
+
+**Example:**
+
+```json
+{"tool": "texture_height_to_normal", "args": {"height": "Wall_Height", "strength": 1.5, "material": "Wall"}}
+```
+
+### pbr_inspect
+
+Check a PBR material and show it: which maps exist, colour spaces, plausible colour range, roughness variation, metallic that is cleanly 0 or 1, a valid normal map, seamless tiling. Returns a picture with every map in a row and the material on a lit sphere.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string |  |  | Material name. Defaults to the first material of object. |
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `tileable` | boolean |  | `false` | Also test that the maps tile without seams (always tested for pbr_generate materials). |
+| `repeat` | number |  | `1.0` | Texture repeats on the preview sphere. |
+| `tile` | integer |  | `192` | Pixel size of each map in the picture. |
+| `filepath` | string |  |  | Where to write the picture. Defaults to the output folder. |
+
+**Returns:** {material, maps, size, ok, checks:[{check, status, detail, fix}], seam_ratio, sheet_order, filepath, images, note}
+
+**Example:**
+
+```json
+{"tool": "pbr_inspect", "args": {"material": "Bricks"}}
+```
+
+### pbr_export
+
+Write a material's PBR maps to PNG files for a game engine or another program: <prefix>_BaseColor, _Normal, _Height and either separate _Roughness, _Metallic, _AO or one packed _ORM (AO in red, roughness in green, metallic in blue: the glTF and Unreal layout). Existing files are copied to backups/ first.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string |  |  | Material name. Defaults to the first material of object. |
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `directory` | string | yes |  | Folder to write into; created if missing. |
+| `prefix` | string |  |  | File name prefix. Defaults to the material name. |
+| `packing` | one of `separate`, `orm` |  | `"separate"` | Separate grey maps, or one packed ORM image. |
+| `normal_format` | one of `opengl`, `directx` |  | `"opengl"` | opengl for Blender, glTF, Unity, Godot; directx for Unreal (green flipped). |
+
+**Returns:** {material, directory, files:{label: path}, backups, packing, normal_format, note}
+
+**Example:**
+
+```json
+{"tool": "pbr_export", "args": {"material": "Bricks", "directory": "out/bricks", "packing": "orm"}}
+```
+
+## Video editing
+
+### sequence_add
+
+Add a strip to the video sequencer: a movie file (with its sound), an image, a sound file, a solid colour, a text title, another scene, or an adjustment layer. Strips on higher channels cover lower ones.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `type` | one of `movie`, `image`, `sound`, `color`, `text`, `scene`, `adjustment` | yes |  | Kind of strip. |
+| `filepath` | string |  |  | File for movie, image or sound. |
+| `name` | string |  |  | Strip name. |
+| `channel` | integer |  |  | Channel (row). Defaults to the lowest free one. |
+| `frame_start` | integer |  | `1` | First frame. |
+| `length` | integer |  |  | Length in frames. Movies and sounds default to their own length; others to 50. |
+| `color` | [number, number, number] |  | `[1.0, 1.0, 1.0]` | Colour of a colour or text strip, as seen on screen. |
+| `text` | string |  |  | Text of a text strip. |
+| `font_size` | number |  | `60.0` | Text size. |
+| `scene` | string |  |  | Scene name for a scene strip. |
+| `with_sound` | boolean |  | `true` | For movies, also add the audio track. |
+| `properties` | object |  |  | Extra strip settings by path, e.g. {"blend_alpha": 0.5, "transform.scale_x": 0.5}. |
+| `set_scene_range` | boolean |  | `true` | Set the scene's frame range to cover all strips. |
+
+**Returns:** {strip:{name, type, channel, start, end, duration, muted, opacity, volume, filepath}, also_added, scene_range, fps, note}
+
+**Example:**
+
+```json
+{"tool": "sequence_add", "args": {"type": "text", "text": "The End", "frame_start": 100, "length": 48}}
+```
+
+### sequence_edit
+
+Edit a strip in the video sequencer: move, trim, split (cut), delete, set properties (volume, opacity, position, text...), crossfade into another strip, fade in or out, or put an effect on it.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `strip` | string | yes |  | Strip name. |
+| `action` | one of `move`, `trim`, `split`, `delete`, `set`, `crossfade`, `fade`, `effect` | yes |  | What to do. |
+| `frame_start` | integer |  |  | New first frame (move, trim). |
+| `frame_end` | integer |  |  | New end frame (trim). |
+| `channel` | integer |  |  | New channel (move). |
+| `frame` | integer |  |  | Frame to cut at (split). |
+| `strip_b` | string |  |  | The other strip (crossfade). The two must overlap in time. |
+| `fade_in` | integer |  |  | Frames to fade in over (fade). |
+| `fade_out` | integer |  |  | Frames to fade out over (fade). |
+| `effect` | one of `GAUSSIAN_BLUR`, `GLOW`, `SPEED`, `WIPE`, `COLORMIX`, `MULTIPLY`, `ADD`, `SUBTRACT`, `ALPHA_OVER` |  |  | Effect type for action=effect. |
+| `properties` | object |  |  | Settings by path for set and effect, e.g. {"volume": 0.5}, {"blend_alpha": 0.8}, {"transform.offset_x": 100}, {"size_x": 20}. |
+| `set_scene_range` | boolean |  | `true` | Set the scene's frame range to cover all strips. |
+
+**Returns:** {action, strip, new_strip, deleted, keyed, faded, strips:[strip]}
+
+**Example:**
+
+```json
+{"tool": "sequence_edit", "args": {"strip": "Clip", "action": "split", "frame": 48}}
+```
+
+### sequence_info
+
+List the video sequencer's strips, the timeline length and any gaps with no picture. With preview_frames it renders those frames of the edit into one contact sheet so the cut can be looked at.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `preview_frames` | list of integer |  |  | Frames to render into a contact sheet. |
+| `tile` | integer |  | `240` | Width of each frame in the sheet, in pixels. |
+| `filepath` | string |  |  | Where to write the sheet. |
+
+**Returns:** {strips, scene_range, fps, resolution, seconds, gaps, frame_mean_color, filepath, images}
+
+**Example:**
+
+```json
+{"tool": "sequence_info", "args": {"preview_frames": [1, 24, 48, 72]}}
+```
+
+## Animation
+
+### fcurve_edit
+
+Work on animation curves the way the graph editor does: change interpolation and easing, handle types, extrapolation; add curve modifiers (CYCLES repeats, NOISE shakes, STEPPED holds); shift or stretch timing; smooth; remove needless keys; bake to plain keys. action=info only reports. sample_frames returns the curve's value at those frames.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Animated object. Defaults to the active object. |
+| `target` | one of `object`, `data`, `shape_keys`, `material` |  | `"object"` | Which animation: the object's own, its data (camera, light, mesh), its shape keys, or its first material. |
+| `property` | string |  |  | Only curves whose path contains this, e.g. location or rotation_euler. |
+| `index` | integer |  |  | Only this component (0 = X, 1 = Y, 2 = Z). |
+| `action` | one of `info`, `interpolation`, `handles`, `extrapolation`, `add_modifier`, `remove_modifiers`, `shift`, `scale_time`, `smooth`, `decimate`, `bake` | yes |  | What to do. |
+| `interpolation` | one of `CONSTANT`, `LINEAR`, `BEZIER`, `SINE`, `QUAD`, `CUBIC`, `QUART`, `QUINT`, `EXPO`, `CIRC`, `BACK`, `BOUNCE`, `ELASTIC` |  | `"BEZIER"` | For action=interpolation. |
+| `easing` | one of `AUTO`, `EASE_IN`, `EASE_OUT`, `EASE_IN_OUT` |  |  | For action=interpolation. |
+| `handle_type` | one of `FREE`, `ALIGNED`, `VECTOR`, `AUTO`, `AUTO_CLAMPED` |  | `"AUTO_CLAMPED"` | For action=handles. |
+| `extrapolation` | one of `CONSTANT`, `LINEAR` |  | `"CONSTANT"` | For action=extrapolation: hold the last value, or continue the slope. |
+| `modifier` | one of `CYCLES`, `NOISE`, `STEPPED`, `LIMITS`, `GENERATOR`, `FNGENERATOR`, `ENVELOPE` |  |  | For action=add_modifier. |
+| `properties` | object |  |  | Modifier settings by path, e.g. {"strength": 0.2, "scale": 5} for NOISE, {"frame_step": 4} for STEPPED. |
+| `offset` | number |  | `0.0` | Frames to shift by (shift). |
+| `factor` | number |  | `1.0` | Time stretch factor (scale_time); 2 is half speed. |
+| `pivot` | number |  |  | Frame that stays put (scale_time). Defaults to the first key. |
+| `iterations` | integer |  | `1` | Smoothing passes. |
+| `tolerance` | number |  | `0.001` | decimate: remove keys that sit within this distance of the straight line between their neighbours. |
+| `frame_start` | integer |  |  | bake: first frame. |
+| `frame_end` | integer |  |  | bake: last frame. |
+| `step` | integer |  | `1` | bake: one key every this many frames. |
+| `sample_frames` | list of integer |  |  | Frames at which to report each curve's value. |
+
+**Returns:** {object, action, curves:[{data_path, index, keys, frames, values, interpolation, extrapolation, modifiers, samples}]}
+
+**Example:**
+
+```json
+{"tool": "fcurve_edit", "args": {"object": "Ball", "property": "location", "action": "add_modifier", "modifier": "CYCLES"}}
+```
+
+### nla_edit
+
+Layer and reuse animations with the NLA: push the object's current animation down into a strip, add a saved action as a strip, change a strip (repeat, scale, blend_type, influence), or remove a track.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Animated object. Defaults to the active object. |
+| `action` | one of `info`, `push`, `add_strip`, `set`, `remove_track` | yes |  | What to do. |
+| `name` | string |  |  | Strip name (set; optional for push and add_strip). |
+| `track` | string |  |  | Track name. |
+| `clip` | string |  |  | Name of the action to add (add_strip). |
+| `frame_start` | integer |  | `1` | Where the strip starts (add_strip). |
+| `properties` | object |  |  | Strip settings for set, e.g. {"repeat": 3, "scale": 0.5, "blend_type": "ADD"}. |
+
+**Returns:** {object, action, tracks:[{track, muted, strips:[{name, action, start, end, repeat, scale, blend_type, influence}]}], active_action}
+
+**Example:**
+
+```json
+{"tool": "nla_edit", "args": {"object": "Arm", "action": "push"}}
+```
+
+### frame_set
+
+Go to a frame and optionally set the frame range and frame rate.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `frame` | integer |  |  | Frame to go to. |
+| `frame_start` | integer |  |  | First frame of the animation. |
+| `frame_end` | integer |  |  | Last frame. |
+| `fps` | integer |  |  | Frames per second. |
+
+**Returns:** {frame, frame_start, frame_end, fps, seconds}
+
+**Example:**
+
+```json
+{"tool": "frame_set", "args": {"frame": 1, "frame_start": 1, "frame_end": 48}}
+```
+
+### keyframe_insert
+
+Animate a property: insert keyframes with values at frames. property is relative to the object (location, rotation_euler, scale, hide_render, data.lens for a camera, data.energy for a light, modifiers["Bevel"].width, data.shape_keys.key_blocks["Smile"].value) or, with bone, to that pose bone. Angles are degrees.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object. Defaults to the active object. |
+| `bone` | string |  |  | Pose bone to animate instead of the object. |
+| `property` | string |  | `"location"` | Property path. |
+| `keys` | list of object | yes |  | Keyframes: {frame, value}. value is a number or a list; omit it to key the current value. Rotation values are in degrees. |
+| `interpolation` | one of `BEZIER`, `LINEAR`, `CONSTANT` |  | `"BEZIER"` | How values move between these keys. |
+
+**Returns:** {object, property, keys_inserted, frame_range, fcurves}
+
+**Example:**
+
+```json
+{"tool": "keyframe_insert", "args": {"object": "Cube", "property": "location", "keys": [{"frame": 1, "value": [0, 0, 0]}, {"frame": 24, "value": [0, 0, 2]}]}}
+```
+
+### keyframe_delete
+
+Remove keyframes of a property, at given frames or all of them.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object. Defaults to the active object. |
+| `bone` | string |  |  | Pose bone. |
+| `property` | string |  | `"location"` | Property path. |
+| `frames` | list of integer |  |  | Frames to clear. Omit to remove the whole animation of this property. |
+
+**Returns:** {object, property, removed}
+
+**Example:**
+
+```json
+{"tool": "keyframe_delete", "args": {"object": "Cube", "property": "location"}}
+```
+
+### animation_info
+
+Read an object's animation: every animated property with its keyframes, plus the scene frame range and rate.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object. Defaults to the active object. |
+| `max_keys` | integer |  | `40` | Most keys listed per curve. |
+
+**Returns:** {object, scene:{frame, frame_start, frame_end, fps}, curves:[{owner, property, index, keys:[[frame, value]], interpolation}], frame_range}
+
+**Example:**
+
+```json
+{"tool": "animation_info", "args": {"object": "Cube"}}
+```
+
+### shape_key
+
+Shape keys (morph targets): add one from vertex offsets, set its value, remove it, or list them. Animate the value with keyframe_insert.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `action` | one of `add`, `set`, `remove`, `list` |  | `"list"` | What to do. |
+| `name` | string |  |  | Shape key name. |
+| `value` | number |  | `1.0` | Influence 0-1. |
+| `offsets` | list of object |  |  | For add: vertex moves that define the shape, [{index, offset:[x,y,z]}] in object space. |
+
+**Returns:** {object, shape_keys:[{name, value}]}
+
+**Example:**
+
+```json
+{"tool": "shape_key", "args": {"object": "Cube", "action": "add", "name": "Tall", "offsets": [{"index": 1, "offset": [0, 0, 0.5]}]}}
+```
+
+### constraint_add
+
+Add a constraint to an object or pose bone: track to, copy location/rotation/scale, limit, follow path, inverse kinematics, child of, and so on. Find types with blender_search kind=constraints.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object. Defaults to the active object. |
+| `bone` | string |  |  | Pose bone to constrain instead. |
+| `type` | string | yes |  | Constraint type, e.g. TRACK_TO, COPY_LOCATION, IK, FOLLOW_PATH. |
+| `target` | string |  |  | Target object. |
+| `subtarget` | string |  |  | Target bone when the target is an armature. |
+| `name` | string |  |  | Constraint name. |
+| `properties` | object |  |  | Other constraint properties by name, e.g. {"chain_count": 2}. |
+
+**Returns:** {object, bone, constraint, type}
+
+**Example:**
+
+```json
+{"tool": "constraint_add", "args": {"object": "Cube", "type": "LIMIT_LOCATION", "properties": {"use_min_z": true, "min_z": 0.0}}}
+```
+
+## Motion tracking
+
+### motion_track
+
+Camera tracking from footage, step by step: load a movie or image sequence, detect features, track them through the shot, solve the camera, then setup a scene camera that follows the solved motion (with the 3D points it found).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `load`, `detect`, `track`, `solve`, `setup`, `info` | yes |  | Step. |
+| `filepath` | string |  |  | load: movie file, or the first image of a numbered sequence. |
+| `clip` | string |  |  | Clip name. Optional when only one clip is loaded. |
+| `frame` | integer |  |  | Frame to detect on or start tracking from. Defaults to the clip's first frame. |
+| `threshold` | number |  | `0.3` | detect: lower finds more features. |
+| `min_distance` | integer |  | `40` | detect: minimum pixels between features. |
+| `margin` | integer |  | `16` | detect: keep this many pixels away from the frame edge. |
+| `both_directions` | boolean |  | `false` | track: also track backwards from the start frame. |
+| `min_length` | integer |  |  | track: delete tracks shorter than this many frames afterwards. |
+| `keyframe_a` | integer |  |  | solve: first of two frames with clearly different camera positions. |
+| `keyframe_b` | integer |  |  | solve: the second frame. |
+| `focal_length` | number |  |  | solve: lens focal length in mm, if known. |
+| `sensor_width` | number |  |  | solve: sensor width in mm, if known. |
+| `camera` | string |  |  | setup: name of the camera to create. |
+| `pattern_size` | integer |  | `21` | detect: size in pixels of the patch each track follows. |
+| `search_size` | integer |  | `91` | detect: how far, in pixels, a track looks for its patch in the next frame. Raise it for fast camera moves. |
+
+**Returns:** {action, clip, size, frames, tracks, track_length_mean, track_length_max, full_length_tracks, solved, solve_error_px, bundles, new_tracks, camera, points_3d, camera_path, note}
+
+**Example:**
+
+```json
+{"tool": "motion_track", "args": {"action": "detect", "threshold": 0.2}}
+```
+
+## Grease pencil
+
+### grease_pencil_draw
+
+Draw 2D or 3D strokes with grease pencil: lines through world-space points, with a radius in meters and a colour; closed filled shapes with fill. Creates the object and layer when missing. Drawing on different frame numbers makes frame-by-frame animation.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  | `"Drawing"` | Grease pencil object; created when missing. |
+| `layer` | string |  | `"Lines"` | Layer name. |
+| `frame` | integer |  |  | Frame the drawing belongs to. Defaults to the current frame. |
+| `strokes` | list of object |  |  | Each stroke: {points: [[x,y,z],...], radius, color: [r,g,b], cyclic, fill, opacity}. radius and color default to the tool's. |
+| `radius` | number |  | `0.01` | Default stroke radius in meters. |
+| `color` | [number, number, number] |  | `[0.0, 0.0, 0.0]` | Default colour, as seen on screen. |
+| `clear` | boolean |  | `false` | Remove the strokes already on this frame of the layer first. |
+
+**Returns:** {object, layer, frame, strokes_added, points_added, strokes_on_frame, frames_on_layer, layers, bbox_world, note}
+
+**Example:**
+
+```json
+{"tool": "grease_pencil_draw", "args": {"object": "Sketch", "strokes": [{"points": [[0, 0, 0], [1, 0, 1], [2, 0, 0]], "radius": 0.02, "color": [0.8, 0.1, 0.1]}]}}
+```
+
+## Physics
+
+### hair_create
+
+Grow hair, fur or grass on a mesh: strand count, length, children per strand for thickness, where it grows (density_group), colour. Reports how many strands there are and where the tips reach.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh to grow on. Defaults to the active object. |
+| `name` | string |  | `"Hair"` | Hair system name. |
+| `count` | integer |  | `1000` | Guide strands. |
+| `length` | number |  | `0.2` | Strand length in meters. |
+| `segments` | integer |  | `5` | Segments per strand. |
+| `children` | integer |  | `0` | Extra strands rendered around each guide. |
+| `root_radius` | number |  | `1.0` | Strand thickness at the root (relative). |
+| `tip_radius` | number |  | `0.0` | Strand thickness at the tip (relative). |
+| `density_group` | string |  |  | Vertex group that limits where hair grows. |
+| `color` | [number, number, number] |  |  | Hair colour, as seen on screen. |
+| `properties` | object |  |  | Extra particle settings by path, e.g. {"clump_factor": 0.5, "kink": "CURL", "roughness_1": 0.05}. |
+| `remove` | boolean |  | `false` | Remove the named hair system instead. |
+
+**Returns:** {object, system, strands, children_per_strand, rendered_strands, mean_length, tips_bbox_world, removed, systems, note}
+
+**Example:**
+
+```json
+{"tool": "hair_create", "args": {"object": "Head", "count": 2000, "length": 0.15, "children": 20, "color": [0.25, 0.15, 0.08]}}
+```
+
+### fluid_setup
+
+Set up smoke, fire or liquid: a domain box the simulation lives in, flow objects that emit, and obstacles. With measure_frames it runs the simulation and reports how much smoke or liquid there is and where, per frame.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `domain` | string | yes |  | Mesh box that bounds the simulation. |
+| `type` | one of `gas`, `liquid` | yes |  | gas for smoke and fire, liquid for water. |
+| `resolution` | integer |  | `32` | Grid cells along the longest side. 24-48 is quick; 64+ is detailed and slow. |
+| `flows` | list of object |  |  | Emitters: {object, flow_type: smoke\|fire\|both\|liquid, behavior: inflow\|geometry\|outflow}. They must sit inside the domain. |
+| `obstacles` | list of string |  |  | Meshes the fluid collides with. |
+| `smoke_density` | number |  | `8.0` | How thick the smoke renders. |
+| `smoke_color` | [number, number, number] |  |  | Smoke colour, as seen on screen. |
+| `properties` | object |  |  | Extra domain settings by path, e.g. {"vorticity": 0.3, "use_adaptive_domain": true}. |
+| `measure_frames` | list of integer |  |  | Run the simulation up to the last of these frames and measure at each. |
+
+**Returns:** {domain, type, resolution, flows, obstacles, domain_bbox_world, frames, warning, measured:[{frame, smoke_amount, filled_fraction, smoke_z_range, fire_amount, liquid_particles, liquid_z_range}], note}
+
+**Example:**
+
+```json
+{"tool": "fluid_setup", "args": {"domain": "Box", "type": "gas", "flows": [{"object": "Emitter", "flow_type": "smoke"}], "measure_frames": [10, 30]}}
+```
+
+### physics_add
+
+Give an object physics: rigid_body_active (falls and collides), rigid_body_passive (static collider), cloth, soft_body, or collision (so cloth and soft bodies hit it). Run it with simulation_run.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `type` | one of `rigid_body_active`, `rigid_body_passive`, `cloth`, `soft_body`, `collision` | yes |  | Physics type. |
+| `mass` | number |  | `1.0` | Mass in kg. |
+| `friction` | number |  | `0.5` | Friction 0-1. |
+| `bounciness` | number |  | `0.0` | Restitution 0-1. |
+| `collision_shape` | one of `BOX`, `SPHERE`, `CAPSULE`, `CYLINDER`, `CONE`, `CONVEX_HULL`, `MESH` |  | `"CONVEX_HULL"` | Rigid body shape. |
+| `pin_group` | string |  |  | Cloth: vertex group that stays pinned. |
+| `properties` | object |  |  | Other settings of the physics type by name. |
+
+**Returns:** {object, type, settings}
+
+**Example:**
+
+```json
+{"tool": "physics_add", "args": {"object": "Cube", "type": "rigid_body_active", "mass": 2.0}}
+```
+
+### simulation_run
+
+Run the physics simulation from frame_start to frame_end and report where each object ends up, sampled along the way. Leaves the scene on the last frame.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `frame_start` | integer |  |  | First frame. Defaults to the scene's. |
+| `frame_end` | integer |  |  | Last frame. Defaults to the scene's. |
+| `objects` | list of string |  |  | Objects to report. Defaults to objects with physics. |
+| `samples` | integer |  | `5` | How many positions to report per object. |
+
+**Returns:** {frames:[start, end], objects:{name: {path:[{frame, location, lowest_z}], travelled, at_rest}}}
+
+**Example:**
+
+```json
+{"tool": "simulation_run", "args": {"frame_start": 1, "frame_end": 40}}
+```
+
+## Add-ons and preferences
+
+### addon_manage
+
+List the add-ons installed in this Blender, or switch one on or off for the session. Enabling an add-on makes its operators available to blender_search and operator_call. Installing new add-ons is not offered.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `list`, `enable`, `disable` | yes |  | What to do. |
+| `module` | string |  |  | Add-on module or display name (enable, disable). |
+| `filter` | string |  |  | list: only add-ons whose name contains this. |
+
+**Returns:** {action, count, addons:[{module, name, category, enabled, description}], module, name, enabled, operator_groups_changed, note}
+
+**Example:**
+
+```json
+{"tool": "addon_manage", "args": {"action": "enable", "module": "rigify"}}
+```
+
+### preferences
+
+Read or change Blender's application preferences for this session (interface, editing, system, input, experimental). Path and script settings are refused, and nothing is written to the saved preferences.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `list`, `get`, `set` | yes |  | What to do. |
+| `section` | one of `view`, `edit`, `system`, `inputs`, `experimental` | yes |  | Preferences section. |
+| `path` | string |  |  | Setting name, e.g. undo_steps. For list, a filter. |
+| `value` | any |  |  | New value (set). |
+
+**Returns:** {section, settings:[{path, value, type, description}], path, value, previous, note}
+
+**Example:**
+
+```json
+{"tool": "preferences", "args": {"action": "set", "section": "edit", "path": "undo_steps", "value": 64}}
+```
+
+## Anything else in Blender
+
+### blender_search
+
+Find things in Blender by keyword: operators (every command in every editor), node types, modifier and constraint types, and ModelForge tools. Use it to discover what exists before operator_call, node_edit or data_set.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `query` | string | yes |  | Words to look for, e.g. 'bevel', 'particle', 'noise texture'. |
+| `kind` | one of `all`, `operators`, `nodes`, `modifiers`, `constraints`, `tools` |  | `"all"` | What to search. |
+| `limit` | integer |  | `30` | Most results. |
+
+**Returns:** {results:[{kind, name, label, description}], total}
+
+**Example:**
+
+```json
+{"tool": "blender_search", "args": {"query": "subdivide", "kind": "operators"}}
+```
+
+### operator_describe
+
+Describe one Blender operator: what it does, every argument with type, default, range and choices, and whether it can run right now.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `operator` | string | yes |  | Operator id such as mesh.subdivide or object.shade_smooth. |
+
+**Returns:** {operator, label, description, allowed, can_run_now, arguments:[{name, type, default, choices, min, max, description}]}
+
+**Example:**
+
+```json
+{"tool": "operator_describe", "args": {"operator": "mesh.subdivide"}}
+```
+
+### operator_call
+
+Run any Blender operator with checked arguments: the route to every feature that has no dedicated tool (hair, grease pencil, sequencer, UV editing, and so on). Sets the active and selected objects and the mode for the call, then returns to object mode. Operators that run scripts, change preferences, or read and write files are refused; use the file and render tools for those. Commands that live in another editor (video sequencer, graph editor, dope sheet, NLA, image and UV editor, node editor, movie clip editor) run there: the editor is picked from the command's group or the editor argument, also in a background Blender.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `operator` | string | yes |  | Operator id, e.g. mesh.subdivide. |
+| `args` | object |  |  | Operator arguments by name; see operator_describe. |
+| `object` | string |  |  | Object made active for the call. Defaults to the active object. |
+| `objects` | list of string |  |  | Objects selected for the call. Defaults to just the active one. |
+| `mode` | one of `OBJECT`, `EDIT`, `SCULPT`, `POSE`, `VERTEX_PAINT`, `WEIGHT_PAINT`, `TEXTURE_PAINT` |  | `"OBJECT"` | Mode the operator needs. |
+| `select_all` | boolean |  | `false` | In edit mode, select everything first. |
+| `editor` | one of `clip`, `dopesheet`, `graph`, `image`, `nla`, `node_compositor`, `node_geometry`, `node_shader`, `outliner`, `properties`, `sequencer`, `uv`, `view3d` |  |  | Editor the command belongs to. Chosen automatically for sequencer, graph, action, nla, clip, image, uv and node commands. |
+| `image` | string |  |  | Image to show in the image or UV editor for this command. |
+| `clip` | string |  |  | Movie clip to show in the clip editor for this command. |
+
+**Returns:** {operator, result:[text], mode_used, editor_used}
+
+**Example:**
+
+```json
+{"tool": "operator_call", "args": {"operator": "mesh.subdivide", "args": {"number_cuts": 1}, "object": "Cube", "mode": "EDIT", "select_all": true}}
+```
+
+### data_describe
+
+List what is at a data path: for a datablock or struct, every property with type, current value, range and choices; for a collection, its items. This is how to discover any setting in Blender.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `path` | string | yes |  | Path from Blender's data, e.g. objects["Cube"].modifiers["Bevel"].width, materials["Steel"].node_tree.nodes, scene.render.resolution_x, scene.cycles.samples, world.color. Use an empty string for the top level. |
+| `filter` | string |  |  | Only properties whose name contains this. |
+| `limit` | integer |  | `80` | Most entries. |
+
+**Returns:** {path, type, properties:[{name, type, value, choices, min, max, readonly, description}] | items:[name], count}
+
+**Example:**
+
+```json
+{"tool": "data_describe", "args": {"path": "scene.render", "filter": "resolution"}}
+```
+
+### data_get
+
+Read one or more values at data paths.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `paths` | list of string | yes |  | Paths to read. Path from Blender's data, e.g. objects["Cube"].modifiers["Bevel"].width, materials["Steel"].node_tree.nodes, scene.render.resolution_x, scene.cycles.samples, world.color. |
+
+**Returns:** {values:{path: value}}
+
+**Example:**
+
+```json
+{"tool": "data_get", "args": {"paths": ["scene.render.resolution_x", "scene.frame_end"]}}
+```
+
+### data_set
+
+Set any property in Blender by path, with the value checked against the property's type, range and choices. To point a property at another datablock give its path as the value (e.g. objects["Target"]). Returns the previous values so a change can be put back. Script-carrying properties (driver expressions, text blocks, script nodes) are refused.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `values` | object | yes |  | Map of path to new value. Path from Blender's data, e.g. objects["Cube"].modifiers["Bevel"].width, materials["Steel"].node_tree.nodes, scene.render.resolution_x, scene.cycles.samples, world.color. |
+| `object` | string |  |  | Object the change belongs to, so it is checkpointed. |
+
+**Returns:** {set:{path: {previous, value}}}
+
+**Example:**
+
+```json
+{"tool": "data_set", "args": {"values": {"scene.render.resolution_x": 1280, "scene.render.resolution_y": 720}}}
+```
+
+### node_edit
+
+Build or change any node graph: shader nodes of a material or the world, Geometry Nodes on an object, the compositor, or a node group. Give exactly one owner and a list of operations run in order. Operations: {op:'add', type, name, inputs:{socket: value}, props:{property: value}, location:[x,y]}, {op:'set', node, inputs, props}, {op:'link', from:'Node.Socket', to:'Node.Socket'}, {op:'unlink', to:'Node.Socket'}, {op:'remove', node}, {op:'clear'}, {op:'interface', name, in_out:'INPUT'|'OUTPUT', socket_type} for group sockets. Sockets are named by label or by index. Find node types with blender_search kind=nodes.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string |  |  | Edit this material's shader nodes. |
+| `world` | boolean |  | `false` | Edit the scene world's shader nodes. |
+| `object` | string |  |  | With modifier: edit a Geometry Nodes modifier on this object. |
+| `modifier` | string |  |  | Geometry Nodes modifier name; created if missing. |
+| `compositor` | boolean |  | `false` | Edit the scene's compositor nodes. |
+| `node_group` | string |  |  | Edit a node group by name. |
+| `operations` | list of object | yes |  | Operations in order; see the tool description. |
+
+**Returns:** {owner, tree, created, nodes:[{name, type}], links, applied}
+
+**Example:**
+
+```json
+{"tool": "node_edit", "args": {"material": "Glow", "operations": [{"op": "set", "node": "Principled BSDF", "inputs": {"Roughness": 0.2}}]}}
+```
+
+### node_inspect
+
+Read a node graph: every node with its type and input values, and every link.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `material` | string |  |  | Edit this material's shader nodes. |
+| `world` | boolean |  | `false` | Edit the scene world's shader nodes. |
+| `object` | string |  |  | With modifier: edit a Geometry Nodes modifier on this object. |
+| `modifier` | string |  |  | Geometry Nodes modifier name; created if missing. |
+| `compositor` | boolean |  | `false` | Edit the scene's compositor nodes. |
+| `node_group` | string |  |  | Edit a node group by name. |
+
+**Returns:** {owner, tree, nodes:[{name, type, label, inputs:[{name, type, value, linked_from}], outputs:[name]}], links:[{from, to}]}
+
+**Example:**
+
+```json
+{"tool": "node_inspect", "args": {"material": "Glow"}}
+```
+
+## Lights, cameras and world
+
+### light_create
+
+Add a light, optionally aimed at a point.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Light"` | Light name. |
+| `type` | one of `POINT`, `SUN`, `SPOT`, `AREA` |  | `"AREA"` | Light type. |
+| `location` | [number, number, number] |  | `[2.0, -2.0, 3.0]` | World position. |
+| `look_at` | [number, number, number] |  |  | Point the light aims at. |
+| `energy` | number |  |  | Watts (sun: strength). Defaults to 500 W, or 3 for a sun. |
+| `color` | list of number |  | `[1.0, 1.0, 1.0]` | Light colour. RGB 0-1 as seen on screen (a hex colour divided by 255). |
+| `size` | number |  | `1.0` | Size in meters: softer shadows when larger. |
+| `spot_angle_deg` | number |  | `45.0` | Cone angle for spot lights. |
+
+**Returns:** {object, type, energy, location, rotation_deg}
+
+**Example:**
+
+```json
+{"tool": "light_create", "args": {"name": "Key", "type": "AREA", "location": [2, -2, 3], "look_at": [0, 0, 0]}}
+```
+
+### lighting_preset
+
+Light the objects with a ready setup sized to them: three_point (key, fill, rim), studio_soft (large soft lights, even), outdoor_sun (sun and sky colour), product (bright top light and bounce). Replaces lights made by an earlier preset.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `preset` | one of `three_point`, `studio_soft`, `outdoor_sun`, `product` |  | `"three_point"` | Setup. |
+| `objects` | list of string |  |  | Objects to light. Defaults to all visible meshes. |
+| `strength` | number |  | `1.0` | Brightness multiplier. |
+| `world_color` | list of number |  |  | Background colour. Defaults to the preset's. RGB 0-1 as seen on screen (a hex colour divided by 255). |
+
+**Returns:** {preset, lights:[names], world_color}
+
+**Example:**
+
+```json
+{"tool": "lighting_preset", "args": {"preset": "three_point", "objects": ["Cube"]}}
+```
+
+### camera_create
+
+Add a camera, either at a location looking at a point, or framing objects from a standard view, and make it the scene camera.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Camera"` | Camera name. |
+| `location` | [number, number, number] |  |  | World position. |
+| `look_at` | [number, number, number] |  |  | Point to look at. |
+| `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  |  | Instead of location: frame objects from this view. |
+| `objects` | list of string |  |  | Objects to frame with view. Defaults to all visible meshes. |
+| `lens` | number |  | `50.0` | Focal length in mm. |
+| `orthographic` | boolean |  | `false` | Orthographic camera. |
+| `make_active` | boolean |  | `true` | Make it the scene camera. |
+| `dof_distance` | number |  |  | Focus distance in meters; turns on depth of field. |
+| `fstop` | number |  | `2.8` | Aperture for depth of field. |
+
+**Returns:** {object, location, rotation_deg, lens, orthographic, active}
+
+**Example:**
+
+```json
+{"tool": "camera_create", "args": {"name": "Shot", "view": "three_quarter", "objects": ["Cube"], "orthographic": false}}
+```
+
+### world_set
+
+Set the background and ambient light: a colour, or an HDRI image file.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `color` | list of number |  |  | Background colour. RGB 0-1 as seen on screen (a hex colour divided by 255). |
+| `strength` | number |  | `1.0` | Brightness. |
+| `hdri` | string |  |  | HDRI image file (.hdr/.exr) used for lighting and background. |
+| `rotation_deg` | number |  | `0.0` | Rotate the HDRI about the vertical axis. |
+
+**Returns:** {world, color, strength, hdri}
+
+**Example:**
+
+```json
+{"tool": "world_set", "args": {"color": [0.05, 0.05, 0.06], "strength": 1.0}}
+```
+
+### render_settings
+
+Read or change final-render settings. Every argument is optional; the current settings are returned.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `engine` | one of `eevee`, `cycles`, `workbench` |  |  | Render engine. |
+| `resolution` | [integer, integer] |  |  | Width and height in pixels. |
+| `samples` | integer |  |  | Samples per pixel. |
+| `transparent` | boolean |  |  | Transparent background. |
+| `fps` | integer |  |  | Frames per second. |
+| `frame_start` | integer |  |  | First frame. |
+| `frame_end` | integer |  |  | Last frame. |
+| `view_transform` | string |  |  | Colour view transform, e.g. Standard, Filmic, AgX. |
+| `exposure` | number |  |  | Exposure in stops. |
+| `denoise` | boolean |  |  | Cycles denoising. |
+| `device` | one of `cpu`, `gpu` |  |  | Cycles render device. gpu picks the best graphics card backend available and fails with NO_GPU when there is none. |
+
+**Returns:** {engine, resolution, samples, transparent, fps, frame_start, frame_end, view_transform, exposure, camera, cycles_device}
+
+**Example:**
+
+```json
+{"tool": "render_settings", "args": {"engine": "eevee", "resolution": [640, 360]}}
+```
+
+## Curves and text
+
+### curve_create
+
+Create a curve through points: a path, pipe, cable or profile. bevel_depth turns it into a tube; extrude into a ribbon.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Curve"` | Object name. |
+| `points` | list of [number, number, number] | yes |  | Points in world space. |
+| `kind` | one of `bezier`, `poly`, `nurbs` |  | `"bezier"` | Curve type. |
+| `closed` | boolean |  | `false` | Join the last point to the first. |
+| `bevel_depth` | number |  | `0.0` | Tube radius in meters. |
+| `bevel_resolution` | integer |  | `4` | Roundness of the tube. |
+| `extrude` | number |  | `0.0` | Ribbon half-width in meters. |
+| `fill_caps` | boolean |  | `true` | Close the tube ends. |
+
+**Returns:** {object, kind, points, length}
+
+**Example:**
+
+```json
+{"tool": "curve_create", "args": {"name": "Pipe", "points": [[0, 0, 0], [0, 0, 1], [1, 0, 1]], "bevel_depth": 0.05}}
+```
+
+### text_create
+
+Create 3D text.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Text"` | Object name. |
+| `text` | string | yes |  | The text. |
+| `size` | number |  | `1.0` | Letter height in meters. |
+| `extrude` | number |  | `0.0` | Depth in meters. |
+| `bevel_depth` | number |  | `0.0` | Edge bevel in meters. |
+| `align` | one of `LEFT`, `CENTER`, `RIGHT` |  | `"CENTER"` | Horizontal alignment. |
+| `location` | [number, number, number] |  | `[0.0, 0.0, 0.0]` | World position. |
+| `rotation_deg` | [number, number, number] |  | `[90.0, 0.0, 0.0]` | Rotation; [90,0,0] stands the text upright facing the front view. |
+| `to_mesh` | boolean |  | `false` | Convert to a mesh so mesh tools work on it. |
+
+**Returns:** {object, type, dimensions}
+
+**Example:**
+
+```json
+{"tool": "text_create", "args": {"name": "Sign", "text": "OPEN", "size": 0.3, "extrude": 0.02}}
+```
+
+### object_convert
+
+Convert an object to a mesh (curves, text, surfaces, metaballs; modifiers applied) or a mesh to a curve.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Object. Defaults to the active object. |
+| `target` | one of `MESH`, `CURVE` |  | `"MESH"` | Result type. |
+
+**Returns:** {object, type, verts}
+
+**Example:**
+
+```json
+{"tool": "object_convert", "args": {"object": "Pipe", "target": "MESH"}}
+```
+
+## Rigging
+
+### armature_create
+
+Create a skeleton from a list of bones with head and tail positions in world space.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Armature"` | Armature name. |
+| `bones` | list of object | yes |  | Bones: {name, head:[x,y,z], tail:[x,y,z], parent, connect, roll_deg}. Parents must come before children. |
+
+**Returns:** {object, bones:[{name, parent, length}]}
+
+**Example:**
+
+```json
+{"tool": "armature_create", "args": {"name": "Rig", "bones": [{"name": "Root", "head": [0, 0, 0], "tail": [0, 0, 0.5]}, {"name": "Tip", "head": [0, 0, 0.5], "tail": [0, 0, 1], "parent": "Root", "connect": true}]}}
+```
+
+### armature_bind
+
+Skin a mesh to an armature so the bones deform it. automatic picks for you: a mesh made of separate simple blocks is bound by parts (each block follows the bone running through it and bends only where a joint crosses it), anything else gets smooth weights. envelope uses bone radii; empty makes empty groups to fill with vertex_group. Reports the method used and vertices per bone.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `armature` | string | yes |  | Armature object. |
+| `method` | one of `automatic`, `parts`, `smooth`, `envelope`, `empty` |  | `"automatic"` | How weights are made. parts: rigid jointed pieces (blocky characters, robots, toys). smooth: one continuous skin (organic characters). |
+
+**Returns:** {object, armature, method, groups:{bone: vertex_count}, unweighted_vertices, parts:{rigid, jointed}, note}
+
+**Example:**
+
+```json
+{"tool": "armature_bind", "args": {"object": "Cube", "armature": "Rig"}}
+```
+
+### pose_bone
+
+Pose a bone: set its rotation, location or scale, optionally keyframing at a frame. reset clears the pose of the bone, or of every bone when no bone is given.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `armature` | string | yes |  | Armature object. |
+| `bone` | string |  |  | Bone name. |
+| `rotation_deg` | [number, number, number] |  |  | Rotation in degrees, XYZ, in the bone's own axes. |
+| `location` | [number, number, number] |  |  | Offset from rest, bone axes. |
+| `scale` | [number, number, number] |  |  | Scale. |
+| `frame` | integer |  |  | Insert keyframes for what was set at this frame. |
+| `reset` | boolean |  | `false` | Return to the rest pose. |
+
+**Returns:** {armature, bone, rotation_deg, location, scale, keyed_frame, tail_world}
+
+**Example:**
+
+```json
+{"tool": "pose_bone", "args": {"armature": "Rig", "bone": "Tip", "rotation_deg": [45, 0, 0]}}
+```
+
+### vertex_group
+
+Vertex groups and weights: assign a weight to the selected vertices (or all), remove a group, or list groups with their vertex counts.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh object. Defaults to the active object. |
+| `action` | one of `assign`, `remove`, `list` |  | `"list"` | What to do. |
+| `name` | string |  |  | Group name. |
+| `weight` | number |  | `1.0` | Weight 0-1. |
+| `vertices` | one of `selected`, `all` |  | `"selected"` | Which vertices. |
+| `indices` | list of integer |  |  | Explicit vertex indices instead. |
+
+**Returns:** {object, groups:[{name, vertices}]}
+
+**Example:**
+
+```json
+{"tool": "vertex_group", "args": {"object": "Cube", "action": "assign", "name": "Top", "indices": [1, 3, 5, 7]}}
+```
+
+## Escape hatch
+
+### execute_python
+
+ESCAPE HATCH. Run arbitrary Python in Blender. Disabled unless MODELFORGE_ENABLE_PYTHON=1 is set for both Blender and the bridge. Every call is logged with its code. Prefer the structured tools; use this only when no tool can do the job. Assign to `result` to return a value.
+
+*changes the scene (checkpointed); escape hatch: off unless `MODELFORGE_ENABLE_PYTHON=1`, every call logged*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `code` | string | yes |  | Python source. bpy, bmesh and mathutils are imported. |
+
+**Returns:** {result, log_file}
+
+**Example:**
+
+```json
+{"tool": "execute_python", "args": {"code": "result = len(bpy.data.objects)"}}
+```

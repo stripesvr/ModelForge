@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 3,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 4,
+  "appeal": 3
+ },
+ "flaws": [
+  "Grey stick poking up through the cab",
+  "Grey chassis slab looks tacked on",
+  "Very primitive boxes"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab, bed, wheels present but crude and with strange stick"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels"
+  }
+ ]
+}

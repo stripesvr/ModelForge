@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 7, "materials": 7, "lighting": 6, "appeal": 6},
+ "flaws": ["Wood texture is blotchy rust-orange, reading more like rusty metal than wood grain", "Hoop rivets are repeated identical patterns and the plank gaps are faint at the front", "Silhouette is a bit squat with a very flat top and little rim or lid detail"],
+ "checklist": [
+  {"id": "07-05", "verdict": "met", "evidence": "Dark vertical plank gaps and raised hoops with edge shading are visible on all views."},
+  {"id": "07-07", "verdict": "met", "evidence": "Grey hoops show bright specular highlights against the matte brown wood."},
+  {"id": "07-08", "verdict": "met", "evidence": "Silhouette bulges in the middle with a flat top and bottom."}
+ ]
+}

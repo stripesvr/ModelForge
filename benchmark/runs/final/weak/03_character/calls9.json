@@ -1,0 +1,5 @@
+[
+ ["frame_set", {"frame": 1}],
+ ["finalize_asset", {"name_prefix": "Character", "ground": true, "objects": ["Head", "Torso", "Legs", "Arms"]}],
+ ["requirements", {"action": "check"}]
+]

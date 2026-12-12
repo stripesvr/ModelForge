@@ -1,0 +1,5869 @@
+{
+ "entries": [
+  {
+   "loop": "baseline",
+   "set": "baseline",
+   "runs": [
+    {
+     "model": "strong",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 89,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9941,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8455
+     },
+     "rubric_score": 96.8,
+     "triangles": 1420,
+     "dimensions": [
+      0.3,
+      0.137,
+      0.222
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.0,
+     "flaws": [
+      "Flat front, dial and grille are simple stuck-on shapes",
+      "Handle is a thin bar, grey in neutral views",
+      "Back and side are blank; little trim detail"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.137 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.222 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark grille with seven light slats on front"
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Round cream dial with grey ring and pointer"
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two brown knobs at bottom right"
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Handle bar on top"
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four dark feet under body"
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Body corners rounded and smooth shading"
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, metal/grey trim, dark grille, brown knobs"
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 11,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 52,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9904,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8387
+     },
+     "rubric_score": 96.6,
+     "triangles": 50432,
+     "dimensions": [
+      0.3889,
+      0.4139,
+      0.1897
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 4,
+      "lighting": 5,
+      "appeal": 5
+     },
+     "blind_mean": 4.5,
+     "flaws": [
+      "Built from joined primitives: ellipsoid body, blobs for legs",
+      "Skin texture patchy with jagged belly/back boundary",
+      "No clear brow ridges or mouth line, bumps weak"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.414 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "50432 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Head and body are distinct blobs, joined with a neck dip"
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No brow ridges visible"
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two bulging yellow eyes"
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No mouth line visible"
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four legs present; back legs read as blobs, folded vaguely"
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Faint bumps on back in beauty shot only"
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Symmetric left and right"
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'green', 'orange', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream belly vs green back"
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 3,
+      "not_met": 2,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 68.2
+    },
+    {
+     "model": "strong",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 89,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.997,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 0.9013,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 95.9,
+     "triangles": 584,
+     "dimensions": [
+      0.49,
+      0.4339,
+      0.9934
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 4,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 4
+     },
+     "blind_mean": 4.5,
+     "flaws": [
+      "Head is a huge plain cube with no face and is nearly white in the beauty shot",
+      "Arms are thin flat slabs, torso is thin and the body is very primitive",
+      "Beauty shot head and arm colour washes out to white, not matching skin"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.993 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "584 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Big cube head, torso, arms and two legs visible."
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 304 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.328 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.328 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs alternate across frames and arm swings, but only one arm is visible in side views so opposition is hard to confirm."
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs bend with some shearing at the hips and arm looks slightly distorted, but no major collapse."
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 2,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 90.9
+    },
+    {
+     "model": "strong",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 81,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9942,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8492
+     },
+     "rubric_score": 96.9,
+     "triangles": 1540,
+     "dimensions": [
+      1.86,
+      3.63,
+      1.4975
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 4
+     },
+     "blind_mean": 4.5,
+     "flaws": [
+      "Boxy blocky body; windscreen glass reads as a flat black slab from front",
+      "Wheel arches are barely cut, wheels simply stuck on sides",
+      "Red mirrors are flat blocks; lights flat rectangles"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.630 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.498 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows bonnet, cabin and sloped rear"
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark tyres with grey hubs"
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Dark circles behind wheels suggest arches but no real arch geometry"
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark glass on windscreen and side"
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights and red tail lights"
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Small red blocks at the sides, crude"
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Wheels reach ground; shadow in views makes body clearance unclear, body appears raised"
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.8; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 86.4
+    },
+    {
+     "model": "strong",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 107,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9882,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8352
+     },
+     "rubric_score": 96.5,
+     "triangles": 680,
+     "dimensions": [
+      0.96,
+      0.33,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 5
+     },
+     "blind_mean": 5.17,
+     "flaws": [
+      "Shelves appear as partial ledges in front view",
+      "Wood flat, uniform brown, no grain",
+      "Books clustered at left, small and few"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.960 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.330 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Sides and back panel visible"
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Five shelf levels visible"
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth at base"
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Thin stepped cap, modest profile"
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: About 15 books in varied colours and heights"
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red', 'white', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 96.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 95.0
+    },
+    {
+     "model": "strong",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9934,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9927,
+      "asset_check": 0.8519
+     },
+     "rubric_score": 97.3,
+     "triangles": 920,
+     "dimensions": [
+      0.145,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 4,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 4
+     },
+     "blind_mean": 4.67,
+     "flaws": [
+      "Only beauty and one view are present; front/side views are missing, hard to verify",
+      "Primitive blocks: cab, box bed and a floating chimney-like stack",
+      "Wheels look inconsistent and partly hidden"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98916, 'right': 0.99361, 'top': 0.99544} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Beauty shot shows a red cab, blue cargo bed and wheels."
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab, blue bed and black wheels, grey chassis."
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 39,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 524,
+     "dimensions": [
+      0.596,
+      0.596,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 6,
+      "materials": 7,
+      "lighting": 6,
+      "appeal": 7
+     },
+     "blind_mean": 6.67,
+     "flaws": [
+      "Plank gaps are not clearly visible; wood reads as a smooth noisy texture",
+      "Hoops are flat bands with black lower ones inconsistent against the grey upper ones",
+      "Top cap is a smooth dome with no detail"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "524 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Hoops show raised shading, but plank gaps are barely visible."
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['brown', 'grey']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Hoops show metallic specular highlights next to matte rough wood."
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Clear bulging middle with flat-ish top and bottom in side views."
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 94.4
+    },
+    {
+     "model": "weak",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 49,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9893,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.8,
+     "triangles": 988,
+     "dimensions": [
+      0.3,
+      0.14,
+      0.246
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.0,
+     "flaws": [
+      "Dial is a flat grey disc with no detail",
+      "Dark beauty background; grille slats weakly defined",
+      "Knobs small, plain"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.140 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.246 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark grille with horizontal slats"
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Round grey dial disc, no markings"
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two grey knobs at bottom"
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Chrome-like handle bar on top"
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four dark feet"
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Rounded body edges, smooth shading"
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, grey metal trim, dark grille"
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "weak",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 2,
+      "kinds": {
+       "RENDER_FAILED": 1,
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.8,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 93.1,
+     "triangles": 33628,
+     "dimensions": [
+      0.4389,
+      0.4194,
+      0.1915
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 3,
+      "proportion": 3,
+      "surface_quality": 3,
+      "materials": 3,
+      "lighting": 4,
+      "appeal": 3
+     },
+     "blind_mean": 3.17,
+     "flaws": [
+      "Reads as a green blob or turtle: hard horizontal cut where belly colour starts, jagged edge",
+      "No visible eyes, brow ridges or mouth; only two horn-like cone bumps",
+      "Legs are lumpy pale ovals, no folded back legs and belly colour covers lower half"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.439 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "33628 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Body and head are rounded blobs, but they stack as separate masses."
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No brow ridges visible."
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Two cone-like bumps on the head could be eyes but are not bulging eyeballs."
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No mouth line visible except faint marks in front view."
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four pale lobes at the bottom could be legs, not clearly folded."
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Slight lumps on back in side view, very subtle."
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front and back views look symmetric."
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['green', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Pale yellow-green belly versus darker green back."
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 4,
+      "not_met": 2,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 63.6
+    },
+    {
+     "model": "weak",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 49,
+      "errors": 2,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 2
+      }
+     },
+     "rubric": {
+      "mesh": 0.981,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 0.955,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 96.6,
+     "triangles": 912,
+     "dimensions": [
+      0.5,
+      0.5272,
+      0.9841
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 4
+     },
+     "blind_mean": 4.33,
+     "flaws": [
+      "Blocky boxes; arms are detached-looking slabs",
+      "Head is bare sphere floating above the torso, tiny neck gap",
+      "Beauty shot black background, character small"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.984 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "912 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Big head, torso, two arms, two legs, very crude"
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 467 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.377 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.377 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs alternate in frames; arms barely visible in side views, swing not clear"
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Torso skews to a trapezoid during walk, legs bend sharply but no tearing visible"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 86.4
+    },
+    {
+     "model": "weak",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 100,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9917,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.8,
+     "triangles": 1148,
+     "dimensions": [
+      1.9,
+      3.67,
+      1.517
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 5
+     },
+     "blind_mean": 5.0,
+     "flaws": [
+      "Very boxy, faceted body with flat panels; windscreen reflects a harsh white hotspot",
+      "Hatchback rear is a plain flat slope with no distinct tailgate shape; windows are a single dark slab",
+      "Wheel arches are thin dark outlines and mirrors are tiny blocks"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.670 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.517 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows low bonnet, cabin and sloped rear roofline."
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'grey', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows dark tyres with lighter grey hubs on four wheels (two visible per side)."
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark arch rims visible around both wheels in side view."
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Windscreen and side glass are dark; rear window dark in rear view."
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights on front, red tail lights on rear view."
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Small mirror blocks visible on both sides in front and rear views."
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Wheels extend below the body bottom in front and side views, body floats above ground."
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 97.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 11,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "weak",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 90,
+      "errors": 2,
+      "kinds": {
+       "RENDER_FAILED": 1,
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 1.0,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 300,
+     "dimensions": [
+      0.94,
+      0.3,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 4,
+      "surface_quality": 4,
+      "materials": 4,
+      "lighting": 4,
+      "appeal": 4
+     },
+     "blind_mean": 4.0,
+     "flaws": [
+      "Shelves look like partial ledges, not full-width; interior shows odd steps",
+      "Beauty shot has black background, dark and murky, books tiny",
+      "Books are few thin slabs; flat unshaded wood"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.940 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.300 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Sides and solid back panel visible"
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Shelf boards appear partial-depth and inconsistent; about four-five levels"
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth block at base"
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Simple stepped slab on top, minimal profile"
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: About 8-10 small books, but cramped on few shelves; colours vary"
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'red', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 100.0; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 7,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 85.0
+    },
+    {
+     "model": "weak",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 1,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.9909,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9859,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.6,
+     "triangles": 444,
+     "dimensions": [
+      0.145,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 3,
+      "lighting": 4,
+      "appeal": 4
+     },
+     "blind_mean": 4.17,
+     "flaws": [
+      "Body is all one red, with grey stack and chassis; little colour variety",
+      "Wheels barely read: small dark discs, hidden in beauty shot",
+      "Beauty shot is dark with a black background and a floating stack"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98911, 'right': 0.9929, 'top': 0.97562} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows sloped cab, box cargo bed and two wheels."
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Body is red and wheels are black, but wheels are barely visible in the beauty shot."
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 95.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 91.7
+    },
+    {
+     "model": "weak",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 64,
+      "errors": 3,
+      "kinds": {
+       "RENDER_FAILED": 2,
+       "EXCEPTION": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 1100,
+     "dimensions": [
+      0.64,
+      0.64,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 5,
+      "materials": 6,
+      "lighting": 5,
+      "appeal": 6
+     },
+     "blind_mean": 5.67,
+     "flaws": [
+      "Beauty shot: faceted low-poly silhouette with visible polygon edges and hoops thin and floating off the body",
+      "Barrel bulge is angular and top cap looks like a bulged dome rather than flat top",
+      "Hoops appear as flat grey bands with weak metallic contrast; plank gaps are only dark lines"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "1100 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark vertical plank gaps and raised rings are visible in shading."
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'red']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Hoops are lighter grey with specular streaks, but look like flat bands, only moderately metallic."
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Bulging middle is clear but beauty shot top looks domed and hoops are only at ends."
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 7,
+      "partly": 2,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 88.9
+    }
+   ]
+  },
+  {
+   "loop": "baseline-pooled-review",
+   "set": "baseline",
+   "runs": [
+    {
+     "model": "strong",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 89,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9941,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8455
+     },
+     "rubric_score": 96.8,
+     "triangles": 1420,
+     "dimensions": [
+      0.3,
+      0.137,
+      0.222
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 7,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.33,
+     "flaws": [
+      "Little visible metal or chrome trim: handle is black in the beauty shot and the dial bezel is the only grey, so the material set is thin",
+      "Back and sides are completely plain; handle is a thin flat bar",
+      "Beauty body reads nearly white and washed out, with a hard dark gradient in the background"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.137 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.222 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark grille with seven visible horizontal slats on the front-left."
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Large round cream dial with a grey bezel and needle on the front right."
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two brown round knobs are below the dial."
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A bar handle arches over the top in the beauty and neutral views."
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four small black feet are visible under the body in the front, back and three-quarter views."
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Body edges are rounded with soft highlights and the shading is smooth."
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Cream body and a dark grille are clear, but metal or chrome trim is limited to a thin grey dial ring and handle, which look matte."
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "strong",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 52,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9904,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8387
+     },
+     "rubric_score": 96.6,
+     "triangles": 50432,
+     "dimensions": [
+      0.3889,
+      0.4139,
+      0.1897
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 5
+     },
+     "blind_mean": 4.67,
+     "flaws": [
+      "Reads as a smooth inflated toy frog from blobby ellipsoids, not a sculpt with secondary detail",
+      "Jagged noisy colour boundary between green back and pale belly",
+      "Beauty shot is small and under-framed in a large empty frame; back legs are fat blobs with no clear folded structure"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.414 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "50432 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Head and body are visibly separate ellipsoids with a pinch at the neck in the side view."
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No brow ridges are visible above the eyes in any view."
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two bulging yellow eyes with black pupils protrude from the top of the head."
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No mouth line is visible on the face in the front or side views."
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four legs are present and the rear legs are blobby and roughly folded, but they read as lumps."
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: The beauty shot shows a faint mottled bumpy texture on the back, but the neutral views look smooth."
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front and back views are visibly symmetric left to right."
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'green', 'orange', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The belly and underside are a clearly lighter cream-green than the darker green back."
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 3,
+      "not_met": 2,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 68.2
+    },
+    {
+     "model": "strong",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 89,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.997,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 0.9013,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 95.9,
+     "triangles": 584,
+     "dimensions": [
+      0.49,
+      0.4339,
+      0.9934
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 4,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 4
+     },
+     "blind_mean": 4.33,
+     "flaws": [
+      "Head is an oversized blank cube with no face or hair, floating on a tiny torso without a neck",
+      "Arms are flat slabs and the torso is a thin box; the build reads as crude",
+      "Beauty shot washes out the head and shirt to near white, with a dark vignette; there is no face or detail to carry it"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.993 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "584 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A big cube head, blue torso, two arms and two brown legs are present, though very crude."
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 304 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.328 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.328 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: In the side strip the legs scissor alternately and the arm swings opposite to the forward leg."
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs hinge as rigid blocks with some visible intersection at the hip, and the arms clip into the torso, but nothing tears."
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "strong",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 81,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9942,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8492
+     },
+     "rubric_score": 96.9,
+     "triangles": 1540,
+     "dimensions": [
+      1.86,
+      3.63,
+      1.4975
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 5
+     },
+     "blind_mean": 5.0,
+     "flaws": [
+      "Rear is a flat boxy slab",
+      "Wheel arches shallow",
+      "Large flat windscreen"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.630 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.498 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Sloped bonnet, cabin and short hatch rear"
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark tyres with grey hubs"
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Dark ring around wheels suggests arches but not clearly modelled"
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark glass front and sides"
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights and red tail lights"
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Mirrors at both sides"
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Wheels lower than body"
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.8; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "strong",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 107,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9882,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8352
+     },
+     "rubric_score": 96.5,
+     "triangles": 680,
+     "dimensions": [
+      0.96,
+      0.33,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 6,
+      "lighting": 5,
+      "appeal": 5
+     },
+     "blind_mean": 5.17,
+     "flaws": [
+      "Crown is a tilted plain board with little profile",
+      "Books are small and sparse",
+      "Beauty framing cuts off and distorts the unit"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.960 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.330 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Sides and back panel visible"
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Five shelves"
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth at base"
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Crown is a single overhanging slab, weak profile"
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: About fifteen books in varied colours"
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red', 'white', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 96.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 95.0
+    },
+    {
+     "model": "strong",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9934,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9927,
+      "asset_check": 0.8519
+     },
+     "rubric_score": 97.3,
+     "triangles": 920,
+     "dimensions": [
+      0.145,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 4,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 4
+     },
+     "blind_mean": 4.5,
+     "flaws": [
+      "Only the beauty shot and one neutral view rendered, so the model could not be checked from the front or side",
+      "Crude stacked boxes with a stray thin chimney pole above the cargo box that a toy truck would not have",
+      "Wheels are flat black cylinders with no hubs, and the cab is a plain wedge"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98916, 'right': 0.99361, 'top': 0.99544} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Beauty shot shows a red cab, blue cargo box and four dark wheels on a dark chassis."
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab, blue bed and black wheels are distinct in the beauty shot."
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 39,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 524,
+     "dimensions": [
+      0.596,
+      0.596,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 5
+     },
+     "blind_mean": 5.67,
+     "flaws": [
+      "No plank gaps visible",
+      "Hoops are the only detail, bulge is smooth and generic",
+      "Textures blurry and noisy"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "524 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: Body is smooth with no visible plank gaps; hoops barely raised"
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['brown', 'grey']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four grey hoops with highlights against rough brown wood"
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Bulging middle, flat ends"
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 0,
+      "not_met": 1,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 88.9
+    },
+    {
+     "model": "weak",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 49,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9893,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.8,
+     "triangles": 988,
+     "dimensions": [
+      0.3,
+      0.14,
+      0.246
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 4,
+      "appeal": 5
+     },
+     "blind_mean": 5.5,
+     "flaws": [
+      "Tuning dial is a flat featureless grey disc with no face, ticks or bezel",
+      "Grille is a dark panel with only about four coarse grooves rather than fine slats, and the knobs are small plain cylinders",
+      "Beauty shot is on a pure black background with the body blown out toward white and the left side dark, so it is poorly lit"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.140 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.246 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: A dark grille panel is on the front-left, with only about four coarse horizontal grooves, not true slats."
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A round grey dial disc is on the front right, though without markings."
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two small grey knobs are on the lower front."
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A chrome bar handle sits on top in the beauty and neutral views."
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four dark cylindrical feet are visible under the body."
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The body has smoothly rounded edges with soft highlights and clean shading."
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, grey metal handle, dial and knobs, and a dark grille are distinct materials."
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "weak",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 2,
+      "kinds": {
+       "RENDER_FAILED": 1,
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.8,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 93.1,
+     "triangles": 33628,
+     "dimensions": [
+      0.4389,
+      0.4194,
+      0.1915
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 3,
+      "proportion": 3,
+      "surface_quality": 3,
+      "materials": 3,
+      "lighting": 3,
+      "appeal": 3
+     },
+     "blind_mean": 3.0,
+     "flaws": [
+      "No eyes or mouth are visible, so it does not read as a toad; the head has only two small horn-like bumps",
+      "Legs are pale blobs at body level with no clear folded back legs, and the belly colour covers the whole lower half with a hard cut line",
+      "Beauty shot is tiny, off-centre, black-backed and washed out; surface is a smooth blob with jagged edges at the colour boundary"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.439 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "33628 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: A smaller head blob sits against the larger body ellipsoid, but they read as two joined shapes."
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: Only two pointed horn bumps are on top of the head; no brow ridges over eyes are visible."
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No eyes are visible in any view."
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No mouth line is visible; the front view shows only a faint smudge."
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four pale blob legs are visible, but they are shapeless lumps and the back legs are not clearly folded."
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: The back has slight lumpy undulation in the side view but it is very subtle."
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front and back views are symmetric left to right."
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['green', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The lower half and legs are a much lighter yellow-green than the dark green upper body."
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 3,
+      "not_met": 3,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 59.1
+    },
+    {
+     "model": "weak",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 49,
+      "errors": 2,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 2
+      }
+     },
+     "rubric": {
+      "mesh": 0.981,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 0.955,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 96.6,
+     "triangles": 912,
+     "dimensions": [
+      0.5,
+      0.5272,
+      0.9841
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 3,
+      "proportion": 4,
+      "surface_quality": 3,
+      "materials": 5,
+      "lighting": 3,
+      "appeal": 3
+     },
+     "blind_mean": 3.5,
+     "flaws": [
+      "Torso flares into odd trapezoid in walk frames, collapsing",
+      "Arms not visible in side walk frames, no arm swing seen",
+      "Head is a plain sphere, flat boxy body, pale head in beauty"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.984 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "912 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Sphere head, torso, arms and legs present but very crude and head not that big"
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 467 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.377 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.377 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: Arms not visible in walk frames; no opposite swing shown"
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: Shirt deforms into a flared shape and legs bend by shearing"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 1,
+      "not_met": 2,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 77.3
+    },
+    {
+     "model": "weak",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 100,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9917,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.8,
+     "triangles": 1148,
+     "dimensions": [
+      1.9,
+      3.67,
+      1.517
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 3,
+      "appeal": 5
+     },
+     "blind_mean": 4.67,
+     "flaws": [
+      "Very faceted low-poly slab body with a flat sloping roof and an abrupt, wedge-like hatch rear that is not a convincing hatchback",
+      "Beauty shot is on a black background with a blown-out windscreen reflection; the car is cropped low and dark on the left",
+      "Details are flat: grey disc hubs, tiny box mirrors and flat lamp rectangles, with the front bumper and grille undefined"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.670 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.517 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows a low bonnet, raked windscreen, cabin and a sloped rear, reading as a hatchback."
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'grey', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four wheels with dark tyres and light grey flat hubs are visible, but they are plain discs."
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark arch rims are visible around the front and rear wheels in the side view."
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark windscreen and side window glass are visible in the beauty, front and side views."
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights are visible on the front and red tail lights on the back."
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Small box mirrors stick out on both sides in the front and back views."
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The tyres extend below the body in the side view, with the body sill clearly above the ground."
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 97.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "weak",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 90,
+      "errors": 2,
+      "kinds": {
+       "RENDER_FAILED": 1,
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 1.0,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 300,
+     "dimensions": [
+      0.94,
+      0.3,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 4,
+      "lighting": 3,
+      "appeal": 4
+     },
+     "blind_mean": 4.33,
+     "flaws": [
+      "Beauty shot is tiny, tilted and on a black background, and the interior is dark and muddy so the shelves barely read",
+      "Dark brown ledge-like blocks sit in the shelf bays in the front view, which look like stray geometry",
+      "Wood is one flat brown with no grain and no variation; books are plain boxes, mostly bunched at the bottom of the shelves; the crown moulding is a thin slab"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.940 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.300 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two side panels are visible in the front and side views, and the back view shows a solid back panel."
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: The front view shows about four visible shelf boards plus the base, so a count of five is not clear."
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A recessed plinth band runs along the base in the front and side views."
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: A stepped cap overhangs the top, but it is shallow, with only one or two thin steps."
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: About a dozen books in red, blue, green, yellow, orange and cream are visible in different sizes."
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'red', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 100.0; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 2,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 90.0
+    },
+    {
+     "model": "weak",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 1,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.9909,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9859,
+      "asset_check": 1.0
+     },
+     "rubric_score": 99.6,
+     "triangles": 444,
+     "dimensions": [
+      0.145,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 3,
+      "proportion": 3,
+      "surface_quality": 3,
+      "materials": 3,
+      "lighting": 4,
+      "appeal": 3
+     },
+     "blind_mean": 3.17,
+     "flaws": [
+      "Grey stick poking up through the cab",
+      "Grey chassis slab looks tacked on",
+      "Very primitive boxes"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98911, 'right': 0.9929, 'top': 0.97562} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Cab, bed, wheels present but crude and with strange stick"
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red body, black wheels"
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 95.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 91.7
+    },
+    {
+     "model": "weak",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 64,
+      "errors": 3,
+      "kinds": {
+       "RENDER_FAILED": 2,
+       "EXCEPTION": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 1100,
+     "dimensions": [
+      0.64,
+      0.64,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 5
+     },
+     "blind_mean": 5.0,
+     "flaws": [
+      "Hoops only at extreme ends and float outside body",
+      "Black beauty background",
+      "Faceted silhouette"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "1100 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plank gaps clearly visible as dark lines"
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'red']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Hoops grey/chrome but thin"
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Bulging middle with flat top and bottom"
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 94.4
+    }
+   ]
+  },
+  {
+   "loop": "final",
+   "set": "final",
+   "runs": [
+    {
+     "model": "strong",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 97,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.997,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.841
+     },
+     "rubric_score": 96.8,
+     "triangles": 1948,
+     "dimensions": [
+      0.3,
+      0.1395,
+      0.222
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 7,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 7
+     },
+     "blind_mean": 6.67,
+     "flaws": [
+      "Back panel is a flat brown rectangle with no detail and the grille slats are only flat stripes",
+      "Handle is a thin flat bar, and the knobs are plain brown cylinders",
+      "Beauty shot is cropped tightly at the left with a harsh dark gradient background"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.140 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.222 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front view shows a framed grille with seven distinct horizontal slats."
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A round cream dial with tick marks, a needle and a grey bezel sits on the front right."
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two brown round knobs are visible below the dial in the front view."
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: A chrome U-shaped handle is on top in the beauty and neutral views."
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four small dark feet are visible underneath in the front, back and three-quarter views."
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Body corners are rounded and catch highlights; shading is smooth and clean."
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, grey or chrome trim and handle, and a dark grille are visible as distinct materials."
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 11,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 43,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9904,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8387
+     },
+     "rubric_score": 96.6,
+     "triangles": 87004,
+     "dimensions": [
+      0.4181,
+      0.3982,
+      0.2091
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.0,
+     "flaws": [
+      "Texture shows jagged posterised edges between green and belly colour",
+      "Mouth line faint and brow ridges soft",
+      "Back legs folded shape is blobby"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.418 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "87004 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Body and head blend smoothly"
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Soft ridges above eyes, subtle"
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two large bulging yellow eyes"
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Faint mouth line across face"
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four legs present; back legs read as folded haunches"
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Bumps scattered across the back"
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front view is symmetric"
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'green', 'orange', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Belly and legs are pale yellow-green"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 86.4
+    },
+    {
+     "model": "strong",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 58,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.998,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 1.0,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 97.6,
+     "triangles": 692,
+     "dimensions": [
+      0.5,
+      0.5062,
+      1.0258
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 7
+     },
+     "blind_mean": 6.5,
+     "flaws": [
+      "Face is minimal (square eyes and a dash for a mouth) and arms are stubby blocks with no hands",
+      "Torso deforms into a crumpled lumpy shape at some walk frames, with shirt faceting visible",
+      "Feet are flat dark slabs, and the beauty shot has a dark vignette on the left"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.026 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "692 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Big blocky head with hair and face, blue torso, two arms and two legs with shoes read clearly as a character."
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 376 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.380 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.380 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side-view strip shows legs scissoring alternately and arms swinging in the opposite direction."
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs bend without tearing, but the torso and shirt crumple in the walk frames and the arms intersect the torso."
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "strong",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 98,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9943,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8457
+     },
+     "rubric_score": 96.8,
+     "triangles": 1636,
+     "dimensions": [
+      1.86,
+      3.7,
+      1.4975
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 7,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.17,
+     "flaws": [
+      "Wheels are plain flat discs with a grey circle for a hub and no tread or spokes, and the arches are only a pale gap ring",
+      "Body is a simple smooth shell with painted-on door lines and flat black glass; mirrors are tiny stubs and the bumpers are thin dark slabs",
+      "Beauty shot is a small low view with a dark corner vignette and the car filling little of the frame"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.700 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.498 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows a sloping bonnet, a cabin and a rear that slopes down to a short tail, reading as a hatchback."
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four wheels with dark tyres and lighter grey hubs are visible in the side and three-quarter views."
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The body is cut away in round arches around the front and rear wheels in the side view."
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark windscreen, side windows and rear glass are visible in all views."
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights on the front and red tail lights on the back are visible."
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Small mirrors stick out from each side in the front and back views."
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The wheels extend below the body, which clears the ground in the front and side views."
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 97.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 11,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 227,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9692,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8345
+     },
+     "rubric_score": 96.1,
+     "triangles": 3152,
+     "dimensions": [
+      0.96,
+      0.33,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 5,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 5.83,
+     "flaws": [
+      "Crown moulding still fairly simple",
+      "Top shelf nearly empty with a lone blue book",
+      "Flat texture-free wood"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.960 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.330 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two sides and back panel visible"
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Five shelves with compartments"
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth at base"
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Stepped crown moulding with overhang"
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Many books in varied colours and sizes"
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red', 'white', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 96.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 55,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9934,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9927,
+      "asset_check": 0.8519
+     },
+     "rubric_score": 97.3,
+     "triangles": 920,
+     "dimensions": [
+      0.145,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 5
+     },
+     "blind_mean": 5.0,
+     "flaws": [
+      "Primitive box construction with a stray chimney-like pipe poking up behind the cab",
+      "Cab and cargo box look disconnected; cab sits low with gap/step between cab and bed",
+      "Wheels are plain dark cylinders partly hidden under the chassis, no hubs or detail"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98916, 'right': 0.99361, 'top': 0.99544} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab, blue cargo bed and four dark wheels are all visible in the side and three-quarter views."
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab, blue bed and dark chassis and wheels give at least body and wheel colours."
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 47,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 524,
+     "dimensions": [
+      0.596,
+      0.596,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 5
+     },
+     "blind_mean": 5.67,
+     "flaws": [
+      "No plank gaps visible",
+      "Surface looks smooth and generic",
+      "Texture noise"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "524 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "not met",
+       "evidence": "reviewer: No plank gaps seen in any view"
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['brown', 'grey']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four metallic grey hoops against rough brown wood"
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Barrel bulge with flat ends"
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 0,
+      "not_met": 1,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 88.9
+    },
+    {
+     "model": "weak",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 46,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9923,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8478
+     },
+     "rubric_score": 96.8,
+     "triangles": 1068,
+     "dimensions": [
+      0.3,
+      0.15,
+      0.216
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.0,
+     "flaws": [
+      "Edges look fairly sharp, little visible bevel",
+      "Handle is thin and tall",
+      "Dial is a plain dark disc without detail"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.150 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.216 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark grille with horizontal slats on front"
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Round dial at front right"
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two knobs at front lower right"
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Chrome handle on top"
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four dark feet under body"
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Edges appear mostly crisp with small rounding"
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, chrome handle, dark grille"
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "weak",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 43,
+      "errors": 2,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1,
+       "NOT_FOUND": 1
+      }
+     },
+     "rubric": {
+      "mesh": 1.0,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 97.1,
+     "triangles": 83932,
+     "dimensions": [
+      0.3985,
+      0.399,
+      0.1908
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 3,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 3
+     },
+     "blind_mean": 4.17,
+     "flaws": [
+      "Pose and anatomy are confused: the creature looks flattened or splayed with the head tucked low and the eyes reduced to small stalk-like balls sticking off the top",
+      "Limbs are inflated spheres with pale sausage feet pointing out, with no clearly folded back legs",
+      "Lumps on the back are rubbery rows rather than convincing sculpted bumps, and the colour split is a hard horizontal line"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.399 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "83932 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: The head and body merge in the side view, but the head is small and not wide."
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Raised rounded lumps above the face in the front view could be read as brow ridges, but they are ambiguous."
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Two small ball protrusions on top of the head read as eyes, but they are tiny, have no pupils and look detached."
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: A faint horizontal crease is visible across the lower face in the front view."
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four limbs are present: large spherical rear thighs and arm-like front legs, but the back legs are not clearly folded."
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Ridged bumps and ripples are visible along the back in the beauty and side views."
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front and back views show matching left and right sides."
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['green', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: The belly and the underside of the limbs are pale yellow-green against the dark green back."
+      }
+     ],
+     "fidelity": {
+      "met": 6,
+      "partly": 5,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 77.3
+    },
+    {
+     "model": "weak",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 104,
+      "errors": 2,
+      "kinds": {
+       "MISSING_ARGUMENT": 1,
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.95,
+      "transforms": 0.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 0.9113,
+      "asset_check": 0.68
+     },
+     "rubric_score": 75.7,
+     "triangles": 2728,
+     "dimensions": [
+      0.5773,
+      0.6305,
+      1.0002
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 3,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 3,
+      "appeal": 4
+     },
+     "blind_mean": 4.0,
+     "flaws": [
+      "Head is not big relative to body and sits as a bare ball on the torso with no neck or face; torso is a capsule",
+      "Beauty shot is on a near-black background with washed-out white head and light blue shirt, poorly exposed and cropped",
+      "Legs are long thin tubes with pointed feet and the arms are thin sausages; the walk reads stiff"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.000 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "2728 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Head, torso, two arms and two legs are all present, but the head is only slightly larger than the torso width and the figure is very crude."
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 13 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Head', 'Torso', 'Arms', 'Legs'], 0 of 1376 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.511 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.511 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Animation strip shows legs scissoring between frames while the arms swing in the opposite direction."
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Legs bend smoothly with no visible tearing, but the bends are soft tube deformations and the arms intersect the torso in some frames."
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 2,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 90.9
+    },
+    {
+     "model": "weak",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 73,
+      "errors": 1,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.9875,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.9919
+     },
+     "rubric_score": 99.6,
+     "triangles": 1812,
+     "dimensions": [
+      1.86,
+      3.68,
+      1.51
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 4,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 4
+     },
+     "blind_mean": 4.33,
+     "flaws": [
+      "Windscreen huge and roof flat and boxy",
+      "Wheel arches are just grey discs behind wheels",
+      "Overall primitive blocks"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.680 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.510 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Bonnet, cabin, sloped rear visible in side view"
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark tyres with grey hubs"
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Lighter ring behind wheels reads as arch but not carved"
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Black glass windscreen and side windows"
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights and red tail lights"
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Small mirror blocks at both sides"
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Wheels reach z=0, body raised above"
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 85.0; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "weak",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 56,
+      "errors": 1,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.9998,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8361
+     },
+     "rubric_score": 96.7,
+     "triangles": 1352,
+     "dimensions": [
+      0.92,
+      0.31,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 4,
+      "materials": 5,
+      "lighting": 5,
+      "appeal": 4
+     },
+     "blind_mean": 4.67,
+     "flaws": [
+      "Shelves are irregular, with partial-depth blocks and uneven heights",
+      "Only a few books, bunched at shelf ends",
+      "Crown moulding is a plain slab with a tiny step; beauty perspective looks skewed"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.920 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.310 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two sides and a back panel visible in front and side views"
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Five or six compartments but shelves look uneven and broken by blocks"
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth band at base in front view"
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Crown is a slab with one small step, little profile"
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: About eight books in a few colours but clumped and sparse"
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.6; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 7,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 85.0
+    },
+    {
+     "model": "weak",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 37,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9886,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9824,
+      "asset_check": 0.8519
+     },
+     "rubric_score": 97.0,
+     "triangles": 420,
+     "dimensions": [
+      0.144,
+      0.3,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 3,
+      "proportion": 3,
+      "surface_quality": 3,
+      "materials": 3,
+      "lighting": 4,
+      "appeal": 3
+     },
+     "blind_mean": 3.17,
+     "flaws": [
+      "Odd vertical stick through the cab and bed",
+      "Cab and cargo bed are blocky boxes with little differentiation",
+      "Wheels hidden/tiny; flat shading"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98609, 'right': 0.99359, 'top': 0.96742} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Cab and bed boxes with wheels, but vertical stick confuses the read"
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red body and black wheels"
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 95.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 91.7
+    },
+    {
+     "model": "weak",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 43,
+      "errors": 1,
+      "kinds": {
+       "UNKNOWN_ARGUMENT": 1
+      }
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 764,
+     "dimensions": [
+      0.63,
+      0.63,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 4,
+      "appeal": 5
+     },
+     "blind_mean": 4.83,
+     "flaws": [
+      "Only two hoops, at the very ends, and they float near the edges",
+      "Top is faceted and blurry texture",
+      "Black background with dark framing"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "764 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Vertical plank lines and gaps visible on the body"
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['blue', 'brown', 'grey']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Hoops are grey and darker metal but only slightly shinier than wood"
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Bulging middle with flat top and bottom"
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 94.4
+    }
+   ]
+  },
+  {
+   "loop": "fix-0.3.0",
+   "set": "fix1",
+   "runs": [
+    {
+     "model": "strong",
+     "brief": "01_radio",
+     "completed": true,
+     "tools": {
+      "calls": 97,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.997,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.841
+     },
+     "rubric_score": 96.8,
+     "triangles": 1948,
+     "dimensions": [
+      0.3,
+      0.1395,
+      0.222
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 7,
+      "materials": 6,
+      "lighting": 7,
+      "appeal": 7
+     },
+     "blind_mean": 6.83,
+     "flaws": [
+      "Handle appears as a thin flat grey frame in the neutral views and floats thin; in the beauty shot it looks chrome but is very slender",
+      "Back panel is a flat brown rectangle with no detail",
+      "Knobs are plain dark brown cylinders and the trim is thin; overall simple with no grille cloth or logo detail"
+     ],
+     "checklist": [
+      {
+       "id": "01-01",
+       "requirement": "Body about 0.30 m wide",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+      },
+      {
+       "id": "01-02",
+       "requirement": "About 0.12 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.140 m (wanted 0.1-0.16)"
+      },
+      {
+       "id": "01-03",
+       "requirement": "About 0.18 m tall (handle and feet may add a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.222 m (wanted 0.16-0.26)"
+      },
+      {
+       "id": "01-04",
+       "requirement": "Speaker grille with visible slats on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark grille with horizontal slats in a metal frame on the left of the front."
+      },
+      {
+       "id": "01-05",
+       "requirement": "Round tuning dial on the front",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Round cream dial with ticks and needle, rimmed in grey metal."
+      },
+      {
+       "id": "01-06",
+       "requirement": "Two knobs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two dark brown round knobs under the dial."
+      },
+      {
+       "id": "01-07",
+       "requirement": "Carry handle on top",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Handle arches above the top in all views."
+      },
+      {
+       "id": "01-08",
+       "requirement": "Four small feet",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Four dark feet visible in front and back views."
+      },
+      {
+       "id": "01-09",
+       "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Rounded body edges catch highlights, with smooth clean shading."
+      },
+      {
+       "id": "01-10",
+       "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Cream body, grey/chrome trim and handle, dark grille and brown knobs."
+      },
+      {
+       "id": "01-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 11,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "02_creature",
+     "completed": true,
+     "tools": {
+      "calls": 43,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9904,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.871
+     },
+     "rubric_score": 97.2,
+     "triangles": 15726,
+     "dimensions": [
+      0.417,
+      0.398,
+      0.2089
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 6,
+      "materials": 7,
+      "lighting": 6,
+      "appeal": 8
+     },
+     "blind_mean": 6.83,
+     "flaws": [
+      "Feet and toes have torn, ragged edges",
+      "Back legs folded shapes are blobby and hard to read",
+      "Mouth line is faint and brow ridges subtle"
+     ],
+     "checklist": [
+      {
+       "id": "02-01",
+       "requirement": "About 0.40 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.417 m (wanted 0.32-0.5)"
+      },
+      {
+       "id": "02-02",
+       "requirement": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+       "type": "triangles_min",
+       "verdict": "met",
+       "evidence": "15726 triangles (at least 8000)"
+      },
+      {
+       "id": "02-03",
+       "requirement": "Rounded body and a wide head that blend into each other",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Body and wide head merge smoothly in side view."
+      },
+      {
+       "id": "02-04",
+       "requirement": "Brow ridges over the eyes",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Small bumps above eyes, not distinct ridges."
+      },
+      {
+       "id": "02-05",
+       "requirement": "Two bulging eyes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two bulging yellow eyes with black pupils."
+      },
+      {
+       "id": "02-06",
+       "requirement": "Wide mouth line",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Mouth line visible in front view but faint."
+      },
+      {
+       "id": "02-07",
+       "requirement": "Four legs, back legs folded",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Four legs present; folded back legs appear as lumps at the side."
+      },
+      {
+       "id": "02-08",
+       "requirement": "Bumpy back (secondary surface detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Raised bumps across the back in beauty and back views."
+      },
+      {
+       "id": "02-09",
+       "requirement": "Left and right sides match",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Front and back views look symmetric."
+      },
+      {
+       "id": "02-10",
+       "requirement": "Green skin",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'green', 'orange', 'yellow']"
+      },
+      {
+       "id": "02-11",
+       "requirement": "Lighter belly than back",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Belly and legs fade to pale yellow-green."
+      }
+     ],
+     "fidelity": {
+      "met": 8,
+      "partly": 3,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 86.4
+    },
+    {
+     "model": "strong",
+     "brief": "03_character",
+     "completed": true,
+     "tools": {
+      "calls": 58,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.998,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "weights": 1.0,
+      "asset_check": 0.8571
+     },
+     "rubric_score": 97.6,
+     "triangles": 692,
+     "dimensions": [
+      0.5,
+      0.5061,
+      1.0257
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 5
+     },
+     "blind_mean": 5.17,
+     "flaws": [
+      "Face is a blank flat block in side/three-quarter views and the head is a plain cube; very primitive",
+      "Arms are tiny blocks hugging the torso; legs are plain boxes with no knee or hip detail",
+      "Walk pose is stiff; limbs look like rigid boxes with visible shading seams at the shoulders"
+     ],
+     "checklist": [
+      {
+       "id": "03-01",
+       "requirement": "1.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.026 m (wanted 0.92-1.08)"
+      },
+      {
+       "id": "03-02",
+       "requirement": "Under 3,000 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "692 triangles (limit 3000)"
+      },
+      {
+       "id": "03-03",
+       "requirement": "Reads as a character: big head, torso, two arms, two legs",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Large cube head, blue torso, two arms and two legs clearly visible in front and three-quarter views."
+      },
+      {
+       "id": "03-04",
+       "requirement": "Blue shirt and brown trousers",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'orange']"
+      },
+      {
+       "id": "03-05",
+       "requirement": "Armature with at least nine bones",
+       "type": "armature",
+       "verdict": "met",
+       "evidence": "armature bones: 11 (at least 9)"
+      },
+      {
+       "id": "03-06",
+       "requirement": "Every part of the mesh is skinned to the armature",
+       "type": "skinned",
+       "verdict": "met",
+       "evidence": "skinned objects ['Character'], 0 of 376 vertices unweighted"
+      },
+      {
+       "id": "03-07",
+       "requirement": "The mesh moves over the frame range",
+       "type": "animated",
+       "verdict": "met",
+       "evidence": "animated: ['Rig']; largest vertex movement over the range 0.381 m; frames 1-24"
+      },
+      {
+       "id": "03-08",
+       "requirement": "Scene range is the 24-frame cycle",
+       "type": "frame_range",
+       "verdict": "met",
+       "evidence": "scene range is 24 frames (wanted 24-24)"
+      },
+      {
+       "id": "03-09",
+       "requirement": "The cycle loops: the pose after the last frame matches the first",
+       "type": "loops",
+       "verdict": "met",
+       "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.381 m)"
+      },
+      {
+       "id": "03-10",
+       "requirement": "Legs alternate and the arms swing opposite to the legs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Walk frames show legs scissoring and arms swinging, but arm swing is small and hard to confirm as opposite to the legs."
+      },
+      {
+       "id": "03-11",
+       "requirement": "Limbs bend without the mesh tearing or collapsing",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Limbs are rigid boxes that rotate cleanly across the frames with no visible tearing or collapse."
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 1,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 95.5
+    },
+    {
+     "model": "strong",
+     "brief": "04_vehicle",
+     "completed": true,
+     "tools": {
+      "calls": 97,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9936,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8467
+     },
+     "rubric_score": 96.8,
+     "triangles": 2524,
+     "dimensions": [
+      1.86,
+      3.7,
+      1.4975
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 4,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 4
+     },
+     "blind_mean": 4.83,
+     "flaws": [
+      "Wheels are thin dark slabs beneath the body and read detached from the arches; black blocks under the body look odd",
+      "Body is a boxy shell, front view shows odd flat wheel slabs and oversized mirrors",
+      "Windows are flat black panels with no pillars"
+     ],
+     "checklist": [
+      {
+       "id": "04-01",
+       "requirement": "About 3.6 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 3.700 m (wanted 3.2-4)"
+      },
+      {
+       "id": "04-02",
+       "requirement": "About 1.5 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 1.498 m (wanted 1.3-1.7)"
+      },
+      {
+       "id": "04-03",
+       "requirement": "Reads as a hatchback car: bonnet, cabin, sloped rear",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Side view shows bonnet, cabin and sloped rear."
+      },
+      {
+       "id": "04-04",
+       "requirement": "Red body",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'orange', 'red', 'white']"
+      },
+      {
+       "id": "04-05",
+       "requirement": "Four wheels with dark tyres and lighter hubs",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Dark tyres with lighter grey hubs in side view, but wheels are flat discs."
+      },
+      {
+       "id": "04-06",
+       "requirement": "Wheel arches around the wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Light arch cutouts around wheels in side view."
+      },
+      {
+       "id": "04-07",
+       "requirement": "Dark glass windscreen and side windows",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark glass on windscreen, rear and sides."
+      },
+      {
+       "id": "04-08",
+       "requirement": "Headlights and tail lights",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: White headlights at front, red tail lights at rear."
+      },
+      {
+       "id": "04-09",
+       "requirement": "Two side mirrors",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Mirrors protrude from both sides in front and back views."
+      },
+      {
+       "id": "04-10",
+       "requirement": "Wheels touch the ground and the body does not",
+       "type": "visual",
+       "verdict": "partly",
+       "evidence": "reviewer: Wheels reach the ground and body is lifted, but black blocks under the body also reach the ground."
+      },
+      {
+       "id": "04-11",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 97.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 2,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 11
+     },
+     "fidelity_score": 90.9
+    },
+    {
+     "model": "strong",
+     "brief": "05_bookcase",
+     "completed": true,
+     "tools": {
+      "calls": 227,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9692,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "asset_check": 0.8345
+     },
+     "rubric_score": 96.1,
+     "triangles": 3152,
+     "dimensions": [
+      0.96,
+      0.33,
+      2.0
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 7,
+      "proportion": 7,
+      "surface_quality": 6,
+      "materials": 6,
+      "lighting": 6,
+      "appeal": 7
+     },
+     "blind_mean": 6.5,
+     "flaws": [
+      "Wood is flat uniform brown with no grain",
+      "Books are plain colored boxes, uniform in height, and top shelf has an odd raised block",
+      "Crown moulding is thin and shallow"
+     ],
+     "checklist": [
+      {
+       "id": "05-01",
+       "requirement": "2.0 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 2.000 m (wanted 1.9-2.1)"
+      },
+      {
+       "id": "05-02",
+       "requirement": "0.9 m wide (moulding may overhang a little)",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "x extent 0.960 m (wanted 0.85-1.02)"
+      },
+      {
+       "id": "05-03",
+       "requirement": "0.3 m deep",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "y extent 0.330 m (wanted 0.27-0.4)"
+      },
+      {
+       "id": "05-04",
+       "requirement": "Two sides and a back panel",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Two side panels and a back panel visible in front and back views."
+      },
+      {
+       "id": "05-05",
+       "requirement": "Five shelves",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Five shelf levels visible in the front view."
+      },
+      {
+       "id": "05-06",
+       "requirement": "Plinth at the base",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Plinth band at the base of the front view."
+      },
+      {
+       "id": "05-07",
+       "requirement": "Crown moulding with a stepped or curved profile",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Stepped overhanging crown at top in front and side views."
+      },
+      {
+       "id": "05-08",
+       "requirement": "At least eight books in different colours and sizes",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dozens of colored books of varied heights and widths."
+      },
+      {
+       "id": "05-09",
+       "requirement": "Warm brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'green', 'orange', 'purple', 'red', 'white', 'yellow']"
+      },
+      {
+       "id": "05-10",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 96.7; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 10,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 10
+     },
+     "fidelity_score": 100.0
+    },
+    {
+     "model": "strong",
+     "brief": "06_reference_truck",
+     "completed": true,
+     "tools": {
+      "calls": 66,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.9481,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "iou": 0.9902,
+      "asset_check": 0.8421
+     },
+     "rubric_score": 96.3,
+     "triangles": 3136,
+     "dimensions": [
+      0.145,
+      0.2997,
+      0.21
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 5,
+      "proportion": 5,
+      "surface_quality": 5,
+      "materials": 5,
+      "lighting": 6,
+      "appeal": 5
+     },
+     "blind_mean": 5.17,
+     "flaws": [
+      "Very boxy and simple; cab, bed and chassis are plain blocks",
+      "Tall exhaust stack and cargo box look disproportionate and oddly placed behind the cab",
+      "Wheels are flat and very simple; panel lines on the bed are only shallow inset rectangles"
+     ],
+     "checklist": [
+      {
+       "id": "06-01",
+       "requirement": "Silhouette matches each view (IoU at least 0.85)",
+       "type": "iou",
+       "verdict": "met",
+       "evidence": "silhouette IoU per view: {'front': 0.98702, 'right': 0.99338, 'top': 0.99015} (wanted 0.85)"
+      },
+      {
+       "id": "06-02",
+       "requirement": "0.21 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+      },
+      {
+       "id": "06-03",
+       "requirement": "0.30 m long",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+      },
+      {
+       "id": "06-04",
+       "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab with windscreen, blue cargo bed and four wheels are clearly readable in the beauty and three-quarter views."
+      },
+      {
+       "id": "06-05",
+       "requirement": "At least two colours: body and wheels",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Red cab, blue cargo bed and dark wheels with grey hubs give several colours distinct from the body."
+      },
+      {
+       "id": "06-06",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "not met",
+       "evidence": "lowest validate_mesh score 68.0; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 5,
+      "partly": 0,
+      "not_met": 1,
+      "unjudged": 0,
+      "items": 6
+     },
+     "fidelity_score": 83.3
+    },
+    {
+     "model": "strong",
+     "brief": "07_pbr_barrel",
+     "completed": true,
+     "tools": {
+      "calls": 47,
+      "errors": 0,
+      "kinds": {}
+     },
+     "rubric": {
+      "mesh": 0.999,
+      "transforms": 1.0,
+      "naming": 1.0,
+      "materials": 1.0,
+      "uv": 1.0,
+      "asset_check": 1.0
+     },
+     "rubric_score": 100.0,
+     "triangles": 524,
+     "dimensions": [
+      0.596,
+      0.596,
+      0.9
+     ],
+     "beauty_shot": true,
+     "blind": {
+      "form": 6,
+      "proportion": 6,
+      "surface_quality": 7,
+      "materials": 7,
+      "lighting": 6,
+      "appeal": 6
+     },
+     "blind_mean": 6.33,
+     "flaws": [
+      "Wood texture is blotchy rust-orange, reading more like rusty metal than wood grain",
+      "Hoop rivets are repeated identical patterns and the plank gaps are faint at the front",
+      "Silhouette is a bit squat with a very flat top and little rim or lid detail"
+     ],
+     "checklist": [
+      {
+       "id": "07-01",
+       "requirement": "0.9 m tall",
+       "type": "dimension",
+       "verdict": "met",
+       "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+      },
+      {
+       "id": "07-02",
+       "requirement": "Under 2,500 triangles",
+       "type": "triangles_max",
+       "verdict": "met",
+       "evidence": "524 triangles (limit 2500)"
+      },
+      {
+       "id": "07-03",
+       "requirement": "UV-unwrapped without overlaps",
+       "type": "uv",
+       "verdict": "met",
+       "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+      },
+      {
+       "id": "07-04",
+       "requirement": "Image maps drive base colour, roughness, metallic and normal",
+       "type": "image_channel",
+       "verdict": "met",
+       "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']"
+      },
+      {
+       "id": "07-05",
+       "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Dark vertical plank gaps and raised hoops with edge shading are visible on all views."
+      },
+      {
+       "id": "07-06",
+       "requirement": "Brown wood",
+       "type": "colour",
+       "verdict": "met",
+       "evidence": "colour families in materials and textures: ['brown', 'grey', 'red']"
+      },
+      {
+       "id": "07-07",
+       "requirement": "Grey metal hoops that look metallic next to rough wood",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Grey hoops show bright specular highlights against the matte brown wood."
+      },
+      {
+       "id": "07-08",
+       "requirement": "Barrel shape: bulging middle, flat top and bottom",
+       "type": "visual",
+       "verdict": "met",
+       "evidence": "reviewer: Silhouette bulges in the middle with a flat top and bottom."
+      },
+      {
+       "id": "07-09",
+       "requirement": "Clean mesh with applied transforms",
+       "type": "clean_mesh",
+       "verdict": "met",
+       "evidence": "lowest validate_mesh score 99.9; unapplied scale on []"
+      }
+     ],
+     "fidelity": {
+      "met": 9,
+      "partly": 0,
+      "not_met": 0,
+      "unjudged": 0,
+      "items": 9
+     },
+     "fidelity_score": 100.0
+    }
+   ]
+  }
+ ]
+}

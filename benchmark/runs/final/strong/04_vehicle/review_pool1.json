@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 7, "materials": 6, "lighting": 6, "appeal": 6},
+ "flaws": ["Wheels are plain flat discs with a grey circle for a hub and no tread or spokes, and the arches are only a pale gap ring", "Body is a simple smooth shell with painted-on door lines and flat black glass; mirrors are tiny stubs and the bumpers are thin dark slabs", "Beauty shot is a small low view with a dark corner vignette and the car filling little of the frame"],
+ "checklist": [
+  {"id": "04-03", "verdict": "met", "evidence": "Side view shows a sloping bonnet, a cabin and a rear that slopes down to a short tail, reading as a hatchback."},
+  {"id": "04-05", "verdict": "met", "evidence": "Four wheels with dark tyres and lighter grey hubs are visible in the side and three-quarter views."},
+  {"id": "04-06", "verdict": "met", "evidence": "The body is cut away in round arches around the front and rear wheels in the side view."},
+  {"id": "04-07", "verdict": "met", "evidence": "Dark windscreen, side windows and rear glass are visible in all views."},
+  {"id": "04-08", "verdict": "met", "evidence": "White headlights on the front and red tail lights on the back are visible."},
+  {"id": "04-09", "verdict": "met", "evidence": "Small mirrors stick out from each side in the front and back views."},
+  {"id": "04-10", "verdict": "met", "evidence": "The wheels extend below the body, which clears the ground in the front and side views."}
+ ]
+}

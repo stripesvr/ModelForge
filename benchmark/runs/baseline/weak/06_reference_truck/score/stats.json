@@ -1,0 +1,238 @@
+{
+ "objects": [
+  "Cab",
+  "CargoBed",
+  "Chimney",
+  "Wheel_F_L",
+  "Wheel_F_R",
+  "Wheel_R_L",
+  "Wheel_R_R",
+  "Chassis",
+  "Axle_Front",
+  "Axle_Rear"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  0.145,
+  0.3,
+  0.21
+ ],
+ "bbox": {
+  "min": [
+   -0.0725,
+   -0.15,
+   0.0
+  ],
+  "max": [
+   0.0725,
+   0.15,
+   0.21
+  ]
+ },
+ "triangles": 444,
+ "validate": {
+  "Cab": {
+   "score": 95.7,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "CargoBed": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Chimney": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Wheel_F_L": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_F_R": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_R_L": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_R_R": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Chassis": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Axle_Front": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Axle_Rear": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Cab": {
+   "overlap": 0.0,
+   "stretch": 1.02,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "CargoBed": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Chimney": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Wheel_F_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Wheel_F_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Wheel_R_L": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Wheel_R_R": {
+   "overlap": 0.0,
+   "stretch": 1.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Chassis": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Axle_Front": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Axle_Rear": {
+   "overlap": 0.0,
+   "stretch": 1.0,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "iou": {
+  "front": 0.98911,
+  "right": 0.9929,
+  "top": 0.97562
+ },
+ "asset_check": {
+  "summary": "0 failed, 15 warnings, 51 passed",
+  "fails": []
+ },
+ "rubric": {
+  "mesh": 0.9909,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "iou": 0.9859,
+  "asset_check": 1.0
+ },
+ "rubric_score": 99.6,
+ "colour_families": [
+  "black",
+  "grey",
+  "red"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "06-01",
+   "requirement": "Silhouette matches each view (IoU at least 0.85)",
+   "type": "iou",
+   "verdict": "met",
+   "evidence": "silhouette IoU per view: {'front': 0.98911, 'right': 0.9929, 'top': 0.97562} (wanted 0.85)"
+  },
+  {
+   "id": "06-02",
+   "requirement": "0.21 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+  },
+  {
+   "id": "06-03",
+   "requirement": "0.30 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+  },
+  {
+   "id": "06-04",
+   "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-05",
+   "requirement": "At least two colours: body and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-06",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 95.7; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 6, "materials": 6, "lighting": 6, "appeal": 7},
+ "flaws": ["Face is minimal (square eyes and a dash for a mouth) and arms are stubby blocks with no hands", "Torso deforms into a crumpled lumpy shape at some walk frames, with shirt faceting visible", "Feet are flat dark slabs, and the beauty shot has a dark vignette on the left"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "Big blocky head with hair and face, blue torso, two arms and two legs with shoes read clearly as a character."},
+  {"id": "03-10", "verdict": "met", "evidence": "Side-view strip shows legs scissoring alternately and arms swinging in the opposite direction."},
+  {"id": "03-11", "verdict": "partly", "evidence": "Legs bend without tearing, but the torso and shirt crumple in the walk frames and the arms intersect the torso."}
+ ]
+}

@@ -1,0 +1,115 @@
+[
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R3",
+   "status": "met",
+   "evidence": "bonnet, cabin and sloped rear hatch visible in side and three-quarter renders"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R4",
+   "status": "met",
+   "evidence": "red body in renders"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R5",
+   "status": "met",
+   "evidence": "four tyres at the corners, seen in side view"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R6",
+   "status": "met",
+   "evidence": "dark tyres, silver hubs in side and back views"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R7",
+   "status": "met",
+   "evidence": "wheels sit in cut-out arches in the body sides (side view)"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R8",
+   "status": "met",
+   "evidence": "dark windscreen, rear glass and side windows in renders"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R9",
+   "status": "met",
+   "evidence": "white headlights front, red tail lights rear (back view)"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R10",
+   "status": "met",
+   "evidence": "two mirrors on the sides, seen in back view"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R11",
+   "status": "met",
+   "evidence": "tyre bottoms at z=0; body bottom at 0.22 m"
+  }
+ ],
+ [
+  "requirements",
+  {
+   "action": "mark",
+   "id": "R12",
+   "status": "met",
+   "evidence": "finalize_asset applied rotation and scale"
+  }
+ ],
+ [
+  "camera_create",
+  {
+   "name": "BeautyCam",
+   "view": "three_quarter",
+   "objects": [
+    "Body"
+   ],
+   "lens": 50
+  }
+ ],
+ [
+  "lighting_preset",
+  {
+   "preset": "three_point"
+  }
+ ],
+ [
+  "render_final",
+  {
+   "filepath": "benchmark/runs/final/weak/04_vehicle/beauty.png"
+  }
+ ]
+]

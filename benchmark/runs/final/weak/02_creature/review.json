@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 4, "proportion": 3, "surface_quality": 5, "materials": 5, "lighting": 5, "appeal": 3},
+ "flaws": ["Pose and anatomy are confused: the creature looks flattened or splayed with the head tucked low and the eyes reduced to small stalk-like balls sticking off the top", "Limbs are inflated spheres with pale sausage feet pointing out, with no clearly folded back legs", "Lumps on the back are rubbery rows rather than convincing sculpted bumps, and the colour split is a hard horizontal line"],
+ "checklist": [
+  {"id": "02-03", "verdict": "partly", "evidence": "The head and body merge in the side view, but the head is small and not wide."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Raised rounded lumps above the face in the front view could be read as brow ridges, but they are ambiguous."},
+  {"id": "02-05", "verdict": "partly", "evidence": "Two small ball protrusions on top of the head read as eyes, but they are tiny, have no pupils and look detached."},
+  {"id": "02-06", "verdict": "partly", "evidence": "A faint horizontal crease is visible across the lower face in the front view."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four limbs are present: large spherical rear thighs and arm-like front legs, but the back legs are not clearly folded."},
+  {"id": "02-08", "verdict": "met", "evidence": "Ridged bumps and ripples are visible along the back in the beauty and side views."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views show matching left and right sides."},
+  {"id": "02-11", "verdict": "met", "evidence": "The belly and the underside of the limbs are pale yellow-green against the dark green back."}
+ ]
+}

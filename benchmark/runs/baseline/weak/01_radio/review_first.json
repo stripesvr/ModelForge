@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Dial is a flat grey disc with no detail",
+  "Dark beauty background; grille slats weakly defined",
+  "Knobs small, plain"
+ ],
+ "checklist": [
+  {
+   "id": "01-04",
+   "verdict": "met",
+   "evidence": "Dark grille with horizontal slats"
+  },
+  {
+   "id": "01-05",
+   "verdict": "partly",
+   "evidence": "Round grey dial disc, no markings"
+  },
+  {
+   "id": "01-06",
+   "verdict": "met",
+   "evidence": "Two grey knobs at bottom"
+  },
+  {
+   "id": "01-07",
+   "verdict": "met",
+   "evidence": "Chrome-like handle bar on top"
+  },
+  {
+   "id": "01-08",
+   "verdict": "met",
+   "evidence": "Four dark feet"
+  },
+  {
+   "id": "01-09",
+   "verdict": "met",
+   "evidence": "Rounded body edges, smooth shading"
+  },
+  {
+   "id": "01-10",
+   "verdict": "met",
+   "evidence": "Cream body, grey metal trim, dark grille"
+  }
+ ]
+}

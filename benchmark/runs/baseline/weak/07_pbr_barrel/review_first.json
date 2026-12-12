@@ -1,0 +1,6 @@
+{"grades":{"form":6,"proportion":6,"surface_quality":5,"materials":6,"lighting":5,"appeal":6},
+"flaws":["Beauty shot: faceted low-poly silhouette with visible polygon edges and hoops thin and floating off the body","Barrel bulge is angular and top cap looks like a bulged dome rather than flat top","Hoops appear as flat grey bands with weak metallic contrast; plank gaps are only dark lines"],
+"checklist":[
+{"id":"07-05","verdict":"met","evidence":"Dark vertical plank gaps and raised rings are visible in shading."},
+{"id":"07-07","verdict":"partly","evidence":"Hoops are lighter grey with specular streaks, but look like flat bands, only moderately metallic."},
+{"id":"07-08","verdict":"partly","evidence":"Bulging middle is clear but beauty shot top looks domed and hoops are only at ends."}]}

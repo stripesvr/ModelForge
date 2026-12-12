@@ -1,0 +1,173 @@
+{
+ "objects": [
+  "Cab",
+  "Frame",
+  "Cargo_Bed",
+  "Chimney",
+  "Wheel_FL",
+  "Wheel_FR",
+  "Wheel_RL",
+  "Wheel_RR"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  0.144,
+  0.3,
+  0.21
+ ],
+ "bbox": {
+  "min": [
+   -0.072,
+   -0.15,
+   0.0
+  ],
+  "max": [
+   0.072,
+   0.15,
+   0.21
+  ]
+ },
+ "triangles": 420,
+ "validate": {
+  "Cab": {
+   "score": 95.7,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Frame": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cargo_Bed": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Chimney": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Wheel_FL": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_FR": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_RL": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Wheel_RR": {
+   "score": 98.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "iou": {
+  "front": 0.98609,
+  "right": 0.99359,
+  "top": 0.96742
+ },
+ "asset_check": {
+  "summary": "8 failed, 13 warnings, 33 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9886,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "iou": 0.9824,
+  "asset_check": 0.8519
+ },
+ "rubric_score": 97.0,
+ "colour_families": [
+  "black",
+  "red"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "06-01",
+   "requirement": "Silhouette matches each view (IoU at least 0.85)",
+   "type": "iou",
+   "verdict": "met",
+   "evidence": "silhouette IoU per view: {'front': 0.98609, 'right': 0.99359, 'top': 0.96742} (wanted 0.85)"
+  },
+  {
+   "id": "06-02",
+   "requirement": "0.21 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.210 m (wanted 0.195-0.225)"
+  },
+  {
+   "id": "06-03",
+   "requirement": "0.30 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.300 m (wanted 0.28-0.32)"
+  },
+  {
+   "id": "06-04",
+   "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-05",
+   "requirement": "At least two colours: body and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-06",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 95.7; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

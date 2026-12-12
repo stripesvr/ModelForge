@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Texture shows jagged posterised edges between green and belly colour",
+  "Mouth line faint and brow ridges soft",
+  "Back legs folded shape is blobby"
+ ],
+ "checklist": [
+  {
+   "id": "02-03",
+   "verdict": "met",
+   "evidence": "Body and head blend smoothly"
+  },
+  {
+   "id": "02-04",
+   "verdict": "partly",
+   "evidence": "Soft ridges above eyes, subtle"
+  },
+  {
+   "id": "02-05",
+   "verdict": "met",
+   "evidence": "Two large bulging yellow eyes"
+  },
+  {
+   "id": "02-06",
+   "verdict": "partly",
+   "evidence": "Faint mouth line across face"
+  },
+  {
+   "id": "02-07",
+   "verdict": "partly",
+   "evidence": "Four legs present; back legs read as folded haunches"
+  },
+  {
+   "id": "02-08",
+   "verdict": "met",
+   "evidence": "Bumps scattered across the back"
+  },
+  {
+   "id": "02-09",
+   "verdict": "met",
+   "evidence": "Front view is symmetric"
+  },
+  {
+   "id": "02-11",
+   "verdict": "met",
+   "evidence": "Belly and legs are pale yellow-green"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelforge-bridge"
+version = "0.4.0"
+description = "MCP bridge between Claude and the ModelForge Blender add-on"
+requires-python = ">=3.10"
+dependencies = ["mcp==2.3.0"]
+
+[project.scripts]
+modelforge-bridge = "modelforge_bridge.server:main"
+modelforge = "modelforge_bridge.cli:main"
+
+[tool.setuptools]
+packages = ["modelforge_bridge"]
+
+[tool.setuptools.package-data]
+modelforge_bridge = ["tools.json"]

@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 4, "proportion": 4, "surface_quality": 5, "materials": 5, "lighting": 4, "appeal": 4},
+ "flaws": ["Head is an oversized blank cube with no face or hair, floating on a tiny torso without a neck", "Arms are flat slabs and the torso is a thin box; the build reads as crude", "Beauty shot washes out the head and shirt to near white, with a dark vignette; there is no face or detail to carry it"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "A big cube head, blue torso, two arms and two brown legs are present, though very crude."},
+  {"id": "03-10", "verdict": "met", "evidence": "In the side strip the legs scissor alternately and the arm swings opposite to the forward leg."},
+  {"id": "03-11", "verdict": "partly", "evidence": "Legs hinge as rigid blocks with some visible intersection at the hip, and the arms clip into the torso, but nothing tears."}
+ ]
+}

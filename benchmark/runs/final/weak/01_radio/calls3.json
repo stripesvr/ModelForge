@@ -1,0 +1,5 @@
+[
+["studio_shot",{"objects":["Body","Foot_FL","Foot_FR","Foot_BL","Foot_BR","Grille_Back","Grille_Slat_01","Grille_Slat_02","Grille_Slat_03","Grille_Slat_04","Grille_Slat_05","Grille_Slat_06","Grille_Slat_07","Grille_Slat_08","Dial_Ring","Dial","Knob_L","Knob_R","Handle_Bar","Handle_Post_L","Handle_Post_R"],"style":"studio","filepath":"<repo>/benchmark/runs/final/weak/01_radio/out/studio_check.png"}],
+["render_view",{"mode":"clay","view":"front"}],
+["render_view",{"mode":"shaded","view":"right"}]
+]

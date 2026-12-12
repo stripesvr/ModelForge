@@ -1,0 +1,6 @@
+{"grades":{"form":7,"proportion":7,"surface_quality":6,"materials":7,"lighting":6,"appeal":7},
+"flaws":["Plank gaps are not clearly visible; wood reads as a smooth noisy texture","Hoops are flat bands with black lower ones inconsistent against the grey upper ones","Top cap is a smooth dome with no detail"],
+"checklist":[
+{"id":"07-05","verdict":"partly","evidence":"Hoops show raised shading, but plank gaps are barely visible."},
+{"id":"07-07","verdict":"met","evidence":"Hoops show metallic specular highlights next to matte rough wood."},
+{"id":"07-08","verdict":"met","evidence":"Clear bulging middle with flat-ish top and bottom in side views."}]}

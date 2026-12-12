@@ -1,0 +1,78 @@
+{
+ "id": "07_pbr_barrel",
+ "title": "Textured PBR prop with baked normals",
+ "needs_uv": true,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "0.9 m tall",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 0.85,
+    "max": 0.95
+   },
+   "id": "07-01"
+  },
+  {
+   "text": "Under 2,500 triangles",
+   "check": {
+    "type": "triangles_max",
+    "max": 2500
+   },
+   "id": "07-02"
+  },
+  {
+   "text": "UV-unwrapped without overlaps",
+   "check": {
+    "type": "uv",
+    "max_overlap": 0.02
+   },
+   "id": "07-03"
+  },
+  {
+   "text": "Image maps drive base colour, roughness, metallic and normal",
+   "check": {
+    "type": "image_channel",
+    "channels": [
+     "base_color",
+     "roughness",
+     "metallic",
+     "normal"
+    ]
+   },
+   "id": "07-04"
+  },
+  {
+   "text": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+   "id": "07-05"
+  },
+  {
+   "text": "Brown wood",
+   "check": {
+    "type": "colour",
+    "families": [
+     "brown"
+    ]
+   },
+   "id": "07-06"
+  },
+  {
+   "text": "Grey metal hoops that look metallic next to rough wood",
+   "id": "07-07"
+  },
+  {
+   "text": "Barrel shape: bulging middle, flat top and bottom",
+   "id": "07-08"
+  },
+  {
+   "text": "Clean mesh with applied transforms",
+   "check": {
+    "type": "clean_mesh",
+    "min": 85
+   },
+   "id": "07-09"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 4,
+  "surface_quality": 3,
+  "materials": 5,
+  "lighting": 3,
+  "appeal": 3
+ },
+ "flaws": [
+  "Torso flares into odd trapezoid in walk frames, collapsing",
+  "Arms not visible in side walk frames, no arm swing seen",
+  "Head is a plain sphere, flat boxy body, pale head in beauty"
+ ],
+ "checklist": [
+  {
+   "id": "03-03",
+   "verdict": "partly",
+   "evidence": "Sphere head, torso, arms and legs present but very crude and head not that big"
+  },
+  {
+   "id": "03-10",
+   "verdict": "not met",
+   "evidence": "Arms not visible in walk frames; no opposite swing shown"
+  },
+  {
+   "id": "03-11",
+   "verdict": "not met",
+   "evidence": "Shirt deforms into a flared shape and legs bend by shearing"
+  }
+ ]
+}

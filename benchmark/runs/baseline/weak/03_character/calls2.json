@@ -1,0 +1,7 @@
+[
+ ["modifier_remove", {"object": "Character", "modifier": "Armature"}],
+ ["select_elements", {"object": "Character", "domain": "EDGE", "by": "all"}],
+ ["edit_subdivide", {"object": "Character", "cuts": 1, "smoothness": 0}],
+ ["armature_bind", {"object": "Character", "armature": "Rig", "method": "automatic"}],
+ ["validate_mesh", {"object": "Character"}]
+]

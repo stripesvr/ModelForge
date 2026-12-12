@@ -1,0 +1,20 @@
+[
+ ["requirements", {"action":"set","request":"Small stylized red city hatchback, about 3.6 m long, 1.6 m wide, 1.5 m tall, on the ground; red body, four dark tyres with lighter hubs, wheel arches, dark glass, headlights, tail lights, two side mirrors. Z up, +Y back.","items":[
+   {"text":"about 3.6 m long","kind":"scale","check":{"type":"dimension","axis":"y","value":3.6,"tolerance":0.15}},
+   {"text":"about 1.5 m tall","kind":"scale","check":{"type":"dimension","axis":"z","value":1.5,"tolerance":0.1}},
+   {"text":"reads as hatchback: bonnet, cabin, sloped rear","kind":"style"},
+   {"text":"red body","kind":"color","check":{"type":"colour","families":["red"]}},
+   {"text":"four wheels","kind":"part","check":{"type":"part","name":"wheel","count":4}},
+   {"text":"dark tyres and lighter hubs","kind":"color"},
+   {"text":"wheel arches around wheels","kind":"part"},
+   {"text":"dark glass windscreen and side windows","kind":"color"},
+   {"text":"headlights and tail lights","kind":"part"},
+   {"text":"two side mirrors","kind":"part","check":{"type":"part","name":"mirror","count":2}},
+   {"text":"wheels touch ground, body does not","kind":"other"},
+   {"text":"clean mesh, applied transforms","kind":"other"}
+ ]}],
+ ["create_profile_mesh", {"method":"extrude","name":"Body_Lower","view":"right","depth":1.6,"points":[[-1.8,0.22],[1.8,0.22],[1.8,0.85],[1.0,0.85],[-0.9,0.85],[-1.8,0.72]]}],
+ ["create_profile_mesh", {"method":"extrude","name":"Cabin","view":"right","depth":1.4,"points":[[-0.9,0.8],[-0.2,1.5],[1.0,1.5],[1.8,0.8]]}],
+ ["create_primitive", {"type":"cylinder","name":"TestWheel","dimensions":[0.6,0.6,0.22],"rotation_deg":[0,90,0],"origin":"center","location":[0.72,-1.2,0.3],"segments":32}],
+ ["object_info", {"object":"TestWheel"}]
+]

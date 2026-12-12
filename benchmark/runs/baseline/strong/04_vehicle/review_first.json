@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Boxy blocky body; windscreen glass reads as a flat black slab from front",
+  "Wheel arches are barely cut, wheels simply stuck on sides",
+  "Red mirrors are flat blocks; lights flat rectangles"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "met",
+   "evidence": "Side view shows bonnet, cabin and sloped rear"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Dark tyres with grey hubs"
+  },
+  {
+   "id": "04-06",
+   "verdict": "partly",
+   "evidence": "Dark circles behind wheels suggest arches but no real arch geometry"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Dark glass on windscreen and side"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "White headlights and red tail lights"
+  },
+  {
+   "id": "04-09",
+   "verdict": "partly",
+   "evidence": "Small red blocks at the sides, crude"
+  },
+  {
+   "id": "04-10",
+   "verdict": "partly",
+   "evidence": "Wheels reach ground; shadow in views makes body clearance unclear, body appears raised"
+  }
+ ]
+}

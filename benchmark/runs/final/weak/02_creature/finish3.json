@@ -1,0 +1,3 @@
+[["render_final", {"filepath": "benchmark/runs/final/weak/02_creature/beauty.png"}],
+ ["asset_check", {"objects": ["Toad"]}],
+ ["requirements", {"action": "check"}]]

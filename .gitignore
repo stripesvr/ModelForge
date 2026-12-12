@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+out/
+backups/*
+!backups/.gitkeep
+*.blend1
+tests/_artifacts/
+build/
+*.egg-info/
+demo/output/backups/
+demo/output_textured/backups/
+demo/output_pbr/backups/
+# benchmark: keep briefs, scores, sheets, reviews and call logs; leave out scenes and scratch files
+benchmark/runs/**/*.blend
+benchmark/runs/**/backups/
+benchmark/runs/**/blender.log
+benchmark/runs/**/session.json
+benchmark/runs/_pool/
+benchmark/runs/**/_review/
+benchmark/runs/loop-a/
+benchmark/runs/**/score/0001_texture.png
+# scenes are rebuilt by the demo scripts; .blend files can carry local folder paths
+demo/**/*.blend
+examples/**/*.blend
+examples/**/calibration.json
+work/

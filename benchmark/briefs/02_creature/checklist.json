@@ -1,0 +1,69 @@
+{
+ "id": "02_creature",
+ "title": "Organic creature, sculpted",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "About 0.40 m long",
+   "check": {
+    "type": "dimension",
+    "axis": "max",
+    "min": 0.32,
+    "max": 0.5
+   },
+   "id": "02-01"
+  },
+  {
+   "text": "Enough geometry to hold sculpted forms (at least 8,000 triangles)",
+   "check": {
+    "type": "triangles_min",
+    "min": 8000
+   },
+   "id": "02-02"
+  },
+  {
+   "text": "Rounded body and a wide head that blend into each other",
+   "id": "02-03"
+  },
+  {
+   "text": "Brow ridges over the eyes",
+   "id": "02-04"
+  },
+  {
+   "text": "Two bulging eyes",
+   "id": "02-05"
+  },
+  {
+   "text": "Wide mouth line",
+   "id": "02-06"
+  },
+  {
+   "text": "Four legs, back legs folded",
+   "id": "02-07"
+  },
+  {
+   "text": "Bumpy back (secondary surface detail)",
+   "id": "02-08"
+  },
+  {
+   "text": "Left and right sides match",
+   "id": "02-09"
+  },
+  {
+   "text": "Green skin",
+   "check": {
+    "type": "colour",
+    "families": [
+     "green"
+    ]
+   },
+   "id": "02-10"
+  },
+  {
+   "text": "Lighter belly than back",
+   "id": "02-11"
+  }
+ ]
+}

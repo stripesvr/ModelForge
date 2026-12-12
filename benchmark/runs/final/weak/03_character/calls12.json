@@ -1,0 +1,13 @@
+[
+ ["frame_set", {"frame": 1}],
+ ["finalize_asset", {"name_prefix": "Character", "ground": true, "objects": ["Head", "Torso", "Legs", "Arms"]}],
+ ["requirements", {"action": "mark", "id": "R3", "status": "met", "evidence": "render: big round head, blue torso, two arms, two legs"}],
+ ["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "render: torso is blue"}],
+ ["requirements", {"action": "mark", "id": "R5", "status": "met", "evidence": "render: legs are brown"}],
+ ["requirements", {"action": "mark", "id": "R6", "status": "met", "evidence": "Rig has 13 bones, all four meshes bound automatically with 0 unweighted vertices"}],
+ ["requirements", {"action": "mark", "id": "R7", "status": "met", "evidence": "walk_cycle keys 9 bones over frames 1-24, contact sheet shows the stride"}],
+ ["camera_create", {"name": "Shot2", "view": "three_quarter", "objects": ["Head", "Torso", "Legs", "Arms"], "lens": 60}],
+ ["lighting_preset", {"preset": "three_point", "objects": ["Head", "Torso", "Legs", "Arms"]}],
+ ["render_final", {"filepath": "benchmark/runs/final/weak/03_character/beauty.png", "frame": 1, "camera": "Shot2"}],
+ ["requirements", {"action": "check"}]
+]

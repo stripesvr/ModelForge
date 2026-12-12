@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 6, "materials": 6, "lighting": 4, "appeal": 5},
+ "flaws": ["Tuning dial is a flat featureless grey disc with no face, ticks or bezel", "Grille is a dark panel with only about four coarse grooves rather than fine slats, and the knobs are small plain cylinders", "Beauty shot is on a pure black background with the body blown out toward white and the left side dark, so it is poorly lit"],
+ "checklist": [
+  {"id": "01-04", "verdict": "partly", "evidence": "A dark grille panel is on the front-left, with only about four coarse horizontal grooves, not true slats."},
+  {"id": "01-05", "verdict": "met", "evidence": "A round grey dial disc is on the front right, though without markings."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two small grey knobs are on the lower front."},
+  {"id": "01-07", "verdict": "met", "evidence": "A chrome bar handle sits on top in the beauty and neutral views."},
+  {"id": "01-08", "verdict": "met", "evidence": "Four dark cylindrical feet are visible under the body."},
+  {"id": "01-09", "verdict": "met", "evidence": "The body has smoothly rounded edges with soft highlights and clean shading."},
+  {"id": "01-10", "verdict": "met", "evidence": "Cream body, grey metal handle, dial and knobs, and a dark grille are distinct materials."}
+ ]
+}
