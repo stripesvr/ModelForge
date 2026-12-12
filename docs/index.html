@@ -405,10 +405,11 @@ void main(){
     uR = gl.getUniformLocation(pr, 'uR'); uV = gl.getUniformLocation(pr, 'uV'); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
   } catch (e) { console.warn('ModelForge demo: WebGL not available, using the flat look.', e); gl = null; }
 
-  let W = 0, H = 0, dAz = 0, el = .36, grab = null;
+  let W = 0, H = 0, dAz = 0, el = .36, grab = null, lastT = 0, held = null;
   // drag to look around; the camera stays above the floor so the underside is never shown
   const stage = cv.parentNode;
-  stage.addEventListener('pointerdown', e => { grab = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
+  stage.addEventListener('pointerdown', e => { if (held === null && lastT >= AT[5] + 1.5 && lastT < LOOP - 1) held = lastT;   // fully built: hold it still
+    grab = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
   stage.addEventListener('pointermove', e => { if (!grab) return; dAz -= (e.clientX - grab[0]) * .008; el = Math.max(.1, Math.min(1.25, el + (e.clientY - grab[1]) * .006)); grab = [e.clientX, e.clientY]; if (calm) requestAnimationFrame(frame); });
   ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { grab = null; stage.classList.remove('grab'); }));
   function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = glc.width = W * d; cv.height = glc.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); if (gl) gl.viewport(0, 0, glc.width, glc.height); }
@@ -416,7 +417,7 @@ void main(){
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 
   function frame(ms){
-    const t = calm ? 12 : (ms / 1000) % LOOP;
+    const t = lastT = calm ? 12 : held !== null ? held : (ms / 1000) % LOOP;
     you.textContent = SAY.slice(0, Math.floor(t / 1.6 * SAY.length));
     calls.forEach((c, i) => c.classList.toggle('on', t > AT[i] && t < LOOP - .6));
     const bodyP = ease((t - AT[1]) / 2.0), handP = ease((t - AT[2]) / 1.3), fillP = ease((t - AT[5]) / 1.5), fade = 1 - ease((t - (LOOP - 1)) / .8);
