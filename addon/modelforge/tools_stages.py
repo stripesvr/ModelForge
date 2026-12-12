@@ -98,6 +98,24 @@ def save(d):
     core.scene()[KEY] = json.dumps(d)
 
 
+_BUILD_TOOLS = ("create_primitive", "create_profile_mesh", "blob_blockout", "shape_section", "create_housing",
+                "create_container", "create_furniture", "create_vehicle", "create_character", "create_creature")
+
+
+def _start_reminder(tool_name):
+    """Before any staged build exists, the first few modelling calls say how to start one."""
+    if tool_name not in _BUILD_TOOLS:
+        return None
+    sc = bpy.context.scene
+    n = int(sc.get("mf_stage_reminders", 0))
+    if n >= 3:
+        return None
+    sc["mf_stage_reminders"] = n + 1
+    return ("No staged build yet. build_stage action=start subject=... kind=... then action=check at the end of each "
+            "stage (blockout, forms, details, surface, finish): it measures the model, renders it for you to look at, "
+            "and keeps the approved shape from drifting.")
+
+
 def note_for(tool_name):
     """One line added to a tool's result when it belongs to a later stage than the current one."""
     want = TOOL_STAGE.get(tool_name)
@@ -108,7 +126,7 @@ def note_for(tool_name):
     except Exception:
         return None
     if not d or d.get("stage") not in ORDER:
-        return None
+        return _start_reminder(tool_name)
     cur = d["stage"]
     if ORDER.index(want) > ORDER.index(cur):
         return ("Stage is %s, and %s belongs to the %s stage. Settle the %s first (build_stage action=check), unless this is a kit "
