@@ -1,0 +1,15 @@
+[
+["requirements", {"action":"set","request":"Stylized standing fox about 0.70 m long nose to rump (tail extra). Orange fur, white chest and muzzle, dark lower legs, tall pointed ears, big bushy tail with white tip, four legs on ground, narrow pointed snout with black nose, two eyes, left and right match. Sitting on ground z=0, Z up, +Y back.","items":[
+{"text":"about 0.70 m long nose to rump","kind":"scale","check":{"type":"dimension","axis":"y","value":0.7,"tolerance":0.25}},
+{"text":"orange fur","kind":"color","check":{"type":"colour","families":["orange"]}},
+{"text":"white chest or muzzle","kind":"color","check":{"type":"colour","families":["white"]}},
+{"text":"dark lower legs","kind":"color","check":{"type":"colour","families":["black","brown"]}},
+{"text":"tall pointed ears","kind":"part"},
+{"text":"big bushy tail with white tip","kind":"part"},
+{"text":"narrow pointed snout with black nose","kind":"part"},
+{"text":"two eyes","kind":"part","check":{"type":"part","name":"eye","count":2}},
+{"text":"four legs standing on ground","kind":"part"},
+{"text":"left and right sides match","kind":"other"}
+]}],
+["create_creature", {"name":"Fox","body_plan":"quadruped","species":"fox","size":0.7,"location":[0,0,0]}]
+]

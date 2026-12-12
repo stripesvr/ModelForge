@@ -46,6 +46,14 @@ def bevel_hard_edges(a):
     return {"objects": out, "segments": a["segments"]}
 
 
+def prim_segments(radius, voxel):
+    """Segments for a sphere or capsule before voxel fusing. A large part built from a coarse primitive keeps its
+    facets through the remesh (they are wider than the voxels) and shows as lines and rings on the skin, so the facet
+    width is kept near one and a half voxels."""
+    n = int(math.ceil(2 * math.pi * radius / (1.5 * max(voxel, 1e-9)) / 4.0)) * 4
+    return max(24, min(192, n))
+
+
 def _capsule(bm, p0, p1, r0, r1, seg=24):
     p0, p1 = Vector(p0), Vector(p1)
     axis = p1 - p0
@@ -65,8 +73,35 @@ def blob_blockout(a):
     parts = a["parts"]
     if not parts:
         raise ToolError("BAD_ARGUMENT", "parts is empty", hint="Give at least one part, e.g. {\"shape\": \"sphere\", \"center\": [0, 0, 0.1], \"size\": [0.2, 0.3, 0.2]}")
-    bm = bmesh.new()
+    # the fusing voxel size, known before building so big parts get enough segments
+    ext_lo, ext_hi = [1e9] * 3, [-1e9] * 3
+    for p in parts:
+        mirror = [1.0, -1.0] if p.get("mirror_x", False) else [1.0]
+        for sx in mirror:
+            if p.get("shape", "sphere") == "capsule":
+                r = max(float(p.get("radius", 0.05)), float(p.get("end_radius", p.get("radius", 0.05))))
+                pts = [p.get("start", (0, 0, 0)), p.get("end", (0, 0, 0))]
+            else:
+                sz = p.get("size", 0.1)
+                r = (sz if isinstance(sz, (int, float)) else max(sz)) / 2
+                pts = [p.get("center", (0, 0, 0))]
+            for q in pts:
+                for i in range(3):
+                    c = float(q[i]) * (sx if i == 0 else 1.0)
+                    ext_lo[i] = min(ext_lo[i], c - r)
+                    ext_hi[i] = max(ext_hi[i], c + r)
+    est_voxel = a.get("voxel_size") or max(max(h - l for l, h in zip(ext_lo, ext_hi)), 1e-6) / 110.0
+    acc = ([], [])
+
+    def gather(bm):
+        # each part is built in its own small bmesh: bmesh primitive ops get slow as one bmesh grows
+        off = len(acc[0])
+        acc[0].extend(tuple(v.co) for v in bm.verts)
+        bm.verts.index_update()
+        acc[1].extend(tuple(v.index + off for v in f.verts) for f in bm.faces)
+        bm.free()
     for i, p in enumerate(parts):
+        bm = bmesh.new()
         shape = p.get("shape", "sphere")
         mirror = [1.0, -1.0] if p.get("mirror_x", False) else [1.0]
         for sx in mirror:
@@ -79,7 +114,7 @@ def blob_blockout(a):
                 s, e = Vector(p["start"]), Vector(p["end"])
                 s.x *= sx
                 e.x *= sx
-                _capsule(bm, s, e, r0, r1)
+                _capsule(bm, s, e, r0, r1, seg=prim_segments(max(r0, r1), est_voxel))
             else:
                 if "center" not in p:
                     bm.free()
@@ -96,10 +131,12 @@ def blob_blockout(a):
                     r[2] *= sx
                     rot = Euler(r, "XYZ").to_matrix().to_4x4()
                 m = Matrix.Translation(c) @ rot @ Matrix.Diagonal((size[0] / 2, size[1] / 2, size[2] / 2, 1.0))
-                bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=1.0, matrix=m)
+                seg = prim_segments(max(size) / 2, est_voxel)
+                bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=1.0, matrix=m)
+        gather(bm)
     me = bpy.data.meshes.new(a["name"])
-    bm.to_mesh(me)
-    bm.free()
+    me.from_pydata(acc[0], [], acc[1])
+    me.update()
     obj = bpy.data.objects.new(a["name"], me)
     core.scene().collection.objects.link(obj)
     core.set_active(obj)

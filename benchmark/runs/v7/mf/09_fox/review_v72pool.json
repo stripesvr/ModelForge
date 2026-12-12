@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 6,
+  "appeal": 4
+ },
+ "flaws": [
+  "Primitive capsule/sausage construction; tube body and segmented blobby tail",
+  "Boot-like dark legs, stiff and stubby; head tiny and detached from body",
+  "Tail tip is a pasted white sphere; chest patch is a floating white egg; surface shows moire banding"
+ ],
+ "checklist": [
+  {
+   "id": "09-03",
+   "verdict": "met",
+   "evidence": "White egg-shaped chest patch and small white muzzle patch visible"
+  },
+  {
+   "id": "09-04",
+   "verdict": "met",
+   "evidence": "Dark grey boot-like lower legs on all four legs"
+  },
+  {
+   "id": "09-05",
+   "verdict": "met",
+   "evidence": "Two tall pointed cone ears in front and three-quarter views"
+  },
+  {
+   "id": "09-06",
+   "verdict": "partly",
+   "evidence": "Tail is large and long but a lumpy segmented tube, not bushy"
+  },
+  {
+   "id": "09-07",
+   "verdict": "met",
+   "evidence": "Narrow pointed snout with black nose sphere in side view"
+  },
+  {
+   "id": "09-08",
+   "verdict": "met",
+   "evidence": "Two black bead eyes visible in front view"
+  },
+  {
+   "id": "09-09",
+   "verdict": "met",
+   "evidence": "Four legs visible, feet flat on ground"
+  },
+  {
+   "id": "09-10",
+   "verdict": "met",
+   "evidence": "Front and back views are symmetric"
+  }
+ ]
+}

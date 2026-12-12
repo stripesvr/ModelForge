@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Top lid has an odd circuit-like pattern instead of planks",
+  "Plank seams are faint and the bake detail is subtle; texture slightly blurry",
+  "Hoops are flat grey bands with little raised relief; bottom of barrel slightly flat in silhouette"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "partly",
+   "evidence": "Vertical plank lines and dark gaps are visible and hoops are slightly raised, but the effect is subtle"
+  },
+  {
+   "id": "07-07",
+   "verdict": "met",
+   "evidence": "Grey hoops with specular highlights contrast the rough brown wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Bulging middle with flat top and bottom in all views"
+  }
+ ]
+}

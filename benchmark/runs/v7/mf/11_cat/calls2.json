@@ -1,0 +1,6 @@
+[
+ ["material_create", {"name":"Cat_Fur_Orange","base_color":[0.85,0.42,0.1],"roughness":0.7,"assign_to":"Cat_Tail"}],
+ ["create_profile_mesh", {"name":"Cat_Ear_L","method":"extrude","view":"front","points":[[-0.05,0.31],[-0.03,0.45],[-0.005,0.33]],"depth":0.02,"location":[0,-0.17,0]}],
+ ["create_profile_mesh", {"name":"Cat_Ear_R","method":"extrude","view":"front","points":[[0.005,0.33],[0.03,0.45],[0.05,0.31]],"depth":0.02,"location":[0,-0.17,0]}],
+ ["material_create", {"name":"Cat_Ear_Pink","base_color":[0.95,0.55,0.6],"roughness":0.6,"assign_to":["Cat_Ear_L","Cat_Ear_R"]}]
+]

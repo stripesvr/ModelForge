@@ -1,0 +1,6 @@
+{"grades":{"form":7,"proportion":7,"surface_quality":7,"materials":7,"lighting":6,"appeal":7},
+"flaws":["Top lid has odd circuit-like pattern instead of planks","Plank gaps are faint and hoops only subtly raised","Slightly boxy silhouette, bulge is mild"],
+"checklist":[
+{"id":"07-05","verdict":"partly","evidence":"Vertical plank lines and hoop edges show but are subtle"},
+{"id":"07-07","verdict":"met","evidence":"Bright grey hoops with specular highlights contrast with matte brown wood"},
+{"id":"07-08","verdict":"met","evidence":"Bulging middle with flat top and bottom visible"}]}

@@ -1,0 +1,10 @@
+{"grades":{"form":5,"proportion":5,"surface_quality":4,"materials":6,"lighting":6,"appeal":5},
+"flaws":["Body is a soft blobby shell with smeared, ghosted edges and no crisp arches or panel lines","Wheel arches are not cut; wheels just sit under a body with a thin grey outline","Front is bulbous with a flat dark grille patch; the car looks inflated rather than designed"],
+"checklist":[
+{"id":"04-03","verdict":"met","evidence":"Side view shows low bonnet, tall cabin and sloped rear hatchback profile"},
+{"id":"04-05","verdict":"met","evidence":"Black tyres with lighter alloy-style hubs on all visible wheels"},
+{"id":"04-06","verdict":"partly","evidence":"Only a faint grey rim outline around the wheels; no real recessed arches"},
+{"id":"04-07","verdict":"met","evidence":"Black windscreen, side and rear glass visible"},
+{"id":"04-08","verdict":"met","evidence":"White headlights on the front and red tail lights at the rear"},
+{"id":"04-09","verdict":"met","evidence":"Two small red mirrors at the A-pillars visible in front view"},
+{"id":"04-10","verdict":"met","evidence":"Tyres reach the ground and the body floats above in side view"}]}

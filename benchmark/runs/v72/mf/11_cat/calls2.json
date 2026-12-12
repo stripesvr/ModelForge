@@ -1,0 +1,16 @@
+[
+ ["requirements", {"action":"clear"}],
+ ["requirements", {"action":"set","request":"Stylized standing ginger tabby house cat, about 0.45 m nose to rump (tail extra). Orange fur, darker tabby stripes on back, cream chest, round head with short muzzle and small nose, triangular ears with pink insides, green eyes with slit pupils, long thin tail held up, four legs on the ground, left and right match.","items":[
+   {"id":"R1","text":"about 0.45 m nose to rump (tail extra; judged from render, body only)","kind":"scale"},
+   {"text":"orange fur","kind":"color","check":{"type":"colour","families":["orange"]}},
+   {"text":"darker tabby stripes on back","kind":"style"},
+   {"text":"cream chest","kind":"color"},
+   {"text":"round head with short muzzle and small nose","kind":"proportion"},
+   {"text":"triangular ears with pink insides","kind":"part"},
+   {"text":"green eyes with slit pupils","kind":"color"},
+   {"text":"long thin tail held up","kind":"proportion"},
+   {"text":"four legs standing on the ground","kind":"part"},
+   {"text":"left and right sides match","kind":"other"}
+ ]}],
+ ["requirements", {"action":"mark","items":[{"id":"R1","status":"met","evidence":"side render: body nose to rump about 0.46 m; tail adds about 0.22 m (tool total 0.674 m includes tail)"},{"id":"R2","status":"met","evidence":"orange coat"},{"id":"R3","status":"met","evidence":"side render: darker orange bands across back and haunch"},{"id":"R4","status":"met","evidence":"front and side renders: cream chest and muzzle"},{"id":"R5","status":"met","evidence":"front render: round head, short muzzle, small nose"},{"id":"R6","status":"met","evidence":"front render: pointed ears with pink insides"},{"id":"R7","status":"met","evidence":"front render: green irises with vertical slit pupils"},{"id":"R8","status":"met","evidence":"side render: thin tail rising up and back"},{"id":"R9","status":"met","evidence":"four paws on ground, lowest z=0"},{"id":"R10","status":"met","evidence":"front render symmetric; mirrored by kit"}]}]
+]

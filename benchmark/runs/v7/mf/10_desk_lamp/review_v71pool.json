@@ -1,0 +1,11 @@
+{"grades":{"form":6,"proportion":6,"surface_quality":6,"materials":6,"lighting":6,"appeal":6},
+"flaws":["Springs are thin and look like coils floating around the arm rather than integrated","Cable is a flat stiff line, barely leaves the base","Shade is plain and joints are chunky black blocks, little detail"],
+"checklist":[
+{"id":"10-02","verdict":"met","evidence":"Round flat disc base visible, though not clearly weighted/heavy"},
+{"id":"10-03","verdict":"met","evidence":"Lower and upper arm segments visible in side view"},
+{"id":"10-04","verdict":"met","evidence":"Black hinge blocks at base, elbow and shade"},
+{"id":"10-05","verdict":"met","evidence":"Coil springs along both arms"},
+{"id":"10-06","verdict":"met","evidence":"Cone shade tilted downward in side view"},
+{"id":"10-07","verdict":"met","evidence":"Glowing bulb visible in shade opening"},
+{"id":"10-08","verdict":"met","evidence":"Black cable runs out from base along the ground"},
+{"id":"10-09","verdict":"met","evidence":"Orange painted metal with black joints"}]}

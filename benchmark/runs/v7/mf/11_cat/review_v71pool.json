@@ -1,0 +1,11 @@
+{"grades":{"form":4,"proportion":3,"surface_quality":4,"materials":5,"lighting":6,"appeal":4},
+"flaws":["Reads as a lanky dog or fox: long muzzle, stilt legs and a very long snake-like tail","Ears are flat slabs with a stray plank-like fin between them, not triangular cat ears","Stripes and cream chest are blotchy decals; head is not round and the face is tiny"],
+"checklist":[
+{"id":"11-03","verdict":"met","evidence":"Dark brown stripes across the back and flanks"},
+{"id":"11-04","verdict":"met","evidence":"Cream patches on the chest and belly"},
+{"id":"11-05","verdict":"not met","evidence":"Head is narrow with a long dog-like muzzle, not round and short"},
+{"id":"11-06","verdict":"partly","evidence":"Pointed ears with pink insides, but they are flat and a vertical plank sticks up between them"},
+{"id":"11-07","verdict":"partly","evidence":"Small green eyes visible; slit pupils are not clearly readable"},
+{"id":"11-08","verdict":"met","evidence":"Long thin tail curving upward"},
+{"id":"11-09","verdict":"met","evidence":"Four thin legs stand on the ground"},
+{"id":"11-10","verdict":"met","evidence":"Front and back views look symmetric"}]}

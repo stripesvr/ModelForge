@@ -46,8 +46,10 @@ Whole subjects
 - create_character height heads_tall=7.5 (realistic) / 5.5 (stylised) / 3.5 (chibi) max_tris shirt_color trousers_color
   sleeves hair rig=true walk=true: one fused skin with neck, hands, shoes, eyes, mouth, brows, hair; 19-bone rig, skinned,
   looping walk.
-- create_creature body_plan=toad|quadruped size color belly_color: fused symmetric skin, lighter belly, mottling, eyes,
-  brow ridges, mouth line, warts (toad) or snout, ears, paws, tail (quadruped).
+- create_creature body_plan=toad size color belly_color: sitting toad with eyes under brows, mouth line, warts.
+  body_plan=quadruped species=fox|wolf|dog|cat|bear size: the species sets head, snout, ears (tall cupped / floppy /
+  round), tail (big tufted bushy / thin / plain / stub), legs and coat markings (white chest and muzzle, dark socks, tail
+  tip, saddle, tabby stripes); color, belly_color (light marks), spot_color (dark marks) recolour it.
 - create_furniture kind=bookcase|cupboard|drawers|table size: separate bevelled boards with grain along their length,
   plinth, crown moulding (stepped|cove|ogee), books, panelled doors and drawers with knobs.
 - create_container kind=barrel|crate: bulging staves with grooves, recessed lids, raised riveted hoops; or a plank crate.
@@ -121,9 +123,15 @@ Canon: neck visible (about a third of a head); shoulders 1.5-2 heads wide (reali
 the crotch; legs half the height (realistic) or 40% (stylised); feet a little longer than a head is tall.""",
 
     "creature": """RECIPE: A CREATURE
-1. Closest plan: create_creature body_plan=toad (frog, toad, squat amphibian) or quadruped (dog, cat, fox, bear, wolf,
-   horse-ish with leg_length) size=<body length> color belly_color [spot_color] [eye_color].
-   Quadruped variations: cat bulk=0.8 snout=0.6; fox bulk=0.8 snout=1.4; bear bulk=1.5 leg_length=0.7.
+1. Closest plan: create_creature body_plan=toad (frog, toad, squat amphibian) or body_plan=quadruped with
+   species=fox|wolf|dog|cat|bear and size=<body length, nose to rump; the tail is extra>. The species does the hard
+   parts in one call: a fox gets a narrow snout and black nose, tall cupped ears with dark backs, a big tufted tail with
+   a white tip, a white chest, muzzle and cheeks, dark socks and slit pupils. Keep its defaults unless the brief names
+   other colours: color = main coat, belly_color = the light markings, spot_color = the dark markings.
+   Other animals: start from the nearest species and override ear_style, tail_style, bulk, leg_length, snout
+   (coyote = wolf with bulk=0.85; husky = wolf; lion = cat bulk=1.3 tail_style=plain; red panda = fox bulk=1.0
+   leg_length=0.7; raccoon = cat with spot_color dark and tail_style=bushy). Do not rebuild an animal by hand
+   with blob_blockout when a species fits: the kit's ears, tail tufts and markings are what reviewers look for.
 2. Something else (dragon, insect, fish, monster): blob_blockout with overlapping spheres and capsules, mirror_x=true for
    paired parts; a body, a head with a brow and jaw, limbs with joints, and eyes as separate spheres pressed into
    sockets. Always overlap parts so they fuse; never leave a limb floating.

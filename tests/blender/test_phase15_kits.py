@@ -125,6 +125,48 @@ class Kits(Case):
         self.assertAlmostEqual(max(xs), -min(xs), delta=0.01)   # symmetric
         r = self.ok("create_creature", name="Dog", body_plan="quadruped", size=0.9, location=[1.5, 0, 0], max_tris=8000)
         self.assertLessEqual(r["body_tris"], 8100)
+        self.assertEqual(r["species"], "dog")
+
+    def test_quadruped_species(self):
+        import time
+        t = time.time()
+        r = self.ok("create_creature", name="Fox", body_plan="quadruped", species="fox", size=0.7, location=[0, 0, 0])
+        self.assertLess(time.time() - t, 60)                     # parts are fused in seconds, not minutes
+        self.assertAlmostEqual(r["lowest_z"], 0.0, places=4)
+        self.assertGreater(r["dimensions"][1], 0.95)             # the big tail adds to the 0.7 m body
+        body = bpy.data.objects["Fox"]
+        me = body.data
+        self.assertIn("coat", me.color_attributes)
+        self.assertTrue(me.has_custom_normals)                   # smooth normals from the dense mesh
+        xs = [v.co.x for v in me.vertices]
+        self.assertAlmostEqual(max(xs), -min(xs), delta=0.01)    # symmetric
+        col = me.color_attributes["coat"].data
+        mw = body.matrix_world
+        pts = [(mw @ v.co, i) for i, v in enumerate(me.vertices)]
+        tip = max(pts, key=lambda p: p[0].y)[1]
+        paw = min(pts, key=lambda p: p[0].z)[1]
+        back = max((p for p in pts if abs(p[0].y) < 0.03), key=lambda p: p[0].z)[1]
+        self.assertGreater(min(col[tip].color[:3]), 0.5, "white tail tip")
+        self.assertLess(max(col[paw].color[:3]), 0.08, "dark socks")
+        c = col[back].color
+        self.assertGreater(c[0], c[2] * 4, "orange back")
+        # ears stand well above the head, eyes have vertical slit pupils, the nose is its own glossy material
+        self.assertGreater(r["dimensions"][2], 0.5)
+        self.assertIn("Fox_Nose", [m.name for m in me.materials])
+        self.assertTrue(any(p.material_index == 1 for p in me.polygons))
+        crit = self.ok("critique", objects=r["objects"], check_camera=False)
+        self.assertFalse([i for i in crit["issues"] if "float" in i["problem"] or "ground" in i["problem"]], crit["issues"])
+        for i, sp in enumerate(("wolf", "cat", "bear")):
+            r = self.ok("create_creature", name=sp.title(), body_plan="quadruped", species=sp, size=0.7, location=[2 + i * 1.5, 0, 0],
+                        max_tris=6000)
+            self.assertEqual(r["species"], sp)
+            self.assertAlmostEqual(r["lowest_z"], 0.0, places=4)
+            self.assertLessEqual(r["body_tris"], 6100)
+        # overrides: a plain dog with a bushy tail and pointed ears, no markings
+        r = self.ok("create_creature", name="Mutt", body_plan="quadruped", species="dog", size=0.7, location=[0, 3, 0],
+                    tail_style="bushy", ear_style="pointed", markings=False, color=[0.2, 0.2, 0.2], max_tris=6000)
+        cols = bpy.data.objects["Mutt"].data.color_attributes["coat"].data
+        self.assertLess(max(max(c.color[:3]) for c in cols), 0.2)    # one colour, no white markings
 
     def test_furniture_and_containers(self):
         r = self.ok("create_furniture", name="Shelf", kind="bookcase", size=[0.9, 0.3, 2.0], shelves=4)

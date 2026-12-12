@@ -1,0 +1,11 @@
+{"grades":{"form":7,"proportion":6,"surface_quality":7,"materials":7,"lighting":7,"appeal":7},
+"flaws":["Eyes are flat yellow discs with a bar pupil that look pasted on, not bulging spheres","Mouth line is faint and the brow ridges are weak lumps","Front legs are thin and spindly compared with the massive body"],
+"checklist":[
+{"id":"02-03","verdict":"met","evidence":"Head merges smoothly into a rounded body in side and front views"},
+{"id":"02-04","verdict":"partly","evidence":"Raised lumps above the eyes suggest brow ridges but are subtle"},
+{"id":"02-05","verdict":"met","evidence":"Two eyes sit on raised bumps atop the head"},
+{"id":"02-06","verdict":"partly","evidence":"A mouth line is visible in front view but weak"},
+{"id":"02-07","verdict":"met","evidence":"Folded hind legs in side view and splayed front legs with toes"},
+{"id":"02-08","verdict":"met","evidence":"Warts and dark mottling across the back"},
+{"id":"02-09","verdict":"met","evidence":"Front and back views look symmetric"},
+{"id":"02-11","verdict":"met","evidence":"Belly and legs are pale yellow-green against a darker green back"}]}

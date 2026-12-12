@@ -1,0 +1,4 @@
+[
+ ["texture_save", {"image":"Fox_color","filepath":"<repo>/benchmark/runs/v71/mf/09_fox/Fox_color.png"}],
+ ["render_final", {"filepath":"<repo>/benchmark/runs/v71/mf/09_fox/beauty.png"}]
+]

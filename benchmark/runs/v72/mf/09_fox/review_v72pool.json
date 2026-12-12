@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Tail tip has ragged spiky white clumps that look like noise",
+  "Chest fur lumpy and the haunch is a round blob",
+  "Rear view tail tip looks like a messy cluster"
+ ],
+ "checklist": [
+  {
+   "id": "09-03",
+   "verdict": "met",
+   "evidence": "Cream chest and muzzle clearly visible"
+  },
+  {
+   "id": "09-04",
+   "verdict": "met",
+   "evidence": "Black lower legs with soft gradient"
+  },
+  {
+   "id": "09-05",
+   "verdict": "met",
+   "evidence": "Tall pointed ears with dark rims"
+  },
+  {
+   "id": "09-06",
+   "verdict": "met",
+   "evidence": "Big fluffy tail with streaks and white tip"
+  },
+  {
+   "id": "09-07",
+   "verdict": "met",
+   "evidence": "Narrow pointed snout with black nose"
+  },
+  {
+   "id": "09-08",
+   "verdict": "met",
+   "evidence": "Two yellow eyes visible in front view"
+  },
+  {
+   "id": "09-09",
+   "verdict": "met",
+   "evidence": "Four legs standing on the ground"
+  },
+  {
+   "id": "09-10",
+   "verdict": "met",
+   "evidence": "Front and back views are symmetric apart from tail tip noise"
+  }
+ ]
+}

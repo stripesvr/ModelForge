@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.1 (2026-12-12)
+
+- **Four-legged species.** `create_creature` takes `species`: fox, wolf, dog, cat or bear. Each has its own build,
+  head, snout, ears (pointed, floppy or round), tail (bushy with tufts, thin, plain or stub), eye size, pupils (cats
+  and foxes have vertical slits) and coat markings: a fox's white chest, muzzle and tail tip with dark socks, a wolf's
+  saddle, a tabby's stripes and a bear's light muzzle. `bulk`, `leg_length`, `snout`, `ear_style`, `tail_style` and
+  `markings` override any species. The nose has its own glossy material.
+- **Smooth skin on fused creatures.** Parts are built with enough segments for the voxel size, so large parts no
+  longer leave a grid of straight lines and rings on the skin (this also changes `blob_blockout`, the toad and the
+  character). Creatures are smoothed after fusing (Taubin smoothing, which does not shrink them), and their smooth
+  normals are copied onto the reduced mesh.
+- **Much faster creature and blob builds.** Each part is built in its own small mesh and joined once. A fox
+  took 280 seconds during development and now takes about 11.
+- **Measured** (blind Sonnet review, one Haiku build per brief, details in QUALITY.md): in the second pool the fox went
+  from 4.33 with 0.7.0 to 6.83. The cat (a new brief) went from 4.67 to 5.17, which is within reviewer noise. The kit
+  was tuned on the fox, so the fox is no longer a held-out brief.
+- 147 tools, 300 headless tests (314 with the bridge, install and window suites).
+
 ## 0.7.0 (2026-12-12)
 
 Aimed at the gap the benchmark showed between a small model and a strong one using the same tools (Haiku 4.48 against

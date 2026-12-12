@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 5
+ },
+ "flaws": [
+  "Shirt sleeves tear with skin-coloured jagged patches at shoulders",
+  "Legs and hips collapse into each other when stepping; crude pixel-stepped hair",
+  "Big head but body proportions stiff; beauty frame slightly cropped"
+ ],
+ "checklist": [
+  {
+   "id": "03-03",
+   "verdict": "met",
+   "evidence": "Big head, blue torso, two arms and two legs read as a character"
+  },
+  {
+   "id": "03-10",
+   "verdict": "met",
+   "evidence": "Animation frames show legs alternating with arms swinging opposite"
+  },
+  {
+   "id": "03-11",
+   "verdict": "partly",
+   "evidence": "Shoulders show jagged skin and shirt tearing and the legs overlap awkwardly when striding"
+  }
+ ]
+}

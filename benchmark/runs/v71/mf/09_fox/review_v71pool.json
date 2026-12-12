@@ -1,0 +1,11 @@
+{"grades":{"form":5,"proportion":4,"surface_quality":4,"materials":5,"lighting":5,"appeal":5},
+"flaws":["Tail is a noisy lumpy blob with a jagged white tip, looks like displaced noise","Legs are very long thin stilts and body is tube-like, proportions off for a fox","Ears are thin and small relative to the head, face reads reasonably but soft and blurry"],
+"checklist":[
+{"id":"09-03","verdict":"met","evidence":"White chest and muzzle visible"},
+{"id":"09-04","verdict":"met","evidence":"Black lower legs and feet"},
+{"id":"09-05","verdict":"partly","evidence":"Pointed ears but thin and only moderately tall"},
+{"id":"09-06","verdict":"met","evidence":"Large bushy tail with white tip, though lumpy"},
+{"id":"09-07","verdict":"met","evidence":"Narrow snout with black nose in front and side views"},
+{"id":"09-08","verdict":"met","evidence":"Two small yellow eyes visible"},
+{"id":"09-09","verdict":"met","evidence":"Four legs on ground"},
+{"id":"09-10","verdict":"met","evidence":"Front and back views symmetric"}]}

@@ -1,0 +1,11 @@
+{"grades":{"form":4,"proportion":3,"surface_quality":4,"materials":5,"lighting":5,"appeal":4},
+"flaws":["Body is long and thin with spindly stilt legs, tail far too long, reads as a lanky creature not a house cat","Stripes are blotchy smudges, eyes tiny with no readable slit pupils","Ears are small thin spikes and the legs look uneven, one back leg bent oddly"],
+"checklist":[
+{"id":"11-03","verdict":"partly","evidence":"Brown patches on back and tail but blurry and irregular, not clear stripes"},
+{"id":"11-04","verdict":"met","evidence":"Cream chest visible in front view"},
+{"id":"11-05","verdict":"partly","evidence":"Head fairly round with cream muzzle but muzzle is bulky and face is crude"},
+{"id":"11-06","verdict":"partly","evidence":"Pointed ears with pink inside visible in front view but small and spiky"},
+{"id":"11-07","verdict":"partly","evidence":"Green eyes visible but tiny; slit pupils not discernible"},
+{"id":"11-08","verdict":"partly","evidence":"Tail held up and thin but extremely long and exaggerated"},
+{"id":"11-09","verdict":"met","evidence":"Four legs reach the ground"},
+{"id":"11-10","verdict":"met","evidence":"Front and back views look symmetric"}]}

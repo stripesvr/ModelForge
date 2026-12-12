@@ -1,0 +1,8 @@
+{"grades":{"form":7,"proportion":7,"surface_quality":6,"materials":7,"lighting":6,"appeal":7},
+"flaws":["Books are uniform thin boxes packed tightly, little variety in shape","Crown moulding and plinth are simple and shallow","Shelves are visually thin and wood grain looks stretched on sides"],
+"checklist":[
+{"id":"05-04","verdict":"met","evidence":"Side panels and solid back panel seen in side and back views"},
+{"id":"05-05","verdict":"met","evidence":"Five shelf levels with books visible"},
+{"id":"05-06","verdict":"met","evidence":"Plinth base visible at bottom"},
+{"id":"05-07","verdict":"partly","evidence":"Stepped crown at top but shallow and plain"},
+{"id":"05-08","verdict":"met","evidence":"Dozens of books in varied colours and heights"}]}

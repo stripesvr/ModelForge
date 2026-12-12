@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Tail tip has noisy, blobby white clumps and the tail is detached-looking from rear view",
+  "Legs thin and long, front legs stiff and spindly; hind leg anatomy odd",
+  "Fur is only a smooth gradient; ear interiors and rear view blotchy"
+ ],
+ "checklist": [
+  {
+   "id": "09-03",
+   "verdict": "met",
+   "evidence": "White chest and muzzle clearly blended into orange"
+  },
+  {
+   "id": "09-04",
+   "verdict": "met",
+   "evidence": "Black lower legs with gradient from orange"
+  },
+  {
+   "id": "09-05",
+   "verdict": "met",
+   "evidence": "Tall pointed ears, with dark tips from the back"
+  },
+  {
+   "id": "09-06",
+   "verdict": "met",
+   "evidence": "Large fluffy tail with streaky fur texture and white tip"
+  },
+  {
+   "id": "09-07",
+   "verdict": "met",
+   "evidence": "Narrow pointed muzzle with black nose"
+  },
+  {
+   "id": "09-08",
+   "verdict": "met",
+   "evidence": "Two yellow eyes visible in the front view"
+  },
+  {
+   "id": "09-09",
+   "verdict": "met",
+   "evidence": "Four legs standing, feet planted"
+  },
+  {
+   "id": "09-10",
+   "verdict": "partly",
+   "evidence": "Mostly symmetric from front and back but the tail tip clumps are ragged and uneven"
+  }
+ ]
+}

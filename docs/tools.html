@@ -14,7 +14,7 @@
 </div></nav>
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
-<p>Generated from <code>schema/tools.json</code> (schema version 0.7.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
+<p>Generated from <code>schema/tools.json</code> (schema version 0.7.1) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
 <p>147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
@@ -9645,7 +9645,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;create_character&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Hero&quot;, &quot;height&quot;: 1.0, &quot;heads_tall&quot;: 5.5, &quot;max_tris&quot;: 2500, &quot;shirt_color&quot;: [0.15, 0.3, 0.7], &quot;walk&quot;: true}}
 </code></pre>
 <h3 id="create_creature">create_creature</h3>
-<p>Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0.</p>
+<p>Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -9673,11 +9673,18 @@
 <td>Body plan.</td>
 </tr>
 <tr>
+<td><code>species</code></td>
+<td>one of <code>fox</code>, <code>wolf</code>, <code>dog</code>, <code>cat</code>, <code>bear</code></td>
+<td></td>
+<td><code>"dog"</code></td>
+<td>Quadruped species preset.</td>
+</tr>
+<tr>
 <td><code>size</code></td>
 <td>number</td>
 <td></td>
 <td><code>0.4</code></td>
-<td>Body length (nose to rump) in meters.</td>
+<td>Body length (nose to rump, tail extra) in meters.</td>
 </tr>
 <tr>
 <td><code>location</code></td>
@@ -9691,21 +9698,21 @@
 <td>[number, number, number]</td>
 <td></td>
 <td></td>
-<td>Main (back) colour (sRGB).</td>
+<td>Main coat or back colour (sRGB). Default per species.</td>
 </tr>
 <tr>
 <td><code>belly_color</code></td>
 <td>[number, number, number]</td>
 <td></td>
 <td></td>
-<td>Belly colour (sRGB).</td>
+<td>Light colour: a toad's belly; a quadruped's chest, muzzle and tail tip markings (sRGB).</td>
 </tr>
 <tr>
 <td><code>spot_color</code></td>
 <td>[number, number, number]</td>
 <td></td>
 <td></td>
-<td>Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped.</td>
+<td>Dark colour: a toad's mottling; a quadruped's socks, ear backs, saddle or stripes (sRGB).</td>
 </tr>
 <tr>
 <td><code>eye_color</code></td>
@@ -9713,6 +9720,27 @@
 <td></td>
 <td></td>
 <td>Iris colour (sRGB).</td>
+</tr>
+<tr>
+<td><code>markings</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Quadruped: paint the species' markings (white chest and muzzle, dark socks, tail tip, stripes).</td>
+</tr>
+<tr>
+<td><code>ear_style</code></td>
+<td>one of <code>pointed</code>, <code>floppy</code>, <code>round</code></td>
+<td></td>
+<td></td>
+<td>Quadruped ears, overriding the species: pointed (tall and cupped), floppy or round.</td>
+</tr>
+<tr>
+<td><code>tail_style</code></td>
+<td>one of <code>bushy</code>, <code>thin</code>, <code>plain</code>, <code>stub</code></td>
+<td></td>
+<td></td>
+<td>Quadruped tail, overriding the species: bushy (big and tufted), thin, plain or stub.</td>
 </tr>
 <tr>
 <td><code>bumps</code></td>
@@ -9725,29 +9753,29 @@
 <td><code>bulk</code></td>
 <td>number</td>
 <td></td>
-<td><code>1.0</code></td>
-<td>Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear.</td>
+<td></td>
+<td>Quadruped heaviness, overriding the species: 0.75 a cat or fox, 1.0 a dog, 1.5 a bear.</td>
 </tr>
 <tr>
 <td><code>leg_length</code></td>
 <td>number</td>
 <td></td>
-<td><code>1.0</code></td>
-<td>Quadruped leg length factor.</td>
+<td></td>
+<td>Quadruped leg length factor, overriding the species.</td>
 </tr>
 <tr>
 <td><code>snout</code></td>
 <td>number</td>
 <td></td>
-<td><code>1.0</code></td>
-<td>Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox.</td>
+<td></td>
+<td>Quadruped snout length factor, overriding the species: 0.45 a cat, 1.0 a dog, 1.35 a fox.</td>
 </tr>
 <tr>
 <td><code>roughness</code></td>
 <td>number</td>
 <td></td>
-<td><code>0.45</code></td>
-<td>Skin roughness: 0.3 wet, 0.7 dry or furry.</td>
+<td></td>
+<td>Skin roughness: 0.3 wet, 0.7 dry or furry. Default 0.45 for a toad, per species for fur.</td>
 </tr>
 <tr>
 <td><code>max_tris</code></td>
@@ -9772,7 +9800,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Returns:</strong> {objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}</p>
+<p><strong>Returns:</strong> {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, note}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;create_creature&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Toad&quot;, &quot;body_plan&quot;: &quot;toad&quot;, &quot;size&quot;: 0.4, &quot;color&quot;: [0.3, 0.45, 0.15], &quot;belly_color&quot;: [0.85, 0.8, 0.55]}}
 </code></pre>

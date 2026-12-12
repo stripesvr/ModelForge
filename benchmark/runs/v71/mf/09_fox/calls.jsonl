@@ -1,0 +1,22 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "scene_summary", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "create_creature", "ok": true, "seconds": 4.81}
+{"tool": "critique", "ok": true, "seconds": 0.61}
+{"tool": "render_view", "ok": true, "seconds": 1.41}
+{"tool": "render_contact_sheet", "ok": true, "seconds": 0.35}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.36}
+{"tool": "asset_check", "ok": true, "seconds": 0.25}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "uv_unwrap", "ok": false, "seconds": 0.01, "error": "BAD_ARGUMENT"}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.97}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.02}
+{"tool": "asset_check", "ok": true, "seconds": 2.28}
+{"tool": "texture_bake", "ok": true, "seconds": 2.75}
+{"tool": "validate_mesh", "ok": true, "seconds": 0.26}
+{"tool": "studio_shot", "ok": true, "seconds": 4.58}
+{"tool": "asset_check", "ok": true, "seconds": 0.37}
+{"tool": "texture_save", "ok": true, "seconds": 0.28}
+{"tool": "render_final", "ok": true, "seconds": 0.82}
+{"tool": "save_blend", "ok": true, "seconds": 0}

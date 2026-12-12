@@ -260,3 +260,43 @@ Read this plainly:
 - The 0.7.0 lamp builder wrote a small Python script (`benchmark/runs/v7/mf/10_desk_lamp/gen.py`) that computed the
   springs' helix points into a calls file. It does not talk to Blender: every change to the scene still went through
   typed tools. It used 71 commands against the limit of 70.
+
+### 0.7.1: four-legged species (fox and cat re-benchmark)
+
+0.7.1 replaced the generic four-legged creature with species presets (fox, wolf, dog, cat, bear), each with its own
+ears, tail, snout, eyes and coat markings, after the 0.7.0 fox lost a point. **Claude Haiku 5.5** built the fox and a
+new cat brief (`11_cat`, written for this round) with the unchanged builder instructions. Two **Claude Sonnet 5.5**
+reviewers graded each blind pool with the unchanged `REVIEW_PROMPT.md`, one review per picture. Each run's grades
+from these pools are the `review_v71pool.json` and `review_v72pool.json` files next to it. Both pools also held
+all ten 0.7.0 builds and a 0.7.0 cat built from a checkout of the 0.7.0 code.
+
+- **Pool 1** (`_pool_map_v71.json`): the first species kit, `v71` and `v71b` (two fox builds).
+- **Pool 2** (`_pool_map_v72.json`): rebuilt after the first reviews, `v72`. The first reviews called the legs stilts,
+  the body a tube, the tail lumpy and the eyes tiny, and the skin showed a grid of straight lines from the voxel fuse.
+
+Between the pools the legs got shorter and sturdier, the torso more compact, the eyes sized per species and the tail
+tufts softer. The grid was fixed (the next paragraph explains how).
+
+The grid came from the parts, not the renderer. Spheres and capsules were built with a fixed 24 or 32 segments, so a
+large part such as the torso had facets wider than the voxels. The facets survived the voxel fuse as long straight
+lines and rings. A rotated remesh and smoothing did not remove them. Building each part with segments sized to the
+voxel did. This also changes `blob_blockout`, the toad and the character.
+
+| Brief | 0.7.0 | 0.7.1 first kit | 0.7.1 final |
+|---|---|---|---|
+| Fox, pool 1 | 4.50 | 4.67, 4.67 | not built yet |
+| Fox, pool 2 | 4.33 | 5.50, 6.00 | **6.83** (8 of 8 met) |
+| Cat, pool 1 | 4.33 | 4.17 | not built yet |
+| Cat, pool 2 | 4.67 | 5.00 | 5.17 (6 of 8 met) |
+
+What the numbers show:
+- **Each cell is one build and one review, and the reviewers are noisy.** The same v71 fox pictures scored 4.67 in
+  pool 1 and 5.50 and 6.00 in pool 2. Unchanged 0.7.0 pictures moved by up to 1.33: the toaster went from 5.83 to 4.67
+  and the car from 5.17 to 6.00. So only a difference well above about 1.3 means much.
+- **Fox:** in pool 2 the final kit scored 2.50 above the 0.7.0 fox. That is above the noise, but it is one build. The
+  kit was tuned while looking at the fox, so this brief is no longer held out.
+- **Cat:** 4.67 to 5.17 is within the noise, so the cat shows no measured gain. Reviewers still marked down the
+  drooping head with its low, bulbous muzzle, the thin straight legs and stripes that smear along the back.
+- The radio, toad, character, car, bookcase, truck, barrel, toaster and lamp were not rebuilt. Their pool-2 grades
+  (7.0, 6.83, 4.83, 6.0, 7.0, 3.67, 6.5, 4.67, 6.5) are re-reviews of the 0.7.0 pictures.
+

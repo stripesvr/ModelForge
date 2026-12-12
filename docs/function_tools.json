@@ -8786,7 +8786,7 @@
   "type": "function",
   "function": {
    "name": "create_creature",
-   "description": "Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0. Returns: {objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}",
+   "description": "Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0. Returns: {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, note}",
    "parameters": {
     "type": "object",
     "properties": {
@@ -8804,9 +8804,21 @@
        "quadruped"
       ]
      },
+     "species": {
+      "type": "string",
+      "default": "dog",
+      "description": "Quadruped species preset.",
+      "enum": [
+       "fox",
+       "wolf",
+       "dog",
+       "cat",
+       "bear"
+      ]
+     },
      "size": {
       "type": "number",
-      "description": "Body length (nose to rump) in meters.",
+      "description": "Body length (nose to rump, tail extra) in meters.",
       "default": 0.4,
       "exclusiveMinimum": 0
      },
@@ -8831,7 +8843,7 @@
       },
       "minItems": 3,
       "maxItems": 3,
-      "description": "Main (back) colour (sRGB)."
+      "description": "Main coat or back colour (sRGB). Default per species."
      },
      "belly_color": {
       "type": "array",
@@ -8840,7 +8852,7 @@
       },
       "minItems": 3,
       "maxItems": 3,
-      "description": "Belly colour (sRGB)."
+      "description": "Light colour: a toad's belly; a quadruped's chest, muzzle and tail tip markings (sRGB)."
      },
      "spot_color": {
       "type": "array",
@@ -8849,7 +8861,7 @@
       },
       "minItems": 3,
       "maxItems": 3,
-      "description": "Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped."
+      "description": "Dark colour: a toad's mottling; a quadruped's socks, ear backs, saddle or stripes (sRGB)."
      },
      "eye_color": {
       "type": "array",
@@ -8860,6 +8872,30 @@
       "maxItems": 3,
       "description": "Iris colour (sRGB)."
      },
+     "markings": {
+      "type": "boolean",
+      "default": true,
+      "description": "Quadruped: paint the species' markings (white chest and muzzle, dark socks, tail tip, stripes)."
+     },
+     "ear_style": {
+      "type": "string",
+      "description": "Quadruped ears, overriding the species: pointed (tall and cupped), floppy or round.",
+      "enum": [
+       "pointed",
+       "floppy",
+       "round"
+      ]
+     },
+     "tail_style": {
+      "type": "string",
+      "description": "Quadruped tail, overriding the species: bushy (big and tufted), thin, plain or stub.",
+      "enum": [
+       "bushy",
+       "thin",
+       "plain",
+       "stub"
+      ]
+     },
      "bumps": {
       "type": "integer",
       "default": 40,
@@ -8869,29 +8905,25 @@
      },
      "bulk": {
       "type": "number",
-      "description": "Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear.",
-      "default": 1.0,
+      "description": "Quadruped heaviness, overriding the species: 0.75 a cat or fox, 1.0 a dog, 1.5 a bear.",
       "minimum": 0.5,
       "maximum": 2.0
      },
      "leg_length": {
       "type": "number",
-      "description": "Quadruped leg length factor.",
-      "default": 1.0,
+      "description": "Quadruped leg length factor, overriding the species.",
       "minimum": 0.4,
       "maximum": 2.0
      },
      "snout": {
       "type": "number",
-      "description": "Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox.",
-      "default": 1.0,
+      "description": "Quadruped snout length factor, overriding the species: 0.45 a cat, 1.0 a dog, 1.35 a fox.",
       "minimum": 0.3,
       "maximum": 2.0
      },
      "roughness": {
       "type": "number",
-      "description": "Skin roughness: 0.3 wet, 0.7 dry or furry.",
-      "default": 0.45,
+      "description": "Skin roughness: 0.3 wet, 0.7 dry or furry. Default 0.45 for a toad, per species for fur.",
       "minimum": 0,
       "maximum": 1
      },

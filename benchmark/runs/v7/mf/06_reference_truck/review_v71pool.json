@@ -1,0 +1,5 @@
+{"grades":{"form":4,"proportion":4,"surface_quality":5,"materials":4,"lighting":6,"appeal":3},
+"flaws":["Crude boxes only; a stray vertical post pokes up above the cab","Front and back views show wheels as black blocks and the body as a flat slab","Single flat red for everything; no windows, lights or detail on the cab"],
+"checklist":[
+{"id":"06-04","verdict":"partly","evidence":"Cab, large cargo box and wheels are discernible but very crude and the vertical post is unexplained"},
+{"id":"06-05","verdict":"met","evidence":"Red body with black tyres and grey hubs"}]}

@@ -1,0 +1,225 @@
+{
+ "objects": [
+  "Cat",
+  "Cat_Eyes",
+  "Cat_Tail",
+  "Cat_Ear_L",
+  "Cat_Ear_R",
+  "Cat_Ear_Inner_L",
+  "Cat_Ear_Inner_R",
+  "Cat_Pupil_L",
+  "Cat_Pupil_R"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.098,
+  0.5596,
+  0.4708
+ ],
+ "bbox": {
+  "min": [
+   -0.049,
+   -0.2693,
+   0.0
+  ],
+  "max": [
+   0.049,
+   0.2904,
+   0.4708
+  ]
+ },
+ "triangles": 30576,
+ "validate": {
+  "Cat": {
+   "score": 93.4,
+   "problems": {
+    "boundary_edges": 40
+   },
+   "ngons": 0
+  },
+  "Cat_Eyes": {
+   "score": 92.1,
+   "problems": {
+    "boundary_edges": 72
+   },
+   "ngons": 0
+  },
+  "Cat_Tail": {
+   "score": 99.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Ear_L": {
+   "score": 99.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Ear_R": {
+   "score": 99.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Ear_Inner_L": {
+   "score": 99.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Ear_Inner_R": {
+   "score": 99.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Pupil_L": {
+   "score": 97.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Pupil_R": {
+   "score": 97.5,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [
+  "Cat_Eyes"
+ ],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Cat": {
+   "overlap": 0.0,
+   "stretch": 1.63,
+   "out_of_bounds": 0,
+   "texel_px_per_m": {
+    "min": 996.3,
+    "median": 1479.8,
+    "max": 1622.6
+   },
+   "image": "Cat_Coat",
+   "flat": false
+  },
+  "Cat_Tail": {
+   "overlap": 0.0,
+   "stretch": 1.21,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "8 failed, 11 warnings, 38 passed",
+  "fails": [
+   "scale_applied: Object scale is not 1",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9756,
+  "transforms": 0.8889,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8596
+ },
+ "rubric_score": 94.5,
+ "colour_families": [
+  "black",
+  "brown",
+  "green",
+  "orange",
+  "red",
+  "white",
+  "yellow"
+ ],
+ "image_channels": [
+  "base_color"
+ ],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "11-01",
+   "requirement": "About 0.45 m long (tail may add more)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.560 m (wanted 0.38-0.95)"
+  },
+  {
+   "id": "11-02",
+   "requirement": "Orange fur",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'brown', 'green', 'orange', 'red', 'white', 'yellow']"
+  },
+  {
+   "id": "11-03",
+   "requirement": "Darker tabby stripes on the back",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-04",
+   "requirement": "Cream chest",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-05",
+   "requirement": "Round head with a short muzzle",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-06",
+   "requirement": "Triangular ears with pink insides",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-07",
+   "requirement": "Green eyes with slit pupils",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-08",
+   "requirement": "Long thin tail held up",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-09",
+   "requirement": "Four legs standing on the ground",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-10",
+   "requirement": "Left and right sides match",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

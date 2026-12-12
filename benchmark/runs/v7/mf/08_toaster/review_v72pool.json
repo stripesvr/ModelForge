@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Neutral views are flat grey and show no chrome reflection; front is a blank slab",
+  "Slots look like flat dark strips, barely recessed; lever is a tiny black rectangle",
+  "Crumb tray is just a black bar; overall very plain with no detail or trim"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Body has rounded corners and edges in all views"
+  },
+  {
+   "id": "08-05",
+   "verdict": "partly",
+   "evidence": "Two dark slots on top, but they read as flat black strips with little depth"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Small black rectangular lever on the right end, minimal"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Black ribbed knob on the front with indicator mark"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Four small black feet visible at the base"
+  },
+  {
+   "id": "08-09",
+   "verdict": "partly",
+   "evidence": "Chrome body, black plastic knob and lever and dark slots, but neutral renders show body as dull grey"
+  }
+ ]
+}

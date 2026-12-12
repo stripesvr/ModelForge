@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Crown moulding is shallow and simple",
+  "Books are thin uniform blocks and very dense; little variation in size",
+  "Wood grain texture looks stretched on the sides"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Side panels and a solid back panel are visible in side and back views"
+  },
+  {
+   "id": "05-05",
+   "verdict": "met",
+   "evidence": "Five shelf bays are visible in the front view"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "A plinth is visible at the base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Top cornice has a stepped profile but it is slim and subtle"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "Many books in varied colours and heights on every shelf"
+  }
+ ]
+}

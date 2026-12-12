@@ -71,7 +71,9 @@ def fuse(name, parts, voxel, smooth, base):
     return ob
 
 
-def decimate_to(ob, max_tris):
+def decimate_to(ob, max_tris, keep_normals=False):
+    """Reduce to a triangle budget. keep_normals: copy the dense mesh's smooth normals onto the reduced one, so the long
+    thin triangles decimation leaves on gently curved skin don't show as facets and bands."""
     tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
     if max_tris and tris > max_tris:
         md = ob.modifiers.new("dec", "DECIMATE")
@@ -84,6 +86,27 @@ def decimate_to(ob, max_tris):
         ob.modifiers.clear()
         ob.data = me
         me.name = ob.name
+        if keep_normals:
+            hi = bpy.data.objects.new(ob.name + "_hi", old)
+            core.scene().collection.objects.link(hi)
+            hi.matrix_world = ob.matrix_world
+            for p in old.polygons:
+                p.use_smooth = True
+            for p in me.polygons:
+                p.use_smooth = True
+            dt = ob.modifiers.new("normals", "DATA_TRANSFER")
+            dt.object = hi
+            dt.use_loop_data = True
+            dt.data_types_loops = {"CUSTOM_NORMAL"}
+            dt.loop_mapping = "POLYINTERP_NEAREST"
+            core.view_layer().update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            me2 = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+            ob.modifiers.clear()
+            ob.data = me2
+            bpy.data.meshes.remove(me)
+            me2.name = ob.name
+            bpy.data.objects.remove(hi, do_unlink=True)
         bpy.data.meshes.remove(old)
     return sum(len(p.vertices) - 2 for p in ob.data.polygons)
 
@@ -201,8 +224,9 @@ def eye(bm, center, radius, look, iris_col_idx, pupil="round", mat_white=0, mat_
     ir = radius * iris
     z = math.sqrt(max(0.0, radius * radius - ir * ir))
     geo.lathe(bm, [(0, radius * 1.015), (ir * 0.6, radius * 1.0), (ir, z + radius * 0.012)], 10 if low else 16, m=fr, mat=mat_iris, cap=False)
-    if pupil == "slit":
-        geo.rounded_box(bm, (ir * 1.25, ir * 0.26, radius * 0.06), radius=ir * 0.12, edge_radius=0, segments=2,
+    if pupil in ("slit", "vslit"):
+        sz = (ir * 1.25, ir * 0.26, radius * 0.06) if pupil == "slit" else (ir * 0.3, ir * 1.3, radius * 0.06)
+        geo.rounded_box(bm, sz, radius=ir * 0.12, edge_radius=0, segments=2,
                         m=fr @ Matrix.Translation((0, 0, radius * 1.0)), mat=mat_pupil)
     else:
         geo.lathe(bm, [(0, radius * 1.03), (ir * 0.45, radius * 1.005), (ir * 0.5, radius * 0.97)], 8 if low else 12, m=fr, mat=mat_pupil, cap=False)
@@ -511,47 +535,12 @@ def create_creature(a):
         belly_fn = lambda p, n: (0.6 - (p.z - base.z) / (Hb * 0.9) + max(0.0, -n.z) * 0.6) * 1.6  # noqa: E731
         size_ref = L
     elif plan == "quadruped":
+        from . import quadruped
         L = Ls
-        Hs = L * 0.55 * a["leg_length"]                   # shoulder height
-        bw = L * 0.22 * a["bulk"]
-        P += [S("body", (0, -L * 0.12, Hs * 0.95), (bw * 1.15, L * 0.42, L * 0.3 * a["bulk"])),          # chest
-              S("body", (0, L * 0.18, Hs * 0.95), (bw, L * 0.4, L * 0.25 * a["bulk"])),                  # hindquarters
-              Cap("body", (0, -L * 0.12, Hs * 0.95), (0, L * 0.2, Hs * 0.97), L * 0.12 * a["bulk"], L * 0.11 * a["bulk"])]
-        neck_top = Vector((0, -L * 0.4, Hs * 1.18))
-        P.append(Cap("body", (0, -L * 0.26, Hs * 1.05), neck_top, L * 0.09 * a["bulk"], L * 0.075))
-        hc = neck_top + Vector((0, -L * 0.05, L * 0.03))
-        P += [S("body", hc, (L * 0.17, L * 0.2, L * 0.16)),
-              Cap("body", hc + Vector((0, -L * 0.06, -L * 0.02)), hc + Vector((0, -L * 0.17, -L * 0.04)), L * 0.055, L * 0.04 * a["snout"])]
-        P.append(S("nose", hc + Vector((0, -L * 0.2, -L * 0.03)), (L * 0.05, L * 0.03, L * 0.035)))
-        for sx in (-1, 1):
-            P.append(S("body", hc + Vector((sx * L * 0.06, L * 0.03, L * 0.09)), (L * 0.05, L * 0.03, L * 0.1), rot=(0, sx * 15, 0)))
-            eyes_at.append((hc + Vector((sx * L * 0.055, -L * 0.075, L * 0.03)), L * 0.022, Vector((sx * 0.5, -0.85, 0.1))))
-            lw = a["bulk"]
-            # front leg: shoulder blade, elbow behind, straight forearm, paw
-            sh_ = Vector((sx * bw * 0.34, -L * 0.2, Hs * 0.92))
-            el = Vector((sx * bw * 0.32, -L * 0.16, Hs * 0.5))
-            wr = Vector((sx * bw * 0.3, -L * 0.19, Hs * 0.12))
-            ft = Vector((sx * bw * 0.3, -L * 0.21, L * 0.03))
-            P += [S("legs", sh_ + Vector((0, 0, -Hs * 0.08)), (L * 0.13 * lw, L * 0.2, Hs * 0.42)),
-                  Cap("legs", sh_, el, L * 0.075 * lw, L * 0.05 * lw), Cap("legs", el, wr, L * 0.045 * lw, L * 0.033 * lw),
-                  Cap("legs", wr, ft, L * 0.033 * lw, L * 0.034 * lw),
-                  S("legs", ft + Vector((0, -L * 0.03, -L * 0.006)), (L * 0.075 * lw, L * 0.1, L * 0.05))]
-            # hind leg: big thigh, knee forward, hock back, vertical cannon
-            hp = Vector((sx * bw * 0.33, L * 0.24, Hs * 0.9))
-            kn = Vector((sx * bw * 0.34, L * 0.2, Hs * 0.52))
-            hk = Vector((sx * bw * 0.31, L * 0.31, Hs * 0.24))
-            ft2 = Vector((sx * bw * 0.3, L * 0.28, L * 0.03))
-            P += [S("legs", hp + Vector((0, -L * 0.02, -Hs * 0.12)), (L * 0.14 * lw, L * 0.24, Hs * 0.5)),
-                  Cap("legs", hp, kn, L * 0.08 * lw, L * 0.05 * lw), Cap("legs", kn, hk, L * 0.045 * lw, L * 0.034 * lw),
-                  Cap("legs", hk, ft2, L * 0.032 * lw, L * 0.033 * lw),
-                  S("legs", ft2 + Vector((0, -L * 0.03, -L * 0.006)), (L * 0.075 * lw, L * 0.1, L * 0.05))]
-        tail = [Vector((0, L * 0.38, Hs * 1.0)), Vector((0, L * 0.5, Hs * 1.05)), Vector((0, L * 0.6, Hs * 0.95))]
-        for t0, t1 in zip(tail, tail[1:]):
-            P.append(Cap("body", t0, t1, L * 0.035 * a["bulk"], L * 0.025))
-        top = a.get("color") or (0.55, 0.36, 0.2)
-        belly = a.get("belly_color") or (0.88, 0.8, 0.66)
-        spots = a.get("spot_color")
-        belly_fn = lambda p, n: (max(0.0, -n.z) * 1.6 - 0.3) * max(0.0, min(1.0, ((p.z - base.z) - Hs * 0.55) / (Hs * 0.15)))  # noqa: E731
+        Q = quadruped.build(a, L, rng)
+        P = Q["P"]
+        eyes_at = Q["eyes_at"]
+        mouth = Q["mouth"]
         size_ref = L
     else:
         raise ToolError("BAD_ARGUMENT", "unknown body_plan %r" % plan)
@@ -561,45 +550,62 @@ def create_creature(a):
         else:
             p.k["start"] = p.k["start"] + base
             p.k["end"] = p.k["end"] + base
-    voxel = a.get("voxel_size") or size_ref / 150
-    ob = fuse(name, P, voxel, 2, base)
+    if plan == "quadruped":
+        voxel = a.get("voxel_size") or size_ref / 190
+        ob = quadruped.fuse_with_shells(name, P, Q["shells"], voxel, 2)
+        quadruped.tuft(ob, base, Q["fur"], size_ref, Q["fur_region"])
+    else:
+        voxel = a.get("voxel_size") or size_ref / 150
+        ob = fuse(name, P, voxel, 2, base)
     # mouth: press a groove along the mouth line
     if mouth:
         bm = bmesh.new()
         bm.from_mesh(ob.data)
         bm.normal_update()
         pts = [base + m for m in mouth]
-        wid = size_ref * 0.018
-        depth = size_ref * 0.014
+        wid = size_ref * (0.018 if plan == "toad" else 0.006)
+        depth = size_ref * (0.014 if plan == "toad" else 0.005)
+        lo_m = Vector([min(p[i] for p in pts) - wid * 2.5 for i in range(3)])
+        hi_m = Vector([max(p[i] for p in pts) + wid * 2.5 for i in range(3)])
         for v in bm.verts:
+            c = v.co
+            if not (lo_m.x < c.x < hi_m.x and lo_m.y < c.y < hi_m.y and lo_m.z < c.z < hi_m.z):
+                continue
             d = min(((v.co - (a0 + (b0 - a0) * max(0.0, min(1.0, (v.co - a0).dot(b0 - a0) / max(1e-12, (b0 - a0).length_squared))))).length)
                     for a0, b0 in zip(pts, pts[1:]))
             if d < wid * 2.5:
                 v.co -= v.normal * depth * math.exp(-(d / wid) ** 2)
         bm.to_mesh(ob.data)
         bm.free()
-    tris = decimate_to(ob, a["max_tris"])
-    belly_attribute(ob, belly_fn)
-    ob.data.materials.append(gradient_material(name + "_Skin", top, belly, spots, rough=a["roughness"], bump=0.5, scale=size_ref))
+    tris = decimate_to(ob, a["max_tris"], keep_normals=True)
+    if plan == "quadruped":
+        quadruped.paint_coat(ob, base, Q["colour"])
+        ob.data.materials.append(quadruped.coat_material(name + "_Coat", a.get("roughness") or Q["rough"], size_ref))
+    else:
+        belly_attribute(ob, belly_fn)
+        ob.data.materials.append(gradient_material(name + "_Skin", top, belly, spots, rough=a.get("roughness") or 0.45, bump=0.5,
+                                                   scale=size_ref))
     for poly in ob.data.polygons:
         poly.use_smooth = True
     made = [ob]
     if plan == "quadruped":
-        # dark nose
-        nm = geo.flat_material(name + "_Nose", (0.05, 0.04, 0.04), 0.3)
+        # glossy dark nose
+        nm = geo.flat_material(name + "_Nose", (0.03, 0.025, 0.025), 0.25)
         ob.data.materials.append(nm)
+        nose = [p for p in P if p.zone == "nose"]
         for poly in ob.data.polygons:
             c = ob.matrix_world @ poly.center
-            if any(p.zone == "nose" and p.dist(c) < size_ref * 0.004 for p in P):
+            if any(p.dist(c) < size_ref * 0.004 for p in nose):
                 poly.material_index = 1
     extras = bmesh.new()
-    pupil = "slit" if plan == "toad" else "round"
+    pupil = "slit" if plan == "toad" else Q["pupil"]
     bvh = geo.bvh_of(ob)
     for c, r, look in eyes_at:
-        cc = place_on(bvh, base + c, look, r, 0.45 if plan == "toad" else 0.55, size_ref * 0.5)
-        eye(extras, cc, r, look, 1, pupil=pupil, iris=0.86 if plan == "toad" else 0.7)
-    iris = a.get("eye_color") or ((0.85, 0.6, 0.12) if plan == "toad" else (0.35, 0.22, 0.08))
-    emats = [geo.flat_material(name + "_EyeWhite", (0.9, 0.88, 0.8) if plan != "toad" else (0.2, 0.15, 0.05), 0.1),
+        cc = place_on(bvh, base + c, look, r, 0.45 if plan == "toad" else 0.6, size_ref * 0.5)
+        eye(extras, cc, r, look, 1, pupil=pupil, iris=0.86 if plan == "toad" else 0.78)
+    iris = a.get("eye_color") or ((0.85, 0.6, 0.12) if plan == "toad" else Q["iris"])
+    # animals show almost no white: a dark rim round the iris reads as the eye line
+    emats = [geo.flat_material(name + "_EyeWhite", (0.2, 0.15, 0.05) if plan == "toad" else (0.06, 0.04, 0.03), 0.1),
              geo.flat_material(name + "_Iris", iris, 0.1),
              geo.flat_material(name + "_Pupil", (0.01, 0.01, 0.01), 0.05)]
     eyes = geo.make_object(name + "_Eyes", extras, emats, (0, 0, 0), smooth_angle=60)
@@ -613,6 +619,12 @@ def create_creature(a):
     lo, hi = core.world_bbox(made)
     core.set_active(ob)
     total = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made)
-    return {"objects": [m.name for m in made], "body": ob.name, "body_plan": plan, "body_tris": tris, "total_tris": total,
-            "dimensions": rnd(hi - lo), "lowest_z": round(lo.z, 4),
-            "note": "One fused skin, symmetric, with a smooth belly colour and mottled top. Front is -Y."}
+    out = {"objects": [m.name for m in made], "body": ob.name, "body_plan": plan, "body_tris": tris, "total_tris": total,
+           "dimensions": rnd(hi - lo), "lowest_z": round(lo.z, 4),
+           "note": "One fused skin, symmetric, with a smooth belly colour and mottled top. Front is -Y."}
+    if plan == "quadruped":
+        out["species"] = a.get("species") or "dog"
+        out["note"] = ("One fused skin, symmetric, front is -Y, paws on the ground. Coat colours and markings are painted in the "
+                       "'coat' colour attribute (texture_bake turns them into an image for export). The tail is part of the "
+                       "skin and adds to the length.")
+    return out

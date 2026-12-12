@@ -70,8 +70,8 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 - **Kits: finished subjects in one call** (0.7.0): `create_vehicle` (hatchback, sedan, coupe, SUV, van, pickup with
   cut arches, recessed glass, lights, mirrors, wheels), `create_character` (proportioned by head count, one fused
-  skin, eyes, hair, a 19-bone rig and a looping walk), `create_creature` (toad or four-legged animal with a lighter
-  belly), `create_furniture` (bookcase with books, cupboard, chest of drawers, table) and `create_container` (barrel,
+  skin, eyes, hair, a 19-bone rig and a looping walk), `create_creature` (a toad, or a fox, wolf, dog, cat or bear
+  with its own ears, tail, snout and coat markings), `create_furniture` (bookcase with books, cupboard, chest of drawers, table) and `create_container` (barrel,
   crate). Parts that mount on another object's real surface with no gap: `create_housing`, `create_grille`,
   `create_knob` (knob, dial, button, toggle), `create_handle`, `surface_panel`; `snap_to_surface` closes gaps.
   `critique` measures a model for the flaws reviewers mark down (floating parts, raw primitives, flat materials,

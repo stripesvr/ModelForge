@@ -1,0 +1,149 @@
+{
+ "objects": [
+  "Cat",
+  "Cat_Eyes"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.1224,
+  0.7555,
+  0.4401
+ ],
+ "bbox": {
+  "min": [
+   -0.0612,
+   -0.239,
+   0.0
+  ],
+  "max": [
+   0.0613,
+   0.5165,
+   0.4401
+  ]
+ },
+ "triangles": 30158,
+ "validate": {
+  "Cat": {
+   "score": 92.5,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cat_Eyes": {
+   "score": 97.5,
+   "problems": {
+    "boundary_edges": 32,
+    "ngons": 4
+   },
+   "ngons": 4
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "2 failed, 4 warnings, 9 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.95,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8667
+ },
+ "rubric_score": 96.3,
+ "colour_families": [
+  "black",
+  "green",
+  "orange"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "11-01",
+   "requirement": "About 0.45 m long (tail may add more)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.755 m (wanted 0.38-0.95)"
+  },
+  {
+   "id": "11-02",
+   "requirement": "Orange fur",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'green', 'orange']"
+  },
+  {
+   "id": "11-03",
+   "requirement": "Darker tabby stripes on the back",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-04",
+   "requirement": "Cream chest",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-05",
+   "requirement": "Round head with a short muzzle",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-06",
+   "requirement": "Triangular ears with pink insides",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-07",
+   "requirement": "Green eyes with slit pupils",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-08",
+   "requirement": "Long thin tail held up",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-09",
+   "requirement": "Four legs standing on the ground",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "11-10",
+   "requirement": "Left and right sides match",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

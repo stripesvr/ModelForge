@@ -1,0 +1,11 @@
+{"grades":{"form":4,"proportion":4,"surface_quality":4,"materials":5,"lighting":6,"appeal":4},
+"flaws":["Body and tail are one long tube, tail is segmented and not bushy; white tip is a plain sphere","Fur shows banding and moire ripples across the surface","Legs are stiff stilts with boot-like black feet; white chest blob hangs off the front"],
+"checklist":[
+{"id":"09-03","verdict":"met","evidence":"White chest ovoid and a small white muzzle patch"},
+{"id":"09-04","verdict":"met","evidence":"Dark grey lower legs and feet on all four legs"},
+{"id":"09-05","verdict":"met","evidence":"Two tall pointed cone ears"},
+{"id":"09-06","verdict":"partly","evidence":"Tail is large and thick with a white tip, but lumpy and tube-like rather than bushy"},
+{"id":"09-07","verdict":"met","evidence":"Narrow pointed snout ending in a black nose"},
+{"id":"09-08","verdict":"met","evidence":"Two small black eyes on the head"},
+{"id":"09-09","verdict":"met","evidence":"Four legs reach the ground in the side view"},
+{"id":"09-10","verdict":"met","evidence":"Front and back views look symmetric"}]}

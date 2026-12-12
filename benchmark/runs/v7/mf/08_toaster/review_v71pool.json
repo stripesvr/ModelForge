@@ -1,0 +1,9 @@
+{"grades":{"form":6,"proportion":6,"surface_quality":6,"materials":6,"lighting":6,"appeal":5},
+"flaws":["Neutral views show flat grey featureless sides with no readable detail","Lever is a small black block, and the crumb tray is a flat black strip on the front","Slots are thin dark bands with little visible depth"],
+"checklist":[
+{"id":"08-04","verdict":"met","evidence":"Smoothly rounded body corners in all views"},
+{"id":"08-05","verdict":"partly","evidence":"Two dark slots in top, visible in beauty and three-quarter, but depth is not clearly shown"},
+{"id":"08-06","verdict":"met","evidence":"Black lever block on the right end"},
+{"id":"08-07","verdict":"met","evidence":"Black ridged knob with pointer on the front"},
+{"id":"08-08","verdict":"met","evidence":"Small black feet at the base in front and side views"},
+{"id":"08-09","verdict":"met","evidence":"Chrome body, black plastic knob, lever and tray, dark slot interiors"}]}

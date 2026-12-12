@@ -1,0 +1,15 @@
+[
+["requirements", {"action":"set","request":"Stylized standing ginger tabby house cat about 0.45 m nose to rump (tail extra): orange fur, darker tabby stripes on back, cream chest, round head with short muzzle and small nose, triangular ears with pink insides, green eyes with slit pupils, long thin tail held up, four legs on the ground, left and right sides match. Z up, +Y back, lowest point z=0.","items":[
+{"id":"R1","text":"about 0.45 m nose to rump","kind":"scale","check":{"type":"dimension","axis":"y","value":0.45,"tolerance":0.25}},
+{"text":"orange fur","kind":"color","check":{"type":"colour","families":["orange"]}},
+{"text":"darker tabby stripes on back","kind":"style"},
+{"text":"cream chest","kind":"color"},
+{"text":"round head with short muzzle and small nose","kind":"proportion"},
+{"text":"triangular ears with pink insides","kind":"part"},
+{"text":"green eyes with slit pupils","kind":"color"},
+{"text":"long thin tail held up","kind":"proportion"},
+{"text":"four legs standing on the ground","kind":"part","check":{"type":"part","name":"leg","count":4}},
+{"text":"left and right sides match","kind":"other"}
+]}],
+["create_creature", {"name":"Cat","body_plan":"quadruped","species":"cat","size":0.45,"location":[0,0,0],"color":[0.93,0.52,0.16],"belly_color":[0.96,0.92,0.80],"spot_color":[0.45,0.22,0.07],"eye_color":[0.25,0.75,0.35]}]
+]

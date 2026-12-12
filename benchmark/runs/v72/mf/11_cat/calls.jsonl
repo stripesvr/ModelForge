@@ -1,0 +1,25 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.01}
+{"tool": "subject_facts", "ok": true, "seconds": 0.02}
+{"tool": "subject_facts", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "subject_facts", "ok": true, "seconds": 0.01}
+{"tool": "create_creature", "ok": true, "seconds": 5.38}
+{"tool": "render_contact_sheet", "ok": true, "seconds": 1.08}
+{"tool": "object_info", "ok": true, "seconds": 0.08}
+{"tool": "render_view", "ok": true, "seconds": 0.49}
+{"tool": "render_view", "ok": true, "seconds": 0.43}
+{"tool": "critique", "ok": true, "seconds": 0.43}
+{"tool": "measure", "ok": false, "seconds": 0.04, "error": "MISSING_ARGUMENT"}
+{"tool": "subject_facts", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "render_view", "ok": true, "seconds": 0.44}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.34}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.37}
+{"tool": "studio_shot", "ok": true, "seconds": 1.61}
+{"tool": "render_final", "ok": true, "seconds": 0.96}
+{"tool": "save_blend", "ok": true, "seconds": 0}

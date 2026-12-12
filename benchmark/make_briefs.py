@@ -193,6 +193,25 @@ BRIEFS = {
             V("Left and right sides match"),
         ],
     },
+    "11_cat": {
+        "title": "Organic animal: standing tabby cat",
+        "request": "Make a stylized standing house cat about 0.45 m long from nose to rump (tail extra). A ginger tabby: orange "
+                   "fur with darker stripes across the back, a cream chest, a round head with a short muzzle and a small nose, "
+                   "triangular ears with pink insides, green eyes with slit pupils, and a long thin tail held up. Four legs "
+                   "standing on the ground. Left and right sides match.",
+        "checklist": [
+            A("About 0.45 m long (tail may add more)", type="dimension", axis="max", min=0.38, max=0.95),
+            A("Orange fur", type="colour", families=["orange"]),
+            V("Darker tabby stripes on the back"),
+            V("Cream chest"),
+            V("Round head with a short muzzle"),
+            V("Triangular ears with pink insides"),
+            V("Green eyes with slit pupils"),
+            V("Long thin tail held up"),
+            V("Four legs standing on the ground"),
+            V("Left and right sides match"),
+        ],
+    },
     "10_desk_lamp": {
         "title": "Mechanical prop: articulated desk lamp",
         "request": "Make an articulated desk lamp about 0.45 m tall. A round weighted base, a lower and an upper arm joined by "

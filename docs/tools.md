@@ -1,6 +1,6 @@
 # ModelForge tool reference
 
-Generated from `schema/tools.json` (schema version 0.7.0) by `python scripts/build.py`. Do not edit by hand.
+Generated from `schema/tools.json` (schema version 0.7.1) by `python scripts/build.py`. Do not edit by hand.
 
 147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
@@ -3501,7 +3501,7 @@ Make a whole humanoid character in one call, with correct proportions from the h
 
 ### create_creature
 
-Make a whole creature in one call as one fused, symmetric skin with a smooth lighter belly, mottled top and real eyes. toad: a sitting amphibian with a wide head, bulging eyes under brow ridges, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, and warts over the back. quadruped: a four-legged animal (dog, cat, fox, bear by bulk, snout and leg_length) with neck, head, snout, nose, ears, legs, paws and tail. Front is -Y, feet on z = 0.
+Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0.
 
 *changes the scene (checkpointed)*
 
@@ -3509,22 +3509,26 @@ Make a whole creature in one call as one fused, symmetric skin with a smooth lig
 |---|---|---|---|---|
 | `name` | string |  | `"Creature"` | Name of the body. |
 | `body_plan` | one of `toad`, `quadruped` |  | `"toad"` | Body plan. |
-| `size` | number |  | `0.4` | Body length (nose to rump) in meters. |
+| `species` | one of `fox`, `wolf`, `dog`, `cat`, `bear` |  | `"dog"` | Quadruped species preset. |
+| `size` | number |  | `0.4` | Body length (nose to rump, tail extra) in meters. |
 | `location` | [number, number, number] |  | `[0, 0, 0]` | Point on the ground under the creature. |
-| `color` | [number, number, number] |  |  | Main (back) colour (sRGB). |
-| `belly_color` | [number, number, number] |  |  | Belly colour (sRGB). |
-| `spot_color` | [number, number, number] |  |  | Mottling colour on the back (sRGB). Default: a darker shade of color for a toad, none for a quadruped. |
+| `color` | [number, number, number] |  |  | Main coat or back colour (sRGB). Default per species. |
+| `belly_color` | [number, number, number] |  |  | Light colour: a toad's belly; a quadruped's chest, muzzle and tail tip markings (sRGB). |
+| `spot_color` | [number, number, number] |  |  | Dark colour: a toad's mottling; a quadruped's socks, ear backs, saddle or stripes (sRGB). |
 | `eye_color` | [number, number, number] |  |  | Iris colour (sRGB). |
+| `markings` | boolean |  | `true` | Quadruped: paint the species' markings (white chest and muzzle, dark socks, tail tip, stripes). |
+| `ear_style` | one of `pointed`, `floppy`, `round` |  |  | Quadruped ears, overriding the species: pointed (tall and cupped), floppy or round. |
+| `tail_style` | one of `bushy`, `thin`, `plain`, `stub` |  |  | Quadruped tail, overriding the species: bushy (big and tufted), thin, plain or stub. |
 | `bumps` | integer |  | `40` | Warts on a toad's back (each mirrored). |
-| `bulk` | number |  | `1.0` | Quadruped heaviness: 0.8 a cat or fox, 1.0 a dog, 1.4 a bear. |
-| `leg_length` | number |  | `1.0` | Quadruped leg length factor. |
-| `snout` | number |  | `1.0` | Quadruped snout length factor: 0.6 a cat, 1.0 a dog, 1.4 a fox. |
-| `roughness` | number |  | `0.45` | Skin roughness: 0.3 wet, 0.7 dry or furry. |
+| `bulk` | number |  |  | Quadruped heaviness, overriding the species: 0.75 a cat or fox, 1.0 a dog, 1.5 a bear. |
+| `leg_length` | number |  |  | Quadruped leg length factor, overriding the species. |
+| `snout` | number |  |  | Quadruped snout length factor, overriding the species: 0.45 a cat, 1.0 a dog, 1.35 a fox. |
+| `roughness` | number |  |  | Skin roughness: 0.3 wet, 0.7 dry or furry. Default 0.45 for a toad, per species for fur. |
 | `max_tris` | integer |  | `30000` | Triangle budget. |
 | `voxel_size` | number |  |  | Detail size in meters. Default size / 150. |
 | `seed` | integer |  | `7` | Variation seed for warts. |
 
-**Returns:** {objects, body, body_plan, body_tris, total_tris, dimensions, lowest_z, note}
+**Returns:** {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, note}
 
 **Example:**
 

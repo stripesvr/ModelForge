@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Handle is ghosted/transparent in neutral views and reads as a thin line from the side",
+  "Body surface slightly mottled in neutral renders; dial face flat grey",
+  "Feet very small and the back is a blank slab"
+ ],
+ "checklist": [
+  {
+   "id": "01-04",
+   "verdict": "met",
+   "evidence": "Dark grille with many horizontal slats clearly visible on the front"
+  },
+  {
+   "id": "01-05",
+   "verdict": "met",
+   "evidence": "Round dial with chrome ring on the front right"
+  },
+  {
+   "id": "01-06",
+   "verdict": "met",
+   "evidence": "Two black knobs below the dial"
+  },
+  {
+   "id": "01-07",
+   "verdict": "met",
+   "evidence": "Chrome arched handle on top in the beauty shot"
+  },
+  {
+   "id": "01-08",
+   "verdict": "met",
+   "evidence": "Four small black feet visible in front and back views"
+  },
+  {
+   "id": "01-09",
+   "verdict": "met",
+   "evidence": "Body corners are softly rounded with clean highlights"
+  },
+  {
+   "id": "01-10",
+   "verdict": "met",
+   "evidence": "Teal paint, chrome trim and handle, dark grille and black knobs are distinct"
+  }
+ ]
+}
