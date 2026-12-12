@@ -14,8 +14,6 @@ and measure every result.
 built with Python scripts through a general-purpose Blender add-on, not with ModelForge's tools. It is here to
 show what an AI can do in Blender.*
 
-![A pistol built by Claude from one side picture](docs/images/pistol.png)
-
 *This one was built with ModelForge tools only, from one side-view picture. [How it was made](examples/pistol/).*
 
 | | |
