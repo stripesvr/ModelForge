@@ -10,9 +10,6 @@ and measure every result.
 |---|---|
 | ![Clown monster, three-quarter view](docs/images/clown.png) | ![Clown monster, front view](docs/images/clown_front.png) |
 
-*A game monster Claude modelled, textured and rigged in Blender. To be clear about what made it: this one was
-built with Python scripts through a general-purpose Blender add-on, not with ModelForge's tools. It is here to
-show what an AI can do in Blender.*
 
 ## Start here
 
