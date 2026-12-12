@@ -6,189 +6,197 @@
 <title>ModelForge: let an AI model in Blender</title>
 <meta name="description" content="A free Blender add-on that lets Claude and other AIs build 3D models in your Blender and check their own work.">
 <style>
-/* Styled after Blender's own interface: grey window, header bars, panels, blue for active, orange for selected. */
 :root{
-  --win:#1d1d1d; --bar:#2b2b2b; --panel:#303030; --field:#232323; --view:#3a3a3a; --line:#161616; --edge:#454545;
-  --text:#e6e6e6; --mute:#a8a8a8; --dim:#7a7a7a; --blue:#4772b3; --orange:#f5913d;
+  --bg:#09090b; --card:#111114; --card2:#16161a; --line:#232329; --line2:#2e2e36;
+  --text:#f4f4f5; --mute:#a1a1aa; --dim:#6b6b76; --accent:#ff8a3d; --ok:#4ade80;
   --before:#338ced; --after:#e76624;
   --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,Menlo,monospace;
 }
 *{box-sizing:border-box;scrollbar-width:none}
 *::-webkit-scrollbar{display:none}
-html{scroll-behavior:smooth;scroll-padding-top:44px}
-body{margin:0;background:var(--win);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:#8fb3ee;text-decoration:none} a:hover{text-decoration:underline}
-code{font-family:var(--mono);font-size:.9em}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:720px;z-index:-1;pointer-events:none;background:radial-gradient(900px 480px at 50% -120px,rgba(255,138,61,.13),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
 
-/* top bar, like Blender's menu strip */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:2px;height:34px;padding:0 8px;background:var(--bar);border-bottom:1px solid var(--line);font-size:13.5px}
-.top b{display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;font-weight:600}
-.top b i{width:14px;height:14px;border:2px solid var(--orange);border-radius:3px;display:block}
-.top a{color:var(--text);padding:4px 11px;border-radius:4px} .top a:hover{background:#3f3f3f;text-decoration:none}
-.top .r{margin-left:auto;background:var(--blue)} .top .r:hover{background:#5683c6}
+nav{position:sticky;top:0;z-index:10;background:rgba(9,9,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+.logo svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linejoin:round}
+.links{margin-left:auto;display:flex;align-items:center;gap:30px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15.5px;background:var(--text);color:var(--bg);transition:background .15s}
+.btn:hover{background:#fff}
+.btn.sm{padding:8px 16px;font-size:14.5px}
+.btn.line{background:none;color:var(--text);border:1px solid var(--line2)} .btn.line:hover{background:var(--card2)}
 
-/* the 3D viewport */
-.view{position:relative;height:min(78vh,700px);min-height:520px;background:var(--view);border-bottom:1px solid var(--line);overflow:hidden}
-#vp{position:absolute;inset:0;width:100%;height:100%}
-.overlay{position:absolute;left:16px;top:14px;font:12.5px/1.5 var(--mono);color:#d0d0d0;text-shadow:0 1px 2px #000;pointer-events:none}
-.hero{position:absolute;left:clamp(16px,6vw,84px);bottom:clamp(28px,9vh,84px);max-width:540px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-h1{font-size:clamp(34px,5.6vw,60px);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
-.hero p{font-size:clamp(16px,1.7vw,19px);color:#dcdcdc;margin:0 0 22px}
-.btn{display:inline-block;padding:10px 20px;border-radius:5px;background:var(--blue);color:#fff;font-weight:600;font-size:15px;text-shadow:none}
-.btn:hover{background:#5683c6;text-decoration:none}
+header{padding:84px 0 96px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.tag{display:inline-block;font-size:13.5px;color:var(--accent);border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.08);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(40px,5.2vw,66px);line-height:1.03;letter-spacing:-.04em;margin:0 0 20px;font-weight:700}
+h1 span{color:var(--accent)}
+.lede{font-size:19px;color:var(--mute);margin:0 0 32px;max-width:460px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
 
-/* the sidebar tab, as it appears in Blender */
-.npanel{position:absolute;right:0;top:0;bottom:0;width:300px;background:rgba(48,48,48,.94);border-left:1px solid var(--line);display:flex;flex-direction:column;font-size:13px}
-.npanel h4{margin:0;padding:8px 12px;font-size:13px;font-weight:600;background:var(--bar);border-bottom:1px solid var(--line)}
-.npanel h4::before{content:"\25BE";margin-right:8px;color:var(--mute)}
-.status{display:flex;align-items:center;gap:8px;margin:10px 12px;padding:8px 10px;background:var(--field);border-radius:4px;font-family:var(--mono);font-size:12.5px}
-.status i{width:8px;height:8px;border-radius:50%;background:#6fcf6f}
-.log{flex:1;overflow:hidden;margin:10px 12px 12px;padding:8px 10px;background:var(--field);border-radius:4px;font:12.5px/1.75 var(--mono);color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end}
-.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:in .3s ease}
-.log .ok{color:#6fcf6f} .log .say{color:var(--text)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
+/* product demo */
+.demo{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02)}
+.demo .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--dim)}
+.demo .bar i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:block}
+.demo .bar span{margin-left:8px}
+.demo .bar em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:7px;color:var(--mute)}
+.demo .bar em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.split{display:grid;grid-template-columns:230px 1fr}
+.chat{padding:16px 14px;border-right:1px solid var(--line);min-height:330px;font-size:13px}
+.you{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);line-height:1.45;margin-bottom:14px;min-height:60px}
+.calls{font:12.5px/1.9 var(--mono);color:var(--mute)}
+.calls div{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calls div.on{opacity:1;transform:none}
+.calls div::before{content:"\2713";color:var(--ok);margin-right:8px}
+.calls div.done{color:var(--text)} .calls div.done::before{content:"\25CF";color:var(--accent)}
+#vp{display:block;width:100%;height:100%;min-height:330px;background:radial-gradient(120% 90% at 50% 20%,#1b1b20,#0d0d10)}
 
-/* content panels */
-main{max-width:920px;margin:0 auto;padding:34px 20px 60px;display:grid;gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.panel>h2{margin:0;padding:9px 14px;font-size:14px;font-weight:600;background:var(--bar);border-bottom:1px solid var(--line)}
-.panel>h2::before{content:"\25BE";margin-right:9px;color:var(--mute)}
-.body{padding:18px 18px 20px}
-.lead{margin:0 0 16px;color:var(--mute);font-size:16px}
-.props{display:grid;gap:5px;margin:0}
-.props div{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
-.props dt{text-align:right;color:var(--mute);font-size:14px}
-.props dd{margin:0;background:var(--field);border-radius:4px;padding:6px 11px;font-size:14.5px}
-.vs{width:100%;border-collapse:separate;border-spacing:0 5px;margin:-5px 0;font-size:14.5px}
-.vs th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:2px 11px}
-.vs th:first-child,.vs td:first-child{text-align:right;color:var(--mute);width:150px;padding-left:0;font-size:14px}
-.vs td{padding:7px 11px;vertical-align:top;text-align:left}
-.vs td:nth-child(2){background:var(--field);border-radius:4px 0 0 4px;color:var(--mute)}
-.vs td:nth-child(3){background:var(--field);border-radius:0 4px 4px 0;box-shadow:inset 3px 0 0 var(--blue);color:var(--text)}
-.vs th:nth-child(3){color:var(--text)}
-.fine{margin:14px 0 0;color:var(--dim);font-size:13.5px}
-.prompt{background:var(--field);border-radius:5px;border:1px solid var(--line)}
-.prompt .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
-.prompt button{font:600 13px system-ui;color:#fff;background:var(--blue);border:0;border-radius:4px;padding:7px 16px;cursor:pointer}
-.prompt button:hover{background:#5683c6}
-.prompt pre{margin:0;padding:14px 16px;font:13px/1.65 var(--mono);color:#d2d2d2;white-space:pre-wrap;max-height:360px;overflow:auto}
-.after{margin:14px 0 0;color:var(--mute);font-size:14.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
-.stats div{background:var(--field);border-radius:4px;padding:12px 14px}
-.stats b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15}
-.stats span{color:var(--mute);font-size:13px;line-height:1.35;display:block;margin-top:3px}
-.chead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.chead h3{margin:0;font-size:15px;font-weight:600}
-.chead h3 small{font-weight:400;color:var(--mute);font-size:13.5px;margin-left:8px}
-.seg{display:inline-flex;background:var(--field);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
-.seg button{font:13px system-ui;color:var(--text);background:none;border:0;padding:6px 13px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:4px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
-.row{display:grid;grid-template-columns:96px 1fr 52px;gap:12px;align-items:center;padding:7px 4px;border-top:1px solid #3d3d3d}
-.row:hover{background:#383838}
-.row .name{font-size:14px}
-.track{display:grid;gap:2px;margin-right:44px}
-.bar-m{height:12px;border-radius:0 4px 4px 0;position:relative;min-width:2px;transition:width .5s ease}
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.12;margin:0 0 12px;font-weight:650}
+.sub{color:var(--mute);margin:0 0 40px;max-width:620px;font-size:18px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s,background .2s}
+.card:hover{border-color:var(--line2);background:var(--card2)}
+.card h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
+.card svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px;display:block}
+
+.vs{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.vs .r{display:grid;grid-template-columns:190px 1fr 1fr;border-top:1px solid var(--line);font-size:15.5px}
+.vs .r:first-child{border-top:0;font-size:13.5px;font-weight:600}
+.vs .r>*{padding:15px 20px}
+.vs .r>:nth-child(1){color:var(--mute)}
+.vs .r>:nth-child(2){color:var(--dim)}
+.vs .r>:nth-child(3){background:rgba(255,138,61,.055);border-left:1px solid rgba(255,138,61,.28);color:var(--text)}
+.vs .r:first-child>:nth-child(3){color:var(--accent)}
+.fine{margin:16px 0 0;color:var(--dim);font-size:14px}
+
+.prompt{background:var(--card);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.prompt .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.prompt button{font:600 14px system-ui;color:var(--bg);background:var(--accent);border:0;border-radius:9px;padding:9px 20px;cursor:pointer;transition:filter .15s}
+.prompt button:hover{filter:brightness(1.1)}
+.prompt pre{margin:0;padding:20px 22px;font:13.5px/1.7 var(--mono);color:#d4d4d8;white-space:pre-wrap;max-height:380px;overflow:auto}
+.next{margin:20px 0 0;color:var(--mute);font-size:15.5px}
+.next a{color:var(--text);border-bottom:1px solid var(--line2)} .next a:hover{border-color:var(--accent)}
+
+.stat b{display:block;font-size:38px;letter-spacing:-.035em;line-height:1.05;font-weight:650}
+.stat span{display:block;color:var(--mute);font-size:14.5px;margin-top:8px;line-height:1.4}
+.chart{margin-top:14px;padding:28px}
+.chead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chead h3{margin:0;font-size:18px}
+.cap{color:var(--mute);font-size:14.5px;margin:0 0 16px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;padding:3px;gap:3px}
+.seg button{font:600 13px system-ui;color:var(--mute);background:none;border:0;padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--line2);color:var(--text)}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.row{display:grid;grid-template-columns:104px 1fr 56px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row .name{font-size:15px}
+.track{display:grid;gap:3px;margin-right:48px}
+.bar-m{height:12px;border-radius:0 4px 4px 0;position:relative;min-width:2px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .bar-m.b{background:var(--before)} .bar-m.a{background:var(--after)}
-.bar-m span{position:absolute;left:calc(100% + 7px);top:50%;transform:translateY(-50%);font:12px var(--mono);color:var(--mute)}
+.bar-m span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:12.5px var(--mono);color:var(--mute)}
 .bar-m.a span{color:var(--text)}
-.delta{font:12px var(--mono);color:var(--mute);text-align:right}
-.tip{position:fixed;pointer-events:none;background:#181818;border:1px solid var(--edge);border-radius:5px;padding:8px 10px;font-size:12.5px;opacity:0;transition:opacity .12s;z-index:20;min-width:160px}
-.tip b{display:block;margin-bottom:3px} .tip div{display:flex;justify-content:space-between;gap:16px;color:var(--mute)} .tip em{font-style:normal;font-family:var(--mono);color:var(--text)}
-details{margin-top:12px;font-size:13.5px;color:var(--mute)} summary{cursor:pointer}
-table.t{width:100%;border-collapse:collapse;margin-top:8px}
-.t th,.t td{text-align:right;padding:6px 8px;border-bottom:1px solid #3d3d3d} .t th:first-child,.t td:first-child{text-align:left}
-.t th{color:var(--dim);font-weight:600;font-size:12px} .t td{font-family:var(--mono);color:var(--text)} .t td:first-child{font-family:inherit}
+.delta{font:12.5px var(--mono);color:var(--mute);text-align:right}
+.tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:13px;opacity:0;transition:opacity .12s;z-index:20;min-width:170px}
+.tip b{display:block;margin-bottom:4px} .tip div{display:flex;justify-content:space-between;gap:18px;color:var(--mute)} .tip em{font-style:normal;font-family:var(--mono);color:var(--text)}
+details{margin-top:14px;font-size:14px;color:var(--mute)} summary{cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;font-size:12.5px} td{font-family:var(--mono);color:var(--text)} td:first-child{font-family:inherit}
 
-/* status bar */
-.foot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;padding:7px 12px;background:var(--bar);border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
-.foot a{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 
-@media (max-width:860px){.npanel{display:none}}
-@media (max-width:600px){
-  .top a.hide{display:none}
-  .props div{grid-template-columns:1fr;gap:2px} .props dt{text-align:left}
-  .vs,.vs tbody,.vs tr,.vs td{display:block} .vs thead{display:none}
-  .vs tr{margin-bottom:10px} .vs td:first-child{width:auto;text-align:left;padding:0 0 3px;color:var(--text);font-weight:600}
-  .vs td:nth-child(2){border-radius:4px 4px 0 0} .vs td:nth-child(3){border-radius:0 0 4px 4px}
-  .vs td:nth-child(2)::before{content:"Script-based: ";color:var(--dim)} .vs td:nth-child(3)::before{content:"ModelForge: ";color:var(--mute)}
-  .stats{grid-template-columns:1fr 1fr}
-  .row{grid-template-columns:72px 1fr 44px;gap:8px} .track{margin-right:38px}
-  .view{min-height:460px}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:940px){.hero{grid-template-columns:1fr;gap:44px} .g3,.g4{grid-template-columns:1fr 1fr} header{padding:60px 0 72px}}
+@media (max-width:620px){
+  .links a.hide{display:none} .links{gap:16px}
+  .g3{grid-template-columns:1fr} .split{grid-template-columns:1fr} .chat{border-right:0;border-bottom:1px solid var(--line);min-height:0} #vp{min-height:260px}
+  .vs .r{grid-template-columns:1fr} .vs .r:first-child{display:none} .vs .r>*{padding:8px 16px} .vs .r>:nth-child(1){padding-top:14px;color:var(--text);font-weight:600}
+  .vs .r>:nth-child(2)::before{content:"Script-based: "} .vs .r>:nth-child(3)::before{content:"ModelForge: ";color:var(--accent)}
+  .vs .r>:nth-child(3){border-left:0;padding-bottom:14px}
+  section{padding:64px 0} .row{grid-template-columns:74px 1fr 44px;gap:8px} .track{margin-right:40px} .stat b{font-size:30px} .chart{padding:20px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important} .rv{opacity:1;transform:none} html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <b><i></i>ModelForge</b>
-  <a class="hide" href="#does">What it does</a>
-  <a class="hide" href="#why">Why this one</a>
-  <a class="hide" href="#setup">Setup</a>
-  <a class="hide" href="#benchmarks">Benchmarks</a>
-  <a class="hide" href="tutorial.html">Docs</a>
-  <a class="r" href="https://github.com/stripesvr/ModelForge/releases/latest">Download</a>
-</div>
-
-<div class="view">
-  <canvas id="vp" aria-hidden="true"></canvas>
-  <div class="overlay">User Perspective<br>(1) Collection | Cube</div>
-  <div class="hero">
-    <h1>Let an AI model in Blender.</h1>
-    <p>A free add-on that lets Claude and other AIs build 3D models in your Blender, and check their own work.</p>
-    <a class="btn" href="#setup">Set it up</a>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300z"/><path d="M12 21.500V12M3.500 7.300L12 12l8.500-4.700"/></svg>ModelForge</a>
+  <div class="links">
+    <a class="hide" href="#does">What it does</a>
+    <a class="hide" href="#why">Why this one</a>
+    <a class="hide" href="#benchmarks">Benchmarks</a>
+    <a class="hide" href="tutorial.html">Docs</a>
+    <a class="btn sm" href="#setup">Set it up</a>
   </div>
-  <aside class="npanel" aria-hidden="true">
-    <h4>ModelForge</h4>
-    <div class="status"><i></i>Listening on 127.0.0.1:9876</div>
-    <h4>Recent calls</h4>
-    <div class="log" id="log"></div>
-  </aside>
-</div>
+</div></nav>
 
-<main>
-  <section class="panel" id="does">
-    <h2>What it does</h2>
-    <div class="body">
-      <p class="lead">You type what you want. The AI builds it in Blender with 133 checked tools while you watch.</p>
-      <dl class="props">
-        <div><dt>Model</dt><dd>Shapes, bevels, cut-in details, models from reference pictures</dd></div>
-        <div><dt>Texture</dt><dd>Paint, PBR materials, surface patterns</dd></div>
-        <div><dt>Sculpt</dt><dd>Ten brushes, then a lighter mesh from the sculpt</dd></div>
-        <div><dt>Rig and animate</dt><dd>Skeletons, skinning, keyframes, a walk cycle</dd></div>
-        <div><dt>Simulate</dt><dd>Rigid bodies, cloth, smoke, fire, liquid, hair</dd></div>
-        <div><dt>Light and render</dt><dd>Studio lighting, cameras, pictures, animations</dd></div>
-      </dl>
+<header id="top"><div class="wrap hero">
+  <div>
+    <div class="tag">Free and open source</div>
+    <h1>Let an AI model in <span>Blender.</span></h1>
+    <p class="lede">An add-on that lets Claude and other AIs build 3D models in your Blender, and check their own work.</p>
+    <div class="cta"><a class="btn" href="#setup">Set it up</a><a class="btn line" href="#does">See what it does</a></div>
+  </div>
+  <div class="demo" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i><span>Blender</span><em>ModelForge connected</em></div>
+    <div class="split">
+      <div class="chat">
+        <div class="you" id="you"></div>
+        <div class="calls" id="calls">
+          <div>guide</div><div>create_profile_mesh</div><div>create_profile_mesh</div><div>bevel_hard_edges</div><div>validate_mesh</div><div>studio_shot</div><div class="done">finished</div>
+        </div>
+      </div>
+      <canvas id="vp"></canvas>
     </div>
-  </section>
+  </div>
+</div></header>
 
-  <section class="panel" id="why">
-    <h2>Why this instead of the usual Blender MCP</h2>
-    <div class="body">
-      <p class="lead">Most Blender MCPs hand the AI one big tool: run this Python script. ModelForge is built differently.</p>
-      <table class="vs">
-        <thead><tr><th></th><th>Script-based Blender MCP</th><th>ModelForge</th></tr></thead>
-        <tbody>
-          <tr><td>How the AI works</td><td>Writes Python and hopes it runs</td><td>133 tools with every argument checked first</td></tr>
-          <tr><td>When a step fails</td><td>A traceback; what ran before the error stays</td><td>The change is rolled back, with a hint on how to fix it</td></tr>
-          <tr><td>Checking the result</td><td>A screenshot to look at</td><td>Renders plus numbers: outline match, mesh validity, real size, a finish check</td></tr>
-          <tr><td>Method</td><td>Whatever the AI improvises</td><td>A built-in guide with the steps and the numbers that mean done</td></tr>
-          <tr><td>Undo</td><td>Blender's undo history</td><td>A checkpoint before every change; restore any of them</td></tr>
-          <tr><td>Running code</td><td>Always on</td><td>Off unless you switch it on; every use is logged</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">Based on how each is built. The two have not been raced on the same jobs. Script-based MCPs often add asset libraries and AI model generators, which ModelForge leaves out.</p>
-    </div>
-  </section>
+<section id="does"><div class="wrap">
+  <h2 class="rv">You type. The AI builds it.</h2>
+  <p class="sub rv">133 checked tools that cover most of what you can do in Blender by hand.</p>
+  <div class="grid g3">
+    <div class="card rv"><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300z"/><path d="M12 21.500V12M3.500 7.300L12 12l8.500-4.700"/></svg><h3>Model</h3><p>Shapes, bevels, cut-in details, and models built from reference pictures.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M3.500 9.500h17M9.500 3.500v17"/></svg><h3>Texture</h3><p>Paint, PBR materials, and fine surface patterns like checkering.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24"><path d="M4 19c5 0 6.500-3 8-7s3-7 8-7"/><circle cx="4" cy="19" r="1.500"/><circle cx="20" cy="5" r="1.500"/></svg><h3>Sculpt</h3><p>Ten brushes, then a lighter mesh made from the sculpt.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M6.500 10h11M12 14l-4 6.500M12 14l4 6.500"/></svg><h3>Rig and animate</h3><p>Skeletons, skinning, keyframes, a walk cycle.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0"/></svg><h3>Simulate</h3><p>Rigid bodies, cloth, smoke, fire, liquid, hair.</p></div>
+    <div class="card rv"><svg viewBox="0 0 24 24"><rect x="3" y="6.500" width="13" height="11" rx="2"/><path d="M16 10.500l5-3v9l-5-3"/></svg><h3>Light and render</h3><p>Studio lighting, cameras, pictures and animations.</p></div>
+  </div>
+</div></section>
 
-  <section class="panel" id="setup">
-    <h2>Setup</h2>
-    <div class="body">
-      <p class="lead">Install <a href="https://www.blender.org/download/">Blender</a>. Paste this into an AI that can run commands on your computer, like Claude Code. It does the rest.</p>
-      <div class="prompt">
-        <div class="hd"><span>Prompt</span><button id="copy">Copy</button></div>
+<section id="why"><div class="wrap">
+  <h2 class="rv">Better than the usual Blender MCP</h2>
+  <p class="sub rv">Most Blender MCPs give the AI one tool: run this Python script. ModelForge gives it real tools and a way to check its work.</p>
+  <div class="vs rv">
+    <div class="r"><div></div><div>Script-based Blender MCP</div><div>ModelForge</div></div>
+    <div class="r"><div>How the AI works</div><div>Writes Python and hopes it runs</div><div>133 tools, every argument checked first</div></div>
+    <div class="r"><div>When a step fails</div><div>A traceback. What ran before the error stays</div><div>The change is rolled back, with a hint to fix it</div></div>
+    <div class="r"><div>Checking the result</div><div>A screenshot to look at</div><div>Renders plus numbers: outline match, mesh validity, real size</div></div>
+    <div class="r"><div>Method</div><div>Whatever the AI improvises</div><div>A built-in guide with the steps an artist follows</div></div>
+    <div class="r"><div>Undo</div><div>Blender's undo history</div><div>A checkpoint before every change</div></div>
+    <div class="r"><div>Running code</div><div>Always on</div><div>Off unless you switch it on, and logged</div></div>
+  </div>
+  <p class="fine rv">Compared by how each is built, not by a head-to-head test. Script-based MCPs often include asset libraries and AI model generators; ModelForge does not.</p>
+</div></section>
+
+<section id="setup"><div class="wrap">
+  <h2 class="rv">One prompt sets it up</h2>
+  <p class="sub rv">Install <a href="https://www.blender.org/download/" style="color:var(--text);border-bottom:1px solid var(--line2)">Blender</a>, then paste this into an AI that can run commands on your computer, like Claude Code.</p>
+  <div class="prompt rv">
+    <div class="hd"><span>Prompt</span><button id="copy">Copy prompt</button></div>
 <pre id="prompt">Set up ModelForge for me. It is a Blender add-on plus an MCP server from
 https://github.com/stripesvr/ModelForge that lets you work in my Blender.
 
@@ -217,69 +225,53 @@ Do these steps in order and tell me what you are doing at each one:
 Rules: do not enable execute_python or set MODELFORGE_ENABLE_PYTHON, do not
 change anything else on my computer, and if a step fails show me the error
 and stop instead of working around it.</pre>
-      </div>
-      <p class="after">Then open Blender, start a new AI session, and ask for something. <a href="tutorial.html">Do it by hand instead</a> &middot; <a href="prompting.html">How to prompt it</a></p>
-    </div>
-  </section>
+  </div>
+  <p class="next rv">Then open Blender, start a new AI session, and ask for something. &nbsp; <a href="tutorial.html">Set it up by hand</a> &nbsp; <a href="prompting.html">How to prompt it</a></p>
+</div></section>
 
-  <section class="panel" id="benchmarks">
-    <h2>Benchmarks</h2>
-    <div class="body">
-      <div class="stats">
-        <div><b>279</b><span>automated tests passing</span></div>
-        <div><b>0.99</b><span>outline match to reference pictures, out of 1</span></div>
-        <div><b>0</b><span>failed tool calls, stronger model</span></div>
-        <div><b>82%</b><span>fewer triangles after retopology</span></div>
+<section id="benchmarks"><div class="wrap">
+  <h2 class="rv">Benchmarks</h2>
+  <p class="sub rv">Seven test jobs, built by two AI models and graded by a reviewer who saw only the pictures.</p>
+  <div class="grid g4">
+    <div class="card stat rv"><b>279</b><span>automated tests passing</span></div>
+    <div class="card stat rv"><b>0.99</b><span>outline match to reference pictures, out of 1</span></div>
+    <div class="card stat rv"><b>0</b><span>failed tool calls by the stronger model</span></div>
+    <div class="card stat rv"><b>82%</b><span>fewer triangles after retopology</span></div>
+  </div>
+  <div class="card chart rv">
+    <div class="chead">
+      <h3>Review score, out of 10</h3>
+      <div class="seg" role="group" aria-label="Builder model">
+        <button data-m="strong" aria-pressed="true">Stronger model</button>
+        <button data-m="weak" aria-pressed="false">Weaker model</button>
       </div>
-      <div class="chead">
-        <h3>Review score, out of 10 <small>seven jobs, graded blind, before and after version 0.2.0</small></h3>
-        <div class="seg" role="group" aria-label="Builder model">
-          <button data-m="strong" aria-pressed="true">Stronger model</button>
-          <button data-m="weak" aria-pressed="false">Weaker model</button>
-        </div>
-      </div>
-      <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
-      <div id="rows"></div>
-      <details><summary>Show as a table</summary>
-        <table class="t" id="tbl"><thead><tr><th>Job</th><th>Stronger before</th><th>Stronger after</th><th>Weaker before</th><th>Weaker after</th></tr></thead><tbody></tbody></table>
-      </details>
     </div>
-  </section>
-</main>
+    <p class="cap">Before and after the quality update (version 0.2.0).</p>
+    <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
+    <div id="rows"></div>
+    <details><summary>Show as a table</summary>
+      <table id="tbl"><thead><tr><th>Job</th><th>Stronger before</th><th>Stronger after</th><th>Weaker before</th><th>Weaker after</th></tr></thead><tbody></tbody></table>
+    </details>
+  </div>
+</div></section>
 
-<div class="foot">
+<footer><div class="wrap">
   <span>ModelForge 0.4.0 &middot; Free, GPL-3.0</span>
-  <span><a href="tutorial.html">Tutorial</a> &nbsp; <a href="prompting.html">Prompting</a> &nbsp; <a href="tools.html">Tools</a></span>
-</div>
+  <span><a href="tutorial.html">Tutorial</a><a href="prompting.html">Prompting</a><a href="tools.html">Tools</a><a href="https://github.com/stripesvr/ModelForge/releases/latest">Download</a></span>
+</div></footer>
 
 <div class="tip" id="tip"></div>
 
 <script>
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// copy button
 const copy = document.getElementById('copy');
 copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prompt').textContent).then(() => {
-  copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy', 1400);
+  copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy prompt', 1400);
 });
 
-// sidebar: an example of the calls an AI makes (illustration, tool names are real)
-(function(){
-  const lines = [
-    ['say', '> make a mug, 9.5 cm tall'],
-    ['', 'guide  topic=modeling'], ['', 'requirements'], ['', 'create_profile_mesh  lathe'],
-    ['', 'bevel_hard_edges'], ['', 'validate_mesh'], ['', 'render_view  clay'],
-    ['', 'finalize_asset'], ['', 'studio_shot'], ['ok', 'finished = true'],
-  ];
-  const log = document.getElementById('log'); let i = 0;
-  function add(){
-    const [cls, txt] = lines[i % lines.length], d = document.createElement('div');
-    d.className = cls; d.textContent = (cls ? '' : '✓ ') + txt; log.appendChild(d);
-    while (log.children.length > 14) log.firstChild.remove();
-    i++; if (!calm) setTimeout(add, i % lines.length === 0 ? 2600 : 850);
-  }
-  if (calm) lines.forEach(add); else add();
-})();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
 // benchmark chart. Blind review means from QUALITY.md: name, strong before/after, weak before/after
 const DATA = [
@@ -299,7 +291,7 @@ DATA.forEach(d => {
     const [b, a] = pair(d);
     tip.innerHTML = `<b>${d[0]}</b><div>Before <em>${f(b)}</em></div><div>After <em>${f(a)}</em></div><div>Change <em>${sg(a - b)}</em></div>`;
     tip.style.opacity = 1;
-    tip.style.left = Math.min(e.clientX + 14, innerWidth - 190) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   };
   r.onmouseleave = () => tip.style.opacity = 0;
   rows.appendChild(r);
@@ -317,39 +309,59 @@ function draw(m){
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => draw(b.dataset.m));
 draw('strong');
 
-// the viewport: Blender's floor grid, red X and green Y axes, and the default cube, selected
+// hero demo: a request, the tool calls, and a mug taking shape. An illustration that loops; it turns on its own.
 (function(){
   const cv = document.getElementById('vp'), g = cv.getContext('2d');
-  let W = 0, H = 0, drag = 0, tx = 0;
+  const you = document.getElementById('you'), calls = [...document.getElementById('calls').children];
+  const SAY = 'Make a coffee mug, 9.5 cm tall, with a handle.';
+  const AT = [2.0, 2.8, 5.0, 6.6, 7.4, 8.2, 10.0], LOOP = 15;       // seconds each call appears
+  const S = 28, PROF = [[.02,0],[.70,0],[.78,.07],[.80,.5],[.80,1.0],[.80,1.5],[.80,1.86],[.77,1.92],[.70,1.9],[.69,1.5],[.69,.9],[.67,.3],[.02,.22]];
+  const body = PROF.map(([r, z]) => Array.from({length: S}, (_, j) => { const a = 2 * Math.PI * j / S; return [r * Math.cos(a), r * Math.sin(a), z]; }));
+  const HS = 14, HT = 8, handle = [];
+  for (let i = 0; i <= HS; i++) {
+    const u = -Math.PI / 2 + Math.PI * i / HS, cx = .78 + .46 * Math.cos(u), cz = 1.0 + .52 * Math.sin(u), ring = [];
+    for (let j = 0; j < HT; j++) { const v = 2 * Math.PI * j / HT, rr = .085; ring.push([cx + rr * Math.cos(v) * Math.cos(u), rr * Math.sin(v), cz + rr * Math.cos(v) * Math.sin(u)]); }
+    handle.push(ring);
+  }
+  let W = 0, H = 0;
   function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
   size(); addEventListener('resize', size);
-  addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * .5; });
-  const C = [[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0],[-1,-1,2],[1,-1,2],[1,1,2],[-1,1,2]];
-  const E = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-  function frame(t){
-    drag += (tx - drag) * .05;
-    const az = .75 + t * .00006 + drag, el = .42, dist = 13;
-    const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
-    const cx = W < 860 ? W * .5 : (W - 300) * .56, cy = H * .5, fl = Math.max(W, H) * .95;
-    const P = (x, y, z) => {                       // world (Z up) to screen
-      z -= .8;
-      const x1 = x * ca + y * sa, y1 = -x * sa + y * ca, d = y1 * ce + z * se + dist, up = -y1 * se + z * ce;
-      return d < .4 ? null : [cx + x1 * fl / d, cy - up * fl / d, d];
-    };
-    const seg = (a, b, col, w) => { const p = P(...a), q = P(...b); if (!p || !q) return; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); };
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+  function frame(ms){
+    const t = calm ? 12 : (ms / 1000) % LOOP;
+    you.textContent = SAY.slice(0, Math.floor(t / 1.6 * SAY.length));
+    calls.forEach((c, i) => c.classList.toggle('on', t > AT[i] && t < LOOP - .6));
+    const bodyP = ease((t - AT[1]) / 2.0), handP = ease((t - AT[2]) / 1.3), fillP = ease((t - AT[5]) / 1.4), fade = 1 - ease((t - (LOOP - 1)) / .8);
+    const az = .5 + ms * .00035, el = .36, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), sc = Math.min(W, H) * .30;
+    const P = ([x, y, z]) => { z -= .95; const x1 = x * ca + y * sa, y1 = -x * sa + y * ca, d = y1 * ce + z * se, up = -y1 * se + z * ce, k = 5 / (5 + d); return [W / 2 + x1 * sc * k, H * .52 - up * sc * k, d]; };
     g.clearRect(0, 0, W, H);
-    const N = 16;
-    for (let i = -N; i <= N; i++) {
-      if (i === 0) continue;
-      const a = .5 * (1 - Math.abs(i) / (N + 1)), col = `rgba(90,90,90,${a + .25})`;
-      seg([i, -N, 0], [i, N, 0], col, 1); seg([-N, i, 0], [N, i, 0], col, 1);
+    // floor grid
+    g.lineWidth = 1;
+    for (let i = -6; i <= 6; i++) {
+      const a = .16 * (1 - Math.abs(i) / 7); g.strokeStyle = `rgba(255,255,255,${a})`;
+      let p = P([i * .5, -3, 0]), q = P([i * .5, 3, 0]); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
+      p = P([-3, i * .5, 0]); q = P([3, i * .5, 0]); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
     }
-    seg([-N, 0, 0], [N, 0, 0], 'rgba(220,82,82,.85)', 1.4); seg([0, -N, 0], [0, N, 0], 'rgba(124,180,60,.85)', 1.4);
-    const pts = C.map(c => P(...c));
-    g.fillStyle = 'rgba(150,150,150,.16)';
-    [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]].forEach(fc => { g.beginPath(); fc.forEach((k, n) => n ? g.lineTo(pts[k][0], pts[k][1]) : g.moveTo(pts[k][0], pts[k][1])); g.closePath(); g.fill(); });
-    E.forEach(([a, b]) => seg(C[a], C[b], '#f5913d', 1.8));
-    const o = P(0, 0, 1); g.fillStyle = '#f5913d'; g.beginPath(); g.arc(o[0], o[1], 3, 0, 7); g.fill();
+    // gather quads
+    const quads = [];
+    const nb = Math.floor(bodyP * (body.length - 1) + 1e-6);
+    for (let i = 0; i < nb; i++) for (let j = 0; j < S; j++) quads.push([body[i][j], body[i][(j + 1) % S], body[i + 1][(j + 1) % S], body[i + 1][j]]);
+    const nh = Math.floor(handP * HS + 1e-6);
+    for (let i = 0; i < nh; i++) for (let j = 0; j < HT; j++) quads.push([handle[i][j], handle[i][(j + 1) % HT], handle[i + 1][(j + 1) % HT], handle[i + 1][j]]);
+    const L = [.45, -.5, .74];
+    const drawn = quads.map(q => {
+      const p = q.map(P), a = q[0], b = q[1], c = q[3];
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const n = Math.hypot(nx, ny, nz) || 1;
+      return {p, d: (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, s: Math.abs((nx * L[0] + ny * L[1] + nz * L[2]) / n)};
+    }).sort((a, b) => b.d - a.d);
+    drawn.forEach(({p, d, s}) => {
+      g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let k = 1; k < 4; k++) g.lineTo(p[k][0], p[k][1]); g.closePath();
+      const near = Math.max(0, Math.min(1, .5 - d * .45));
+      if (fillP > 0) { const v = Math.round(34 + s * 150); g.fillStyle = `rgba(${v + 22},${v},${v - 10},${fillP * fade})`; g.fill(); }
+      g.strokeStyle = `rgba(255,138,61,${(.12 + .5 * near) * (1 - fillP * .82) * fade})`; g.stroke();
+    });
     if (!calm) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
