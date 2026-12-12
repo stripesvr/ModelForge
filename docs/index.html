@@ -4,322 +4,245 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ModelForge: let an AI model in Blender</title>
-<meta name="description" content="A Blender add-on and MCP server that gives Claude and other AIs 133 typed tools to model, texture, sculpt, rig and render, and to check their own work.">
+<meta name="description" content="A free Blender add-on that lets Claude and other AIs build 3D models in your Blender and check their own work.">
 <style>
 :root{
-  --bg:#0b0d12; --panel:#12151d; --panel2:#171b25; --line:#232838; --text:#e8eaf0; --mute:#9aa3b5; --dim:#6c7488;
-  --accent:#6ea8ff; --accent2:#9d8cff; --before:#338ced; --after:#e76624; --ok:#3ecf8e;
+  --bg:#0a0b0e; --panel:#111318; --line:#20232c; --text:#eceef2; --mute:#969cab; --dim:#666d7d;
+  --accent:#7aa7ff; --before:#338ced; --after:#e76624;
   --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
-.logo{font-weight:700;letter-spacing:-.01em;color:var(--text);display:flex;align-items:center;gap:10px}
-.logo i{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:block}
-nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px}
-nav .links a{color:var(--mute)} nav .links a:hover{color:var(--text);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--panel2);cursor:pointer}
-.btn:hover{text-decoration:none;border-color:#39415a}
-.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0d12;border:0}
-.btn.primary:hover{filter:brightness(1.08)}
-header.hero{position:relative;overflow:hidden;padding:96px 0 84px;text-align:center}
-header.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(110,168,255,.20),transparent 70%),radial-gradient(closest-side at 70% 40%,rgba(157,140,255,.16),transparent 70%);pointer-events:none}
-header.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 20%,transparent 72%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1}
-.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);border:1px solid var(--line);background:var(--panel);padding:6px 14px;border-radius:999px}
-.pill b{color:var(--ok);font-weight:600}
-h1{font-size:clamp(38px,6.4vw,68px);line-height:1.04;letter-spacing:-.035em;margin:26px auto 18px;max-width:14ch}
-h1 span{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:640px;margin:0 auto 32px}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section{padding:76px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,3.6vw,38px);letter-spacing:-.025em;line-height:1.15;margin:0 0 12px}
-.sub{color:var(--mute);max-width:660px;margin:0 0 36px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.card .n{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:14px}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch;margin-top:8px}
-.flow .node{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
-.flow .node b{display:block;font-size:16px} .flow .node small{color:var(--mute);font-size:13.5px}
-.flow .arr{align-self:center;color:var(--dim);font-family:var(--mono);font-size:12px;text-align:center;line-height:1.3}
-.caps{columns:2;column-gap:40px;margin:0;padding:0;list-style:none}
-.caps li{break-inside:avoid;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
-.caps li b{color:var(--text);font-weight:600}
-code{font-family:var(--mono);font-size:.88em;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#cfd6e6}
-.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:22px}
-.seg button{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:0;padding:7px 14px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--panel2);color:var(--text);box-shadow:0 0 0 1px var(--line)}
-.steps{display:grid;gap:14px;counter-reset:s}
-.step{display:grid;grid-template-columns:44px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
-.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,rgba(110,168,255,.22),rgba(157,140,255,.22));color:var(--text);border:1px solid #2f3a57}
-.step h3{margin:4px 0 6px;font-size:18px} .step p{margin:0 0 10px;color:var(--mute);font-size:15px} .step p:last-child{margin-bottom:0}
-.step>div{min-width:0}
-.cmd{position:relative;background:#080a0e;border:1px solid var(--line);border-radius:10px;margin:10px 0 4px}
-.cmd pre{margin:0;padding:14px 84px 14px 16px;overflow-x:auto;font:13.5px/1.7 var(--mono);color:#cfd6e6;white-space:pre}
-.cmd button{position:absolute;top:8px;right:8px;font:600 12px system-ui;color:var(--mute);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
-.cmd button:hover{color:var(--text)}
-.say{border-left:3px solid var(--accent2);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 16px;color:var(--text);font-size:15px;margin:10px 0 0}
-.tiles .card{padding:22px}
-.tile b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.1;font-weight:700}
-.tile span{display:block;color:var(--text);font-size:14.5px;margin-top:8px;font-weight:600}
-.tile small{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.45}
-.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:16px}
-.chart-head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
-.chart-head h3{margin:0;font-size:18px} .chart-head p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:560px}
-.chart .seg{margin:0}
-.legend{display:flex;gap:20px;font-size:13.5px;color:var(--mute);margin:16px 0 10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-.rows{position:relative;margin-top:6px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
-.row .name{font-size:14.5px;color:var(--text)} .row .name small{display:block;color:var(--dim);font-size:12px}
-.track{position:relative;display:grid;gap:2px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),var(--line) calc(20% - 1px),var(--line) 20%)}
-.bar{height:12px;border-radius:0 4px 4px 0;position:relative;min-width:2px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.bar.b{background:var(--before)} .bar.a{background:var(--after)}
-.bar span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:12.5px var(--mono);color:var(--mute);white-space:nowrap}
-.bar.a span{color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+nav .wrap{display:flex;align-items:center;height:64px;font-size:15px}
+nav b{font-weight:700;letter-spacing:-.01em}
+nav span{margin-left:auto;display:flex;gap:24px}
+nav a{color:var(--mute)} nav a:hover{color:var(--text);text-decoration:none}
+header{padding:88px 0 96px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.035em;margin:0 0 20px;font-weight:700}
+.lede{font-size:20px;color:var(--mute);margin:0 0 34px;max-width:560px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;background:var(--text);color:var(--bg)}
+.btn:hover{text-decoration:none;opacity:.9}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line);margin-left:8px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.025em;line-height:1.2;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 30px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:15px 0;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+.list li:first-child{border-top:0;padding-top:0}
+.list b{color:var(--text);font-weight:600}
+code{font-family:var(--mono);font-size:.86em;color:#cdd3e0}
+.prompt{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.prompt pre{margin:0;padding:22px 24px;font:14px/1.7 var(--mono);color:#cdd3e0;white-space:pre-wrap}
+.prompt .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 24px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.prompt button{font:600 13px system-ui;color:var(--bg);background:var(--text);border:0;border-radius:8px;padding:8px 16px;cursor:pointer}
+.prompt button:hover{opacity:.9}
+.after{margin:26px 0 0;padding:0;list-style:none;counter-reset:a;color:var(--mute);font-size:16px}
+.after li{counter-increment:a;padding:6px 0 6px 34px;position:relative}
+.after li::before{content:counter(a);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font:600 12px/20px system-ui;text-align:center;color:var(--text)}
+.after b{color:var(--text);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:44px}
+.tiles b{display:block;font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.tiles span{display:block;color:var(--mute);font-size:14px;margin-top:6px;line-height:1.4}
+.chart-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.chart-head h3{margin:0;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}
+.seg button{font:600 13px system-ui;color:var(--mute);background:none;border:0;padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--line);color:var(--text)}
+.cap{color:var(--mute);font-size:15px;margin:0 0 14px}
+.legend{display:flex;gap:18px;font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row .name{font-size:15px}
+.track{display:grid;gap:2px;margin-right:48px}
+.bar-m{height:10px;border-radius:0 4px 4px 0;position:relative;min-width:2px;transition:width .4s ease}
+.bar-m.b{background:var(--before)} .bar-m.a{background:var(--after)}
+.bar-m span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font:12.5px var(--mono);color:var(--mute)}
+.bar-m.a span{color:var(--text)}
 .row:hover{background:rgba(255,255,255,.025)}
-.axis{display:grid;grid-template-columns:150px 1fr;gap:14px;font:12px var(--mono);color:var(--dim);padding-top:8px;border-top:1px solid var(--line)}
-.axis div{display:flex;justify-content:space-between}
-.tip{position:fixed;pointer-events:none;background:#05070a;border:1px solid #39415a;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);opacity:0;transition:opacity .12s;z-index:20;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.tip b{display:block;margin-bottom:6px} .tip div{display:flex;justify-content:space-between;gap:18px;color:var(--mute)} .tip div em{font-style:normal;font-family:var(--mono);color:var(--text)}
-details{margin-top:18px;font-size:14px;color:var(--mute)}
-summary{cursor:pointer;color:var(--accent);font-weight:600}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
-th{color:var(--dim);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em} td{font-family:var(--mono);color:var(--text)} td:first-child{font-family:inherit}
-.note{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:16px;color:var(--mute);font-size:15px}
-.note b{color:var(--text)} .note ul{margin:8px 0 0;padding-left:20px} .note li{margin:5px 0}
-footer{border-top:1px solid var(--line);padding:36px 0 56px;color:var(--dim);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media (max-width:860px){
-  .g3,.g4,.g5{grid-template-columns:1fr 1fr} .caps{columns:1}
-  .flow{grid-template-columns:1fr} .flow .arr{padding:2px 0}
-  nav .links a.hide{display:none}
+.tip{position:fixed;pointer-events:none;background:#000;border:1px solid #333a4a;border-radius:10px;padding:10px 12px;font-size:13px;opacity:0;transition:opacity .12s;z-index:20;min-width:170px}
+.tip b{display:block;margin-bottom:4px} .tip div{display:flex;justify-content:space-between;gap:18px;color:var(--mute)} .tip em{font-style:normal;font-family:var(--mono);color:var(--text)}
+details{margin-top:14px;font-size:14px;color:var(--mute)}
+summary{cursor:pointer;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:600;font-size:12.5px} td{font-family:var(--mono);color:var(--text)} td:first-child{font-family:inherit}
+.honest{margin:34px 0 0;padding:0 0 0 20px;color:var(--mute);font-size:16px}
+.honest li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media (max-width:640px){
+  header{padding:56px 0 64px} section{padding:52px 0}
+  .list li{grid-template-columns:1fr;gap:2px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:82px 1fr;gap:8px}
+  nav span a.hide{display:none}
+  .btn.ghost{margin:10px 0 0}
 }
-@media (max-width:560px){
-  .g3,.g4,.g5{grid-template-columns:1fr} .step{grid-template-columns:1fr;gap:10px}
-  .row,.axis{grid-template-columns:92px 1fr;gap:8px} .track{margin-right:44px} .axis div{margin-right:44px}
-  section{padding:56px 0} header.hero{padding:64px 0 56px} .chart{padding:18px}
-}
-@media (prefers-reduced-motion:reduce){.bar{transition:none} html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.bar-m{transition:none}}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#top"><i></i>ModelForge</a>
-  <div class="links">
-    <a class="hide" href="#what">What it is</a>
-    <a class="hide" href="#does">What it does</a>
-    <a href="#setup">Setup</a>
-    <a href="#benchmarks">Benchmarks</a>
-    <a href="https://github.com/stripesvr/ModelForge">GitHub</a>
-  </div>
+  <b>ModelForge</b>
+  <span><a class="hide" href="#setup">Setup</a><a class="hide" href="#benchmarks">Benchmarks</a><a href="https://github.com/stripesvr/ModelForge">GitHub</a></span>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div class="pill"><b>v0.4.0</b> Free and open source, GPL-3.0</div>
-  <h1>Let an AI <span>model in Blender</span></h1>
-  <p class="lede">ModelForge gives Claude and other AIs 133 checked tools to model, texture, sculpt, rig, animate and render in your Blender, and to measure their own results before calling them done.</p>
-  <div class="cta">
-    <a class="btn primary" href="#setup">Set it up in 5 steps</a>
-    <a class="btn" href="https://github.com/stripesvr/ModelForge/releases/latest">Download the add-on</a>
-  </div>
+<header><div class="wrap">
+  <h1>Let an AI model in Blender.</h1>
+  <p class="lede">A free add-on that lets Claude and other AIs build 3D models in your Blender, and check their own work.</p>
+  <a class="btn" href="#setup">Set it up</a><a class="btn ghost" href="https://github.com/stripesvr/ModelForge">View on GitHub</a>
 </div></header>
 
-<section id="what"><div class="wrap">
-  <div class="eyebrow">What it is</div>
-  <h2>Two small pieces that connect your AI to Blender</h2>
-  <p class="sub">A Blender add-on and a bridge program. Your AI client talks to the bridge, the bridge talks to the add-on, and the add-on does the work inside Blender while you watch.</p>
-  <div class="flow">
-    <div class="node"><b>Your AI client</b><small>Claude Code, Claude Desktop, or any client that speaks MCP</small></div>
-    <div class="arr">MCP<br>&harr;</div>
-    <div class="node"><b>modelforge-bridge</b><small>A small program on your computer</small></div>
-    <div class="arr">localhost<br>+ token<br>&harr;</div>
-    <div class="node"><b>ModelForge add-on</b><small>Runs the tools inside Blender</small></div>
-  </div>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><div class="n">01</div><h3>Tools, not free-form code</h3><p>Every argument is checked. A failed call is rolled back and returns an error code, a hint and Blender's own messages, so the AI can fix it without you.</p></div>
-    <div class="card"><div class="n">02</div><h3>It can see and measure</h3><p>Renders come back to the AI as pictures. Outline match against a reference, colour match, mesh validity and real-world size come back as numbers.</p></div>
-    <div class="card"><div class="n">03</div><h3>It follows a method</h3><p>A built-in <code>guide</code> tool returns step-by-step workflows with the numbers that mean "done", so the AI works in the order an artist would.</p></div>
-    <div class="card"><div class="n">04</div><h3>Everything can be undone</h3><p>Each change is checkpointed. Say "restore the last checkpoint" and the scene goes back exactly.</p></div>
-    <div class="card"><div class="n">05</div><h3>Nothing leaves your computer</h3><p>The add-on listens on 127.0.0.1 only and needs a secret token created on first run. No telemetry, no downloads.</p></div>
-    <div class="card"><div class="n">06</div><h3>Script access is off</h3><p>A tool that runs Python exists as an escape hatch. It is disabled unless you switch it on yourself, and every use is logged.</p></div>
-  </div>
+<section><div class="wrap">
+  <h2>What it is</h2>
+  <p class="sub">You type what you want. The AI builds it in Blender while you watch.</p>
+  <ul class="list">
+    <li><b>133 tools</b><span>The AI works through fixed, checked tools instead of writing free-form code.</span></li>
+    <li><b>It checks itself</b><span>It looks at renders and measures the model before it says it is done.</span></li>
+    <li><b>Easy to undo</b><span>Every change is saved as a checkpoint. Ask it to restore one.</span></li>
+    <li><b>Stays on your PC</b><span>It only talks to Blender on your own computer. Nothing is uploaded.</span></li>
+  </ul>
 </div></section>
 
-<section id="does"><div class="wrap">
-  <div class="eyebrow">What it does</div>
-  <h2>133 tools across the whole of Blender</h2>
-  <p class="sub">Dedicated tools for the common jobs, plus four general ones that reach any operator, setting or node graph.</p>
-  <ul class="caps">
-    <li><b>Modeling.</b> Primitives, profiles, edit-mode tools, modifiers, curves, text, bevels, cut-in details, mesh validation.</li>
-    <li><b>From reference pictures.</b> Records the real size, sets the scale, blocks out part by part, scores the outline per view and says where it is wrong.</li>
-    <li><b>Texturing.</b> Paint by 3D position, project pictures onto the model, bake, and score colours against a reference.</li>
-    <li><b>PBR materials.</b> Eight generated tiling materials; paint colour, roughness, metallic and height in one call; export for game engines.</li>
-    <li><b>Surface patterns.</b> Checkering, ribs, stippling and grooves written into the normal map at real size.</li>
-    <li><b>Sculpting.</b> Ten brushes, dyntopo, multires, voxel remesh, and retopology with detail baked.</li>
-    <li><b>Rigging and animation.</b> Armatures, skinning, keyframes, shape keys, constraints, a one-call walk cycle.</li>
-    <li><b>Physics and effects.</b> Rigid bodies, cloth, smoke, fire, liquid, hair and fur.</li>
-    <li><b>Lighting and rendering.</b> Lighting presets, cameras, studio shots, contact sheets, final renders and animations.</li>
-    <li><b>Video and tracking.</b> Video editing, animation-curve and NLA editing, camera tracking, grease pencil.</li>
-    <li><b>Quality gates.</b> A checklist from your request, a one-call asset check, and a finish step that says whether the model is done.</li>
-    <li><b>Everything else.</b> Search, call any operator, set any property, build any node graph, with arguments checked against Blender's own definitions.</li>
+<section><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">Most of what you can do in Blender by hand.</p>
+  <ul class="list">
+    <li><b>Model</b><span>Shapes, bevels, cut-in details, and models built from reference pictures.</span></li>
+    <li><b>Texture</b><span>Paint, PBR materials, and fine surface patterns like checkering.</span></li>
+    <li><b>Sculpt</b><span>Ten brushes, plus a lighter mesh made from the sculpt afterwards.</span></li>
+    <li><b>Rig and animate</b><span>Skeletons, skinning, keyframes, a walk cycle.</span></li>
+    <li><b>Simulate</b><span>Rigid bodies, cloth, smoke, fire, liquid, hair.</span></li>
+    <li><b>Light and render</b><span>Studio lighting, cameras, pictures and animations.</span></li>
   </ul>
-  <p style="margin-top:28px"><a href="https://github.com/stripesvr/ModelForge/blob/main/docs/tools.md">See every tool with its arguments &rarr;</a></p>
+  <p style="margin:26px 0 0"><a href="https://github.com/stripesvr/ModelForge/blob/main/docs/tools.md">See every tool &rarr;</a></p>
 </div></section>
 
 <section id="setup"><div class="wrap">
-  <div class="eyebrow">Setup</div>
-  <h2>Five steps, about ten minutes</h2>
-  <p class="sub">You need <a href="https://www.blender.org/download/">Blender 4.2 or newer</a>, <a href="https://www.python.org/downloads/">Python 3.10 or newer</a> and <a href="https://git-scm.com/downloads">Git</a>. On Windows, tick "Add python.exe to PATH" when installing Python.</p>
-  <div class="seg" role="group" aria-label="Operating system">
-    <button data-os="win" aria-pressed="true">Windows</button>
-    <button data-os="unix" aria-pressed="false">macOS / Linux</button>
+  <h2>Setup</h2>
+  <p class="sub">Install <a href="https://www.blender.org/download/">Blender</a>. Then paste this into an AI that can run commands on your computer, like Claude Code. It does the rest.</p>
+  <div class="prompt">
+    <div class="bar"><span>Prompt</span><button id="copy">Copy</button></div>
+<pre id="prompt">Set up ModelForge for me. It is a Blender add-on plus an MCP server from
+https://github.com/stripesvr/ModelForge that lets you work in my Blender.
+
+Do these steps in order and tell me what you are doing at each one:
+
+1. Check that Blender 4.2 or newer, Python 3.10 or newer and Git are installed.
+   If something is missing, tell me what to install and stop.
+2. Clone the repository into a ModelForge folder in my home directory.
+   If that folder already exists, run git pull in it instead.
+3. In that folder: create a virtual environment called .venv, then with its
+   Python run: pip install -r requirements.txt, pip install ./bridge,
+   and python scripts/build.py
+4. Install the add-on into Blender by running Blender in the background:
+   blender -b --python scripts/install_into_blender.py -- 9876
+   Use the full path to the Blender program if "blender" is not found.
+   The line MODELFORGE_INSTALLED in the output means it worked.
+5. Register the bridge with yourself as an MCP server named "modelforge", for
+   all my projects. The command is the full path to modelforge-bridge inside
+   .venv (Scripts\modelforge-bridge.exe on Windows, bin/modelforge-bridge on
+   macOS and Linux). In Claude Code that is:
+   claude mcp add modelforge --scope user -- "FULL_PATH_TO_BRIDGE"
+6. Tell me to open Blender, press N in the 3D view and check that the
+   ModelForge tab says "Listening on 127.0.0.1:9876", then to start a new
+   session with you so the tools load.
+
+Rules: do not enable execute_python or set MODELFORGE_ENABLE_PYTHON, do not
+change anything else on my computer, and if a step fails show me the error
+and stop instead of working around it.</pre>
   </div>
-  <div class="steps">
-    <div class="step"><div>
-      <h3>Get the files and install the bridge</h3>
-      <p>Open a terminal and paste this. It downloads ModelForge and installs the bridge program.</p>
-      <div class="cmd"><pre data-win="git clone https://github.com/stripesvr/ModelForge.git
-cd ModelForge
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pip install ./bridge" data-unix="git clone https://github.com/stripesvr/ModelForge.git
-cd ModelForge
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pip install ./bridge"></pre><button>Copy</button></div>
-    </div></div>
-    <div class="step"><div>
-      <h3>Download the add-on</h3>
-      <p>Get <code>modelforge-0.4.0.zip</code> from the <a href="https://github.com/stripesvr/ModelForge/releases/latest">Releases page</a>. Do not unzip it.</p>
-    </div></div>
-    <div class="step"><div>
-      <h3>Install it in Blender</h3>
-      <p>In Blender: <b>Edit &rsaquo; Preferences &rsaquo; Add-ons</b>, click the arrow at the top right, choose <b>Install from Disk</b>, pick the zip, and tick <b>ModelForge MCP</b>.</p>
-      <p>Press <code>N</code> in the 3D view and open the <b>ModelForge</b> tab. It should say <code>Listening on 127.0.0.1:9876</code>.</p>
-    </div></div>
-    <div class="step"><div>
-      <h3>Connect your AI</h3>
-      <p>For Claude Code, run this once. Replace the path with where you put ModelForge.</p>
-      <div class="cmd"><pre data-win='claude mcp add modelforge --scope user -- "C:\path\to\ModelForge\.venv\Scripts\modelforge-bridge.exe"' data-unix='claude mcp add modelforge --scope user -- "/path/to/ModelForge/.venv/bin/modelforge-bridge"'></pre><button>Copy</button></div>
-      <p>Using Claude Desktop or another client? <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/TUTORIAL.md#step-5-connect-your-ai">See the full tutorial</a>.</p>
-    </div></div>
-    <div class="step"><div>
-      <h3>Ask for something</h3>
-      <p>Keep Blender open, start a new session in your AI client, and type:</p>
-      <div class="say">Using ModelForge, make a coffee mug 9.5 cm tall with a handle. Follow the guide and show me a render.</div>
-      <p style="margin-top:12px">Want better results? Read <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/PROMPTING.md">how to prompt</a>. Something not working? See <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/TUTORIAL.md#when-it-does-not-work">the fixes table</a>.</p>
-    </div></div>
-  </div>
+  <ol class="after">
+    <li><b>Open Blender.</b> Press <code>N</code>. The ModelForge tab should say "Listening".</li>
+    <li><b>Start a new AI session</b> so the tools load.</li>
+    <li><b>Ask for something:</b> "Using ModelForge, make a coffee mug with a handle and show me a render."</li>
+  </ol>
+  <p style="margin:26px 0 0;color:var(--mute);font-size:15px">Rather do it by hand? <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/TUTORIAL.md">Step-by-step tutorial</a> &middot; <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/PROMPTING.md">How to prompt it</a></p>
 </div></section>
 
 <section id="benchmarks"><div class="wrap">
-  <div class="eyebrow">Benchmarks</div>
-  <h2>Measured, including the parts that are not good yet</h2>
-  <p class="sub">Seven fixed briefs (a radio, a toad, a character, a car, a bookcase, a truck from reference pictures, a PBR barrel), built by two AI models and graded blind.</p>
-
-  <div class="grid g4 tiles">
-    <div class="card tile"><b>279</b><span>automated tests passing</span><small>265 in Blender, 4 end to end, 2 install, 8 sculpting. Blender 5.1.1, Windows 11.</small></div>
-    <div class="card tile"><b>0.99</b><span>outline match from references</span><small>Truck brief, three views: 0.987, 0.993, 0.990 out of 1.</small></div>
-    <div class="card tile"><b>0</b><span>failed tool calls, stronger model</span><small>Across every benchmark round. The weaker model failed 7 of 402 calls (1.7%).</small></div>
-    <div class="card tile"><b>82%</b><span>fewer triangles after retopology</span><small>Toad sculpt: 87,004 down to 15,726, with detail baked to a normal map.</small></div>
+  <h2>Benchmarks</h2>
+  <p class="sub">Seven test jobs, built by two AI models and graded by a reviewer who saw only the pictures.</p>
+  <div class="tiles">
+    <div><b>279</b><span>automated tests passing</span></div>
+    <div><b>0.99</b><span>outline match to reference pictures (out of 1)</span></div>
+    <div><b>0</b><span>failed tool calls by the stronger model</span></div>
+    <div><b>82%</b><span>fewer triangles after retopology</span></div>
   </div>
 
-  <div class="chart">
-    <div class="chart-head">
-      <div><h3>Blind review score per brief</h3><p>A reviewer who sees only the brief and the renders grades form, proportion, surface, materials, lighting and appeal from 1 to 10. Before and after the 0.2.0 quality pass, reviewed in one shuffled pool.</p></div>
-      <div class="seg" role="group" aria-label="Builder model">
-        <button data-m="strong" aria-pressed="true">Stronger model</button>
-        <button data-m="weak" aria-pressed="false">Weaker model</button>
-      </div>
+  <div class="chart-head">
+    <h3>Review score, out of 10</h3>
+    <div class="seg" role="group" aria-label="Builder model">
+      <button data-m="strong" aria-pressed="true">Stronger model</button>
+      <button data-m="weak" aria-pressed="false">Weaker model</button>
     </div>
-    <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
-    <div class="rows" id="rows"></div>
-    <div class="axis"><span></span><div><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div></div>
-    <details><summary>Show as a table</summary>
-      <table id="tbl"><thead><tr><th>Brief</th><th>Stronger before</th><th>Stronger after</th><th>Weaker before</th><th>Weaker after</th></tr></thead><tbody></tbody></table>
-    </details>
   </div>
+  <p class="cap">Before and after the quality update (version 0.2.0).</p>
+  <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
+  <div id="rows"></div>
+  <details><summary>Show as a table</summary>
+    <table id="tbl"><thead><tr><th>Job</th><th>Stronger before</th><th>Stronger after</th><th>Weaker before</th><th>Weaker after</th></tr></thead><tbody></tbody></table>
+  </details>
 
-  <div class="note"><b>How to read this honestly</b>
-    <ul>
-      <li>The best score is 6.67 out of 10, on a scale where 7 means a competent professional asset. It is a capable assistant, not a replacement for an artist.</li>
-      <li>One reviewer graded each picture once. The same picture moved by up to 1.0 between two reviews, so treat differences under about 0.7 on a single brief as noise.</li>
-      <li>The stronger model gained 0.88 on average (5.10 to 5.98). The weaker model gained 0.28 (4.17 to 4.45), which is inside that noise.</li>
-      <li>These scores are from version 0.2.0. Later versions were re-reviewed only in part, and the reference-picture method added in 0.4.0 has not been through a benchmark round.</li>
-      <li>Tested on Blender 5.1.1 on Windows 11 only. It is written for Blender 4.2 and later, macOS and Linux, but was not run there.</li>
-    </ul>
-    <p style="margin:12px 0 0"><a href="https://github.com/stripesvr/ModelForge/blob/main/QUALITY.md">Full quality report</a> &middot; <a href="https://github.com/stripesvr/ModelForge/blob/main/BLOCKERS.md">Known gaps</a> &middot; <a href="https://github.com/stripesvr/ModelForge/tree/main/benchmark">Briefs, scorer and raw runs</a></p>
-  </div>
+  <ul class="honest">
+    <li>The best score is 6.67 out of 10. It is a useful helper, not a replacement for an artist.</li>
+    <li>Scores shift by up to 1 point between reviews, so small differences mean little.</li>
+    <li>These scores are from version 0.2.0. Newer versions have not had a full round.</li>
+    <li>Tested on Blender 5.1.1 on Windows 11 only.</li>
+  </ul>
+  <p style="margin:22px 0 0;font-size:15px"><a href="https://github.com/stripesvr/ModelForge/blob/main/QUALITY.md">Full report</a> &middot; <a href="https://github.com/stripesvr/ModelForge/blob/main/BLOCKERS.md">Known gaps</a></p>
 </div></section>
 
 <footer><div class="wrap">
-  <span>ModelForge 0.4.0 &middot; GPL-3.0-or-later</span>
-  <span><a href="https://github.com/stripesvr/ModelForge">GitHub</a> &nbsp; <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/TUTORIAL.md">Tutorial</a> &nbsp; <a href="https://github.com/stripesvr/ModelForge/blob/main/docs/PROMPTING.md">Prompting</a> &nbsp; <a href="https://github.com/stripesvr/ModelForge/releases/latest">Releases</a></span>
+  <span>ModelForge 0.4.0 &middot; Free, GPL-3.0</span>
+  <span><a href="https://github.com/stripesvr/ModelForge">GitHub</a> &nbsp; <a href="https://github.com/stripesvr/ModelForge/releases/latest">Download</a></span>
 </div></footer>
 
 <div class="tip" id="tip"></div>
 
 <script>
-// setup: operating system switch and copy buttons
-const pres = document.querySelectorAll('.cmd pre');
-function setOS(os){
-  pres.forEach(p => p.textContent = p.dataset[os]);
-  document.querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-pressed', b.dataset.os === os));
-}
-document.querySelectorAll('[data-os]').forEach(b => b.onclick = () => setOS(b.dataset.os));
-setOS(/Win/i.test(navigator.platform || navigator.userAgent) ? 'win' : 'unix');
-document.querySelectorAll('.cmd button').forEach(b => b.onclick = () => {
-  navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => {
-    b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400);
-  });
+const copy = document.getElementById('copy');
+copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prompt').textContent).then(() => {
+  copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy', 1400);
 });
 
-// benchmarks: blind review means, QUALITY.md (pooled review)
+// blind review means from QUALITY.md (pooled review): name, strong before/after, weak before/after
 const DATA = [
-  ['Radio', 'hard surface', 6.33, 6.67, 5.5, 6.0],
-  ['Toad', 'sculpted creature', 4.67, 6.0, 3.0, 4.17],
-  ['Character', 'rigged, walking', 4.33, 6.5, 3.5, 4.0],
-  ['Car', 'vehicle', 5.0, 6.17, 4.67, 4.33],
-  ['Bookcase', 'furniture', 5.17, 5.83, 4.33, 4.67],
-  ['Truck', 'from references', 4.5, 5.0, 3.17, 3.17],
-  ['Barrel', 'PBR textures', 5.67, 5.67, 5.0, 4.83],
-  ['Mean', 'all seven', 5.10, 5.98, 4.17, 4.45],
+  ['Radio', 6.33, 6.67, 5.5, 6.0],
+  ['Toad', 4.67, 6.0, 3.0, 4.17],
+  ['Character', 4.33, 6.5, 3.5, 4.0],
+  ['Car', 5.0, 6.17, 4.67, 4.33],
+  ['Bookcase', 5.17, 5.83, 4.33, 4.67],
+  ['Truck', 4.5, 5.0, 3.17, 3.17],
+  ['Barrel', 5.67, 5.67, 5.0, 4.83],
+  ['Average', 5.10, 5.98, 4.17, 4.45],
 ];
 const rows = document.getElementById('rows'), tip = document.getElementById('tip');
 const f = v => v.toFixed(2);
+let cur = 'strong';
+const pair = d => cur === 'strong' ? [d[1], d[2]] : [d[3], d[4]];
 DATA.forEach(d => {
   const r = document.createElement('div'); r.className = 'row';
-  r.innerHTML = `<div class="name">${d[0]}<small>${d[1]}</small></div><div class="track"><div class="bar b"><span></span></div><div class="bar a"><span></span></div></div>`;
-  if (d[0] === 'Mean') r.querySelector('.name').style.fontWeight = 700;
+  r.innerHTML = `<div class="name">${d[0]}</div><div class="track"><div class="bar-m b"><span></span></div><div class="bar-m a"><span></span></div></div>`;
+  if (d[0] === 'Average') r.querySelector('.name').style.fontWeight = 700;
   r.onmousemove = e => {
-    const [b, a] = cur === 'strong' ? [d[2], d[3]] : [d[4], d[5]], ch = a - b;
+    const [b, a] = pair(d), ch = a - b;
     tip.innerHTML = `<b>${d[0]}</b><div>Before <em>${f(b)}</em></div><div>After <em>${f(a)}</em></div><div>Change <em>${ch >= 0 ? '+' : ''}${f(ch)}</em></div>`;
     tip.style.opacity = 1;
-    tip.style.left = Math.min(e.clientX + 16, innerWidth - 220) + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+    tip.style.left = Math.min(e.clientX + 16, innerWidth - 200) + 'px'; tip.style.top = (e.clientY + 16) + 'px';
   };
   r.onmouseleave = () => tip.style.opacity = 0;
   rows.appendChild(r);
-  document.querySelector('#tbl tbody').insertAdjacentHTML('beforeend', `<tr><td>${d[0]}</td><td>${f(d[2])}</td><td>${f(d[3])}</td><td>${f(d[4])}</td><td>${f(d[5])}</td></tr>`);
+  document.querySelector('#tbl tbody').insertAdjacentHTML('beforeend', `<tr><td>${d[0]}</td>${d.slice(1).map(v => `<td>${f(v)}</td>`).join('')}</tr>`);
 });
-let cur = 'strong';
 function draw(m){
   cur = m;
   [...rows.children].forEach((r, i) => {
-    const d = DATA[i], v = m === 'strong' ? [d[2], d[3]] : [d[4], d[5]];
-    r.querySelectorAll('.bar').forEach((b, k) => { b.style.width = (v[k] * 10) + '%'; b.firstChild.textContent = f(v[k]); });
+    const v = pair(DATA[i]);
+    r.querySelectorAll('.bar-m').forEach((b, k) => { b.style.width = (v[k] * 10) + '%'; b.firstChild.textContent = f(v[k]); });
   });
   document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
 }
