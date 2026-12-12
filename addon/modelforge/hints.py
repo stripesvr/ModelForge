@@ -43,6 +43,12 @@ NEXT = {
     "reference_load": "Look at silhouette.bbox_px against the picture. subject_facts action=set with the real dimensions, reference_calibrate, then block out part by part and silhouette_compare.",
     "reference_calibrate": "Check subject_px against the picture. subject_facts compares the picture's proportions with the real dimensions.",
     "silhouette_compare": "Fix the largest region first (each has a fix line), then compare again.",
+    "build_stage": None,
+    "shape_along_axis": "Look with render_view view=front and view=right; adjust the profile and call again on a restored checkpoint if it went too far.",
+    "scatter_on_surface": "Look with render_view mode=shaded. repetition_check confirms nothing reads as a stamp.",
+    "symmetry_check": None,
+    "edge_analysis": None,
+    "repetition_check": None,
 }
 
 BY_GROUP = {

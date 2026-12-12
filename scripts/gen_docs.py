@@ -2,7 +2,8 @@
 import json
 
 GROUP_TITLES = [
-    ("craft", "One-call good practice (start here)"),
+    ("workflow", "Building in stages (start here)"), ("craft", "One-call good practice"),
+    ("analysis", "Checks Blender does not have"),
     ("inspect", "Inspection"), ("create", "Creating objects"), ("object", "Objects, transforms and hierarchy"),
     ("edit", "Edit-mode geometry"), ("modifier", "Modifiers"), ("surface", "UVs and materials"),
     ("texture", "Textures"), ("curves", "Curves and text"), ("sculpt", "Sculpting"), ("reference", "Reference images"), ("eye", "Rendering and comparison"),

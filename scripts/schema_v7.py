@@ -245,7 +245,7 @@ def main(extra=()):
 if __name__ == "__main__":
     import importlib.util
     extra = []
-    for mod in ("schema_v7_more",):
+    for mod in ("schema_v7_more", "schema_v8"):
         p = os.path.join(os.path.dirname(__file__), mod + ".py")
         if os.path.isfile(p):
             spec = importlib.util.spec_from_file_location(mod, p)

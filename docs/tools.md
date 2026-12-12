@@ -2,7 +2,7 @@
 
 Generated from `schema/tools.json` (schema version 0.7.1) by `python scripts/build.py`. Do not edit by hand.
 
-147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+154 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -25,7 +25,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 
 ## Contents
 
-- **One-call good practice (start here)**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset)
+- **One-call good practice**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset), [`shape_along_axis`](#shape_along_axis), [`scatter_on_surface`](#scatter_on_surface)
 - **Inspection**: [`scene_summary`](#scene_summary), [`object_info`](#object_info), [`validate_mesh`](#validate_mesh), [`measure`](#measure), [`asset_check`](#asset_check), [`guide`](#guide)
 - **Creating objects**: [`create_primitive`](#create_primitive), [`create_profile_mesh`](#create_profile_mesh)
 - **Objects, transforms and hierarchy**: [`delete_object`](#delete_object), [`duplicate_object`](#duplicate_object), [`join_objects`](#join_objects), [`set_transform`](#set_transform), [`apply_transforms`](#apply_transforms), [`set_origin`](#set_origin), [`rename_object`](#rename_object), [`set_parent`](#set_parent), [`collection_manage`](#collection_manage), [`shade`](#shade)
@@ -50,9 +50,11 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group)
 - **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
 - **Quality**: [`critique`](#critique)
+- **Building in stages (start here)**: [`build_stage`](#build_stage)
+- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
-## One-call good practice (start here)
+## One-call good practice
 
 ### bevel_hard_edges
 
@@ -389,6 +391,77 @@ Finish a model: apply rotation and scale, remove loose and duplicate vertices, t
 {"tool": "finalize_asset", "args": {"name_prefix": "Radio"}}
 ```
 
+### shape_along_axis
+
+Reshape a mesh along one axis by numbers, the way artists use loop cuts plus proportional editing: taper, bulge, waist, flare or point the cross-section with a profile, bend it into an arc, twist it, or curve its centre line. Adds loops along the axis first when the mesh has too few to show the shape. Use for horns, tails, legs, bottles, columns, handles, tusks, barrels, tree trunks.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh to reshape. Defaults to the active object. |
+| `axis` | one of `x`, `y`, `z` |  | `"z"` | The axis it runs along (local). |
+| `preset` | one of `none`, `taper`, `bulge`, `waist`, `flare`, `point` |  | `"none"` | A ready profile scaled by amount: taper (narrows to the far end), bulge (wider in the middle), waist (narrower in the middle), flare (wider at the base), point (closes to a tip). |
+| `amount` | number |  | `0.4` | Strength of the preset. |
+| `profile` | list of [number, number] |  |  | Points [t, scale] or [t, scale_a, scale_b]: t runs 0 to 1 along the axis (from its low end), scale multiplies the cross-section there (1 = unchanged). Smooth between points. |
+| `offset` | list of [number, number] |  |  | Points [t, d_a, d_b] moving the centre line sideways in meters at t (a in the first other axis, b the second: for axis z, x then y). |
+| `bend_deg` | number |  | `0.0` | Bend the whole length into an arc of this many degrees. |
+| `bend_toward` | one of `+x`, `-x`, `+y`, `-y`, `+z`, `-z` |  | `"+y"` | Which way the far end bends. |
+| `twist_deg` | number |  | `0.0` | Twist the far end by this many degrees about the axis. |
+| `center` | one of `bbox`, `origin` |  | `"bbox"` | Scale and twist about the bounding-box centre line, or the object origin. |
+| `reverse` | boolean |  | `false` | Run t from the high end of the axis instead. |
+| `interpolation` | one of `smooth`, `linear` |  | `"smooth"` | smooth or linear between profile points. |
+| `loops` | integer |  |  | Loops to add along the axis first. Default: enough for the shape (none if there are already enough). |
+
+**Returns:** {object, axis, loops_added, vertices, dimensions_before, dimensions, profile_used}
+
+**Example:**
+
+```json
+{"tool": "shape_along_axis", "args": {"object": "Horn", "axis": "z", "preset": "point", "amount": 0.6, "bend_deg": 70, "bend_toward": "+y"}}
+```
+
+### scatter_on_surface
+
+Scatter copies of one or more objects over a surface with the variation that hides repetition: random size, turn and tilt, standing up or following the surface, only where it is flat enough or faces a direction (moss on the sun side, snow on top), thinned by a vertex group or by distance from a point, kept apart, and kept out of other objects. Copies share their mesh (linked) and sit on the surface by their base. vary_color gives them 4 colour variants. Use for grass, stones, trees, rooftop clutter, rivets, spots, debris.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `target` | string | yes |  | Surface to scatter on. |
+| `sources` | list of string | yes |  | Objects to copy; several are picked at random. |
+| `count` | integer |  |  | How many copies. Default from density. |
+| `density` | number |  |  | Copies per square meter when count is not given. Default 20. |
+| `seed` | integer |  | `1` | Random seed. |
+| `scale_range` | [number, number] |  | `[0.8, 1.2]` | Random size range, times the source's size. |
+| `rotation_deg` | number |  | `360.0` | Random turn about the up axis, total range. |
+| `tilt_deg` | number |  | `0.0` | Random lean up to this many degrees. |
+| `align_to_normal` | number |  | `0.0` | 0 stands copies straight up (grass, trees), 1 follows the surface (rivets, moss), between leans partly. |
+| `max_slope_deg` | number |  | `90.0` | Only where the surface is at most this steep (0 = flat ground only). |
+| `facing` | [number, number, number] |  |  | Only where the surface faces this direction (with facing_angle_deg), e.g. toward the sun. |
+| `facing_angle_deg` | number |  | `60.0` | How far from facing a face may turn. |
+| `vertex_group` | string |  |  | Target vertex group whose weights set the density. |
+| `falloff_center` | [number, number, number] |  |  | Density fades with distance from this point (e.g. thinner away from the camera). |
+| `falloff_radius` | number |  |  | Distance at which density reaches zero. |
+| `min_distance` | number |  |  | Keep copies at least this far apart, in meters. |
+| `avoid` | list of string |  |  | Keep copies out of these objects. |
+| `sink` | number |  | `0.02` | Sink each copy into the surface by this share of its height, so no gap shows. |
+| `mode` | one of `linked`, `copy` |  | `"linked"` | linked copies share one mesh (light); copy gives each its own. |
+| `vary_color` | number |  | `0.0` | Give copies 4 colour variants differing by up to this much in brightness (0.1-0.25 is natural). |
+| `collection` | string |  |  | Collection for the copies. Default <target>_Scatter. |
+| `name` | string |  |  | Name stem for the copies. Default the source's name. |
+| `hide_sources` | boolean |  | `true` | Hide the source objects (they are templates). |
+| `max_instances` | integer |  | `5000` | Upper limit on copies. |
+
+**Returns:** {collection, placed, asked, surface_area, objects, rejected:{too_close, falloff, avoid}, colour_variants, note}
+
+**Example:**
+
+```json
+{"tool": "scatter_on_surface", "args": {"target": "Ground", "sources": ["Rock_A", "Rock_B"], "count": 40, "scale_range": [0.5, 1.4], "tilt_deg": 15, "vary_color": 0.15, "min_distance": 0.3}}
+```
+
 ## Inspection
 
 ### scene_summary
@@ -496,7 +569,7 @@ How to do good work with these tools, written for any AI model: step-by-step wor
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `kits`, `common_flaws`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -3560,6 +3633,134 @@ Automatic art review: measures the model for the flaws reviewers mark down most 
 
 ```json
 {"tool": "critique", "args": {}}
+```
+
+## Building in stages (start here)
+
+### build_stage
+
+Build a model in stages, from simple to full quality, and verify each stage before going on: plan (requirements, size, reference), blockout (primary forms at real size), forms (how parts meet, tapers, symmetry), details (bevels, panels, small parts on every side), surface (materials and colours), finish (critique, requirements, picture). action=check runs that stage's measured checks and renders a contact sheet you must open; action=advance moves on only when the check passed, nothing changed since, and you looked (looked=true, notes=what you saw). Silhouettes are kept when blockout, forms and details pass, and later checks fail if the approved form changed. Tools from a later stage add a stage_note to their result.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `action` | one of `start`, `status`, `check`, `advance`, `back`, `reset` |  | `"status"` | start: begin (gives the whole plan). check: run the current stage's gate and render it. advance: go to the next stage. back: return to an earlier stage. status: where you are. reset: forget the staged build. |
+| `subject` | string |  |  | start: what you are making, in the user's words. |
+| `kind` | one of `hard_surface`, `vehicle`, `character`, `creature`, `furniture`, `organic`, `scene`, `other` |  | `"other"` | start: kind of subject; hard_surface, vehicle, character, creature and furniture are checked for symmetry. |
+| `destination` | one of `render`, `game`, `print`, `animation` |  | `"render"` | start: where it will be used. game sets a triangle budget; print checks for closed solids. |
+| `symmetric` | boolean |  |  | Whether the subject should mirror left to right. Default from kind. |
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `reference` | string |  |  | check at blockout: reference image name to compare the silhouette with. |
+| `looked` | boolean |  | `false` | advance: true once you have opened the check's picture and judged it. |
+| `notes` | string |  |  | advance: what you saw in the picture (or with force, why the gate is skipped). Recorded in the history. |
+| `force` | boolean |  | `false` | advance despite a failed gate; the reason in notes is recorded. |
+| `stage` | one of `plan`, `blockout`, `forms`, `details`, `surface`, `finish` |  | `"blockout"` | back: the stage to return to. |
+
+**Returns:** {stage, now:{goal, do, avoid, look_for}, checks:[{check, status, detail, fix}], passed, image, look_for, history, next}
+
+**Example:**
+
+```json
+{"tool": "build_stage", "args": {"action": "start", "subject": "a red retro radio, 30 cm wide", "kind": "hard_surface", "destination": "render"}}
+```
+
+## Checks Blender does not have
+
+### symmetry_check
+
+Measure how far a model is from mirror symmetry: every surface point's mirror image must land on the surface. Reports the share of the surface with no match, the worst places and which side they are on, per object. fix=snap pulls small drift back into symmetry (pairs averaged, centre-line vertices put on the plane). One-sided parts on purpose (a knob, a handle) show up as worst places; that is expected.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `axis` | one of `x`, `y`, `z` |  | `"x"` | Mirror across this axis (x = left/right). |
+| `plane` | one of `auto`, `world`, `bbox` |  | `"auto"` | auto: world 0 if the model is centred there, else its bounding-box centre. world or bbox to force one. |
+| `plane_offset` | number |  |  | Exact plane position along the axis, in meters. |
+| `tolerance` | number |  |  | Distance in meters that still counts as matching. Default 0.5% of the model's diagonal. |
+| `max_fraction_off` | number |  | `0.02` | Share of unmatched surface still called symmetric. |
+| `max_locations` | integer |  | `8` | Worst places to report. |
+| `fix` | one of `none`, `snap` |  | `"none"` | snap: move each vertex with a mirror partner to the average of the pair. |
+
+**Returns:** {symmetric, fraction_off, max_deviation, mean_deviation, plane, objects:[{object, max_deviation, fraction_off}], worst:[{at, object, deviation, meaning}], fixed}
+
+**Example:**
+
+```json
+{"tool": "symmetry_check", "args": {"objects": ["Car_Body"], "axis": "x"}}
+```
+
+### surface_scan
+
+Find the shading and surface artifacts artists look for by eye, on what actually renders (modifiers included): z-fighting (coplanar faces of two objects overlapping), a surface passing through itself, smooth shading stretched over hard edges (dark smears), warped n-gons on curved areas, 6+ edge poles that pinch under subdivision, spikes, and needle-thin triangles. Each issue gives a count, world locations and the fix.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `hard_angle_deg` | number |  | `60.0` | Edges sharper than this that are smooth shaded count as smears. |
+| `coplanar_tolerance` | number |  | `0.0001` | Distance between two faces, as a share of the model size, that counts as the same plane. |
+| `max_faces_for_intersections` | integer |  | `150000` | Objects with more faces skip the intersection checks (they are slow). |
+| `max_locations` | integer |  | `6` | Locations reported per issue. |
+
+**Returns:** {clean, score, issues:[{severity, problem, objects, where, fix, why}], passed, faces_scanned, skipped}
+
+**Example:**
+
+```json
+{"tool": "surface_scan", "args": {"objects": ["Radio"]}}
+```
+
+### edge_analysis
+
+Read a mesh's edges the way a hard-surface artist does: a histogram of the angle between faces (by edge length), what kind of surface it is (flat panels, curved, mixed), and the angle that best separates the hard corners from the curves. mark=crease, bevel_weight, sharp or seam marks every edge above that angle; add_modifiers=true then adds the matching stack (crease: subdivision that keeps those edges crisp; bevel_weight: a bevel limited to them plus weighted normals; sharp: smooth shading with hard corners).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string |  |  | Mesh to analyse. Defaults to the active object. |
+| `angle_deg` | number |  |  | Hard-edge angle. Default: the suggested one. |
+| `mark` | one of `none`, `crease`, `bevel_weight`, `sharp`, `seam` |  | `"none"` | What to mark the hard edges as. |
+| `value` | number |  | `1.0` | Crease or bevel weight to give the marked edges. |
+| `clear_others` | boolean |  | `true` | Unmark the edges below the angle. |
+| `add_modifiers` | boolean |  | `false` | Add the modifier stack that uses the marks. |
+| `bevel_width` | number |  |  | Bevel width in meters for mark=bevel_weight. Default 2% of the smallest dimension. |
+
+**Returns:** {object, kind, suggested_angle_deg, hard_edges, hard_edge_length, share_by_length, histogram_deg, boundary_edges, marked, modifiers_added}
+
+**Example:**
+
+```json
+{"tool": "edge_analysis", "args": {"object": "Hull", "mark": "bevel_weight", "add_modifiers": true}}
+```
+
+### repetition_check
+
+Find copies that read as a repeated stamp: groups of identical objects that all face the same way at the same size with the same material (rocks, plants, crates, buildings). fix=vary turns and resizes them a little so the pattern hides.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `min_copies` | integer |  | `3` | Smallest group to report. |
+| `min_turn_deg` | number |  | `8.0` | Turn spread (about the vertical) below which a group is stamped. |
+| `min_scale_variation` | number |  | `0.03` | Relative size spread below which a group is stamped. |
+| `fix` | one of `none`, `vary` |  | `"none"` | vary: turn and resize the stamped groups. |
+| `turn` | boolean |  | `true` | fix=vary: turn each copy about the vertical. |
+| `scale_jitter` | number |  | `0.12` | fix=vary: size change up to this fraction. |
+| `seed` | integer |  | `1` | Random seed. |
+
+**Returns:** {groups:[{copies, objects, turn_spread_deg, scale_variation, material_sets, stamped, varied}], stamped_groups}
+
+**Example:**
+
+```json
+{"tool": "repetition_check", "args": {"fix": "vary"}}
 ```
 
 ## Escape hatch

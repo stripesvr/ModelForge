@@ -742,9 +742,11 @@ def create_furniture(a):
         body_top = Hh - crown_h
         inner_w = W - 2 * t
         # carcass
-        board("Side_L", (t, D, body_top), (-W / 2 + t / 2, 0, body_top / 2))
-        board("Side_R", (t, D, body_top), (W / 2 - t / 2, 0, body_top / 2))
-        board("Back", (inner_w, t * 0.5, body_top - plinth), (0, D / 2 - t * 0.25, plinth + (body_top - plinth) / 2), grain="z")
+        # sides and back stop 0.5 mm into the top board: ending flush with its top would put two coplanar faces on each corner (flicker)
+        side_h = body_top - t + 0.0005
+        board("Side_L", (t, D, side_h), (-W / 2 + t / 2, 0, side_h / 2))
+        board("Side_R", (t, D, side_h), (W / 2 - t / 2, 0, side_h / 2))
+        board("Back", (inner_w, t * 0.5, side_h - plinth), (0, D / 2 - t * 0.25, plinth + (side_h - plinth) / 2), grain="z")
         board("Top", (W, D, t), (0, 0, body_top - t / 2))
         board("Bottom", (inner_w, D - t * 0.5, t), (0, -t * 0.25, plinth + t / 2))
         if plinth > 0:
@@ -770,7 +772,8 @@ def create_furniture(a):
             made.append(geo.make_object(name + "_Crown", bm, [geo.material("%s_Wood_X" % name, "wood", wood_col, GRAIN, axis="x")], base, collection=coll))
             od = (a.get("crown_depth") or crown_h * 0.9) * max(o for o, h in prof if h >= 0.999)
             ct = min(0.012, crown_h * 0.25)
-            board("CrownTop", (W + 2 * od, D + od, ct), (0, -od / 2, Hh - ct / 2))
+            # 1 mm proud of the moulding on every side and 0.4 mm above it, so no face of the two lies in the same plane
+            board("CrownTop", (W + 2 * od + 0.002, D + od + 0.002, ct), (0, -od / 2, Hh - ct / 2 + 0.0006))
         if kind == "bookcase" and a["fill"] == "books":
             bm = bmesh.new()
             levels = [plinth + t] + [z + t for z in shelf_z]

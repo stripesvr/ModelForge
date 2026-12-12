@@ -642,6 +642,14 @@ def call(tool_name, args=None):
             nxt = hints.for_result(tool_name, spec, result)
             if nxt:
                 result["next"] = nxt
+        if isinstance(result, dict) and spec.get("mutates"):
+            try:
+                from . import tools_stages
+                sn = tools_stages.note_for(tool_name)
+                if sn:
+                    result["stage_note"] = sn
+            except Exception:  # noqa: BLE001 - a note must never break a tool
+                pass
         resp["result"] = result
     except ToolError as e:
         resp["error"] = _error(e.code, e.message, e.hint, e.details)

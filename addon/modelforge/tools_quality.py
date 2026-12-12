@@ -5,6 +5,10 @@ from .core import ToolError, tool
 
 GUIDES = {
     "start": """HOW TO WORK
+STAGES. For anything beyond a single quick part, build in stages and verify each one: build_stage action=start
+   subject="..." gives the plan; each stage ends with build_stage action=check (measured checks plus a contact sheet you
+   open and judge), then action=advance looked=true notes="what you saw". Simple first, full quality last:
+   plan -> blockout -> forms -> details -> surface -> finish. guide topic=workflow explains each stage.
 0. KITS FIRST. If the subject is (or contains) a device or appliance, vehicle, character, creature, furniture, barrel or
    crate, build it with a kit: one call makes a finished, correctly proportioned assembly with real materials, and
    mounting tools put parts on surfaces with no gaps. Read guide topic=kits (which kit for what) and the recipe topic
@@ -35,7 +39,10 @@ THE SHORT PATH (each is one call that encodes good practice)
 - studio_shot: backdrop, lights, framed camera, exposure and the render. Open the picture and judge it.
 - requirements action=check, then mark what you can only see; finalize_asset reports finished=true when nothing is open.
 Every result ends with "next": the sensible following step.
-Topics: kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
+Checks Blender has no button for: symmetry_check, surface_scan (pinches, smears, z-fighting, folds), edge_analysis
+(finds and marks the hard edges), repetition_check. Shaping by numbers: shape_along_axis (taper, bulge, bend, twist),
+scatter_on_surface (grass, rocks, clutter with variation).
+Topics: workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
 texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.""",
 
     "kits": """KITS: FINISHED PARTS IN ONE CALL (front is -Y, Z up, sizes in meters, colours sRGB 0-1)
@@ -80,7 +87,61 @@ Kit parts are ordinary objects: move, scale, recolour (material_preset) or edit 
 8. A small, off-centre or badly lit beauty shot. Fix: studio_shot filepath=<RUN>/beauty.png (frames and lights the model);
    never a hand-placed camera that leaves the subject tiny.
 9. Unmet brief items: count them. requirements action=check lists what is still open.
+10. Flicker (z-fighting): two faces in the same place, e.g. a part ending flush with the face it sits on. surface_scan
+   finds them; move one part 0.5-2 mm proud or sink it in.
+11. Pinches, dents and dark smears: 6+ edge poles under subdivision, warped n-gons, smooth shading over hard corners.
+   surface_scan lists them with locations.
+12. Stamped repetition: copies all the same size, turn and colour. repetition_check fix=vary, or scatter_on_surface.
+13. Too many colours: more than about 6 colour families reads busy; 3-4 main colours plus 1-2 accents reads designed.
 Loop: critique -> fix the top issue -> critique again, until it reports no high or medium issues.""",
+
+    "workflow": """BUILDING IN STAGES (the order every modelling tutorial teaches; build_stage enforces it)
+Why: proportions fixed late break everything built on them. Detail hides proportion errors. So each stage settles one
+level of form, is checked, and is then locked: later checks compare the silhouette with the approved one.
+Start: build_stage action=start subject="<the request>" kind=<hard_surface|vehicle|character|creature|furniture|organic|scene>
+  destination=<render|game|print|animation> (game sets a triangle budget, print demands closed solids).
+1 PLAN. requirements action=set with every size (with a dimension check), part, colour and style word. Reference images:
+  reference_load + subject_facts. Write the parts as primary (big masses), secondary (supporting shapes), tertiary
+  (details). Decide what the subject's three views look like before touching geometry.
+2 BLOCKOUT (primary forms). Real size from the first object. One object per part, named now. A kit when one fits.
+  Otherwise create_primitive / create_profile_mesh / blob_blockout, tapers and bends with shape_along_axis. No bevels,
+  no panels, no materials yet. Check: front, side and top in the contact sheet; squint: is it recognisable from the
+  silhouette alone? Are big masses missing or floating? Fix proportions here: it is cheap now and costly later.
+3 FORMS (secondary). How parts meet (snap_to_surface, embed 1-3 mm), real cross-sections (shape_section), tapers,
+  bulges, recesses, thickness, joints. symmetry_check for mirrored subjects. The silhouette may move a little;
+  a big change means the blockout was wrong: build_stage action=back stage=blockout.
+4 DETAILS (tertiary) on every side, back included. Hard edges: bevel_hard_edges, or edge_analysis mark=bevel_weight
+  add_modifiers=true (bevel only the marked edges, weighted normals) or mark=crease add_modifiers=true (subdivision
+  that keeps hard rings crisp). Panels, holes and windows: cut_details. Small parts: the mounting kits. Fine repeated
+  texture: surface_pattern. surface_scan must come out clean. The gate fails if the approved silhouette changed.
+5 SURFACE. 3-4 main colours plus accents; glass, metal, rubber and screens get their own materials. material_preset
+  for finished looks; auto_uv before image textures. Subtle variation in roughness and bump: real surfaces are never
+  one value. Check the shaded sheet: do parts separate, does each material read as what it is?
+6 FINISH. critique until no high issues, requirements check and mark, finalize_asset finished=true, studio_shot.
+At every gate: open the picture and judge it against look_for before advancing; write what you saw in notes.
+A failed check blocks advancing; force=true with a reason exists for the rare case the check is wrong, and is recorded.""",
+
+    "scenes": """SCENES AND ENVIRONMENTS (nature, streets, rooms, cities)
+1. Camera first. Pick the shot (camera_create, lens 35-50 mm for scenes), put the horizon on a third, and build only
+   what the camera sees. Detail falls off with distance: hero objects near the camera get full detail, far ones only
+   a silhouette.
+2. Ground: a subdivided plane shaped gently (shape_along_axis, sculpt_stroke, or a displace modifier with a noise
+   texture). Delete what the camera never sees.
+3. Build ONE good unit of each repeated thing (a grass clump, a rock, a tree, a rooftop tank), then make 3-5
+   variants of it (different proportions, shape_along_axis bends, colour) before scattering. Identical copies give
+   the scene away at once.
+4. scatter_on_surface for every population: scale_range [0.6, 1.4], tilt 5-15 degrees for rocks and plants,
+   align_to_normal 0 for things that grow up (grass, trees), 1 for things that stick to surfaces (moss, rivets),
+   max_slope_deg to keep things off cliffs, facing=[sun direction] for moss and snow, falloff to thin out with distance,
+   min_distance so big things do not touch, vary_color 0.1-0.2. Layer populations: big rocks, then small rocks
+   around them, then grass, then a few flowers. repetition_check must find no stamped groups.
+5. Light: one sun (light_create type=sun, warm, low for evening) and a sky (world_set) whose bright side agrees with the
+   sun. Atmosphere and depth: mist or depth of field (camera_create dof_distance) make distance read.
+6. Materials: grass and leaves let light through (translucency or subsurface); stone and bark need bump; water is
+   glass-like with IOR 1.33 and a little noise bump. Restrict sharp reflections to what is really glossy (windows, water).
+7. Cities and streets: vary building materials and heights; add roof clutter (tanks, vents, antennas) with
+   scatter_on_surface on the roof faces; window grids sized from real window sizes, not guessed.
+8. Check from the camera (render_view camera=<cam>) after each population, not only from above.""",
 
     "hard_surface_prop": """RECIPE: A HARD-SURFACE PROP (radio, speaker, appliance, gadget, tool, console)
 1. requirements action=set with every size, part, colour from the brief.
@@ -95,7 +156,11 @@ Loop: critique -> fix the top issue -> critique again, until it reports no high 
 5. Back and sides are seen too: a vent (create_grille side=back style=holes), screws (create_knob style=button tiny).
 6. critique, fix, then studio_shot filepath=<RUN>/beauty.png.
 Proportions that read right: knobs 8-12% of the face height, grille frame 6-8% of the grille, handle grip 1.5-2.5% of
-the width thick, feet 4-6% of the height.""",
+the width thick, feet 4-6% of the height.
+Hard-surface craft: silhouette first, then hard edges, then detail. Mark hard edges with edge_analysis (crease for
+subdivided parts, bevel weight for bevelled ones). Panel lines and vents follow the form; detail sub-objects are
+separate parts mounted on the body (no gaps). Colour budget: one primary, one secondary, one accent; metal, glass,
+rubber and screens get their own materials. Name every part and keep parts in a collection.""",
 
     "vehicle": """RECIPE: A VEHICLE
 1. create_vehicle kind=<closest body style> size=[length, width, height] color=[...] (front is -Y; wheels touch z = 0).
@@ -167,7 +232,19 @@ Quality bar: quads where the surface bends, no n-gons on curved areas, bevel har
 After each stage: validate_mesh (aim for score 100: no non-manifold edges, no loose or duplicate vertices, no flipped
   normals) and render_view mode=normals to spot shading errors.
 Common mistakes: detail before proportions; unapplied scale (breaks bevels and UVs); booleans left as n-gon soup
-  (follow with edit_convert_faces or a remesh); overlapping duplicate faces (edit_merge_by_distance).""",
+  (follow with edit_convert_faces or a remesh); overlapping duplicate faces (edit_merge_by_distance).
+Techniques from working modellers:
+- Keep the cage simple and put detail in modifiers: Mirror (clipping on) -> Solidify -> Bevel (limit by weight) ->
+  Subdivision -> Weighted Normal. Solidify before Bevel and Subdivision, so pushing the cage keeps the thickness.
+- Three ways to keep an edge hard under subdivision: two support loops close together (closer = sharper), crease 1.0,
+  or a bevel limited by weight. edge_analysis marks the right edges for crease or bevel weight in one call.
+- Mirror: model one half with a Mirror modifier and clipping on; delete faces lying on the mirror plane first.
+- Tapers and bends: shape_along_axis instead of scaling loops one by one (even loop spacing, exact profile).
+- Openings: inset, then extrude inward (windows, vents, sockets); cutters with a boolean DIFFERENCE for indents, then
+  bevel the cut edge.
+- Retopology when the block-out is messy: retopologize, or rebuild with even quads that flow around holes.
+- Apply scale before bevels and UVs; set the origin where it rotates (feet, hinge, base).
+- Check from front, side and top and in perspective; wireframe for hidden edges; normals mode for shading.""",
 
     "reference": """MODELING FROM REFERENCE IMAGES (the order working artists use; each step gates the next)
 1. Know the subject before touching geometry. Identify exactly what it is. One picture never shows all three
@@ -223,7 +300,16 @@ Wheels: create_wheel makes a tyre with tread, rim, spokes and hub in one call; d
 No UVs needed: material_procedural (noise, brick, wave...) for stone, wood, metal wear; bake it with texture_bake
   type=color if it has to become an image.
 Colour discipline: pick 3-5 base colours, vary value more than hue, darken downward-facing and crevice areas slightly,
-  lighten top faces and edges slightly.""",
+  lighten top faces and edges slightly.
+Building a procedural material like a material artist (material_procedural, node_edit):
+  1. Study the real material: its pattern, grit, edge wear, where it is glossy and where rough.
+  2. Shape: one pattern texture (voronoi for cells and flakes, noise for blotches, wave for grain) through a colour ramp
+     into Base Color. Narrow the ramp: a wide ramp spreads contrast everywhere and looks noisy.
+  3. Roughness from the same pattern through a second ramp (darker = glossier). Metals metallic 1, all else 0.
+  4. Bump from a fine noise (scale 150-300, strength 0.05-0.2): a slight wave, then grit. Keep it subtle.
+  5. Grit overlay: a second noise mixed over the colour and also into roughness.
+  6. Toggle each step off and on: an effect you cannot see is wasted; one that shouts is too strong.
+  Use object coordinates for procedural textures so they move with the object.""",
 
     "pbr": """PBR TEXTURES (maps that make a surface react to light like the real material)
 The maps: base colour (no shadows or highlights painted in), roughness (0 mirror, 1 matte), metallic (1 bare metal, else 0),
@@ -268,7 +354,11 @@ engine=native needs Blender open with a 3D view; engine=numpy works in the backg
 5. render_final writes the image (or animation=true for a sequence or .mp4). Look at the result; if it is dark raise the
    preset strength or exposure, if washed out lower it.
 6. world_set for a background colour or an HDRI file. Compositor effects: node_edit with compositor=true.
-render_view is for quick looks while working and ignores the scene camera; render_final is the real output.""",
+render_view is for quick looks while working and ignores the scene camera; render_final is the real output.
+From environment artists: keep the sky's bright side and the sun lamp pointing the same way; use the AgX or Filmic view
+transform (render_settings); a warm low sun with cool shadows reads as evening; mist and depth of field (focus on the
+subject, f-stop 2-4) separate near from far; put the horizon on a third, not in the middle; clamp indirect light
+(about 6-10 in Cycles) to kill fireflies; preview with few samples, final with many.""",
 
     "animation": """ANIMATION
 1. frame_set frame_start, frame_end and fps (24 is standard; 48 frames = 2 seconds).

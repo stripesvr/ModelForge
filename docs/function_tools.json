@@ -9007,6 +9007,643 @@
  {
   "type": "function",
   "function": {
+   "name": "build_stage",
+   "description": "Build a model in stages, from simple to full quality, and verify each stage before going on: plan (requirements, size, reference), blockout (primary forms at real size), forms (how parts meet, tapers, symmetry), details (bevels, panels, small parts on every side), surface (materials and colours), finish (critique, requirements, picture). action=check runs that stage's measured checks and renders a contact sheet you must open; action=advance moves on only when the check passed, nothing changed since, and you looked (looked=true, notes=what you saw). Silhouettes are kept when blockout, forms and details pass, and later checks fail if the approved form changed. Tools from a later stage add a stage_note to their result. Returns: {stage, now:{goal, do, avoid, look_for}, checks:[{check, status, detail, fix}], passed, image, look_for, history, next}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "action": {
+      "type": "string",
+      "default": "status",
+      "description": "start: begin (gives the whole plan). check: run the current stage's gate and render it. advance: go to the next stage. back: return to an earlier stage. status: where you are. reset: forget the staged build.",
+      "enum": [
+       "start",
+       "status",
+       "check",
+       "advance",
+       "back",
+       "reset"
+      ]
+     },
+     "subject": {
+      "type": "string",
+      "description": "start: what you are making, in the user's words."
+     },
+     "kind": {
+      "type": "string",
+      "default": "other",
+      "description": "start: kind of subject; hard_surface, vehicle, character, creature and furniture are checked for symmetry.",
+      "enum": [
+       "hard_surface",
+       "vehicle",
+       "character",
+       "creature",
+       "furniture",
+       "organic",
+       "scene",
+       "other"
+      ]
+     },
+     "destination": {
+      "type": "string",
+      "default": "render",
+      "description": "start: where it will be used. game sets a triangle budget; print checks for closed solids.",
+      "enum": [
+       "render",
+       "game",
+       "print",
+       "animation"
+      ]
+     },
+     "symmetric": {
+      "type": "boolean",
+      "description": "Whether the subject should mirror left to right. Default from kind."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to include. Defaults to every visible mesh."
+     },
+     "reference": {
+      "type": "string",
+      "description": "check at blockout: reference image name to compare the silhouette with."
+     },
+     "looked": {
+      "type": "boolean",
+      "default": false,
+      "description": "advance: true once you have opened the check's picture and judged it."
+     },
+     "notes": {
+      "type": "string",
+      "description": "advance: what you saw in the picture (or with force, why the gate is skipped). Recorded in the history."
+     },
+     "force": {
+      "type": "boolean",
+      "default": false,
+      "description": "advance despite a failed gate; the reason in notes is recorded."
+     },
+     "stage": {
+      "type": "string",
+      "default": "blockout",
+      "description": "back: the stage to return to.",
+      "enum": [
+       "plan",
+       "blockout",
+       "forms",
+       "details",
+       "surface",
+       "finish"
+      ]
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "symmetry_check",
+   "description": "Measure how far a model is from mirror symmetry: every surface point's mirror image must land on the surface. Reports the share of the surface with no match, the worst places and which side they are on, per object. fix=snap pulls small drift back into symmetry (pairs averaged, centre-line vertices put on the plane). One-sided parts on purpose (a knob, a handle) show up as worst places; that is expected. Returns: {symmetric, fraction_off, max_deviation, mean_deviation, plane, objects:[{object, max_deviation, fraction_off}], worst:[{at, object, deviation, meaning}], fixed}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to include. Defaults to every visible mesh."
+     },
+     "axis": {
+      "type": "string",
+      "default": "x",
+      "description": "Mirror across this axis (x = left/right).",
+      "enum": [
+       "x",
+       "y",
+       "z"
+      ]
+     },
+     "plane": {
+      "type": "string",
+      "default": "auto",
+      "description": "auto: world 0 if the model is centred there, else its bounding-box centre. world or bbox to force one.",
+      "enum": [
+       "auto",
+       "world",
+       "bbox"
+      ]
+     },
+     "plane_offset": {
+      "type": "number",
+      "description": "Exact plane position along the axis, in meters."
+     },
+     "tolerance": {
+      "type": "number",
+      "description": "Distance in meters that still counts as matching. Default 0.5% of the model's diagonal.",
+      "exclusiveMinimum": 0
+     },
+     "max_fraction_off": {
+      "type": "number",
+      "description": "Share of unmatched surface still called symmetric.",
+      "default": 0.02,
+      "minimum": 0,
+      "maximum": 1
+     },
+     "max_locations": {
+      "type": "integer",
+      "default": 8,
+      "description": "Worst places to report.",
+      "minimum": 0,
+      "maximum": 50
+     },
+     "fix": {
+      "type": "string",
+      "default": "none",
+      "description": "snap: move each vertex with a mirror partner to the average of the pair.",
+      "enum": [
+       "none",
+       "snap"
+      ]
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "surface_scan",
+   "description": "Find the shading and surface artifacts artists look for by eye, on what actually renders (modifiers included): z-fighting (coplanar faces of two objects overlapping), a surface passing through itself, smooth shading stretched over hard edges (dark smears), warped n-gons on curved areas, 6+ edge poles that pinch under subdivision, spikes, and needle-thin triangles. Each issue gives a count, world locations and the fix. Returns: {clean, score, issues:[{severity, problem, objects, where, fix, why}], passed, faces_scanned, skipped}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to include. Defaults to every visible mesh."
+     },
+     "hard_angle_deg": {
+      "type": "number",
+      "description": "Edges sharper than this that are smooth shaded count as smears.",
+      "default": 60.0,
+      "minimum": 10,
+      "maximum": 170
+     },
+     "coplanar_tolerance": {
+      "type": "number",
+      "description": "Distance between two faces, as a share of the model size, that counts as the same plane.",
+      "default": 0.0001,
+      "minimum": 0
+     },
+     "max_faces_for_intersections": {
+      "type": "integer",
+      "default": 150000,
+      "description": "Objects with more faces skip the intersection checks (they are slow).",
+      "minimum": 0
+     },
+     "max_locations": {
+      "type": "integer",
+      "default": 6,
+      "description": "Locations reported per issue.",
+      "minimum": 0,
+      "maximum": 50
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "edge_analysis",
+   "description": "Read a mesh's edges the way a hard-surface artist does: a histogram of the angle between faces (by edge length), what kind of surface it is (flat panels, curved, mixed), and the angle that best separates the hard corners from the curves. mark=crease, bevel_weight, sharp or seam marks every edge above that angle; add_modifiers=true then adds the matching stack (crease: subdivision that keeps those edges crisp; bevel_weight: a bevel limited to them plus weighted normals; sharp: smooth shading with hard corners). Returns: {object, kind, suggested_angle_deg, hard_edges, hard_edge_length, share_by_length, histogram_deg, boundary_edges, marked, modifiers_added}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "description": "Mesh to analyse. Defaults to the active object."
+     },
+     "angle_deg": {
+      "type": "number",
+      "description": "Hard-edge angle. Default: the suggested one.",
+      "minimum": 1,
+      "maximum": 179
+     },
+     "mark": {
+      "type": "string",
+      "default": "none",
+      "description": "What to mark the hard edges as.",
+      "enum": [
+       "none",
+       "crease",
+       "bevel_weight",
+       "sharp",
+       "seam"
+      ]
+     },
+     "value": {
+      "type": "number",
+      "description": "Crease or bevel weight to give the marked edges.",
+      "default": 1.0,
+      "minimum": 0,
+      "maximum": 1
+     },
+     "clear_others": {
+      "type": "boolean",
+      "default": true,
+      "description": "Unmark the edges below the angle."
+     },
+     "add_modifiers": {
+      "type": "boolean",
+      "default": false,
+      "description": "Add the modifier stack that uses the marks."
+     },
+     "bevel_width": {
+      "type": "number",
+      "description": "Bevel width in meters for mark=bevel_weight. Default 2% of the smallest dimension.",
+      "exclusiveMinimum": 0
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "repetition_check",
+   "description": "Find copies that read as a repeated stamp: groups of identical objects that all face the same way at the same size with the same material (rocks, plants, crates, buildings). fix=vary turns and resizes them a little so the pattern hides. Returns: {groups:[{copies, objects, turn_spread_deg, scale_variation, material_sets, stamped, varied}], stamped_groups}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to include. Defaults to every visible mesh."
+     },
+     "min_copies": {
+      "type": "integer",
+      "default": 3,
+      "description": "Smallest group to report.",
+      "minimum": 2
+     },
+     "min_turn_deg": {
+      "type": "number",
+      "description": "Turn spread (about the vertical) below which a group is stamped.",
+      "default": 8.0,
+      "minimum": 0
+     },
+     "min_scale_variation": {
+      "type": "number",
+      "description": "Relative size spread below which a group is stamped.",
+      "default": 0.03,
+      "minimum": 0
+     },
+     "fix": {
+      "type": "string",
+      "default": "none",
+      "description": "vary: turn and resize the stamped groups.",
+      "enum": [
+       "none",
+       "vary"
+      ]
+     },
+     "turn": {
+      "type": "boolean",
+      "default": true,
+      "description": "fix=vary: turn each copy about the vertical."
+     },
+     "scale_jitter": {
+      "type": "number",
+      "description": "fix=vary: size change up to this fraction.",
+      "default": 0.12,
+      "minimum": 0,
+      "maximum": 0.9
+     },
+     "seed": {
+      "type": "integer",
+      "default": 1,
+      "description": "Random seed."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "shape_along_axis",
+   "description": "Reshape a mesh along one axis by numbers, the way artists use loop cuts plus proportional editing: taper, bulge, waist, flare or point the cross-section with a profile, bend it into an arc, twist it, or curve its centre line. Adds loops along the axis first when the mesh has too few to show the shape. Use for horns, tails, legs, bottles, columns, handles, tusks, barrels, tree trunks. Returns: {object, axis, loops_added, vertices, dimensions_before, dimensions, profile_used}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "object": {
+      "type": "string",
+      "description": "Mesh to reshape. Defaults to the active object."
+     },
+     "axis": {
+      "type": "string",
+      "default": "z",
+      "description": "The axis it runs along (local).",
+      "enum": [
+       "x",
+       "y",
+       "z"
+      ]
+     },
+     "preset": {
+      "type": "string",
+      "default": "none",
+      "description": "A ready profile scaled by amount: taper (narrows to the far end), bulge (wider in the middle), waist (narrower in the middle), flare (wider at the base), point (closes to a tip).",
+      "enum": [
+       "none",
+       "taper",
+       "bulge",
+       "waist",
+       "flare",
+       "point"
+      ]
+     },
+     "amount": {
+      "type": "number",
+      "description": "Strength of the preset.",
+      "default": 0.4,
+      "minimum": 0,
+      "maximum": 3
+     },
+     "profile": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "description": "Points [t, scale] or [t, scale_a, scale_b]: t runs 0 to 1 along the axis (from its low end), scale multiplies the cross-section there (1 = unchanged). Smooth between points."
+     },
+     "offset": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "description": "Points [t, d_a, d_b] moving the centre line sideways in meters at t (a in the first other axis, b the second: for axis z, x then y)."
+     },
+     "bend_deg": {
+      "type": "number",
+      "description": "Bend the whole length into an arc of this many degrees.",
+      "default": 0.0,
+      "minimum": -360,
+      "maximum": 360
+     },
+     "bend_toward": {
+      "type": "string",
+      "default": "+y",
+      "description": "Which way the far end bends.",
+      "enum": [
+       "+x",
+       "-x",
+       "+y",
+       "-y",
+       "+z",
+       "-z"
+      ]
+     },
+     "twist_deg": {
+      "type": "number",
+      "description": "Twist the far end by this many degrees about the axis.",
+      "default": 0.0
+     },
+     "center": {
+      "type": "string",
+      "default": "bbox",
+      "description": "Scale and twist about the bounding-box centre line, or the object origin.",
+      "enum": [
+       "bbox",
+       "origin"
+      ]
+     },
+     "reverse": {
+      "type": "boolean",
+      "default": false,
+      "description": "Run t from the high end of the axis instead."
+     },
+     "interpolation": {
+      "type": "string",
+      "default": "smooth",
+      "description": "smooth or linear between profile points.",
+      "enum": [
+       "smooth",
+       "linear"
+      ]
+     },
+     "loops": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200,
+      "description": "Loops to add along the axis first. Default: enough for the shape (none if there are already enough)."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "scatter_on_surface",
+   "description": "Scatter copies of one or more objects over a surface with the variation that hides repetition: random size, turn and tilt, standing up or following the surface, only where it is flat enough or faces a direction (moss on the sun side, snow on top), thinned by a vertex group or by distance from a point, kept apart, and kept out of other objects. Copies share their mesh (linked) and sit on the surface by their base. vary_color gives them 4 colour variants. Use for grass, stones, trees, rooftop clutter, rivets, spots, debris. Returns: {collection, placed, asked, surface_area, objects, rejected:{too_close, falloff, avoid}, colour_variants, note}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "string",
+      "description": "Surface to scatter on."
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to copy; several are picked at random."
+     },
+     "count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many copies. Default from density."
+     },
+     "density": {
+      "type": "number",
+      "description": "Copies per square meter when count is not given. Default 20.",
+      "exclusiveMinimum": 0
+     },
+     "seed": {
+      "type": "integer",
+      "default": 1,
+      "description": "Random seed."
+     },
+     "scale_range": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+       0.8,
+       1.2
+      ],
+      "description": "Random size range, times the source's size."
+     },
+     "rotation_deg": {
+      "type": "number",
+      "description": "Random turn about the up axis, total range.",
+      "default": 360.0,
+      "minimum": 0,
+      "maximum": 360
+     },
+     "tilt_deg": {
+      "type": "number",
+      "description": "Random lean up to this many degrees.",
+      "default": 0.0,
+      "minimum": 0,
+      "maximum": 90
+     },
+     "align_to_normal": {
+      "type": "number",
+      "description": "0 stands copies straight up (grass, trees), 1 follows the surface (rivets, moss), between leans partly.",
+      "default": 0.0,
+      "minimum": 0,
+      "maximum": 1
+     },
+     "max_slope_deg": {
+      "type": "number",
+      "description": "Only where the surface is at most this steep (0 = flat ground only).",
+      "default": 90.0,
+      "minimum": 0,
+      "maximum": 180
+     },
+     "facing": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Only where the surface faces this direction (with facing_angle_deg), e.g. toward the sun."
+     },
+     "facing_angle_deg": {
+      "type": "number",
+      "description": "How far from facing a face may turn.",
+      "default": 60.0,
+      "minimum": 0,
+      "maximum": 180
+     },
+     "vertex_group": {
+      "type": "string",
+      "description": "Target vertex group whose weights set the density."
+     },
+     "falloff_center": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Density fades with distance from this point (e.g. thinner away from the camera)."
+     },
+     "falloff_radius": {
+      "type": "number",
+      "description": "Distance at which density reaches zero.",
+      "exclusiveMinimum": 0
+     },
+     "min_distance": {
+      "type": "number",
+      "description": "Keep copies at least this far apart, in meters.",
+      "minimum": 0
+     },
+     "avoid": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Keep copies out of these objects."
+     },
+     "sink": {
+      "type": "number",
+      "description": "Sink each copy into the surface by this share of its height, so no gap shows.",
+      "default": 0.02,
+      "minimum": 0,
+      "maximum": 1
+     },
+     "mode": {
+      "type": "string",
+      "default": "linked",
+      "description": "linked copies share one mesh (light); copy gives each its own.",
+      "enum": [
+       "linked",
+       "copy"
+      ]
+     },
+     "vary_color": {
+      "type": "number",
+      "description": "Give copies 4 colour variants differing by up to this much in brightness (0.1-0.25 is natural).",
+      "default": 0.0,
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "collection": {
+      "type": "string",
+      "description": "Collection for the copies. Default <target>_Scatter."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name stem for the copies. Default the source's name."
+     },
+     "hide_sources": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hide the source objects (they are templates)."
+     },
+     "max_instances": {
+      "type": "integer",
+      "default": 5000,
+      "description": "Upper limit on copies.",
+      "minimum": 1,
+      "maximum": 100000
+     }
+    },
+    "required": [
+     "target",
+     "sources"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
    "name": "asset_check",
    "description": "One-call quality gate for finished assets: mesh health, scale, normals, UVs, materials and textures, each as pass, warn or fail with the tool call that fixes it. Run before exporting or calling the work done. Returns: {ready, score, summary, checks:[{object, check, status, detail, fix}], totals:{objects, triangles, materials, textures}}",
    "parameters": {
@@ -9058,6 +9695,8 @@
        "start",
        "kits",
        "common_flaws",
+       "workflow",
+       "scenes",
        "hard_surface_prop",
        "vehicle",
        "character",
