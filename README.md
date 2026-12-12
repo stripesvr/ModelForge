@@ -292,9 +292,12 @@ divided by 255). Note that this changed `material_create`: its colours used to b
 
 ## Safety
 
-- **No data leaves the machine.** The add-on listens on 127.0.0.1 and makes no outgoing connections; the bridge
-  talks only to that local socket and to the MCP client that started it. There is no telemetry, no update check
-  and no download. (What your AI client sends to its own provider is that client's business, not ModelForge's.)
+- **No data leaves the machine.** The add-on listens on 127.0.0.1; the bridge talks only to that local socket and
+  to the MCP client that started it. There is no telemetry. The one outgoing connection is the update check: when
+  Blender opens, the add-on asks GitHub for this project's newest release and, if it is newer, downloads that zip
+  and installs it for the next start. The request carries nothing about your scene, files or machine beyond what
+  any web request shows (your IP address). Turn it off with "Update automatically" in the add-on preferences or
+  by setting `MODELFORGE_NO_UPDATE=1`; a copy run from a git checkout never updates itself. (What your AI client sends to its own provider is that client's business, not ModelForge's.)
 
 - The server binds to 127.0.0.1 only and every request must carry the token.
 - Checkpoints: before every tool that changes the scene, the affected objects are copied in memory (the

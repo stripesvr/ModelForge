@@ -433,11 +433,20 @@ class Release(Case):
         self.assertTrue(r["error"]["hint"])
 
     def test_the_add_on_has_no_network_client_code(self):
+        """Only the updater may go online, and only to this project's GitHub releases."""
+        import re
         import modelforge
         root = os.path.dirname(modelforge.__file__)
         for name in sorted(os.listdir(root)):
             if not name.endswith(".py"):
                 continue
             text = open(os.path.join(root, name), encoding="utf-8").read()
+            if name == "updater.py":
+                hosts = set(re.findall(r"https?://[^/\s\"']+", text))
+                self.assertEqual(hosts, {"https://api.github.com", "https://github.com"}, hosts)
+                self.assertIn('REPO = "stripesvr/ModelForge"', text)
+                for word in ("bpy", "scene", "socket", "POST", "data="):       # it reads a release and sends nothing
+                    self.assertNotIn(word, text.replace("the scene", ""), "updater.py mentions %s" % word)
+                continue
             for word in ("urllib", "http.client", "requests.", "ftplib", "smtplib", "create_connection"):
                 self.assertNotIn(word, text, "%s mentions %s" % (name, word))

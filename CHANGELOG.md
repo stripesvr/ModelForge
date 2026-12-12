@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 (2026-12-12)
+
+- **The add-on updates itself.** When Blender opens it asks GitHub for the newest release of this project; a newer
+  add-on zip is downloaded, checked (only this repository's release asset, only `modelforge/*.py` and the tool
+  list, must be a higher version) and installed for the next start. The old version is kept in
+  `~/.modelforge/addon_backups`. "Update automatically" in the preferences turns it off, as does
+  `MODELFORGE_NO_UPDATE=1`; "Check for Updates" runs it on demand. This is the add-on's first outgoing connection;
+  it sends nothing about the scene.
+- **The bridge follows the add-on.** The add-on notes where its tool list is, and the bridge uses it when it is
+  newer than its own copy, so a self-updated add-on does not need a bridge reinstall to show new tools.
+
 ## 0.5.0 (2026-12-12)
 
 A quality round aimed at what the blind reviewers marked down most: flat, uniform surfaces and plain parts.

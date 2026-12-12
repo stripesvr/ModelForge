@@ -3,7 +3,7 @@ import os
 
 import bpy
 
-from . import core, server
+from . import core, server, updater
 
 ADDON_ID = __package__
 
@@ -31,6 +31,10 @@ class MODELFORGE_Preferences(bpy.types.AddonPreferences):
     token: bpy.props.StringProperty(name="Token", default="", subtype="PASSWORD",
                                     description="Shared secret; generated on first start and mirrored to ~/.modelforge/token")
     autostart: bpy.props.BoolProperty(name="Start server when Blender opens", default=True)
+    auto_update: bpy.props.BoolProperty(
+        name="Update automatically", default=True,
+        description="When Blender opens, ask GitHub for the newest ModelForge release and install it for the next start. "
+                    "Sends nothing about your scene or files")
 
     def draw(self, _context):
         col = self.layout.column()
@@ -38,6 +42,11 @@ class MODELFORGE_Preferences(bpy.types.AddonPreferences):
         col.prop(self, "token")
         col.prop(self, "autostart")
         col.label(text="The server listens on 127.0.0.1 only. Token file: %s" % server.token_file())
+        col.separator()
+        col.prop(self, "auto_update")
+        row = col.row()
+        row.label(text="Version %d.%d.%d. %s" % (updater.installed_version() + (updater.STATUS["message"],)))
+        row.operator("modelforge.check_update", icon="FILE_REFRESH")
 
 
 class MODELFORGE_OT_start(bpy.types.Operator):
@@ -66,6 +75,32 @@ class MODELFORGE_OT_stop(bpy.types.Operator):
         return {"FINISHED"}
 
 
+def poll_update():
+    """Timer on the main thread: waits for the background check, then installs what it downloaded."""
+    if updater.STATUS["state"] == "checking":
+        return 1.0
+    if updater.STATUS["state"] == "ready":
+        updater.finish_on_main_thread()
+        _redraw(None)
+    return None
+
+
+def start_update_check():
+    if updater.check_async() and not bpy.app.timers.is_registered(poll_update):
+        bpy.app.timers.register(poll_update, first_interval=1.0)
+
+
+class MODELFORGE_OT_check_update(bpy.types.Operator):
+    bl_idname = "modelforge.check_update"
+    bl_label = "Check for Updates"
+    bl_description = "Ask GitHub for the newest ModelForge release now and install it for the next start"
+
+    def execute(self, _context):
+        start_update_check()
+        self.report({"INFO"}, updater.STATUS["message"] or "Checking for updates")
+        return {"FINISHED"}
+
+
 class MODELFORGE_PT_panel(bpy.types.Panel):
     bl_label = "ModelForge"
     bl_idname = "MODELFORGE_PT_panel"
@@ -88,6 +123,8 @@ class MODELFORGE_PT_panel(bpy.types.Panel):
             if err:
                 box.label(text=err[:60], icon="ERROR")
             box.operator("modelforge.start", icon="PLAY")
+        if updater.STATUS["state"] in ("installed", "error"):
+            layout.label(text=updater.STATUS["message"][:70], icon="INFO" if updater.STATUS["state"] == "installed" else "ERROR")
         layout.label(text="Last tool calls")
         calls = list(core.STATE["log"])[-20:]
         col = layout.column(align=True)
@@ -111,7 +148,7 @@ def _redraw(_entry):
                 area.tag_redraw()
 
 
-_CLASSES = (MODELFORGE_Preferences, MODELFORGE_OT_start, MODELFORGE_OT_stop, MODELFORGE_PT_panel)
+_CLASSES = (MODELFORGE_Preferences, MODELFORGE_OT_start, MODELFORGE_OT_stop, MODELFORGE_OT_check_update, MODELFORGE_PT_panel)
 
 
 def register():

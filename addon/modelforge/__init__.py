@@ -3,7 +3,7 @@
 bl_info = {
     "name": "ModelForge MCP",
     "author": "ModelForge",
-    "version": (0, 5, 0),
+    "version": (0, 6, 0),
     "blender": (4, 2, 0),
     "location": "3D View > Sidebar > ModelForge",
     "description": "Typed modeling, sculpting and inspection tools for Claude over MCP",
@@ -11,6 +11,7 @@ bl_info = {
 }
 
 import importlib
+import os
 import sys
 
 import bpy
@@ -34,7 +35,7 @@ def _load_modules():
 
 
 _load_modules()
-from . import core, server, checkpoints, ui  # noqa: E402
+from . import core, server, checkpoints, ui, updater  # noqa: E402
 
 
 @persistent
@@ -51,7 +52,20 @@ def _autostart():
             ui.start_from_prefs()
         except OSError as e:
             core.STATE["server_error"] = str(e)
+    if prefs is None or prefs.auto_update:
+        ui.start_update_check()
+    _note_schema()
     return None
+
+
+def _note_schema():
+    """Tell the bridge where this add-on's tool list is, so a self-updated add-on and an older bridge agree."""
+    try:
+        os.makedirs(updater.home(), exist_ok=True)
+        with open(os.path.join(updater.home(), "schema_path"), "w", encoding="utf-8") as fh:
+            fh.write(core.schema_path())
+    except OSError:
+        pass
 
 
 def register():
