@@ -1,0 +1,10 @@
+[
+ ["create_profile_mesh", {"method": "extrude", "view": "right", "reference": "Ref_right", "region": [-0.15, 0.03, 0.15, 0.16], "depth": 0.12, "name": "Body"}],
+ ["create_wheel", {"name": "Wheel_FL", "radius": 0.03, "width": 0.025, "location": [-0.06, -0.10, 0.03], "axis": "x", "facing": "-", "tread_blocks": 0, "lug_nuts": 0, "style": "disc", "rim_material": "plastic"}],
+ ["create_wheel", {"name": "Wheel_FR", "radius": 0.03, "width": 0.025, "location": [0.06, -0.10, 0.03], "axis": "x", "facing": "+", "tread_blocks": 0, "lug_nuts": 0, "style": "disc", "rim_material": "plastic"}],
+ ["create_wheel", {"name": "Wheel_RL", "radius": 0.03, "width": 0.025, "location": [-0.06, 0.09, 0.03], "axis": "x", "facing": "-", "tread_blocks": 0, "lug_nuts": 0, "style": "disc", "rim_material": "plastic"}],
+ ["create_wheel", {"name": "Wheel_RR", "radius": 0.03, "width": 0.025, "location": [0.06, 0.09, 0.03], "axis": "x", "facing": "+", "tread_blocks": 0, "lug_nuts": 0, "style": "disc", "rim_material": "plastic"}],
+ ["create_primitive", {"type": "cube", "name": "Axle_Front", "dimensions": [0.145, 0.03, 0.03], "location": [0, -0.10, 0.03]}],
+ ["create_primitive", {"type": "cube", "name": "Axle_Rear", "dimensions": [0.145, 0.03, 0.03], "location": [0, 0.09, 0.03]}],
+ ["create_primitive", {"type": "cube", "name": "Exhaust_Stack", "dimensions": [0.016, 0.016, 0.06], "location": [0.04, -0.05, 0.15]}]
+]

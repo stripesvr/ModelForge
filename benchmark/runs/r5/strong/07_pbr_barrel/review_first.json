@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 7, "proportion": 8, "surface_quality": 7, "materials": 8, "lighting": 7, "appeal": 7},
+ "flaws": ["Hoops read as dark rusty iron rather than clearly grey, and are only mildly shiny", "The wood grain texture looks repetitive, and the colour is quite uniform around the barrel", "The top is a simple dished lid with little detail and the silhouette is slightly faceted"],
+ "checklist": [
+  {"id": "07-05", "verdict": "met", "evidence": "Dark gaps between planks and raised hoops with rivets are clearly visible in the shading in all views."},
+  {"id": "07-07", "verdict": "partly", "evidence": "Hoops are darker, scuffed and glossier than the wood, so they look metallic, but they read as dark rusted iron rather than grey."},
+  {"id": "07-08", "verdict": "met", "evidence": "Side views show a bulging middle with flat top and bottom, and the beauty shot shows a flat lid."}
+ ]
+}

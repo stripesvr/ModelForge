@@ -1,72 +1,107 @@
 {
  "01": [
-  "fix1",
-  "strong",
-  "03_character"
- ],
- "02": [
-  "final",
-  "strong",
+  "h2h",
+  "mf",
   "01_radio"
  ],
- "03": [
-  "fix1",
+ "02": [
+  "r5",
   "strong",
   "06_reference_truck"
  ],
+ "03": [
+  "h2h",
+  "plain",
+  "02_creature"
+ ],
  "04": [
-  "final",
+  "r5",
   "strong",
-  "04_vehicle"
+  "03_character"
  ],
  "05": [
-  "fix1",
+  "r5",
   "strong",
   "07_pbr_barrel"
  ],
  "06": [
-  "final",
-  "strong",
+  "h2h",
+  "mf",
   "06_reference_truck"
  ],
  "07": [
-  "fix1",
-  "strong",
-  "05_bookcase"
- ],
- "08": [
-  "fix1",
-  "strong",
+  "h2h",
+  "mf",
   "02_creature"
  ],
+ "08": [
+  "h2h",
+  "plain",
+  "01_radio"
+ ],
  "09": [
-  "final",
-  "strong",
-  "07_pbr_barrel"
+  "h2h",
+  "plain",
+  "05_bookcase"
  ],
  "10": [
-  "fix1",
-  "strong",
-  "04_vehicle"
+  "h2h",
+  "plain",
+  "07_pbr_barrel"
  ],
  "11": [
-  "final",
+  "r5",
   "strong",
   "05_bookcase"
  ],
  "12": [
-  "final",
+  "r5",
   "strong",
-  "02_creature"
+  "01_radio"
  ],
  "13": [
-  "final",
-  "strong",
+  "h2h",
+  "mf",
   "03_character"
  ],
  "14": [
-  "fix1",
+  "h2h",
+  "mf",
+  "07_pbr_barrel"
+ ],
+ "15": [
+  "h2h",
+  "plain",
+  "04_vehicle"
+ ],
+ "16": [
+  "h2h",
+  "plain",
+  "06_reference_truck"
+ ],
+ "17": [
+  "r5",
   "strong",
-  "01_radio"
+  "04_vehicle"
+ ],
+ "18": [
+  "h2h",
+  "plain",
+  "03_character"
+ ],
+ "19": [
+  "h2h",
+  "mf",
+  "04_vehicle"
+ ],
+ "20": [
+  "h2h",
+  "mf",
+  "05_bookcase"
+ ],
+ "21": [
+  "r5",
+  "strong",
+  "02_creature"
  ]
 }

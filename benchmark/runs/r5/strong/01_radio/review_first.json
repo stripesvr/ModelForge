@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 8, "proportion": 8, "surface_quality": 8, "materials": 8, "lighting": 7, "appeal": 8},
+ "flaws": ["Side-view handle is a thin loop in front view, the glass dial face is slightly flat/hazy", "Side vents are very shallow engraved lines and the back panel is a flat brown plate", "Beauty shot is slightly dim on the left and the grille looks dark and muddy at that angle"],
+ "checklist": [
+  {"id": "01-04", "verdict": "met", "evidence": "Front left grille with clear horizontal slats framed by a metal bezel."},
+  {"id": "01-05", "verdict": "met", "evidence": "Round dial with tick marks, red needle and chrome ring on the front."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two round dark knobs sit under the dial."},
+  {"id": "01-07", "verdict": "met", "evidence": "A chrome arch handle with a brown grip is on top."},
+  {"id": "01-08", "verdict": "met", "evidence": "Four small dark feet visible under the body (two in front view, two behind)."},
+  {"id": "01-09", "verdict": "met", "evidence": "The body has rounded edges with soft highlights and clean shading."},
+  {"id": "01-10", "verdict": "met", "evidence": "Cream body with teal panel, chrome trim and handle, dark grille, brown back and grip."}
+ ]
+}

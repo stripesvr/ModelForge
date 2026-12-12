@@ -1,0 +1,15 @@
+[
+["delete_object", {"object": "Handle"}],
+["curve_create", {"name": "Handle", "kind": "poly", "bevel_depth": 0.005, "bevel_resolution": 6, "points": [[0.085, 0, 0.15], [0.0821, 0, 0.1681], [0.0736, 0, 0.185], [0.0601, 0, 0.1995], [0.0425, 0, 0.2106], [0.022, 0, 0.2176], [0, 0, 0.22], [-0.022, 0, 0.2176], [-0.0425, 0, 0.2106], [-0.0601, 0, 0.1995], [-0.0736, 0, 0.185], [-0.0821, 0, 0.1681], [-0.085, 0, 0.15]]}],
+["object_convert", {"object": "Handle", "target": "MESH"}],
+["material_assign", {"object": "Handle", "material": "Chrome_Trim"}],
+["auto_uv", {"texture_size": 1024, "method": "smart_project"}],
+["finalize_asset", {}],
+["requirements", {"action": "mark", "id": "R4", "status": "met", "evidence": "render 0003 shows five dark recessed slots on the front grille"}],
+["requirements", {"action": "mark", "id": "R9", "status": "met", "evidence": "render 0003: rounded body edges (3-segment bevel), smooth shading, knobs and feet bevelled"}],
+["requirements", {"action": "mark", "id": "R10", "status": "met", "evidence": "cream Cream_Paint body, Chrome_Trim on dial/knobs/handle, Rubber_Dark feet and Grille_Dark slots"}],
+["requirements", {"action": "mark", "id": "R11", "status": "met", "evidence": "finalize_asset applied transforms, asset_check ready true"}],
+["requirements", {"action": "check"}],
+["asset_check", {}],
+["render_view", {"mode": "shaded"}]
+]

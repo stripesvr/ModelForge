@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 7, "proportion": 6, "surface_quality": 7, "materials": 7, "lighting": 7, "appeal": 7},
+ "flaws": ["The exhaust stack is a tall flat slab that looks out of scale and unrealistic, sticking well above the cab", "Wheels sit under or beyond the body with a blocky chassis; the cab is slightly narrow relative to the box", "Details such as headlights and grille are painted-on looking and simple"],
+ "checklist": [
+  {"id": "06-04", "verdict": "met", "evidence": "Red cab with windscreen, headlights and grille, a blue cargo box with doors, and four wheels are all clearly visible."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red cab, blue cargo box and black wheels give several distinct colours, well beyond body and wheels."}
+ ]
+}

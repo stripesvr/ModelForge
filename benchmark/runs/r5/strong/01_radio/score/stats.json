@@ -1,0 +1,551 @@
+{
+ "objects": [
+  "Body",
+  "FasciaPlate",
+  "GrilleCloth",
+  "GrilleFrame",
+  "GrilleBar0",
+  "GrilleBar1",
+  "GrilleBar2",
+  "GrilleBar3",
+  "GrilleBar4",
+  "GrilleBar5",
+  "GrilleBar6",
+  "GrilleBar7",
+  "GrilleBar8",
+  "DialFace",
+  "DialBezel",
+  "Tick00",
+  "Tick01",
+  "Tick02",
+  "Tick03",
+  "Tick04",
+  "Tick05",
+  "Tick06",
+  "Tick07",
+  "Tick08",
+  "Tick09",
+  "Tick10",
+  "Tick11",
+  "Tick12",
+  "Tick13",
+  "Tick14",
+  "Tick15",
+  "Tick16",
+  "Tick17",
+  "Tick18",
+  "Tick19",
+  "Tick20",
+  "Needle",
+  "DialCap",
+  "Knob0",
+  "KnobCollar0",
+  "KnobMark0",
+  "Knob1",
+  "KnobCollar1",
+  "KnobMark1",
+  "Badge",
+  "HandleBar",
+  "HandleGrip",
+  "HandleBaseL",
+  "HandleBaseR",
+  "Foot0",
+  "Foot1",
+  "Foot2",
+  "Foot3",
+  "BackPanel",
+  "BackInner",
+  "Screw0",
+  "Screw1",
+  "Screw2",
+  "Screw3"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.3,
+  0.1488,
+  0.2385
+ ],
+ "bbox": {
+  "min": [
+   -0.15,
+   -0.0843,
+   0.0
+  ],
+  "max": [
+   0.15,
+   0.0645,
+   0.2385
+  ]
+ },
+ "triangles": 10800,
+ "validate": {
+  "Body": {
+   "score": 99.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "FasciaPlate": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleCloth": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleFrame": {
+   "score": 99.2,
+   "problems": {
+    "ngons": 4
+   },
+   "ngons": 4
+  },
+  "GrilleBar0": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar1": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar2": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar3": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar4": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar5": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar6": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar7": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "GrilleBar8": {
+   "score": 97.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "DialFace": {
+   "score": 99.5,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "DialBezel": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick00": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick01": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick02": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick03": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick04": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick05": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick06": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick07": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick08": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick09": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick10": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick11": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick12": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick13": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick14": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick15": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick16": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick17": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick18": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick19": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Tick20": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Needle": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "DialCap": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Knob0": {
+   "score": 96.7,
+   "problems": {},
+   "ngons": 0
+  },
+  "KnobCollar0": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "KnobMark0": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Knob1": {
+   "score": 96.7,
+   "problems": {},
+   "ngons": 0
+  },
+  "KnobCollar1": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "KnobMark1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Badge": {
+   "score": 83.3,
+   "problems": {
+    "non_manifold_edges": 1
+   },
+   "ngons": 0
+  },
+  "HandleBar": {
+   "score": 99.8,
+   "problems": {},
+   "ngons": 0
+  },
+  "HandleGrip": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "HandleBaseL": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "HandleBaseR": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Foot0": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Foot1": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Foot2": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Foot3": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "BackPanel": {
+   "score": 99.3,
+   "problems": {
+    "ngons": 8
+   },
+   "ngons": 8
+  },
+  "BackInner": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Screw0": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "Screw1": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "Screw2": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "Screw3": {
+   "score": 93.3,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Badge": {
+   "overlap": 1.0,
+   "stretch": 11.24,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "HandleBar": {
+   "overlap": 0.0,
+   "stretch": 2.1,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "58 failed, 75 warnings, 236 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9797,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8428
+ },
+ "rubric_score": 96.4,
+ "colour_families": [
+  "black",
+  "blue",
+  "brown",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "01-01",
+   "requirement": "Body about 0.30 m wide",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+  },
+  {
+   "id": "01-02",
+   "requirement": "About 0.12 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.149 m (wanted 0.1-0.16)"
+  },
+  {
+   "id": "01-03",
+   "requirement": "About 0.18 m tall (handle and feet may add a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.238 m (wanted 0.16-0.26)"
+  },
+  {
+   "id": "01-04",
+   "requirement": "Speaker grille with visible slats on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-05",
+   "requirement": "Round tuning dial on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-06",
+   "requirement": "Two knobs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-07",
+   "requirement": "Carry handle on top",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-08",
+   "requirement": "Four small feet",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-09",
+   "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-10",
+   "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-11",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "partly",
+   "evidence": "lowest validate_mesh score 83.3; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

@@ -1,0 +1,16 @@
+[
+["create_profile_mesh", {"method":"lathe","name":"Barrel_Body","points":[[0.24,0],[0.28,0.04],[0.30,0.45],[0.28,0.86],[0.24,0.9]],"segments":28}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_Low_1","points":[[0.27,0.06],[0.31,0.07],[0.31,0.11],[0.27,0.12]],"segments":28}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_Low_2","points":[[0.27,0.20],[0.31,0.21],[0.31,0.25],[0.27,0.26]],"segments":28}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_Low_3","points":[[0.27,0.64],[0.31,0.65],[0.31,0.69],[0.27,0.70]],"segments":28}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_Low_4","points":[[0.27,0.78],[0.31,0.79],[0.31,0.83],[0.27,0.84]],"segments":28}],
+["material_create", {"name":"Barrel_Wood","base_color":[0.36,0.22,0.12],"roughness":0.8,"metallic":0,"assign_to":"Barrel_Body"}],
+["material_create", {"name":"Barrel_Metal","base_color":[0.55,0.56,0.58],"roughness":0.3,"metallic":1,"assign_to":["Hoop_Low_1","Hoop_Low_2","Hoop_Low_3","Hoop_Low_4"]}],
+["join_objects", {"objects":["Barrel_Body","Hoop_Low_1","Hoop_Low_2","Hoop_Low_3","Hoop_Low_4"],"name":"Barrel"}],
+["create_profile_mesh", {"method":"lathe","name":"Barrel_High_Body","points":[[0.24,0],[0.28,0.04],[0.30,0.45],[0.28,0.86],[0.24,0.9]],"segments":56}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_High_1","points":[[0.27,0.06],[0.31,0.07],[0.31,0.11],[0.27,0.12]],"segments":56}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_High_2","points":[[0.27,0.20],[0.31,0.21],[0.31,0.25],[0.27,0.26]],"segments":56}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_High_3","points":[[0.27,0.64],[0.31,0.65],[0.31,0.69],[0.27,0.70]],"segments":56}],
+["create_profile_mesh", {"method":"lathe","name":"Hoop_High_4","points":[[0.27,0.78],[0.31,0.79],[0.31,0.83],[0.27,0.84]],"segments":56}],
+["scene_summary", {}]
+]

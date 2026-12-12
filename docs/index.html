@@ -170,7 +170,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 
 <section id="does"><div class="wrap">
   <h2 class="rv">You type. The AI builds it.</h2>
-  <p class="sub rv">133 checked tools that cover most of what you can do in Blender by hand.</p>
+  <p class="sub rv">135 checked tools that cover most of what you can do in Blender by hand.</p>
   <div class="grid g3">
     <div class="card rv"><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300z"/><path d="M12 21.500V12M3.500 7.300L12 12l8.500-4.700"/></svg><h3>Model</h3><p>Shapes, bevels, cut-in details, and models built from reference pictures.</p></div>
     <div class="card rv"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M3.500 9.500h17M9.500 3.500v17"/></svg><h3>Texture</h3><p>Paint, PBR materials, and fine surface patterns like checkering.</p></div>
@@ -186,14 +186,14 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
   <p class="sub rv">Most Blender MCPs give the AI one tool: run this Python script. ModelForge gives it real tools and a way to check its work.</p>
   <div class="vs rv">
     <div class="r"><div></div><div>Script-based Blender MCP</div><div>ModelForge</div></div>
-    <div class="r"><div>How the AI works</div><div>Writes Python and hopes it runs</div><div>133 tools, every argument checked first</div></div>
+    <div class="r"><div>How the AI works</div><div>Writes Python and hopes it runs</div><div>135 tools, every argument checked first</div></div>
     <div class="r"><div>When a step fails</div><div>A traceback. What ran before the error stays</div><div>The change is rolled back, with a hint to fix it</div></div>
     <div class="r"><div>Checking the result</div><div>A screenshot to look at</div><div>Renders plus numbers: outline match, mesh validity, real size</div></div>
     <div class="r"><div>Method</div><div>Whatever the AI improvises</div><div>A built-in guide with the steps an artist follows</div></div>
     <div class="r"><div>Undo</div><div>Blender's undo history</div><div>A checkpoint before every change</div></div>
     <div class="r"><div>Running code</div><div>Always on</div><div>Off unless you switch it on, and logged</div></div>
   </div>
-  <p class="fine rv">Compared by how each is built, not by a head-to-head test. Script-based MCPs often include asset libraries and AI model generators; ModelForge does not.</p>
+  <p class="fine rv">This table compares how each is built. The measured head-to-head is under Benchmarks: with a small AI model the two scored about the same. Script-based MCPs often include asset libraries and AI model generators; ModelForge does not.</p>
 </div></section>
 
 <section id="setup"><div class="wrap">
@@ -235,32 +235,29 @@ and stop instead of working around it.</pre>
 
 <section id="benchmarks"><div class="wrap">
   <h2 class="rv">Benchmarks</h2>
-  <p class="sub rv">Seven test jobs, built by two AI models and graded by a reviewer who saw only the pictures.</p>
+  <p class="sub rv">Seven test jobs, built both ways and graded by a reviewer who saw only unnamed pictures.</p>
   <div class="grid g4">
-    <div class="card stat rv"><b>279</b><span>automated tests passing</span></div>
-    <div class="card stat rv"><b>0.99</b><span>outline match to reference pictures, out of 1</span></div>
-    <div class="card stat rv"><b>0</b><span>failed tool calls by the stronger model</span></div>
-    <div class="card stat rv"><b>82%</b><span>fewer triangles after retopology</span></div>
+    <div class="card stat rv"><b>287</b><span>automated tests passing</span></div>
+    <div class="card stat rv"><b>4.48</b><span>ModelForge, built by Claude Haiku 5.5</span></div>
+    <div class="card stat rv"><b>4.22</b><span>plain Python in Blender, built by Claude Haiku 5.5</span></div>
+    <div class="card stat rv"><b>7.24</b><span>ModelForge, built by Claude Fable 5.2 (no plain-Python run to compare)</span></div>
   </div>
   <div class="card chart rv">
     <div class="chead">
       <h3>Review score, out of 10</h3>
-      <div class="seg" role="group" aria-label="Builder model">
-        <button data-m="strong" aria-pressed="true">Stronger model</button>
-        <button data-m="weak" aria-pressed="false">Weaker model</button>
-      </div>
     </div>
-    <p class="cap">Before and after the quality update (version 0.2.0).</p>
-    <div class="legend"><span><i style="background:var(--before)"></i>Before</span><span><i style="background:var(--after)"></i>After</span></div>
+    <p class="cap">ModelForge against the usual Blender MCP way of working (the AI writes free Python and looks at screenshots). Both sides built by Claude Haiku 5.5 with the same brief and command limit; graded by Claude Sonnet 5.5. On this scale 5 is average hobby work and 7 a competent professional asset.</p>
+    <div class="legend"><span><i style="background:var(--before)"></i>Plain Python</span><span><i style="background:var(--after)"></i>ModelForge</span></div>
     <div id="rows"></div>
+    <p class="cap">One run each, version 0.5.0. The same picture can move by 0.8 between reviews, so the 0.26 gap in the average is not a clear win. The plain-Python side was run through a small stand-in for the usual Blender MCP, not that add-on itself. Requirements met: 53 of 69 plain, 51 of 69 ModelForge.</p>
     <details><summary>Show as a table</summary>
-      <table id="tbl"><thead><tr><th>Job</th><th>Stronger before</th><th>Stronger after</th><th>Weaker before</th><th>Weaker after</th></tr></thead><tbody></tbody></table>
+      <table id="tbl"><thead><tr><th>Job</th><th>Plain Python (Haiku 5.5)</th><th>ModelForge (Haiku 5.5)</th><th>ModelForge (Fable 5.2)</th></tr></thead><tbody></tbody></table>
     </details>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>ModelForge 0.4.0 &middot; Free, GPL-3.0</span>
+  <span>ModelForge 0.5.0 &middot; Free, GPL-3.0</span>
   <span><a href="tutorial.html">Tutorial</a><a href="prompting.html">Prompting</a><a href="tools.html">Tools</a><a href="https://github.com/stripesvr/ModelForge/releases/latest">Download</a></span>
 </div></footer>
 
@@ -277,41 +274,29 @@ copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prom
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-// benchmark chart. Blind review means from QUALITY.md: name, strong before/after, weak before/after
+// benchmark chart. Blind review means from QUALITY.md (0.5.0 head-to-head): name, plain Python, ModelForge (both Haiku 5.5), ModelForge (Fable 5.2)
 const DATA = [
-  ['Radio', 6.33, 6.67, 5.5, 6.0], ['Toad', 4.67, 6.0, 3.0, 4.17], ['Character', 4.33, 6.5, 3.5, 4.0],
-  ['Car', 5.0, 6.17, 4.67, 4.33], ['Bookcase', 5.17, 5.83, 4.33, 4.67], ['Truck', 4.5, 5.0, 3.17, 3.17],
-  ['Barrel', 5.67, 5.67, 5.0, 4.83], ['Average', 5.10, 5.98, 4.17, 4.45],
+  ['Radio', 5.5, 4.67, 8.33], ['Toad', 3.17, 2.67, 6.33], ['Character', 4.17, 4.17, 6.83],
+  ['Car', 4.0, 5.0, 6.83], ['Bookcase', 3.17, 4.67, 7.83], ['Truck', 3.83, 3.5, 6.83],
+  ['Barrel', 5.67, 6.67, 7.67], ['Average', 4.22, 4.48, 7.24],
 ];
 const rows = document.getElementById('rows'), tip = document.getElementById('tip');
 const f = v => v.toFixed(2), sg = v => (v >= 0 ? '+' : '') + f(v);
-let cur = 'strong';
-const pair = d => cur === 'strong' ? [d[1], d[2]] : [d[3], d[4]];
 DATA.forEach(d => {
   const r = document.createElement('div'); r.className = 'row';
   r.innerHTML = `<div class="name">${d[0]}</div><div class="track"><div class="bar-m b"><span></span></div><div class="bar-m a"><span></span></div></div><div class="delta"></div>`;
   if (d[0] === 'Average') r.querySelector('.name').style.fontWeight = 700;
   r.onmousemove = e => {
-    const [b, a] = pair(d);
-    tip.innerHTML = `<b>${d[0]}</b><div>Before <em>${f(b)}</em></div><div>After <em>${f(a)}</em></div><div>Change <em>${sg(a - b)}</em></div>`;
+    tip.innerHTML = `<b>${d[0]}</b><div>Plain Python <em>${f(d[1])}</em></div><div>ModelForge <em>${f(d[2])}</em></div><div>Difference <em>${sg(d[2] - d[1])}</em></div>`;
     tip.style.opacity = 1;
     tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   };
   r.onmouseleave = () => tip.style.opacity = 0;
+  r.querySelectorAll('.bar-m').forEach((b, k) => { b.style.width = (d[k + 1] * 10) + '%'; b.firstChild.textContent = f(d[k + 1]); });
+  r.querySelector('.delta').textContent = sg(d[2] - d[1]);
   rows.appendChild(r);
   document.querySelector('#tbl tbody').insertAdjacentHTML('beforeend', `<tr><td>${d[0]}</td>${d.slice(1).map(v => `<td>${f(v)}</td>`).join('')}</tr>`);
 });
-function draw(m){
-  cur = m;
-  [...rows.children].forEach((r, i) => {
-    const v = pair(DATA[i]);
-    r.querySelectorAll('.bar-m').forEach((b, k) => { b.style.width = (v[k] * 10) + '%'; b.firstChild.textContent = f(v[k]); });
-    r.querySelector('.delta').textContent = sg(v[1] - v[0]);
-  });
-  document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-}
-document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => draw(b.dataset.m));
-draw('strong');
 
 // hero demo: a request, the tool calls, and a mug taking shape. An illustration drawn in the browser that loops;
 // it turns on its own. The finished mug is shaded with a small physically based shader (WebGL).

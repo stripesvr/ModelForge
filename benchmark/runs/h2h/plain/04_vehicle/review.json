@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Reads as a blocky wedge or pickup rather than a hatchback; flat slab body with no cabin shaping",
+  "Glass is one dark block; roof and rear slope are crude",
+  "Wheels are plain discs, front and rear views show black slabs; flat primitive look"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "partly",
+   "evidence": "Bonnet, cabin and sloping rear glass exist, but proportions are slab-like and read closer to a pickup/wedge"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Dark tyres with lighter grey hubs visible in side view"
+  },
+  {
+   "id": "04-06",
+   "verdict": "met",
+   "evidence": "Dark arch arcs visible above both wheels in side view"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Black windscreen and side glass visible"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "White headlights at front, orange tail lights at back"
+  },
+  {
+   "id": "04-09",
+   "verdict": "met",
+   "evidence": "Small mirrors visible at each side of the cabin"
+  },
+  {
+   "id": "04-10",
+   "verdict": "met",
+   "evidence": "Wheels reach the ground, body sits above it"
+  }
+ ]
+}

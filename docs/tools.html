@@ -14,8 +14,8 @@
 </div></nav>
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
-<p>Generated from <code>schema/tools.json</code> (schema version 0.4.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>133 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>Generated from <code>schema/tools.json</code> (schema version 0.5.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
+<p>135 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -71,7 +71,7 @@
 <p>Tools that render also list the PNG paths in <code>result.images</code>; the MCP bridge attaches those images to the reply.</p>
 <h2 id="contents">Contents</h2>
 <ul>
-<li><strong>One-call good practice (start here)</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a></li>
+<li><strong>One-call good practice (start here)</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#material_preset"><code>material_preset</code></a>, <a href="#create_wheel"><code>create_wheel</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a></li>
 <li><strong>Inspection</strong>: <a href="#scene_summary"><code>scene_summary</code></a>, <a href="#object_info"><code>object_info</code></a>, <a href="#validate_mesh"><code>validate_mesh</code></a>, <a href="#measure"><code>measure</code></a>, <a href="#asset_check"><code>asset_check</code></a>, <a href="#guide"><code>guide</code></a></li>
 <li><strong>Creating objects</strong>: <a href="#create_primitive"><code>create_primitive</code></a>, <a href="#create_profile_mesh"><code>create_profile_mesh</code></a></li>
 <li><strong>Objects, transforms and hierarchy</strong>: <a href="#delete_object"><code>delete_object</code></a>, <a href="#duplicate_object"><code>duplicate_object</code></a>, <a href="#join_objects"><code>join_objects</code></a>, <a href="#set_transform"><code>set_transform</code></a>, <a href="#apply_transforms"><code>apply_transforms</code></a>, <a href="#set_origin"><code>set_origin</code></a>, <a href="#rename_object"><code>rename_object</code></a>, <a href="#set_parent"><code>set_parent</code></a>, <a href="#collection_manage"><code>collection_manage</code></a>, <a href="#shade"><code>shade</code></a></li>
@@ -373,6 +373,228 @@
 <p><strong>Returns:</strong> {object, pattern, view, texels, texture_size, surface_fraction, pitch, depth, texels_per_pitch, steepest_slope_deg, maps, made_uvs, made_pbr_set, note, warning}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;surface_pattern&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Grip&quot;, &quot;view&quot;: &quot;right&quot;, &quot;pattern&quot;: &quot;diamond&quot;, &quot;pitch&quot;: 0.0016, &quot;angle_deg&quot;: 45, &quot;points&quot;: [[0.02, 0.01], [0.06, 0.01], [0.05, 0.08], [0.01, 0.08]]}}
+</code></pre>
+<h3 id="material_preset">material_preset</h3>
+<p>Give a part a realistic material in one call, instead of a flat single colour (flat colour is the commonest reason a finished model looks primitive). Each preset is a procedural material with the variation a real surface has: wood has grain running along each part's length, metals have wear and brushing, paint has a clear coat, rubber and leather have fine texture. The pattern is sized to the objects it is assigned to, and every object gets its own offset so neighbouring parts do not match. Use it for every visible part of a finished model; use material_create only for a plain flat colour on purpose. For hand-painted or baked textures use pbr_create.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>Material name; created or rebuilt. Wood and brushed metal may add _X or _Y variants so the grain follows each part.</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td>yes</td>
+<td></td>
+<td>The look. glass is dark tinted and glossy (car and building windows); clear_glass is see-through.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Main colour as seen on screen. Defaults to the preset's natural colour.</td>
+</tr>
+<tr>
+<td><code>assign_to</code></td>
+<td>any</td>
+<td></td>
+<td></td>
+<td>Object name, or a list of object names, to assign the material to.</td>
+</tr>
+<tr>
+<td><code>selected_faces</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>With assign_to: only the selected faces get the material (in a new slot).</td>
+</tr>
+<tr>
+<td><code>slot</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>With assign_to: material slot to fill. Defaults to the first.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Pattern density. 2 makes the grain or texture twice as fine.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Size in meters the pattern is sized for. Defaults to the largest dimension of the assigned objects together.</td>
+</tr>
+<tr>
+<td><code>grain_axis</code></td>
+<td>one of <code>auto</code>, <code>x</code>, <code>y</code>, <code>z</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>Direction of wood grain or metal brushing, in the object's own axes. auto follows each object's longest side.</td>
+</tr>
+<tr>
+<td><code>bump</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Strength of the fine surface relief; 0 is perfectly smooth.</td>
+</tr>
+<tr>
+<td><code>roughness_offset</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Make the whole surface glossier (negative) or more matte (positive).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {materials:[names], preset, look, color, pattern_size_m, assigned:{object: material}, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;material_preset&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Oak&quot;, &quot;preset&quot;: &quot;wood&quot;, &quot;color&quot;: [0.5, 0.32, 0.16], &quot;assign_to&quot;: [&quot;Shelf&quot;, &quot;SideL&quot;, &quot;SideR&quot;]}}
+</code></pre>
+<h3 id="create_wheel">create_wheel</h3>
+<p>Make a finished vehicle wheel as one object: a tyre with rounded shoulders, sidewall and tread blocks, a rim with a lip, spokes or a dished disc, a hub cap and lug nuts, with rubber and metal materials already on it. Use it for cars, trucks, carts and toys instead of a plain cylinder. location is the wheel's center; axis is the axle direction and facing says which way the detailed outer face points.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Wheel"</code></td>
+<td>Object name.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Outer radius of the tyre in meters.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td>yes</td>
+<td></td>
+<td>Tyre width in meters.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>World position of the wheel's center.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>one of <code>x</code>, <code>y</code>, <code>z</code></td>
+<td></td>
+<td><code>"x"</code></td>
+<td>Axle direction.</td>
+</tr>
+<tr>
+<td><code>facing</code></td>
+<td>one of <code>+</code>, <code>-</code></td>
+<td></td>
+<td><code>"+"</code></td>
+<td>Side of the axle the outer face (spokes, hub cap) points to. For a car with its length along Y, right-side wheels are + and left-side wheels are -.</td>
+</tr>
+<tr>
+<td><code>rim_ratio</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.62</code></td>
+<td>Rim radius as a fraction of the tyre radius. 0.62 is a road car; 0.5 a truck or off-road tyre.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>spokes</code>, <code>disc</code></td>
+<td></td>
+<td><code>"spokes"</code></td>
+<td>spokes: an alloy wheel. disc: a steel wheel or hub cap with a dished face.</td>
+</tr>
+<tr>
+<td><code>spokes</code></td>
+<td>integer</td>
+<td></td>
+<td><code>5</code></td>
+<td>Number of spokes.</td>
+</tr>
+<tr>
+<td><code>lug_nuts</code></td>
+<td>integer</td>
+<td></td>
+<td><code>5</code></td>
+<td>Number of lug nuts on the hub.</td>
+</tr>
+<tr>
+<td><code>tread_blocks</code></td>
+<td>integer</td>
+<td></td>
+<td><code>36</code></td>
+<td>Tread blocks around the tyre; 0 for a smooth tyre.</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>integer</td>
+<td></td>
+<td><code>48</code></td>
+<td>Radial segments.</td>
+</tr>
+<tr>
+<td><code>rim_material</code></td>
+<td>one of <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>painted_metal</code>, <code>plastic</code>, <code>brass</code></td>
+<td></td>
+<td><code>"brushed_metal"</code></td>
+<td>Look of the rim.</td>
+</tr>
+<tr>
+<td><code>rim_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Rim colour as seen on screen. Defaults to the look's own.</td>
+</tr>
+<tr>
+<td><code>material_prefix</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Wheel"</code></td>
+<td>Materials are named <prefix>_Tyre, <prefix>_Rim and <prefix>_Dark, and shared by wheels with the same prefix.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, dimensions, verts, faces, materials:[names], axis, outer_face, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_wheel&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;WheelFL&quot;, &quot;radius&quot;: 0.32, &quot;width&quot;: 0.21, &quot;location&quot;: [-0.75, -1.2, 0.32], &quot;axis&quot;: &quot;x&quot;, &quot;facing&quot;: &quot;-&quot;}}
 </code></pre>
 <h3 id="cut_details">cut_details</h3>
 <p>Cut windows, panels, door lines, vents and holes into a hard-surface part as real geometry, in one call. Draw each shape in a view plane; it is pressed into the surface seen from that side. recess sinks the shape (windows, grilles, panels; give material for glass or a dark inset), groove cuts a thin line along its outline (door and panel lines), hole goes right through (wheel arches, handles). Use this instead of sticking thin boxes on a body. When a reference is loaded, the block-out must first pass silhouette_compare (IoU 0.85): form before detail. For fine repeating texture use surface_pattern instead.</p>

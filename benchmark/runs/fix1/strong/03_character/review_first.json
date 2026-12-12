@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
+ "flaws": ["Face is a blank flat block in side/three-quarter views and the head is a plain cube; very primitive", "Arms are tiny blocks hugging the torso; legs are plain boxes with no knee or hip detail", "Walk pose is stiff; limbs look like rigid boxes with visible shading seams at the shoulders"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "Large cube head, blue torso, two arms and two legs clearly visible in front and three-quarter views."},
+  {"id": "03-10", "verdict": "partly", "evidence": "Walk frames show legs scissoring and arms swinging, but arm swing is small and hard to confirm as opposite to the legs."},
+  {"id": "03-11", "verdict": "met", "evidence": "Limbs are rigid boxes that rotate cleanly across the frames with no visible tearing or collapse."}
+ ]
+}

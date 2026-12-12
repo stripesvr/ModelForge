@@ -1,0 +1,9 @@
+[
+["texture_save", {"image":"Barrel_BaseColor"}],
+["texture_save", {"image":"Barrel_Normal"}],
+["texture_save", {"image":"Barrel_Roughness"}],
+["texture_save", {"image":"Barrel_Metallic"}],
+["texture_inspect", {"image":"Barrel_BaseColor","object":"Barrel"}],
+["requirements", {"action":"check"}],
+["asset_check", {}]
+]

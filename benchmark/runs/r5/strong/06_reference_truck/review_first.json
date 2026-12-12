@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 6, "materials": 6, "lighting": 7, "appeal": 6},
+ "flaws": ["A tall grey exhaust stack looks ghosted and oversized in the neutral views and sticks out awkwardly", "Cab and cargo box are plain slabs with a gap above the chassis, so the proportions read as blocky", "Wheels look oversized and unconnected to the body, with flat hubs"],
+ "checklist": [
+  {"id": "06-04", "verdict": "met", "evidence": "A red cab with windows and headlights, a blue cargo box with panel lines and doors, and four wheels are clearly visible."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red and blue body parts, black tyres with grey hubs and a dark chassis give more than two colours."}
+ ]
+}

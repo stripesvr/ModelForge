@@ -1,0 +1,4 @@
+{"tool": "start", "ok": true, "seconds": 4.08}
+{"tool": "execute_blender_code", "ok": true, "seconds": 5.17}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.89}
+{"tool": "execute_blender_code", "ok": true, "seconds": 7.32}

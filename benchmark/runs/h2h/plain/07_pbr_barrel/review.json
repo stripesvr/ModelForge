@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 5,
+  "appeal": 6
+ },
+ "flaws": [
+  "Wood texture is a repetitive wavy pattern that looks tiled and synthetic",
+  "Plank gaps appear as painted dark lines in the colour rather than convincing normal-map shading",
+  "Top lid looks flat with little detail; beauty framing crops the barrel top and has a stark dark/white background"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "partly",
+   "evidence": "Dark plank lines and raised hoop edges show, but they read as painted texture more than shaded relief"
+  },
+  {
+   "id": "07-07",
+   "verdict": "met",
+   "evidence": "Hoops are grey, glossy with specular highlights against matte wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Clear bulging middle with flat top (visible in three-quarter view) and flat bottom"
+  }
+ ]
+}

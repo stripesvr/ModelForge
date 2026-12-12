@@ -94,6 +94,8 @@ detail before the block-out matches; judging cuts in a head-on view; checkering 
 </code></pre>
 <h2 id="texturing">texturing</h2>
 <pre><code class="language-text">TEXTURING A MODEL
+Finished looks in one call: material_preset (wood with grain along each part, car paint, chrome, brushed metal, rubber,
+glass, fabric, leather, ceramic and more). Use it before reaching for a flat colour: flat surfaces read as unfinished.
 Flat colours only: material_create + material_assign (per object or per selected faces). Enough for stylised props.
 Painted texture:
 1. Apply scale first (apply_transforms), then uv_unwrap (smart_project is a safe default; texel_density keeps detail even).
@@ -112,6 +114,7 @@ Painted texture:
 10. Check: render_view mode=albedo from several views, then shaded after lighting_preset. With references, color_compare
     gives a 0-1 score plus the worst areas with the exact texture_paint call to fix each. Loop until &gt;= 0.9.
 11. texture_save (or save_blend, which packs unsaved textures) before finishing. export_model .glb carries the textures.
+Wheels: create_wheel makes a tyre with tread, rim, spokes and hub in one call; do not use a plain cylinder.
 No UVs needed: material_procedural (noise, brick, wave...) for stone, wood, metal wear; bake it with texture_bake
   type=color if it has to become an image.
 Colour discipline: pick 3-5 base colours, vary value more than hue, darken downward-facing and crevice areas slightly,

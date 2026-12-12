@@ -1,0 +1,5 @@
+[
+["uv_unwrap", {"object":"Barrel","method":"smart_project","island_margin":0.02,"texture_size":1024}],
+["pbr_create", {"object":"Barrel","name":"Barrel","size":1024,"color":[0.36,0.22,0.12],"roughness":0.8,"metallic":0}],
+["object_info", {"object":"Barrel"}]
+]

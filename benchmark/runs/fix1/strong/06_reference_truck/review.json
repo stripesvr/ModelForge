@@ -1,8 +1,8 @@
 {
- "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
- "flaws": ["Very boxy and simple; cab, bed and chassis are plain blocks", "Tall exhaust stack and cargo box look disproportionate and oddly placed behind the cab", "Wheels are flat and very simple; panel lines on the bed are only shallow inset rectangles"],
+ "grades": {"form": 5, "proportion": 6, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
+ "flaws": ["Very plain flat boxes with little detail, so it reads as a primitive assembly", "A tall dark exhaust stack floats above the cab and looks out of place in the neutral views", "Flat dark rectangles for grille and chassis, and cargo panels with no real depth"],
  "checklist": [
-  {"id": "06-04", "verdict": "met", "evidence": "Red cab with windscreen, blue cargo bed and four wheels are clearly readable in the beauty and three-quarter views."},
-  {"id": "06-05", "verdict": "met", "evidence": "Red cab, blue cargo bed and dark wheels with grey hubs give several colours distinct from the body."}
+  {"id": "06-04", "verdict": "met", "evidence": "Red cab, blue box cargo bed and four wheels are visible and read as a toy truck."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red and blue body with dark grey chassis and black tyres with grey hubs are visible."}
  ]
 }

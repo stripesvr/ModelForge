@@ -47,6 +47,14 @@ class SubjectBox(ToolCase):
         mask, info = eye.ref_mask(bpy.data.objects["Ref_right"])
         self.assertFalse(mask[185, 290])                                  # the speck is not part of the silhouette
 
+    def test_a_thin_separate_part_stays_in_the_subject(self):
+        # a truck body with an exhaust stack drawn beside it, not touching: 2.5 % of the body's area, but part of the subject
+        path = picture("stack.png", [(40, 90, 240, 190, 0.6), (100, 20, 110, 70, 0.6)])
+        r = self.ok("reference_load", filepath=path, axis="right")
+        self.assertEqual(r["silhouette"]["bbox_px"], [40, 20, 240, 190])
+        self.assertEqual(r["silhouette"]["parts"], 2)
+        self.assertEqual(r["silhouette"]["stray_fraction"], 0)
+
     def test_a_model_in_two_parts_is_one_subject(self):
         path = picture("two.png", [(40, 50, 140, 150, 0.6), (160, 50, 260, 150, 0.6)])
         r = self.ok("reference_load", filepath=path, axis="front")

@@ -372,3 +372,7 @@ def build_pbr_barrel(call, run, brief):
     call("pbr_inspect", object="Barrel")
     call("texture_inspect", object="Barrel")
     shot(call, run, ["Barrel"], 0.9, prefix="Barrel", elevation_deg=24)
+
+
+if not os.environ.get("MF_OLD_BUILDS"):
+    from builds_v5 import *  # noqa: E402,F401,F403  the 0.5.0 builds replace the ones above

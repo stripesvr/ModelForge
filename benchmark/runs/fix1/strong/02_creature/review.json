@@ -1,3 +1,14 @@
-{"grades":{"form":7,"proportion":7,"surface_quality":6,"materials":7,"lighting":6,"appeal":8},
-"flaws":["Feet and toes have torn, ragged edges","Back legs folded shapes are blobby and hard to read","Mouth line is faint and brow ridges subtle"],
-"checklist":[{"id":"02-03","verdict":"met","evidence":"Body and wide head merge smoothly in side view."},{"id":"02-04","verdict":"partly","evidence":"Small bumps above eyes, not distinct ridges."},{"id":"02-05","verdict":"met","evidence":"Two bulging yellow eyes with black pupils."},{"id":"02-06","verdict":"partly","evidence":"Mouth line visible in front view but faint."},{"id":"02-07","verdict":"partly","evidence":"Four legs present; folded back legs appear as lumps at the side."},{"id":"02-08","verdict":"met","evidence":"Raised bumps across the back in beauty and back views."},{"id":"02-09","verdict":"met","evidence":"Front and back views look symmetric."},{"id":"02-11","verdict":"met","evidence":"Belly and legs fade to pale yellow-green."}]}
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 6, "materials": 6, "lighting": 7, "appeal": 7},
+ "flaws": ["Feet and toes have ragged, torn-looking edges and holes in the foot surfaces", "Mouth is a faint, barely cut line and brow ridges are weak; the face is a bit blank", "Bumps on the back are sparse, uniform small warts; the leg and body junctions are a bit blobby"],
+ "checklist": [
+  {"id": "02-03", "verdict": "met", "evidence": "Body and wide head merge smoothly into one rounded form in all views."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Eye sockets rise above the head, but there is no distinct ridge over each eye."},
+  {"id": "02-05", "verdict": "met", "evidence": "Two bulging eyes with yellow irises and black slit pupils stand proud of the head."},
+  {"id": "02-06", "verdict": "partly", "evidence": "A wide mouth line crosses the front of the head but is shallow and faint."},
+  {"id": "02-07", "verdict": "met", "evidence": "Four legs with big folded rear haunches visible in the side and back views."},
+  {"id": "02-08", "verdict": "met", "evidence": "Rows of raised warts cover the back in the beauty, side and back views."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views are symmetrical."},
+  {"id": "02-11", "verdict": "met", "evidence": "Belly and underside of the legs grade to pale yellow-green; the back is darker green."}
+ ]
+}

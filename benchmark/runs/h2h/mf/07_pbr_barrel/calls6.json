@@ -1,0 +1,7 @@
+[
+["texture_fill", {"object":"Barrel","where":"material_slot","slot":0,"color":[0.36,0.22,0.12],"roughness":0.8,"metallic":0,"noise":0.2,"noise_scale":0.05}],
+["texture_fill", {"object":"Barrel","where":"material_slot","slot":1,"color":[0.55,0.56,0.58],"roughness":0.3,"metallic":1}],
+["texture_bake", {"object":"Barrel","type":"normal","high_poly":["Barrel_High"],"size":1024,"strength":1.5,"connect":true}],
+["delete_object", {"name":"Barrel_High"}],
+["pbr_inspect", {"object":"Barrel"}]
+]

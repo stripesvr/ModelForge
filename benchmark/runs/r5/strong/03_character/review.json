@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 6, "materials": 7, "lighting": 7, "appeal": 7},
+ "flaws": ["Arms are stiff and segmented, with visible blocky elbow joints", "Shoes are oversized red blobs and the face has a smudgy shadow patch on the cheek", "Hair has a lumpy, slightly messy form with a stray dark mark by the ear"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "Large head, blue shirted torso, two arms and two legs are all clear in the front and side views."},
+  {"id": "03-10", "verdict": "met", "evidence": "In the walk frames the legs swap forward and back and the arms swing the opposite way to the adjacent leg."},
+  {"id": "03-11", "verdict": "met", "evidence": "Knees and elbows bend across the strip of frames with no tearing or collapsed geometry visible."}
+ ]
+}

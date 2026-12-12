@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 5, "materials": 6, "lighting": 6, "appeal": 6},
+ "flaws": ["Stair-stepped, faceted artifacts on the legs, feet and mouth line; smooth sculpt look breaks down", "Mouth is a muddy dark band rather than a clean lip line, and the eyes look glued on with flat orange/black", "Back bumps are noisy texture-like mottling plus a few sparse warts; belly/leg shading is a smeared gradient"],
+ "checklist": [
+  {"id": "02-03", "verdict": "met", "evidence": "Body, shoulders and head merge into one rounded mass in the side and three-quarter views."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Raised bulges above the eyes exist but read as eye sockets more than distinct brow ridges."},
+  {"id": "02-05", "verdict": "met", "evidence": "Two protruding eye domes with orange irises and black pupils are clearly visible on top of the head."},
+  {"id": "02-06", "verdict": "met", "evidence": "A wide dark mouth line spans the head in the front view."},
+  {"id": "02-07", "verdict": "met", "evidence": "Four legs; large folded haunches at the rear in the side and back views, forelegs with splayed toes at front."},
+  {"id": "02-08", "verdict": "met", "evidence": "Warts and bumps over the back visible in beauty shot and back view."},
+  {"id": "02-09", "verdict": "met", "evidence": "Front and back views are symmetrical."},
+  {"id": "02-11", "verdict": "met", "evidence": "Belly and underside of legs are pale yellow-green versus the darker green back."}
+ ]
+}

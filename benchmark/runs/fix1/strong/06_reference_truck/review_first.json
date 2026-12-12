@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
+ "flaws": ["Very boxy and simple; cab, bed and chassis are plain blocks", "Tall exhaust stack and cargo box look disproportionate and oddly placed behind the cab", "Wheels are flat and very simple; panel lines on the bed are only shallow inset rectangles"],
+ "checklist": [
+  {"id": "06-04", "verdict": "met", "evidence": "Red cab with windscreen, blue cargo bed and four wheels are clearly readable in the beauty and three-quarter views."},
+  {"id": "06-05", "verdict": "met", "evidence": "Red cab, blue cargo bed and dark wheels with grey hubs give several colours distinct from the body."}
+ ]
+}

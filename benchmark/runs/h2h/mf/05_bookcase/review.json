@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Odd flat brown blocks inside the shelf bays in the front view look like errors",
+  "Crown moulding is thin and barely stepped",
+  "Books are few and clumped in the lower bays; beauty shot is small and cropped tight"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Two side panels and a back panel are visible"
+  },
+  {
+   "id": "05-05",
+   "verdict": "partly",
+   "evidence": "Four or five shelf boards visible, count is unclear with the top compartment"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Plinth block at the base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Top has a thin stepped lip, very shallow"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "About nine books in several colours and heights"
+  }
+ ]
+}

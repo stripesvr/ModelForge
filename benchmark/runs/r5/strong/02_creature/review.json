@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Mouth line looks like a dark pinched seam, rough and uneven",
+  "Stepped, banded shading on legs and feet from low-res geometry",
+  "Legs and feet look thin against the heavy body; brow ridges weak"
+ ],
+ "checklist": [
+  {
+   "id": "02-03",
+   "verdict": "met",
+   "evidence": "Body and head merge in one smooth form"
+  },
+  {
+   "id": "02-04",
+   "verdict": "partly",
+   "evidence": "Slight raised brows over the eyes but not strong"
+  },
+  {
+   "id": "02-05",
+   "verdict": "met",
+   "evidence": "Two bulging eyes with orange irises"
+  },
+  {
+   "id": "02-06",
+   "verdict": "met",
+   "evidence": "Wide dark mouth line across the face"
+  },
+  {
+   "id": "02-07",
+   "verdict": "met",
+   "evidence": "Four legs, rear legs folded under haunches"
+  },
+  {
+   "id": "02-08",
+   "verdict": "met",
+   "evidence": "Warty bumps and texture across the back"
+  },
+  {
+   "id": "02-09",
+   "verdict": "met",
+   "evidence": "Front and back views look symmetric"
+  },
+  {
+   "id": "02-11",
+   "verdict": "met",
+   "evidence": "Pale yellow-green belly against a darker green back"
+  }
+ ]
+}

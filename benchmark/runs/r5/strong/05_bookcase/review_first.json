@@ -1,0 +1,11 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 7, "lighting": 6, "appeal": 7},
+ "flaws": ["Books are densely packed, similar in size and uniform, so they look repetitive and some lean oddly", "The wood grain is stretched and repeating on the sides and back, and the back panel has no framing detail", "Beauty shot is small and the shelves are dark, so detail is hard to read"],
+ "checklist": [
+  {"id": "05-04", "verdict": "met", "evidence": "Both side panels are visible in the side view and the full back panel in the back view."},
+  {"id": "05-05", "verdict": "partly", "evidence": "Front view shows four dividing shelves plus the base shelf, so about five, but the count is hard to confirm."},
+  {"id": "05-06", "verdict": "met", "evidence": "A shaped plinth with feet is visible at the base in the front and three-quarter views."},
+  {"id": "05-07", "verdict": "met", "evidence": "A stepped crown moulding overhangs the top of the cabinet."},
+  {"id": "05-08", "verdict": "met", "evidence": "Dozens of books in many colours and heights fill the shelves, with a vase, frame and bowl as extras."}
+ ]
+}

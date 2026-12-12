@@ -520,6 +520,9 @@ def scene_colours(objs):
                 b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
                 if b is not None and not b.inputs["Base Color"].links:
                     cols.append(core.to_srgb(list(b.inputs["Base Color"].default_value)[:3]))
+                elif b is not None and not any(n.type == "TEX_IMAGE" and n.image for n in m.node_tree.nodes):
+                    # a procedural material (material_preset, material_procedural): its main colour is kept as the viewport colour
+                    cols.append(core.to_srgb(list(m.diffuse_color)[:3]))
                 for n in m.node_tree.nodes:
                     if n.type == "TEX_IMAGE" and n.image and n.image.size[0] and n.image.colorspace_settings.name == "sRGB":
                         px = np.array(n.image.pixels[:], dtype=np.float32).reshape(-1, 4)[:, :3]

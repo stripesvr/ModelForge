@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 4
+ },
+ "flaws": [
+  "Limbs are separate blocky segments with visible gaps and ghosted tan arm, joints look disconnected",
+  "Head is a large plain sphere, no face, torso very small",
+  "Beauty shot is small, pale and washed out, with head greyed"
+ ],
+ "checklist": [
+  {
+   "id": "03-03",
+   "verdict": "met",
+   "evidence": "Big head, blue torso, two arms and two legs visible"
+  },
+  {
+   "id": "03-10",
+   "verdict": "partly",
+   "evidence": "Legs clearly alternate; arm swing is hard to read and arms look tiny"
+  },
+  {
+   "id": "03-11",
+   "verdict": "partly",
+   "evidence": "Segmented limbs bend but joints show gaps and stiff blocks"
+  }
+ ]
+}

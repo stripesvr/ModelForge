@@ -1,3 +1,13 @@
-{"grades":{"form":5,"proportion":4,"surface_quality":5,"materials":5,"lighting":6,"appeal":4},
-"flaws":["Wheels are thin dark slabs beneath the body and read detached from the arches; black blocks under the body look odd","Body is a boxy shell, front view shows odd flat wheel slabs and oversized mirrors","Windows are flat black panels with no pillars"],
-"checklist":[{"id":"04-03","verdict":"met","evidence":"Side view shows bonnet, cabin and sloped rear."},{"id":"04-05","verdict":"partly","evidence":"Dark tyres with lighter grey hubs in side view, but wheels are flat discs."},{"id":"04-06","verdict":"met","evidence":"Light arch cutouts around wheels in side view."},{"id":"04-07","verdict":"met","evidence":"Dark glass on windscreen, rear and sides."},{"id":"04-08","verdict":"met","evidence":"White headlights at front, red tail lights at rear."},{"id":"04-09","verdict":"met","evidence":"Mirrors protrude from both sides in front and back views."},{"id":"04-10","verdict":"partly","evidence":"Wheels reach the ground and body is lifted, but black blocks under the body also reach the ground."}]}
+{
+ "grades": {"form": 4, "proportion": 5, "surface_quality": 5, "materials": 4, "lighting": 5, "appeal": 4},
+ "flaws": ["Body is a boxy slab with slab-sided doors, no tapered cabin and almost no glass pillars, so it reads as a crude van", "Wheels are tiny, and in the front and back views they show as detached black blocks below the body", "Rear is almost vertical with only a slight slope, so it is not clearly a hatchback", "Side mirrors are thin flat tabs and the lights are plain rectangles"],
+ "checklist": [
+  {"id": "04-03", "verdict": "partly", "evidence": "Side view shows a bonnet, cabin and a short sloped rear, but the overall form is boxy and closer to a small wagon."},
+  {"id": "04-05", "verdict": "met", "evidence": "Side view shows dark tyres with lighter grey hubs on all visible wheels."},
+  {"id": "04-06", "verdict": "partly", "evidence": "Side view shows light grey cutouts around the wheels, but they are flat rings rather than modelled arches."},
+  {"id": "04-07", "verdict": "met", "evidence": "Dark glass on the windscreen, side windows and rear window is visible."},
+  {"id": "04-08", "verdict": "met", "evidence": "White headlights are visible on the front and red tail lights on the back, although both are plain rectangles."},
+  {"id": "04-09", "verdict": "met", "evidence": "Two small mirror tabs stick out at the A-pillars in the front and back views."},
+  {"id": "04-10", "verdict": "met", "evidence": "Wheels reach the ground line while the body sits visibly above it with a gap in the front and back views."}
+ ]
+}

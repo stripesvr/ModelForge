@@ -1,0 +1,6 @@
+[
+["finalize_asset", {}],
+["requirements", {"action": "check"}],
+["asset_check", {}],
+["validate_mesh", {"objects": ["Body", "Handle"]}]
+]

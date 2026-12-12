@@ -1,0 +1,150 @@
+{
+ "objects": [
+  "Barrel"
+ ],
+ "stage_objects": [],
+ "dimensions": [
+  0.6,
+  0.6,
+  0.9
+ ],
+ "bbox": {
+  "min": [
+   -0.3,
+   -0.3,
+   0.0
+  ],
+  "max": [
+   0.3,
+   0.3,
+   0.9
+  ]
+ },
+ "triangles": 1596,
+ "validate": {
+  "Barrel": {
+   "score": 100.0,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Barrel": {
+   "overlap": 0.0,
+   "stretch": 2.58,
+   "out_of_bounds": 0,
+   "texel_px_per_m": {
+    "min": 614.4,
+    "median": 1323.9,
+    "max": 1587.6
+   },
+   "image": "Barrel_BaseColor",
+   "flat": false
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "0 failed, 1 warnings, 7 passed",
+  "fails": []
+ },
+ "rubric": {
+  "mesh": 1.0,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "uv": 1.0,
+  "asset_check": 1.0
+ },
+ "rubric_score": 100.0,
+ "colour_families": [
+  "brown",
+  "grey",
+  "red"
+ ],
+ "normal_map_detail": 0.00127,
+ "image_channels": [
+  "base_color",
+  "metallic",
+  "normal",
+  "roughness"
+ ],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "07-01",
+   "requirement": "0.9 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.900 m (wanted 0.85-0.95)"
+  },
+  {
+   "id": "07-02",
+   "requirement": "Under 2,500 triangles",
+   "type": "triangles_max",
+   "verdict": "met",
+   "evidence": "1596 triangles (limit 2500)"
+  },
+  {
+   "id": "07-03",
+   "requirement": "UV-unwrapped without overlaps",
+   "type": "uv",
+   "verdict": "met",
+   "evidence": "1 of 1 objects have UVs; worst overlap 0.000"
+  },
+  {
+   "id": "07-04",
+   "requirement": "Image maps drive base colour, roughness, metallic and normal",
+   "type": "image_channel",
+   "verdict": "partly",
+   "evidence": "image textures drive: ['base_color', 'metallic', 'normal', 'roughness']; the normal map is flat (no detail baked)"
+  },
+  {
+   "id": "07-05",
+   "requirement": "Plank gaps and raised hoops are visible in the shading (baked detail)",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "07-06",
+   "requirement": "Brown wood",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['brown', 'grey', 'red']"
+  },
+  {
+   "id": "07-07",
+   "requirement": "Grey metal hoops that look metallic next to rough wood",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "07-08",
+   "requirement": "Barrel shape: bulging middle, flat top and bottom",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "07-09",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 100.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

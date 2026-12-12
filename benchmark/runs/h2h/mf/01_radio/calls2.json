@@ -1,0 +1,9 @@
+[
+["material_create", {"name": "Chrome_Trim", "base_color": [0.85, 0.85, 0.87], "metallic": 1.0, "roughness": 0.12, "assign_to": ["Dial", "Knob_R", "Knob_L", "Handle"]}],
+["material_create", {"name": "Rubber_Dark", "base_color": [0.04, 0.04, 0.045], "roughness": 0.7, "assign_to": ["Foot_FL", "Foot_FR", "Foot_BL", "Foot_BR"]}],
+["bevel_hard_edges", {"objects": ["Dial", "Knob_R", "Knob_L", "Foot_FL", "Foot_FR", "Foot_BL", "Foot_BR"], "segments": 2}],
+["shade", {"object": "Body", "mode": "auto", "angle_deg": 30, "weighted_normals": true}],
+["scene_summary", {}],
+["render_view", {"mode": "shaded"}],
+["render_view", {"mode": "clay"}]
+]

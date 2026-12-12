@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Beauty shot is overexposed and tiny in frame; body reads white, not cream, with little shading",
+  "Dial and knobs are plain blobs; grille is a flat dark rectangle with minimal depth",
+  "Handle is a thin, flat strip floating above the body; very plain design with no trim detail"
+ ],
+ "checklist": [
+  {
+   "id": "01-04",
+   "verdict": "met",
+   "evidence": "Dark grille with horizontal slats on front in front and three-quarter views"
+  },
+  {
+   "id": "01-05",
+   "verdict": "met",
+   "evidence": "Large round grey dial with pointer mark at right of front"
+  },
+  {
+   "id": "01-06",
+   "verdict": "met",
+   "evidence": "Two smaller round knobs below dial"
+  },
+  {
+   "id": "01-07",
+   "verdict": "met",
+   "evidence": "Thin chrome-looking handle on top, visible in beauty and side views"
+  },
+  {
+   "id": "01-08",
+   "verdict": "met",
+   "evidence": "Four dark feet visible in front, side and back views"
+  },
+  {
+   "id": "01-09",
+   "verdict": "met",
+   "evidence": "Corners are softly rounded and shading is smooth"
+  },
+  {
+   "id": "01-10",
+   "verdict": "partly",
+   "evidence": "Cream body, dark grille and grey/chrome dial and handle are distinct, but trim is minimal and body in beauty looks white"
+  }
+ ]
+}

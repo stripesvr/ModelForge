@@ -1,0 +1,11 @@
+[
+["delete_object", {"object": "Handle"}],
+["curve_create", {"name": "Handle", "kind": "poly", "points": [[0.08, 0, 0.15], [0.0739, 0, 0.1691], [0.0566, 0, 0.1854], [0.0306, 0, 0.1962], [0, 0, 0.2], [-0.0306, 0, 0.1962], [-0.0566, 0, 0.1854], [-0.0739, 0, 0.1691], [-0.08, 0, 0.15]], "bevel_depth": 0.005}],
+["object_convert", {"object": "Handle", "target": "MESH"}],
+["material_assign", {"object": "Handle", "material": "Chrome_Trim"}],
+["auto_uv", {"texture_size": 1024, "method": "smart_project"}],
+["finalize_asset", {}],
+["requirements", {"action": "check"}],
+["asset_check", {}],
+["render_view", {"mode": "shaded"}]
+]

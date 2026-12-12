@@ -195,7 +195,9 @@ def colours():
                         keys, counts = np.unique(q[::max(1, len(q) // 20000)], axis=0, return_counts=True)
                         for k in keys[np.argsort(-counts)][:6]:
                             out.append(((k + 0.5) / 8.0).tolist())
-            if c is None and not m.use_nodes:
+            procedural = m.use_nodes and not any(n.type == "TEX_IMAGE" and n.image for n in m.node_tree.nodes)
+            if c is None and (not m.use_nodes or procedural):
+                # a procedural material has no single base colour; its main colour is kept as the viewport colour
                 c = core.to_srgb(list(m.diffuse_color)[:3])
             if c is not None:
                 out.append(c)

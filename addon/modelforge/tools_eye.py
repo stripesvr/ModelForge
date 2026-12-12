@@ -231,8 +231,10 @@ def extract_silhouette(arr, crop=None):
         # The subject is the largest region plus any other sizeable piece (a model drawn in two parts). Specks of
         # glow, shadow or compression noise are not the subject: they are dropped, so they neither stretch the
         # measured size nor count in silhouette comparisons.
-        kept = [c for c in regs if c["area"] >= 0.03 * main["area"]]
-        stray = sum(c["area"] for c in regs if c["area"] < 0.03 * main["area"])
+        # A thin separate part (an exhaust stack, an aerial) is far bigger than a speck, so the cut-off is low.
+        small = 0.015 * main["area"]
+        kept = [c for c in regs if c["area"] >= small]
+        stray = sum(c["area"] for c in regs if c["area"] < small)
         if stray:
             clean_mask = np.zeros_like(mask)
             for c in kept:

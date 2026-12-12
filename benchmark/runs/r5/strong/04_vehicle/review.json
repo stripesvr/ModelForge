@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 6,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Front and rear views look soft and blurred at the roof edges",
+  "Thin antenna spike on the roof looks odd",
+  "Roof is a little tall for the length; wheel arches are rather large"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "met",
+   "evidence": "Clear bonnet, cabin with rear hatch slope"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Dark tyres with light multi-spoke hubs"
+  },
+  {
+   "id": "04-06",
+   "verdict": "met",
+   "evidence": "Dark arches wrap both wheels in side view"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Dark windscreen, side and rear glass"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "Headlights and orange tail lights, plus indicators"
+  },
+  {
+   "id": "04-09",
+   "verdict": "met",
+   "evidence": "Mirrors on both sides"
+  },
+  {
+   "id": "04-10",
+   "verdict": "met",
+   "evidence": "Tyres reach the ground, body clear of it"
+  }
+ ]
+}

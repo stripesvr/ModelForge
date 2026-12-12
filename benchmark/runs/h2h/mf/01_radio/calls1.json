@@ -1,0 +1,40 @@
+[
+["requirements", {"action": "set", "request": "1950s-style tabletop radio, hard-surface prop. Body rounded box about 0.30 m wide, 0.12 m deep, 0.18 m tall (handle and feet may add a little); cream or teal. Front: speaker grille with slats, round tuning dial, two knobs. Carry handle on top, four small feet underneath. Edges bevelled. At least three materials: painted body, metal trim, dark grille.", "items": [
+ {"text": "Body about 0.30 m wide", "kind": "scale", "check": {"type": "dimension", "axis": "x", "value": 0.30, "tolerance": 0.08, "object": "Body"}},
+ {"text": "About 0.12 m deep", "kind": "scale", "check": {"type": "dimension", "axis": "y", "value": 0.12, "tolerance": 0.08, "object": "Body"}},
+ {"text": "About 0.18 m tall overall (handle and feet may add a little)", "kind": "scale", "check": {"type": "dimension", "axis": "z", "value": 0.20, "tolerance": 0.15}},
+ {"text": "Speaker grille with visible slats on the front", "kind": "part"},
+ {"text": "Round tuning dial on the front", "kind": "part", "check": {"type": "part", "name": "Dial", "count": 1}},
+ {"text": "Two knobs", "kind": "part", "check": {"type": "part", "name": "Knob", "count": 2}},
+ {"text": "Carry handle on top", "kind": "part", "check": {"type": "part", "name": "Handle", "count": 1}},
+ {"text": "Four small feet", "kind": "part", "check": {"type": "part", "name": "Foot", "count": 4}},
+ {"text": "Edges bevelled or rounded, clean shading", "kind": "style"},
+ {"text": "At least three distinct materials: cream body, metal trim, dark grille", "kind": "color"},
+ {"text": "Clean mesh with applied transforms", "kind": "other"}
+]}],
+["create_primitive", {"type": "cube", "name": "Body", "dimensions": [0.30, 0.12, 0.14], "location": [0, 0, 0.03], "origin": "bottom_center"}],
+["bevel_hard_edges", {"objects": ["Body"], "width": 0.012, "segments": 3}],
+["material_create", {"name": "Grille_Dark", "base_color": [0.04, 0.04, 0.045], "roughness": 0.7}],
+["cut_details", {"object": "Body", "view": "front", "shapes": [
+ {"kind": "recess", "rect": [-0.11, 0.060, 0.02, 0.069], "depth": 0.006, "material": "Grille_Dark"},
+ {"kind": "recess", "rect": [-0.11, 0.076, 0.02, 0.085], "depth": 0.006, "material": "Grille_Dark"},
+ {"kind": "recess", "rect": [-0.11, 0.092, 0.02, 0.101], "depth": 0.006, "material": "Grille_Dark"},
+ {"kind": "recess", "rect": [-0.11, 0.108, 0.02, 0.117], "depth": 0.006, "material": "Grille_Dark"},
+ {"kind": "recess", "rect": [-0.11, 0.124, 0.02, 0.133], "depth": 0.006, "material": "Grille_Dark"}
+]}],
+["create_primitive", {"type": "cylinder", "name": "Dial", "dimensions": [0.06, 0.06, 0.014], "location": [0.07, -0.058, 0.11], "rotation_deg": [90, 0, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Knob_R", "dimensions": [0.022, 0.022, 0.018], "location": [0.125, -0.058, 0.15], "rotation_deg": [90, 0, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Knob_L", "dimensions": [0.022, 0.022, 0.018], "location": [0.125, -0.058, 0.07], "rotation_deg": [90, 0, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Foot_FL", "dimensions": [0.03, 0.03, 0.035], "location": [-0.11, -0.04, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Foot_FR", "dimensions": [0.03, 0.03, 0.035], "location": [0.11, -0.04, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Foot_BL", "dimensions": [0.03, 0.03, 0.035], "location": [-0.11, 0.04, 0], "origin": "bottom_center"}],
+["create_primitive", {"type": "cylinder", "name": "Foot_BR", "dimensions": [0.03, 0.03, 0.035], "location": [0.11, 0.04, 0], "origin": "bottom_center"}],
+["curve_create", {"name": "Handle", "points": [[-0.08, 0, 0.15], [-0.08, 0, 0.21], [0.08, 0, 0.21], [0.08, 0, 0.15]], "kind": "bezier", "bevel_depth": 0.005}],
+["material_create", {"name": "Cream_Paint", "base_color": [0.92, 0.88, 0.74], "roughness": 0.4, "assign_to": "Body"}],
+["material_create", {"name": "Chrome_Trim", "base_color": [0.85, 0.85, 0.87], "metallic": 1.0, "roughness": 0.12, "assign_to": ["Dial", "Knob_R", "Knob_L", "Handle"]}],
+["material_create", {"name": "Rubber_Dark", "base_color": [0.04, 0.04, 0.045], "roughness": 0.7, "assign_to": ["Foot_FL", "Foot_FR", "Foot_BL", "Foot_BR"]}],
+["bevel_hard_edges", {"objects": ["Dial", "Knob_R", "Knob_L", "Foot_FL", "Foot_FR", "Foot_BL", "Foot_BR"], "segments": 2}],
+["shade", {"object": "Body", "mode": "auto", "angle_deg": 30, "weighted_normals": true}],
+["scene_summary", {}],
+["asset_check", {}]
+]

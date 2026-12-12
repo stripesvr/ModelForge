@@ -1,0 +1,8 @@
+{
+ "grades": {"form": 3, "proportion": 3, "surface_quality": 4, "materials": 3, "lighting": 5, "appeal": 3},
+ "flaws": ["Whole body is a single flat red colour, so cab and cargo bed barely separate", "A black slab chimney or stack cuts through the gap between cab and box and looks like an error", "Wheels are tiny and mostly hidden under the body, with block-like black mounts; the shape is crude primitive boxes"],
+ "checklist": [
+  {"id": "06-04", "verdict": "partly", "evidence": "A sloped cab block, a larger box behind and wheels exist, but the toy-truck read is crude, with a slot between cab and box and a stray black stack."},
+  {"id": "06-05", "verdict": "partly", "evidence": "Red body with black and white wheels, but the body is one red and the wheels are small, so two colours are met only minimally."}
+ ]
+}

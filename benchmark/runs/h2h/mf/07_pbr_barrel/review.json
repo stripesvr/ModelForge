@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 6,
+  "appeal": 7
+ },
+ "flaws": [
+  "Plank detail looks mostly painted; hoops are not clearly raised in shading",
+  "Wood texture is flat and muddy with little variation",
+  "Beauty shot is small on a plain dark backdrop; top edges look faceted"
+ ],
+ "checklist": [
+  {
+   "id": "07-05",
+   "verdict": "partly",
+   "evidence": "Plank seams and hoop edges show, but depth is subtle and looks mostly like colour"
+  },
+  {
+   "id": "07-07",
+   "verdict": "met",
+   "evidence": "Grey hoops are lighter and glossier than matte wood"
+  },
+  {
+   "id": "07-08",
+   "verdict": "met",
+   "evidence": "Bulged body with flat top and bottom visible in three-quarter view"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Odd upright stick on the cab/bed gap with no purpose",
+  "Very primitive boxes; cab and bed barely separated",
+  "Flat colour, no detail, bed looks like a floating block"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Sloped-front cab, long cargo bed and four wheels are visible"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body with dark grey wheels"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 8,
+  "proportion": 8,
+  "surface_quality": 8,
+  "materials": 8,
+  "lighting": 7,
+  "appeal": 8
+ },
+ "flaws": [
+  "Crown moulding is fairly simple and slightly plain next to the rich shelf dressing",
+  "Wood grain looks stretched and repetitive on the side and back panels",
+  "Some books lean or overlap oddly at the third shelf"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "met",
+   "evidence": "Both sides and a back panel visible in side and back views"
+  },
+  {
+   "id": "05-05",
+   "verdict": "met",
+   "evidence": "Four open compartments plus top and base shelves read as five shelves"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Raised base plinth with a profile at bottom"
+  },
+  {
+   "id": "05-07",
+   "verdict": "met",
+   "evidence": "Stepped and curved crown profile at the top"
+  },
+  {
+   "id": "05-08",
+   "verdict": "met",
+   "evidence": "Dozens of books in varied colours and heights, plus vase, frame and bowl"
+  }
+ ]
+}

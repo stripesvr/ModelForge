@@ -128,3 +128,78 @@ Rubric and fidelity for 0.3.0 are in `benchmark/scores.json` under `fix-0.3.0`; 
 - Organic anatomy (item 3) depends on the caller's judgement and was not addressed.
 - Still open from the reviews: the character is a set of plain blocks; wood has no grain; the truck's parts are still simple prisms.
 - Retopology is automatic. On the toad the reviewer noticed ragged toes, which thin parts get at this face count.
+
+## 0.5.0: surfaces and parts
+
+The 0.3.0 reviews marked down flat, uniform surfaces and plain parts more than anything else. 0.5.0 adds
+`material_preset` (finished materials in one call) and `create_wheel`, makes `cut_details` refuse cuts that would wreck
+a part, and fixes a 0.4.0 fault that dropped thin separate parts from reference outlines. All seven strong builds were
+rewritten to use them (`benchmark/builds_v5.py`), still with typed tools only.
+
+### Blind review, strong builds, 0.3.0 against 0.5.0 (pooled, one reviewer per picture)
+
+The seven 0.3.0 pictures and the seven 0.5.0 pictures were shuffled into 14 unnamed packets and graded with the same
+unchanged instructions (`benchmark/REVIEW_PROMPT.md`).
+
+| Brief | 0.3.0 | 0.5.0 | Change |
+|---|---|---|---|
+| Radio | 7.00 | 7.83 | +0.83 |
+| Toad | 6.67 | 5.83 | -0.83 |
+| Character | 5.67 | 7.00 | +1.33 |
+| Car | 4.50 | 5.67 | +1.17 |
+| Bookcase | 5.50 | 6.83 | +1.33 |
+| Truck | 5.33 | 6.17 | +0.83 |
+| Barrel | 6.00 | 7.33 | +1.33 |
+| Mean | 5.81 | 6.67 | +0.86 |
+
+Read this plainly:
+- Six of seven went up and the mean rose by 0.86. On this scale 7 is "a competent professional asset"; three of the
+  seven reach it. None is near 9.
+- The toad got worse. Its new build has stepped shading on the legs and a muddy mouth line, and the reviewer said so.
+- Earlier rounds showed unchanged pictures moving by up to 0.83 between reviews, so single-brief changes of that size
+  (radio, truck, toad) are within reviewer noise. The character, car, bookcase and barrel gains are larger than that.
+- The same 0.3.0 pictures averaged 5.95 in the last review and 5.81 in this one.
+
+Automatic checks for the 0.5.0 builds: rubric 96.3 to 99.8; every measurable requirement met except the radio's badge
+text, which has one open edge. The truck matches its three reference pictures at 0.98 overlap.
+
+The scorer changed in one way: it now reads the main colour of a procedural material (it used to see no colour at
+all on them, so a walnut bookcase failed "warm brown wood"). Blind grades do not depend on it.
+
+What the reviewers still see: the car is boxy with flat glass; the truck's cab and box are plain slabs; limb joints on
+the character are visible capsules; wood grain repeats on large panels; the toad needs a cleaner sculpt.
+
+### Head-to-head: ModelForge against plain Python in Blender (0.5.0)
+
+The usual Blender MCP lets the AI write free Python that runs in Blender and look at a screenshot. To compare the two
+ways of working, each of the seven briefs was built twice by **Claude Haiku 5.5**: once through ModelForge's tools
+(`benchmark/AGENT_PROMPT.md`, `mf.py`) and once by writing Python scripts with a screenshot and a scene listing
+(`benchmark/PLAIN_PROMPT.md`, `plain.py`). Same brief, same limit of 70 commands, one run each. `plain.py` is a small
+stand-in written for this test; it is not the Blender MCP add-on itself. The 14 pictures, plus the seven built by
+**Claude Fable 5.2** with ModelForge above, were shuffled into 21 unnamed packets and graded by **Claude Sonnet 5.5**
+with the unchanged instructions.
+
+| Brief | Plain Python (Haiku 5.5) | ModelForge (Haiku 5.5) | ModelForge (Fable 5.2) |
+|---|---|---|---|
+| Radio | 5.50 | 4.67 | 8.33 |
+| Toad | 3.17 | 2.67 | 6.33 |
+| Character | 4.17 | 4.17 | 6.83 |
+| Car | 4.00 | 5.00 | 6.83 |
+| Bookcase | 3.17 | 4.67 | 7.83 |
+| Truck | 3.83 | 3.50 | 6.83 |
+| Barrel | 5.67 | 6.67 | 7.67 |
+| Mean | 4.22 | 4.48 | 7.24 |
+| Requirements met | 53 of 69 | 51 of 69 | 66 of 69 |
+| Commands, failed | 51, 3 | 435, 8 | 1473, 0 |
+
+Read this plainly:
+- With a small model the two ways scored about the same. ModelForge is ahead by 0.26 on the mean, behind on
+  requirements met by two, and wins three briefs, loses three and ties one. Unchanged pictures have moved by 0.83
+  between reviews, so this is not a demonstrated advantage.
+- The plain-Python agents stopped after 4 to 11 commands; the ModelForge agents used 32 to 153. The limit was the same
+  but the effort was not, and nothing here shows what either would do with more.
+- The Fable 5.2 column has no plain-Python counterpart, so it says nothing about ModelForge against plain Python. It
+  shows what a stronger model, taking far more steps, got out of the same tools. Those builds were written by the
+  model that also wrote the tools, over several tries.
+- The same seven Fable pictures scored 6.67 in the review above and 7.24 here: the reviewer's scale moves with what
+  else is in the pool.

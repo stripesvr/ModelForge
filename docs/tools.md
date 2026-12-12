@@ -1,8 +1,8 @@
 # ModelForge tool reference
 
-Generated from `schema/tools.json` (schema version 0.4.0) by `python scripts/build.py`. Do not edit by hand.
+Generated from `schema/tools.json` (schema version 0.5.0) by `python scripts/build.py`. Do not edit by hand.
 
-133 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+135 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -25,7 +25,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 
 ## Contents
 
-- **One-call good practice (start here)**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset)
+- **One-call good practice (start here)**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset)
 - **Inspection**: [`scene_summary`](#scene_summary), [`object_info`](#object_info), [`validate_mesh`](#validate_mesh), [`measure`](#measure), [`asset_check`](#asset_check), [`guide`](#guide)
 - **Creating objects**: [`create_primitive`](#create_primitive), [`create_profile_mesh`](#create_profile_mesh)
 - **Objects, transforms and hierarchy**: [`delete_object`](#delete_object), [`duplicate_object`](#duplicate_object), [`join_objects`](#join_objects), [`set_transform`](#set_transform), [`apply_transforms`](#apply_transforms), [`set_origin`](#set_origin), [`rename_object`](#rename_object), [`set_parent`](#set_parent), [`collection_manage`](#collection_manage), [`shade`](#shade)
@@ -132,6 +132,66 @@ Put fine repeating surface detail where it belongs: in the normal map, not the m
 
 ```json
 {"tool": "surface_pattern", "args": {"object": "Grip", "view": "right", "pattern": "diamond", "pitch": 0.0016, "angle_deg": 45, "points": [[0.02, 0.01], [0.06, 0.01], [0.05, 0.08], [0.01, 0.08]]}}
+```
+
+### material_preset
+
+Give a part a realistic material in one call, instead of a flat single colour (flat colour is the commonest reason a finished model looks primitive). Each preset is a procedural material with the variation a real surface has: wood has grain running along each part's length, metals have wear and brushing, paint has a clear coat, rubber and leather have fine texture. The pattern is sized to the objects it is assigned to, and every object gets its own offset so neighbouring parts do not match. Use it for every visible part of a finished model; use material_create only for a plain flat colour on purpose. For hand-painted or baked textures use pbr_create.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string | yes |  | Material name; created or rebuilt. Wood and brushed metal may add _X or _Y variants so the grain follows each part. |
+| `preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` | yes |  | The look. glass is dark tinted and glossy (car and building windows); clear_glass is see-through. |
+| `color` | [number, number, number] |  |  | Main colour as seen on screen. Defaults to the preset's natural colour. |
+| `assign_to` | any |  |  | Object name, or a list of object names, to assign the material to. |
+| `selected_faces` | boolean |  | `false` | With assign_to: only the selected faces get the material (in a new slot). |
+| `slot` | integer |  |  | With assign_to: material slot to fill. Defaults to the first. |
+| `scale` | number |  | `1.0` | Pattern density. 2 makes the grain or texture twice as fine. |
+| `size` | number |  |  | Size in meters the pattern is sized for. Defaults to the largest dimension of the assigned objects together. |
+| `grain_axis` | one of `auto`, `x`, `y`, `z` |  | `"auto"` | Direction of wood grain or metal brushing, in the object's own axes. auto follows each object's longest side. |
+| `bump` | number |  | `1.0` | Strength of the fine surface relief; 0 is perfectly smooth. |
+| `roughness_offset` | number |  | `0.0` | Make the whole surface glossier (negative) or more matte (positive). |
+
+**Returns:** {materials:[names], preset, look, color, pattern_size_m, assigned:{object: material}, note}
+
+**Example:**
+
+```json
+{"tool": "material_preset", "args": {"name": "Oak", "preset": "wood", "color": [0.5, 0.32, 0.16], "assign_to": ["Shelf", "SideL", "SideR"]}}
+```
+
+### create_wheel
+
+Make a finished vehicle wheel as one object: a tyre with rounded shoulders, sidewall and tread blocks, a rim with a lip, spokes or a dished disc, a hub cap and lug nuts, with rubber and metal materials already on it. Use it for cars, trucks, carts and toys instead of a plain cylinder. location is the wheel's center; axis is the axle direction and facing says which way the detailed outer face points.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Wheel"` | Object name. |
+| `radius` | number | yes |  | Outer radius of the tyre in meters. |
+| `width` | number | yes |  | Tyre width in meters. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | World position of the wheel's center. |
+| `axis` | one of `x`, `y`, `z` |  | `"x"` | Axle direction. |
+| `facing` | one of `+`, `-` |  | `"+"` | Side of the axle the outer face (spokes, hub cap) points to. For a car with its length along Y, right-side wheels are + and left-side wheels are -. |
+| `rim_ratio` | number |  | `0.62` | Rim radius as a fraction of the tyre radius. 0.62 is a road car; 0.5 a truck or off-road tyre. |
+| `style` | one of `spokes`, `disc` |  | `"spokes"` | spokes: an alloy wheel. disc: a steel wheel or hub cap with a dished face. |
+| `spokes` | integer |  | `5` | Number of spokes. |
+| `lug_nuts` | integer |  | `5` | Number of lug nuts on the hub. |
+| `tread_blocks` | integer |  | `36` | Tread blocks around the tyre; 0 for a smooth tyre. |
+| `segments` | integer |  | `48` | Radial segments. |
+| `rim_material` | one of `chrome`, `brushed_metal`, `worn_metal`, `painted_metal`, `plastic`, `brass` |  | `"brushed_metal"` | Look of the rim. |
+| `rim_color` | [number, number, number] |  |  | Rim colour as seen on screen. Defaults to the look's own. |
+| `material_prefix` | string |  | `"Wheel"` | Materials are named <prefix>_Tyre, <prefix>_Rim and <prefix>_Dark, and shared by wheels with the same prefix. |
+
+**Returns:** {object, dimensions, verts, faces, materials:[names], axis, outer_face, note}
+
+**Example:**
+
+```json
+{"tool": "create_wheel", "args": {"name": "WheelFL", "radius": 0.32, "width": 0.21, "location": [-0.75, -1.2, 0.32], "axis": "x", "facing": "-"}}
 ```
 
 ### cut_details

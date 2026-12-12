@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 8,
+  "proportion": 8,
+  "surface_quality": 8,
+  "materials": 9,
+  "lighting": 8,
+  "appeal": 9
+ },
+ "flaws": [
+  "Back plate and sides are flat compared with the detailed front",
+  "Handle grip looks slightly oversized",
+  "Teal front panel edges are a little sharp against the rounded body"
+ ],
+ "checklist": [
+  {
+   "id": "01-04",
+   "verdict": "met",
+   "evidence": "Dark slatted grille at front left in a chrome frame"
+  },
+  {
+   "id": "01-05",
+   "verdict": "met",
+   "evidence": "Round dial with ticks, needle and chrome bezel"
+  },
+  {
+   "id": "01-06",
+   "verdict": "met",
+   "evidence": "Two brown knobs below dial"
+  },
+  {
+   "id": "01-07",
+   "verdict": "met",
+   "evidence": "Chrome arched handle with brown grip on top"
+  },
+  {
+   "id": "01-08",
+   "verdict": "met",
+   "evidence": "Four dark feet visible"
+  },
+  {
+   "id": "01-09",
+   "verdict": "met",
+   "evidence": "Softly rounded body with clean highlights"
+  },
+  {
+   "id": "01-10",
+   "verdict": "met",
+   "evidence": "Cream and teal body, chrome trim, dark grille and brown parts"
+  }
+ ]
+}

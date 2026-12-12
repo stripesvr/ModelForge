@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 5, "proportion": 5, "surface_quality": 5, "materials": 4, "lighting": 5, "appeal": 4},
+ "flaws": ["Dial and knobs are plain flat discs and cylinders with no detail; the dial reads as a grey blob in the neutral views", "Carry handle is a thin wire arc that looks flimsy; metal trim is barely present and looks like flat grey", "Very plain overall: few details, no trim rings, no bevel highlights beyond soft rounding"],
+ "checklist": [
+  {"id": "01-04", "verdict": "met", "evidence": "Five dark horizontal slots on the front left are clearly visible as a slatted grille."},
+  {"id": "01-05", "verdict": "met", "evidence": "A round disc is visible beside the grille in the front and beauty views, though it is plain."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two small cylindrical knobs sit at the right edge of the front, one above the other."},
+  {"id": "01-07", "verdict": "met", "evidence": "A wire arc handle rises over the top in the front, back and beauty views."},
+  {"id": "01-08", "verdict": "met", "evidence": "Four dark cylindrical feet are visible under the body in the beauty and three-quarter views."},
+  {"id": "01-09", "verdict": "met", "evidence": "Box corners are visibly rounded and shading is smooth with no artefacts."},
+  {"id": "01-10", "verdict": "partly", "evidence": "Cream body and black grille are distinct; the handle is grey metal but the trim is minimal and the dial and knobs look matte, so the metal material is weakly shown."}
+ ]
+}

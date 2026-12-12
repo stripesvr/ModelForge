@@ -1,0 +1,52 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 4
+ },
+ "flaws": [
+  "Body is a flat box slab; no wheel arches cut into it",
+  "Reads as a coupe/fastback with a flat tail, not a hatchback",
+  "Rear view shows a washed-out flat roof panel"
+ ],
+ "checklist": [
+  {
+   "id": "04-03",
+   "verdict": "partly",
+   "evidence": "Bonnet and cabin exist and the rear slopes, but it looks like a wedge coupe, not a hatch"
+  },
+  {
+   "id": "04-05",
+   "verdict": "met",
+   "evidence": "Black tyres with light spoked hubs"
+  },
+  {
+   "id": "04-06",
+   "verdict": "not met",
+   "evidence": "Body side is a flat slab and wheels just poke out; no arches visible"
+  },
+  {
+   "id": "04-07",
+   "verdict": "met",
+   "evidence": "Dark windscreen and side glass"
+  },
+  {
+   "id": "04-08",
+   "verdict": "met",
+   "evidence": "White headlights, red tail lights"
+  },
+  {
+   "id": "04-09",
+   "verdict": "met",
+   "evidence": "Mirrors at both sides of the windscreen"
+  },
+  {
+   "id": "04-10",
+   "verdict": "met",
+   "evidence": "Wheels touch the ground, body raised"
+  }
+ ]
+}

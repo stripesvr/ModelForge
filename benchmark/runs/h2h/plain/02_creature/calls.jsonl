@@ -1,0 +1,10 @@
+{"tool": "start", "ok": true, "seconds": 4.29}
+{"tool": "execute_blender_code", "ok": true, "seconds": 3.98}
+{"tool": "get_scene_info", "ok": true, "seconds": 4.97}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.97}
+{"tool": "execute_blender_code", "ok": true, "seconds": 8.11}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 8.35}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.77}
+{"tool": "execute_blender_code", "ok": true, "seconds": 6.26}
+{"tool": "execute_blender_code", "ok": true, "seconds": 5.59}
+{"tool": "execute_blender_code", "ok": true, "seconds": 6.6}

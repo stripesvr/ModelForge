@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 8, "proportion": 8, "surface_quality": 8, "materials": 8, "lighting": 7, "appeal": 7},
+ "flaws": ["Wood grain texture is rather repetitive and stretched, with the grain looking streaky on the planks", "Hoops read as dark brown-grey rather than clearly grey metal, and metallic contrast with the wood is modest", "Top face is mostly in shadow in the beauty shot, so the lid detail is hard to read"],
+ "checklist": [
+  {"id": "07-05", "verdict": "met", "evidence": "Dark plank gaps run the full height and the hoops stand proud with rivet details, visible in all views."},
+  {"id": "07-07", "verdict": "partly", "evidence": "The hoops are darker, grey-brown and worn, giving some metallic sheen, but they are not clearly grey or strongly metallic."},
+  {"id": "07-08", "verdict": "met", "evidence": "Silhouette bulges in the middle and has a flat top and bottom, with a recessed lid visible in the beauty shot."}
+ ]
+}

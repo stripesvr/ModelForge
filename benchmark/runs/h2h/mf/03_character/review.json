@@ -1,0 +1,32 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 3,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Head is a floating sphere with no neck or face; torso is thin and legs tear at knees",
+  "Limbs are separate blocks with visible gaps and clipping at joints (knee and hip)",
+  "Beauty shot is tiny and off-centre; flat colours with no detail"
+ ],
+ "checklist": [
+  {
+   "id": "03-03",
+   "verdict": "partly",
+   "evidence": "Big head, torso, two arms and two legs are present but crude and blocky, head disconnected"
+  },
+  {
+   "id": "03-10",
+   "verdict": "partly",
+   "evidence": "Frames show legs alternating and arms opposite, but the pose is stiff and arms are barely visible"
+  },
+  {
+   "id": "03-11",
+   "verdict": "not met",
+   "evidence": "Knees show gaps and shear between thigh and shin segments, mesh tears at joints"
+  }
+ ]
+}

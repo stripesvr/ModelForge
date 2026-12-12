@@ -1,0 +1,8 @@
+{"tool": "start", "ok": true, "seconds": 4.03}
+{"tool": "execute_blender_code", "ok": true, "seconds": 5.0}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.7}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.73}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.63}
+{"tool": "get_viewport_screenshot", "ok": true, "seconds": 5.36}
+{"tool": "execute_blender_code", "ok": true, "seconds": 7.4}
+{"tool": "get_scene_info", "ok": true, "seconds": 3.75}

@@ -77,7 +77,7 @@ def score(setname, who=None):
             print("SCORE %s/%s: no result.blend" % (w, b))
             continue
         with open(os.path.join(run, "score.log"), "w") as log:
-            subprocess.run([find_blender(), "-b", blend, "--python", os.path.join(HERE, "_score_blender.py"), "--", run, os.path.join(HERE, "briefs", b)],
+            subprocess.run([find_blender(), "-b", "--factory-startup", blend, "--python", os.path.join(HERE, "_score_blender.py"), "--", run, os.path.join(HERE, "briefs", b)],
                            stdout=log, stderr=subprocess.STDOUT, timeout=900)
         ok = os.path.isfile(os.path.join(run, "score", "stats.json"))
         print("SCORE %s/%s %s" % (w, b, "ok" if ok else "FAILED, see score.log"), flush=True)

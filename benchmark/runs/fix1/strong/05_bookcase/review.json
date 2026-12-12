@@ -1,3 +1,11 @@
-{"grades":{"form":7,"proportion":7,"surface_quality":6,"materials":6,"lighting":6,"appeal":7},
-"flaws":["Wood is flat uniform brown with no grain","Books are plain colored boxes, uniform in height, and top shelf has an odd raised block","Crown moulding is thin and shallow"],
-"checklist":[{"id":"05-04","verdict":"met","evidence":"Two side panels and a back panel visible in front and back views."},{"id":"05-05","verdict":"met","evidence":"Five shelf levels visible in the front view."},{"id":"05-06","verdict":"met","evidence":"Plinth band at the base of the front view."},{"id":"05-07","verdict":"met","evidence":"Stepped overhanging crown at top in front and side views."},{"id":"05-08","verdict":"met","evidence":"Dozens of colored books of varied heights and widths."}]}
+{
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 5, "materials": 5, "lighting": 6, "appeal": 5},
+ "flaws": ["Flat uniform brown with no wood grain or material variation; reads as plastic-simple", "Books are plain coloured blocks, uniformly sized and packed in a row, and one top shelf has an odd floating box and a lone blue cylinder", "Crown moulding is a thin two-step cap and the plinth is modest; the back panel and shelves are flat with no edge detail"],
+ "checklist": [
+  {"id": "05-04", "verdict": "met", "evidence": "Two side panels and a solid back panel are visible in the front and side views."},
+  {"id": "05-05", "verdict": "met", "evidence": "Five shelf levels (four shelves plus base) are visible, holding books in the front view; five compartments appear."},
+  {"id": "05-06", "verdict": "met", "evidence": "A plinth band is visible at the base in the front and beauty views."},
+  {"id": "05-07", "verdict": "partly", "evidence": "A stepped cap overhangs the top, but it is shallow and simple, with little profile."},
+  {"id": "05-08", "verdict": "met", "evidence": "Dozens of books in many colours (blue, red, green, yellow, white, purple, black) across the shelves."}
+ ]
+}

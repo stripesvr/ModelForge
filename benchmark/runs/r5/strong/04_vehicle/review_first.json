@@ -1,0 +1,13 @@
+{
+ "grades": {"form": 6, "proportion": 5, "surface_quality": 6, "materials": 6, "lighting": 6, "appeal": 5},
+ "flaws": ["Body is boxy and tall with a thick bluff front; front and rear views show a blurry, odd top band, and proportions look more like a small van than a hatchback", "Side view has an awkward bulged bonnet with arches cut as dark voids; a stray antenna and odd floating fragments at the rear bumper", "Flat dark glass and plain panels with few details; the three-quarter inset looks distorted, with the car appearing to float"],
+ "checklist": [
+  {"id": "04-03", "verdict": "partly", "evidence": "Bonnet, cabin and rear are present but the tail is nearly vertical and boxy; it reads as a small estate or hatch."},
+  {"id": "04-05", "verdict": "met", "evidence": "Four dark tyres with lighter grey multi-spoke hubs are visible in the side view."},
+  {"id": "04-06", "verdict": "met", "evidence": "Dark arch recesses surround both wheels in the side view."},
+  {"id": "04-07", "verdict": "met", "evidence": "Dark windscreen, side windows and rear glass are visible."},
+  {"id": "04-08", "verdict": "met", "evidence": "White headlights at the front, red/orange tail lights at the rear."},
+  {"id": "04-09", "verdict": "met", "evidence": "Mirrors on both sides visible in the front and back views."},
+  {"id": "04-10", "verdict": "met", "evidence": "Tyres reach the ground line in the side view with the body clearly above it."}
+ ]
+}

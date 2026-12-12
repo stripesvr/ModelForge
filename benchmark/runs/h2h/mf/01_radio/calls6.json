@@ -1,0 +1,5 @@
+[
+["lighting_preset", {"preset": "three_point"}],
+["camera_create", {"name": "Beauty_Cam", "view": "three_quarter", "lens": 70}],
+["render_final", {"filepath": "<repo>/benchmark/runs/h2h/mf/01_radio/beauty.png"}]
+]

@@ -241,7 +241,7 @@ Then install the new zip in Blender the same way as in step 3, and restart Blend
 
 - Nothing leaves your computer. The add-on listens on `127.0.0.1` only and needs a secret token that is
   created on first run.
-- The AI works through 133 fixed tools, not free-form code. A tool that can run Python exists
+- The AI works through 135 fixed tools, not free-form code. A tool that can run Python exists
   (`execute_python`) but it is switched off unless you turn it on yourself, and every use is logged.
 - Every change is checkpointed and can be undone with `restore`.
 

@@ -1,0 +1,298 @@
+{
+ "objects": [
+  "Cab",
+  "Cargo",
+  "Chassis",
+  "Stack",
+  "Wheel0",
+  "Wheel1",
+  "Wheel2",
+  "Wheel3",
+  "LampR",
+  "LampRingR",
+  "DoorHandleR",
+  "StepR",
+  "TailLampR",
+  "LampL",
+  "LampRingL",
+  "DoorHandleL",
+  "StepL",
+  "TailLampL",
+  "GrilleBar0",
+  "GrilleBar1",
+  "GrilleBar2",
+  "GrilleBar3",
+  "Bumper",
+  "RearBar",
+  "DoorLatch0",
+  "DoorLatch1"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.145,
+  0.3041,
+  0.2107
+ ],
+ "bbox": {
+  "min": [
+   -0.0725,
+   -0.1526,
+   0.0
+  ],
+  "max": [
+   0.0725,
+   0.1515,
+   0.2107
+  ]
+ },
+ "triangles": 17488,
+ "validate": {
+  "Cab": {
+   "score": 98.2,
+   "problems": {
+    "ngons": 26
+   },
+   "ngons": 26
+  },
+  "Cargo": {
+   "score": 98.6,
+   "problems": {
+    "ngons": 45
+   },
+   "ngons": 45
+  },
+  "Chassis": {
+   "score": 99.3,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Stack": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Wheel0": {
+   "score": 99.7,
+   "problems": {
+    "boundary_edges": 180,
+    "ngons": 12
+   },
+   "ngons": 12
+  },
+  "Wheel1": {
+   "score": 99.7,
+   "problems": {
+    "boundary_edges": 180,
+    "ngons": 12
+   },
+   "ngons": 12
+  },
+  "Wheel2": {
+   "score": 99.7,
+   "problems": {
+    "boundary_edges": 180,
+    "ngons": 12
+   },
+   "ngons": 12
+  },
+  "Wheel3": {
+   "score": 99.7,
+   "problems": {
+    "boundary_edges": 180,
+    "ngons": 12
+   },
+   "ngons": 12
+  },
+  "LampR": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "LampRingR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "DoorHandleR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "StepR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "TailLampR": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "LampL": {
+   "score": 95.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "LampRingL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "DoorHandleL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "StepL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "TailLampL": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleBar0": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleBar1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleBar2": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "GrilleBar3": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Bumper": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "RearBar": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "DoorLatch0": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "DoorLatch1": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "iou": {
+  "front": 0.98224,
+  "right": 0.97701,
+  "top": 0.98355
+ },
+ "asset_check": {
+  "summary": "26 failed, 37 warnings, 105 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9942,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "iou": 0.9809,
+  "asset_check": 0.8452
+ },
+ "rubric_score": 97.0,
+ "colour_families": [
+  "black",
+  "blue",
+  "red",
+  "white",
+  "yellow"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "06-01",
+   "requirement": "Silhouette matches each view (IoU at least 0.85)",
+   "type": "iou",
+   "verdict": "met",
+   "evidence": "silhouette IoU per view: {'front': 0.98224, 'right': 0.97701, 'top': 0.98355} (wanted 0.85)"
+  },
+  {
+   "id": "06-02",
+   "requirement": "0.21 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.211 m (wanted 0.195-0.225)"
+  },
+  {
+   "id": "06-03",
+   "requirement": "0.30 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "max extent 0.304 m (wanted 0.28-0.32)"
+  },
+  {
+   "id": "06-04",
+   "requirement": "Reads as a toy truck with a cab, a cargo bed and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-05",
+   "requirement": "At least two colours: body and wheels",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "06-06",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 95.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

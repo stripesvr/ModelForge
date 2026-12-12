@@ -179,6 +179,14 @@ def blockout_gate(a, what):
                              "skip_blockout_check=true overrides this.")
 
 
+def _area(pts):
+    """Signed-free area of a closed 2D outline."""
+    s = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, list(pts[1:]) + [pts[0]]):
+        s += x0 * y1 - x1 * y0
+    return abs(s) / 2.0
+
+
 @tool("cut_details")
 def cut_details(a):
     o = core.get_obj(a, mesh=True)
@@ -219,6 +227,11 @@ def cut_details(a):
             loops = [pts]
             if kind == "groove":
                 loops = [_offset(pts, width / 2), _offset(pts, -width / 2)]
+                # an outline narrower than the groove has no inside left: cut it as one solid slot
+                span = [max(q[k] for q in pts) - min(q[k] for q in pts) for k in (0, 1)]
+                if min(span) <= width * 1.05:
+                    loops = [loops[0]]
+            expected = abs(_area(loops[0]) - (_area(loops[1]) if len(loops) > 1 else 0.0)) * depth
             # where the surface is under this shape, seen from the chosen side
             probes = list(loops[0]) + list(loops[-1]) + [tuple(np.mean(np.array(pts), axis=0))]
             probes += [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) for p, q in zip(pts, pts[1:] + pts[:1])]
@@ -237,7 +250,7 @@ def cut_details(a):
             if s.get("material"):
                 mat = bpy.data.materials.get(s["material"])
                 if mat is None:
-                    raise ToolError("MATERIAL_NOT_FOUND", "No material named %r" % s["material"], hint="Create it with material_create first.")
+                    raise ToolError("MATERIAL_NOT_FOUND", "No material named %r" % s["material"], hint="Create it with material_preset or material_create first.")
                 if not o.data.materials:
                     o.data.materials.append(None)
                 slot = next((k for k, m in enumerate(o.data.materials) if m == mat), None)
@@ -282,7 +295,10 @@ def cut_details(a):
                 else:
                     _boolean(o, cutter, "DIFFERENCE")
                     open1 = _weld_and_count_open(o, size)
-                    if open1 > open0:
+                    removed = vol0 - _volume(o)
+                    # a recess or groove takes out about its area times its depth; far more means the boolean went wrong
+                    wrecked = kind != "hole" and vol0 > 0 and removed > max(expected * 4.0, vol0 * 0.002) and removed > vol0 * 0.02
+                    if open1 > open0 or wrecked:
                         # the cut met an earlier cut or an edge exactly and left a gap in the surface: undo it and try
                         # again a hair larger; if that fails too, leave the part whole and say so
                         old = o.data
@@ -295,7 +311,9 @@ def cut_details(a):
                         if attempt < 2:
                             continue
                         done.append({"shape": i, "kind": kind, "cut": False,
-                                     "note": "this cut would leave a gap in the surface (it meets another cut or an edge exactly); "
+                                     "note": ("this cut would have removed far more of the part than its own size; it was left out. "
+                                              "Make it smaller or shallower, or model the detail as a separate part") if wrecked else
+                                             "this cut would leave a gap in the surface (it meets another cut or an edge exactly); "
                                              "move or resize it slightly"})
                         break
                     vol1 = _volume(o)

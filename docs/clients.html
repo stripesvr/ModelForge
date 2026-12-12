@@ -33,7 +33,7 @@ file that client uses for MCP servers:</p>
 arguments (or <code>python -m modelforge_bridge</code>). The server sends short instructions on connect that tell the
 model to call <code>guide</code> first.</p>
 <h2 id="models-with-function-calling-but-no-mcp">Models with function calling but no MCP</h2>
-<p>function_tools.json holds all 133 tools as JSON-Schema function definitions, the
+<p>function_tools.json holds all 135 tools as JSON-Schema function definitions, the
 format function-calling chat APIs accept. Pass that list as the tools, and when the model asks for a call,
 run it with the command line client and return the printed JSON as the tool result:</p>
 <pre><code>modelforge call texture_fill &quot;{\&quot;object\&quot;: \&quot;Crate\&quot;, \&quot;color\&quot;: [0.5, 0.3, 0.2]}&quot;

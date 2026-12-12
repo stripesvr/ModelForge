@@ -1,9 +1,9 @@
 {
- "grades": {"form": 6, "proportion": 6, "surface_quality": 7, "materials": 7, "lighting": 6, "appeal": 6},
- "flaws": ["Wood texture is blotchy rust-orange, reading more like rusty metal than wood grain", "Hoop rivets are repeated identical patterns and the plank gaps are faint at the front", "Silhouette is a bit squat with a very flat top and little rim or lid detail"],
+ "grades": {"form": 6, "proportion": 6, "surface_quality": 6, "materials": 6, "lighting": 6, "appeal": 6},
+ "flaws": ["Barrel is slightly too narrow and tall-looking with weak bulge; hoops are flat bands with little relief", "Wood texture is a blurry rust-brown mottle with weak plank definition; gaps are thin dark lines", "Hoop metal reads dull grey with a few smeared highlights; top cap looks flat with little detail"],
  "checklist": [
-  {"id": "07-05", "verdict": "met", "evidence": "Dark vertical plank gaps and raised hoops with edge shading are visible on all views."},
-  {"id": "07-07", "verdict": "met", "evidence": "Grey hoops show bright specular highlights against the matte brown wood."},
-  {"id": "07-08", "verdict": "met", "evidence": "Silhouette bulges in the middle with a flat top and bottom."}
+  {"id": "07-05", "verdict": "partly", "evidence": "Dark vertical plank gaps and hoop edges appear in the shading, but they are thin and soft, with little depth."},
+  {"id": "07-07", "verdict": "met", "evidence": "Hoops are grey with specular streaks and rivets, clearly different from the matte brown wood."},
+  {"id": "07-08", "verdict": "met", "evidence": "The silhouette bulges in the middle with flat top and bottom."}
  ]
 }

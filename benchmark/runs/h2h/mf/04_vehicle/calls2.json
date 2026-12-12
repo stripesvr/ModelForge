@@ -1,0 +1,12 @@
+[
+["requirements", {"action":"check"}],
+["requirements", {"action":"mark","id":"R3","status":"met","evidence":"sheet1.png: bonnet, raised cabin and sloped rear read clearly from the side"}],
+["requirements", {"action":"mark","id":"R6","status":"met","evidence":"sheet1.png side view: torus arch trims around each wheel, body opening cut at each wheel"}],
+["requirements", {"action":"mark","id":"R7","status":"met","evidence":"sheet1.png: dark glass windscreen and side glass panels"}],
+["requirements", {"action":"mark","id":"R8","status":"met","evidence":"sheet1.png: white headlights front, red tail lights rear"}],
+["requirements", {"action":"mark","id":"R9","status":"met","evidence":"sheet1.png: red side mirrors at the A-pillar on both sides"}],
+["requirements", {"action":"mark","id":"R10","status":"met","evidence":"sheet1.png: tyres sit on ground; body bottom raised above ground after finalize"}],
+["requirements", {"action":"mark","id":"R11","status":"met","evidence":"finalize_asset applied rotation and scale and merged duplicate vertices"}],
+["finalize_asset", {"name_prefix":"Car"}],
+["studio_shot", {"style":"studio","filepath":"<repo>/benchmark/runs/h2h/mf/04_vehicle/studio.png"}]
+]

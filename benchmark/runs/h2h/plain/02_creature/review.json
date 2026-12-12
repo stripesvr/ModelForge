@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 3, "proportion": 3, "surface_quality": 3, "materials": 4, "lighting": 3, "appeal": 3},
+ "flaws": ["Built from visibly joined spheres and ellipsoids, with facet bands and seams; it does not read as a sculpt", "Bumps on the back are stuck-on balls, not organic secondary detail; brow ridges and mouth line are hard to see", "Beauty shot is washed out, pale and low-contrast, and the creature is cropped at the frame edge"],
+ "checklist": [
+  {"id": "02-03", "verdict": "partly", "evidence": "The body and head are overlapping spheres with visible intersections, not a blended form."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Small blobs above the eyes hint at brow ridges but are not clearly ridges."},
+  {"id": "02-05", "verdict": "met", "evidence": "Two large spheres on top of the head read as bulging eyes in the front view."},
+  {"id": "02-06", "verdict": "partly", "evidence": "A faint horizontal line is visible on the front, but it is not a clear wide mouth."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four limbs exist, with big ball thighs at the rear, but the folding is crude and the front legs are blobby."},
+  {"id": "02-08", "verdict": "met", "evidence": "Clusters of small spheres cover the back, visible in the side and back views."},
+  {"id": "02-09", "verdict": "met", "evidence": "The front and back views are largely symmetrical."},
+  {"id": "02-11", "verdict": "met", "evidence": "A pale yellow-green belly band shows under the darker green body in the neutral views."}
+ ]
+}

@@ -1,0 +1,8 @@
+[
+["finalize_asset", {"objects":["Barrel"],"name_prefix":"Barrel","ground":true}],
+["validate_mesh", {"object":"Barrel"}],
+["lighting_preset", {"preset":"three_point","objects":["Barrel"]}],
+["camera_create", {"name":"BeautyCam","view":"three_quarter","objects":["Barrel"],"lens":70}],
+["render_final", {"filepath":"<repo>/benchmark/runs/h2h/mf/07_pbr_barrel/beauty.png"}],
+["asset_check", {}]
+]

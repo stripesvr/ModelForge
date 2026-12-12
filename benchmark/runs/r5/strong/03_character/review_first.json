@@ -1,0 +1,9 @@
+{
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 7, "lighting": 6, "appeal": 8},
+ "flaws": ["Beauty shot has a smudgy, dirty-looking shading patch on the face/cheek and the feet cast a floating shadow", "Limb joints are visibly segmented capsules with hard seams at elbows and knees", "Walk frames show only a small arm swing, and the red shoes are oversized and flat-looking"],
+ "checklist": [
+  {"id": "03-03", "verdict": "met", "evidence": "Big head, torso, two arms and two legs are clearly readable in front, side and back views."},
+  {"id": "03-10", "verdict": "met", "evidence": "Animation strip shows the legs scissoring in opposite phases, and the arms are visibly offset against the legs, though the arm swing is modest."},
+  {"id": "03-11", "verdict": "partly", "evidence": "Limbs bend without tearing across the frame strip, but the knee and elbow joints show segmented seams and slight pinching rather than smooth bends."}
+ ]
+}

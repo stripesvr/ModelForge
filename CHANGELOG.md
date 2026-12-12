@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 (2026-12-12)
+
+A quality round aimed at what the blind reviewers marked down most: flat, uniform surfaces and plain parts.
+
+- **`material_preset`** (new) makes a finished material in one call: wood with grain that runs along each part, car
+  paint, painted metal, chrome, brushed and worn metal, brass, rubber, plastic, bakelite, glass, ceramic, fabric,
+  leather, skin, paper, stone, emissive. Patterns are sized to the object and differ a little from part to part.
+- **`create_wheel`** (new) builds a wheel with a treaded tyre, rim, spokes or a disc, hub cap and lug nuts.
+- **`cut_details` cannot wreck a part.** A groove narrower than its own line width is cut as one slot, and a cut that
+  would remove far more than its own size is undone and left out with a note.
+- **Reference outlines keep thin separate parts.** 0.4.0 dropped any piece under 3 % of the subject as a speck, which
+  also dropped an exhaust stack drawn beside a truck and so scaled the whole reference wrongly. The cut-off is now 1.5 %.
+- The finish check and the benchmark scorer read the colour of procedural materials.
+- 135 tools, 273 headless tests (287 with the bridge, install and window suites).
+
 ## 0.4.0
 
 Modelling from reference images now follows the order working artists use. Prompted by a pistol built from one side

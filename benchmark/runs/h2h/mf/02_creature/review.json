@@ -1,0 +1,14 @@
+{
+ "grades": {"form": 2, "proportion": 2, "surface_quality": 3, "materials": 3, "lighting": 4, "appeal": 2},
+ "flaws": ["Reads as a pile of capsules and balloons, with the limbs like sticks and the head flattened", "Detached floating spheres hover next to the body and holes or dark patches show on the back", "Eyes and brows merge into pill shapes, so the face is unreadable"],
+ "checklist": [
+  {"id": "02-03", "verdict": "not met", "evidence": "Head and body are separate overlapping blobs with no blending."},
+  {"id": "02-04", "verdict": "partly", "evidence": "Pill-shaped bars over the eyes could be brows but look like rails."},
+  {"id": "02-05", "verdict": "partly", "evidence": "Two round shapes on the head could be eyes, but they are mixed up with the brow bars."},
+  {"id": "02-06", "verdict": "partly", "evidence": "A short horizontal capsule on the front reads at best as a mouth, not wide."},
+  {"id": "02-07", "verdict": "partly", "evidence": "Four limbs exist, but they are stick-like capsules and the back legs are not clearly folded."},
+  {"id": "02-08", "verdict": "partly", "evidence": "A few sparse bumps sit on the back, and some float detached from the body, with holes visible."},
+  {"id": "02-09", "verdict": "partly", "evidence": "The overall layout is roughly symmetrical, but the bumps and the detached spheres are not."},
+  {"id": "02-11", "verdict": "met", "evidence": "A yellowish lower band is visible on the belly in the neutral views."}
+ ]
+}

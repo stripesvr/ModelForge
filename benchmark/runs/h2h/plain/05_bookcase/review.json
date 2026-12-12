@@ -1,0 +1,42 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 4,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 3,
+  "appeal": 3
+ },
+ "flaws": [
+  "Beauty render has heavy shadow and shading artifacts; side panels look flat and the interior looks open/hollow in side view",
+  "Very few, tiny books that look like wedges; clearly under-filled shelves",
+  "Moulding is just a thin slab; flat untextured brown with no wood grain or detail"
+ ],
+ "checklist": [
+  {
+   "id": "05-04",
+   "verdict": "partly",
+   "evidence": "Two sides and back visible, but side view looks like a thin open frame and back looks very flat"
+  },
+  {
+   "id": "05-05",
+   "verdict": "partly",
+   "evidence": "About five to six shelf lines are visible in the front view"
+  },
+  {
+   "id": "05-06",
+   "verdict": "met",
+   "evidence": "Recessed plinth block visible at base"
+  },
+  {
+   "id": "05-07",
+   "verdict": "partly",
+   "evidence": "Crown is a thin stepped slab with minimal profile"
+  },
+  {
+   "id": "05-08",
+   "verdict": "partly",
+   "evidence": "About six to ten tiny thin books are visible, colours varied but heavily clustered at left edge of shelves"
+  }
+ ]
+}

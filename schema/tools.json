@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "defs": {
     "vec3": {
       "type": "array",
@@ -312,6 +312,248 @@
             0.08
           ]
         ]
+      }
+    },
+    {
+      "name": "material_preset",
+      "group": "craft",
+      "mutates": true,
+      "description": "Give a part a realistic material in one call, instead of a flat single colour (flat colour is the commonest reason a finished model looks primitive). Each preset is a procedural material with the variation a real surface has: wood has grain running along each part's length, metals have wear and brushing, paint has a clear coat, rubber and leather have fine texture. The pattern is sized to the objects it is assigned to, and every object gets its own offset so neighbouring parts do not match. Use it for every visible part of a finished model; use material_create only for a plain flat colour on purpose. For hand-painted or baked textures use pbr_create.",
+      "args": {
+        "name": {
+          "type": "string",
+          "description": "Material name; created or rebuilt. Wood and brushed metal may add _X or _Y variants so the grain follows each part."
+        },
+        "preset": {
+          "type": "string",
+          "enum": [
+            "wood",
+            "car_paint",
+            "painted_metal",
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "brass",
+            "rubber",
+            "plastic",
+            "bakelite",
+            "glass",
+            "clear_glass",
+            "ceramic",
+            "fabric",
+            "leather",
+            "skin",
+            "paper",
+            "stone",
+            "emissive"
+          ],
+          "description": "The look. glass is dark tinted and glossy (car and building windows); clear_glass is see-through."
+        },
+        "color": {
+          "$ref": "vec3",
+          "description": "Main colour as seen on screen. Defaults to the preset's natural colour."
+        },
+        "assign_to": {
+          "description": "Object name, or a list of object names, to assign the material to."
+        },
+        "selected_faces": {
+          "type": "boolean",
+          "default": false,
+          "description": "With assign_to: only the selected faces get the material (in a new slot)."
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "With assign_to: material slot to fill. Defaults to the first."
+        },
+        "scale": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0.01,
+          "description": "Pattern density. 2 makes the grain or texture twice as fine."
+        },
+        "size": {
+          "type": "number",
+          "description": "Size in meters the pattern is sized for. Defaults to the largest dimension of the assigned objects together."
+        },
+        "grain_axis": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "x",
+            "y",
+            "z"
+          ],
+          "default": "auto",
+          "description": "Direction of wood grain or metal brushing, in the object's own axes. auto follows each object's longest side."
+        },
+        "bump": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Strength of the fine surface relief; 0 is perfectly smooth."
+        },
+        "roughness_offset": {
+          "type": "number",
+          "default": 0.0,
+          "minimum": -0.5,
+          "maximum": 0.5,
+          "description": "Make the whole surface glossier (negative) or more matte (positive)."
+        }
+      },
+      "required": [
+        "name",
+        "preset"
+      ],
+      "returns": "{materials:[names], preset, look, color, pattern_size_m, assigned:{object: material}, note}",
+      "example": {
+        "name": "Oak",
+        "preset": "wood",
+        "color": [
+          0.5,
+          0.32,
+          0.16
+        ],
+        "assign_to": [
+          "Shelf",
+          "SideL",
+          "SideR"
+        ]
+      }
+    },
+    {
+      "name": "create_wheel",
+      "group": "craft",
+      "mutates": true,
+      "description": "Make a finished vehicle wheel as one object: a tyre with rounded shoulders, sidewall and tread blocks, a rim with a lip, spokes or a dished disc, a hub cap and lug nuts, with rubber and metal materials already on it. Use it for cars, trucks, carts and toys instead of a plain cylinder. location is the wheel's center; axis is the axle direction and facing says which way the detailed outer face points.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Wheel",
+          "description": "Object name."
+        },
+        "radius": {
+          "type": "number",
+          "description": "Outer radius of the tyre in meters.",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "description": "Tyre width in meters.",
+          "exclusiveMinimum": 0
+        },
+        "location": {
+          "$ref": "vec3",
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "description": "World position of the wheel's center."
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "x",
+            "y",
+            "z"
+          ],
+          "default": "x",
+          "description": "Axle direction."
+        },
+        "facing": {
+          "type": "string",
+          "enum": [
+            "+",
+            "-"
+          ],
+          "default": "+",
+          "description": "Side of the axle the outer face (spokes, hub cap) points to. For a car with its length along Y, right-side wheels are + and left-side wheels are -."
+        },
+        "rim_ratio": {
+          "type": "number",
+          "default": 0.62,
+          "minimum": 0.3,
+          "maximum": 0.9,
+          "description": "Rim radius as a fraction of the tyre radius. 0.62 is a road car; 0.5 a truck or off-road tyre."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "spokes",
+            "disc"
+          ],
+          "default": "spokes",
+          "description": "spokes: an alloy wheel. disc: a steel wheel or hub cap with a dished face."
+        },
+        "spokes": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 3,
+          "maximum": 24,
+          "description": "Number of spokes."
+        },
+        "lug_nuts": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 12,
+          "description": "Number of lug nuts on the hub."
+        },
+        "tread_blocks": {
+          "type": "integer",
+          "default": 36,
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Tread blocks around the tyre; 0 for a smooth tyre."
+        },
+        "segments": {
+          "type": "integer",
+          "default": 48,
+          "minimum": 12,
+          "maximum": 128,
+          "description": "Radial segments."
+        },
+        "rim_material": {
+          "type": "string",
+          "enum": [
+            "chrome",
+            "brushed_metal",
+            "worn_metal",
+            "painted_metal",
+            "plastic",
+            "brass"
+          ],
+          "default": "brushed_metal",
+          "description": "Look of the rim."
+        },
+        "rim_color": {
+          "$ref": "vec3",
+          "description": "Rim colour as seen on screen. Defaults to the look's own."
+        },
+        "material_prefix": {
+          "type": "string",
+          "default": "Wheel",
+          "description": "Materials are named <prefix>_Tyre, <prefix>_Rim and <prefix>_Dark, and shared by wheels with the same prefix."
+        }
+      },
+      "required": [
+        "radius",
+        "width"
+      ],
+      "returns": "{object, dimensions, verts, faces, materials:[names], axis, outer_face, note}",
+      "example": {
+        "name": "WheelFL",
+        "radius": 0.32,
+        "width": 0.21,
+        "location": [
+          -0.75,
+          -1.2,
+          0.32
+        ],
+        "axis": "x",
+        "facing": "-"
       }
     },
     {

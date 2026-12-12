@@ -16,7 +16,7 @@ POOL = os.path.join(H, "runs", "_pool")
 MAP = os.path.join(H, "runs", "_pool_map.json")
 
 
-WHO = ("strong", "weak")
+WHO = ("strong", "weak", "mf", "plain")        # mf, plain: the head-to-head set (ModelForge tools against free Python)
 
 
 def pack(sets):

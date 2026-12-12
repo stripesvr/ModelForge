@@ -1,0 +1,13 @@
+[
+["requirements", {"action": "mark", "id": "R3", "status": "partly", "evidence": "body and head fuse in the studio shot; head is only a blended sphere, not sculpted"}],
+["requirements", {"action": "mark", "id": "R4", "status": "partly", "evidence": "brow ridges are capsules above the eyes; read as ridges but blocky"}],
+["requirements", {"action": "mark", "id": "R5", "status": "met", "evidence": "two bulging eye spheres visible in studio shot"}],
+["requirements", {"action": "mark", "id": "R6", "status": "partly", "evidence": "mouth is a raised capsule, not a cut groove"}],
+["requirements", {"action": "mark", "id": "R7", "status": "partly", "evidence": "four legs present; back legs fold out to the sides, not clearly tucked"}],
+["requirements", {"action": "mark", "id": "R8", "status": "partly", "evidence": "back bumps are small separate spheres, some floating off the surface"}],
+["requirements", {"action": "mark", "id": "R9", "status": "met", "evidence": "mirror_x parts give matching left and right sides"}],
+["requirements", {"action": "mark", "id": "R10", "status": "met", "evidence": "body reads green in studio shot"}],
+["requirements", {"action": "mark", "id": "R11", "status": "partly", "evidence": "pale underside shows only at the lower edge of the body and at the front; mostly hidden"}],
+["render_final", {"filepath": "<repo>/benchmark/runs/h2h/mf/02_creature/beauty.png", "auto_exposure": true, "auto_background": true}],
+["finalize_asset", {"objects": ["Toad"], "name_prefix": "Toad"}]
+]

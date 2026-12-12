@@ -1,13 +1,13 @@
 {
- "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 6, "lighting": 7, "appeal": 7},
- "flaws": ["Handle appears as a thin flat grey frame in the neutral views and floats thin; in the beauty shot it looks chrome but is very slender", "Back panel is a flat brown rectangle with no detail", "Knobs are plain dark brown cylinders and the trim is thin; overall simple with no grille cloth or logo detail"],
+ "grades": {"form": 7, "proportion": 7, "surface_quality": 7, "materials": 7, "lighting": 7, "appeal": 7},
+ "flaws": ["Handle renders as a faint ghosted grey shape in the neutral views and reads as unfinished", "Back panel is a flat brown rectangle with no detail", "Details such as the grille frame, dial and badge are flat and lack depth"],
  "checklist": [
-  {"id": "01-04", "verdict": "met", "evidence": "Dark grille with horizontal slats in a metal frame on the left of the front."},
-  {"id": "01-05", "verdict": "met", "evidence": "Round cream dial with ticks and needle, rimmed in grey metal."},
-  {"id": "01-06", "verdict": "met", "evidence": "Two dark brown round knobs under the dial."},
-  {"id": "01-07", "verdict": "met", "evidence": "Handle arches above the top in all views."},
-  {"id": "01-08", "verdict": "met", "evidence": "Four dark feet visible in front and back views."},
-  {"id": "01-09", "verdict": "met", "evidence": "Rounded body edges catch highlights, with smooth clean shading."},
-  {"id": "01-10", "verdict": "met", "evidence": "Cream body, grey/chrome trim and handle, dark grille and brown knobs."}
+  {"id": "01-04", "verdict": "met", "evidence": "Front view shows a dark grille with clear horizontal slats in a metal frame."},
+  {"id": "01-05", "verdict": "met", "evidence": "A round dial with ticks and a pointer sits in a metal ring on the front."},
+  {"id": "01-06", "verdict": "met", "evidence": "Two round brown knobs are visible below the dial."},
+  {"id": "01-07", "verdict": "met", "evidence": "A chrome carry handle is visible on top in the beauty shot, although it looks ghosted in the neutral views."},
+  {"id": "01-08", "verdict": "met", "evidence": "Dark feet are visible at the base; two appear in the front and back views and four in the beauty shot and three-quarter view."},
+  {"id": "01-09", "verdict": "met", "evidence": "Body edges are softly rounded and catch highlights, and the shading is clean."},
+  {"id": "01-10", "verdict": "met", "evidence": "Cream painted body, chrome or grey trim and handle, and a dark grille with brown knobs and back are distinct materials."}
  ]
 }
