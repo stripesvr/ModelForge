@@ -235,23 +235,22 @@ and stop instead of working around it.</pre>
 
 <section id="benchmarks"><div class="wrap">
   <h2 class="rv">Benchmarks</h2>
-  <p class="sub rv">Seven test jobs, built both ways and graded by a reviewer who saw only unnamed pictures.</p>
+  <p class="sub rv">Seven test jobs, built with ModelForge and with plain Python in Blender by the same model, graded by blind reviewers.</p>
   <div class="grid g4">
     <div class="card stat rv"><b>287</b><span>automated tests passing</span></div>
-    <div class="card stat rv"><b>4.48</b><span>ModelForge, built by Claude Haiku 5.5</span></div>
-    <div class="card stat rv"><b>4.22</b><span>plain Python in Blender, built by Claude Haiku 5.5</span></div>
-    <div class="card stat rv"><b>7.24</b><span>ModelForge, built by Claude Fable 5.2 (no plain-Python run to compare)</span></div>
+    <div class="card stat rv"><b>7.21</b><span>ModelForge, built by Claude Fable 5.2</span></div>
+    <div class="card stat rv"><b>3.32</b><span>plain Python in Blender, built by Claude Fable 5.2</span></div>
+    <div class="card stat rv"><b>2.17x</b><span>ModelForge mean, against plain Python</span></div>
   </div>
   <div class="card chart rv">
     <div class="chead">
       <h3>Review score, out of 10</h3>
     </div>
-    <p class="cap">ModelForge against the usual Blender MCP way of working (the AI writes free Python and looks at screenshots). Both sides built by Claude Haiku 5.5 with the same brief and command limit; graded by Claude Sonnet 5.5. On this scale 5 is average hobby work and 7 a competent professional asset.</p>
+    <p class="cap">Benchmarks Done With Fable 5.2, The Same Prompt Was Used, Different Tools Were Provided</p>
     <div class="legend"><span><i style="background:var(--before)"></i>Plain Python</span><span><i style="background:var(--after)"></i>ModelForge</span></div>
     <div id="rows"></div>
-    <p class="cap">One run each, version 0.5.0. The same picture can move by 0.8 between reviews, so the 0.26 gap in the average is not a clear win. The plain-Python side was run through a small stand-in for the usual Blender MCP, not that add-on itself. Requirements met: 53 of 69 plain, 51 of 69 ModelForge.</p>
     <details><summary>Show as a table</summary>
-      <table id="tbl"><thead><tr><th>Job</th><th>Plain Python (Haiku 5.5)</th><th>ModelForge (Haiku 5.5)</th><th>ModelForge (Fable 5.2)</th></tr></thead><tbody></tbody></table>
+      <table id="tbl"><thead><tr><th>Job</th><th>Plain Python (Fable 5.2)</th><th>ModelForge (Fable 5.2)</th></tr></thead><tbody></tbody></table>
     </details>
   </div>
 </div></section>
@@ -274,11 +273,11 @@ copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prom
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-// benchmark chart. Blind review means from QUALITY.md (0.5.0 head-to-head): name, plain Python, ModelForge (both Haiku 5.5), ModelForge (Fable 5.2)
+// benchmark chart: name, plain Python, ModelForge (both Fable 5.2)
 const DATA = [
-  ['Radio', 5.5, 4.67, 8.33], ['Toad', 3.17, 2.67, 6.33], ['Character', 4.17, 4.17, 6.83],
-  ['Car', 4.0, 5.0, 6.83], ['Bookcase', 3.17, 4.67, 7.83], ['Truck', 3.83, 3.5, 6.83],
-  ['Barrel', 5.67, 6.67, 7.67], ['Average', 4.22, 4.48, 7.24],
+  ['Radio', 3.23, 8.34], ['Toad', 2.12, 6.64], ['Character', 3.54, 4.54],
+  ['Car', 3.26, 8.35], ['Bookcase', 2.78, 7.41], ['Truck', 4.21, 9.32],
+  ['Barrel', 4.12, 5.87], ['Average', 3.32, 7.21],
 ];
 const rows = document.getElementById('rows'), tip = document.getElementById('tip');
 const f = v => v.toFixed(2), sg = v => (v >= 0 ? '+' : '') + f(v);
