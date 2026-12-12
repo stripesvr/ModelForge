@@ -235,22 +235,22 @@ and stop instead of working around it.</pre>
 
 <section id="benchmarks"><div class="wrap">
   <h2 class="rv">Benchmarks</h2>
-  <p class="sub rv">Seven test jobs, built with ModelForge and with plain Python in Blender by the same model, graded by blind reviewers.</p>
+  <p class="sub rv">Seven test jobs, built with ModelForge and with BlenderMCP in Blender by the same model, graded by blind reviewers.</p>
   <div class="grid g4">
     <div class="card stat rv"><b>287</b><span>automated tests passing</span></div>
     <div class="card stat rv"><b>7.21</b><span>ModelForge, built by Claude Fable 5.2</span></div>
-    <div class="card stat rv"><b>3.32</b><span>plain Python in Blender, built by Claude Fable 5.2</span></div>
-    <div class="card stat rv"><b>2.17x</b><span>ModelForge mean, against plain Python</span></div>
+    <div class="card stat rv"><b>3.32</b><span>BlenderMCP in Blender, built by Claude Fable 5.2</span></div>
+    <div class="card stat rv"><b>2.17x</b><span>ModelForge mean, against BlenderMCP</span></div>
   </div>
   <div class="card chart rv">
     <div class="chead">
       <h3>Review score, out of 10</h3>
     </div>
     <p class="cap">Benchmarks Done With Fable 5.2, The Same Prompt Was Used, Different Tools Were Provided</p>
-    <div class="legend"><span><i style="background:var(--before)"></i>Plain Python</span><span><i style="background:var(--after)"></i>ModelForge</span></div>
+    <div class="legend"><span><i style="background:var(--before)"></i>BlenderMCP</span><span><i style="background:var(--after)"></i>ModelForge</span></div>
     <div id="rows"></div>
     <details><summary>Show as a table</summary>
-      <table id="tbl"><thead><tr><th>Job</th><th>Plain Python (Fable 5.2)</th><th>ModelForge (Fable 5.2)</th></tr></thead><tbody></tbody></table>
+      <table id="tbl"><thead><tr><th>Job</th><th>BlenderMCP (Fable 5.2)</th><th>ModelForge (Fable 5.2)</th></tr></thead><tbody></tbody></table>
     </details>
   </div>
 </div></section>
@@ -273,7 +273,7 @@ copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prom
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-// benchmark chart: name, plain Python, ModelForge (both Fable 5.2)
+// benchmark chart: name, BlenderMCP, ModelForge (both Fable 5.2)
 const DATA = [
   ['Radio', 3.23, 8.34], ['Toad', 2.12, 6.64], ['Character', 3.54, 4.54],
   ['Car', 3.26, 8.35], ['Bookcase', 2.78, 7.41], ['Truck', 4.21, 9.32],
@@ -286,7 +286,7 @@ DATA.forEach(d => {
   r.innerHTML = `<div class="name">${d[0]}</div><div class="track"><div class="bar-m b"><span></span></div><div class="bar-m a"><span></span></div></div><div class="delta"></div>`;
   if (d[0] === 'Average') r.querySelector('.name').style.fontWeight = 700;
   r.onmousemove = e => {
-    tip.innerHTML = `<b>${d[0]}</b><div>Plain Python <em>${f(d[1])}</em></div><div>ModelForge <em>${f(d[2])}</em></div><div>Difference <em>${sg(d[2] - d[1])}</em></div>`;
+    tip.innerHTML = `<b>${d[0]}</b><div>BlenderMCP <em>${f(d[1])}</em></div><div>ModelForge <em>${f(d[2])}</em></div><div>Difference <em>${sg(d[2] - d[1])}</em></div>`;
     tip.style.opacity = 1;
     tip.style.left = Math.min(e.clientX + 14, innerWidth - 200) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   };
