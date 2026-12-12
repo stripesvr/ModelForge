@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 5
+ },
+ "flaws": [
+  "Black post has odd mottled texture",
+  "Beauty shot cropped narrow with truck at left edge",
+  "Primitive boxes"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Cab, bed and good round wheels clear"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black tires, silver hubs"
+  }
+ ]
+}

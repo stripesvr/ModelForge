@@ -1,0 +1,5 @@
+[
+ ["finalize_asset", {"objects":["Toaster","Toaster_Trim","Toaster_Feet","BrowningKnob","Slot_Dark_L","Slot_Dark_R","Lever"],"name_prefix":"Toaster"}],
+ ["studio_shot", {"objects":["Toaster","Toaster_Trim","Toaster_Feet","BrowningKnob","Slot_Dark_L","Slot_Dark_R","Lever"],"filepath":"<repo>-v080/benchmark/runs/v8/mf/08_toaster/out/studio_light.png","style":"light","azimuth_deg":30,"elevation_deg":22,"engine":"eevee","strength":1.2}],
+ ["render_final", {"filepath":"<repo>-v080/benchmark/runs/v8/mf/08_toaster/beauty.png"}]
+]

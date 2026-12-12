@@ -1,0 +1,6 @@
+[
+ ["join_objects", {"objects": ["Truck_Body", "Exhaust_Stack"]}],
+ ["finalize_asset", {"name_prefix": "Truck"}],
+ ["critique", {}],
+ ["asset_check", {}]
+]

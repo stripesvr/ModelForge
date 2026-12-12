@@ -1,0 +1,23 @@
+[
+ ["build_stage", {"action":"start","subject":"articulated desk lamp about 0.45 m tall: round weighted base, two arm segments with hinge joints and springs, conical metal shade angled down with a bulb inside, painted metal in one colour, darker joints, power cable from the base","kind":"hard_surface","destination":"render"}],
+ ["requirements", {"action":"set","request":"Articulated desk lamp about 0.45 m tall. Round weighted base, lower and upper arm joined by visible hinge joints, a spring along each arm, conical metal shade angled down with a bulb inside, painted metal in one colour with darker joints, power cable leaving the base. Z up, +Y back, lowest point at z=0, applied transforms.","items":[
+   {"text":"about 0.45 m tall","kind":"scale","check":{"type":"dimension","axis":"z","value":0.45,"tolerance":0.08}},
+   {"text":"round weighted base","kind":"part"},
+   {"text":"two arm segments","kind":"part"},
+   {"text":"visible hinge joints between base, arms and shade","kind":"part"},
+   {"text":"a spring along each arm","kind":"part"},
+   {"text":"conical shade angled down","kind":"part"},
+   {"text":"bulb visible inside the shade","kind":"part","check":{"type":"part","name":"Bulb","count":1}},
+   {"text":"power cable leaving the base","kind":"part"},
+   {"text":"painted metal in one colour, red","kind":"color","check":{"type":"colour","families":["red"]}},
+   {"text":"darker joints","kind":"color"},
+   {"text":"clean mesh with applied transforms","kind":"other"}
+ ]}],
+ ["create_profile_mesh", {"method":"lathe","name":"Base","points":[[0,0],[0.09,0],[0.09,0.03],[0.075,0.04],[0,0.04]],"segments":32}],
+ ["create_primitive", {"type":"cylinder","name":"LowerArm","dimensions":[0.024,0.024,0.225],"location":[0,0,0.05],"rotation_deg":[-25,0,0],"segments":16}],
+ ["create_primitive", {"type":"cylinder","name":"UpperArm","dimensions":[0.024,0.024,0.19],"location":[0,0.0951,0.2539],"rotation_deg":[20,0,0],"segments":16}],
+ ["create_profile_mesh", {"method":"lathe","name":"Shade","points":[[0.07,-0.12],[0.078,-0.12],[0.03,0],[0.022,0]],"cap_ends":false,"segments":32,"location":[0,0.0301,0.4324]}],
+ ["set_transform", {"object":"Shade","rotation_deg":[-25,0,0]}],
+ ["create_primitive", {"type":"uv_sphere","name":"Bulb","dimensions":[0.05,0.05,0.05],"location":[0,0.0047,0.378],"origin":"center"}],
+ ["scene_summary", {}]
+]

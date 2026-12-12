@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 7,
+  "appeal": 6
+ },
+ "flaws": [
+  "Lever is a flat dark block, not a lever",
+  "Crumb tray is a flat dark strip on the front",
+  "Chrome looks flat grey in neutral views"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Rounded corners all around"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two dark slots on top"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Dark block on right end, but no lever shape or slot travel"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Black knob on front"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Four small feet under body"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome, black plastic, dark slots"
+  }
+ ]
+}

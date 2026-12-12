@@ -1,0 +1,5 @@
+[
+ ["object_convert", {"object":"Cable","target":"MESH"}],
+ ["material_preset", {"name":"CableRubber","preset":"rubber","color":[0.05,0.05,0.05],"assign_to":["Cable"]}],
+ ["build_stage", {"action":"check"}]
+]

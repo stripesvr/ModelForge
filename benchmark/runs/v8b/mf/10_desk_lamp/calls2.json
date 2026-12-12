@@ -1,0 +1,7 @@
+[
+ ["delete_object",{"object":"Shade"}],
+ ["create_profile_mesh",{"method":"lathe","name":"Shade","points":[[0.075,0],[0.02,0.12],[0.012,0.12],[0.068,0]],"segments":40,"cap_ends":false,"location":[0,-0.341,0.337]}],
+ ["set_transform",{"object":"Shade","location":[0,-0.341,0.337],"rotation_deg":[-20,0,0]}],
+ ["material_assign",{"object":"Shade","material":"Paint_Metal"}],
+ ["render_view",{"mode":"shaded","view":"front","resolution":800}]
+]

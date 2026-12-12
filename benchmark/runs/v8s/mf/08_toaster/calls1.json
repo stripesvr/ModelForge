@@ -1,0 +1,5 @@
+[
+ ["create_knob", {"name":"Browning_Knob","style":"knob","radius":0.02,"height":0.022,"flutes":24,"preset":"bakelite","color":[0.02,0.02,0.02],"on":"Toaster_Body","side":"front","at":[0.72,0.5]}],
+ ["create_knob", {"name":"Lever_Switch","style":"toggle","radius":0.012,"height":0.03,"preset":"bakelite","color":[0.02,0.02,0.02],"accent_preset":"chrome","on":"Toaster_Body","side":"right","at":[0.5,0.6]}],
+ ["create_primitive", {"type":"cube","name":"Crumb_Tray_Edge","dimensions":[0.2,0.006,0.016],"location":[0,-0.08,0.012],"collection":"Toaster"}]
+]

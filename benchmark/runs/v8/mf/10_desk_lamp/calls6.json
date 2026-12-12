@@ -1,0 +1,7 @@
+[["bevel_hard_edges",{"objects":["Lamp_BaseColumn","Lamp_LowerArm","Lamp_UpperArm"]}],
+["shade",{"object":"Lamp_Shade","mode":"auto"}],
+["shade",{"object":"Lamp_BaseJoint","mode":"auto"}],
+["shade",{"object":"Lamp_ElbowJoint","mode":"auto"}],
+["shade",{"object":"Lamp_WristJoint","mode":"auto"}],
+["shade",{"object":"Lamp_Bulb","mode":"auto"}],
+["material_preset",{"name":"Lamp_Paint_Cream","preset":"painted_metal","assign_to":["Lamp_Base","Lamp_BaseColumn","Lamp_LowerArm","Lamp_UpperArm","Lamp_Shade"]}]]

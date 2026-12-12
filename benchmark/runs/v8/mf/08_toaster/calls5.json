@@ -1,0 +1,6 @@
+[
+ ["requirements", {"action":"check"}],
+ ["render_view", {"view":"left","mode":"shaded","resolution":512}],
+ ["render_view", {"view":"front","mode":"clay","resolution":512}],
+ ["render_view", {"view":"three_quarter_back","mode":"clay","resolution":512}]
+]

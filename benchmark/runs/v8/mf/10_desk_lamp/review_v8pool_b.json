@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 4,
+  "appeal": 6
+ },
+ "flaws": [
+  "Base disc faceted and low-poly",
+  "Lamp small in dark beauty frame",
+  "Spring coils pale and transparent, floats loosely around arm"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round cream base disc"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arms, spring section and upper arm"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black sphere joints at base, elbow, shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Large coil spring on lower arm"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Bell-shaped shade tilted down, rounded rather than cone"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Bulb visible under shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Cream paint with black ball joints"
+  }
+ ]
+}

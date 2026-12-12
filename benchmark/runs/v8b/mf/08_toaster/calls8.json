@@ -1,0 +1,5 @@
+[
+ ["finalize_asset", {"name_prefix":"Toaster"}],
+ ["render_view", {"mode":"shaded","view":"three_quarter"}],
+ ["render_view", {"mode":"shaded","view":"front"}]
+]

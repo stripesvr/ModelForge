@@ -1,0 +1,15 @@
+[
+ ["requirements", {"action":"mark","items":[
+   {"id":"R1","status":"met","evidence":"bbox X 0.2844 m"},
+   {"id":"R2","status":"met","evidence":"body depth 0.16 m; front knob adds about 0.02 m"},
+   {"id":"R3","status":"met","evidence":"Z 0.19 m, feet included, sits on z=0"},
+   {"id":"R4","status":"met","evidence":"filleted corners and edges via create_housing, clay render"},
+   {"id":"R5","status":"met","evidence":"two recessed slots with dark interior floors, top view and clay render"},
+   {"id":"R6","status":"met","evidence":"lever in a groove on the left (-X) end, visible in back-left render"},
+   {"id":"R7","status":"met","evidence":"knurled black bakelite knob with chrome pointer on front face"},
+   {"id":"R8","status":"met","evidence":"four rubber feet at the corners, visible in left view"},
+   {"id":"R9","status":"met","evidence":"chrome body and trim, black bakelite knob, black plastic lever, dark slot interior"}
+ ]}],
+ ["studio_shot", {"objects":["Toaster","Toaster_Trim","Toaster_Feet","BrowningKnob","Slot_Dark_L","Slot_Dark_R","Lever"],"filepath":"<repo>-v080/benchmark/runs/v8/mf/08_toaster/out/studio_check.png","style":"dark","azimuth_deg":35,"elevation_deg":20,"engine":"eevee"}],
+ ["render_final", {"filepath":"<repo>-v080/benchmark/runs/v8/mf/08_toaster/beauty.png"}]
+]

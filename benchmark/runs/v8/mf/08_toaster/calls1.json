@@ -1,0 +1,12 @@
+[
+ ["subject_facts", {"action":"set","name":"Retro two-slot toaster (brief)","width":0.28,"depth":0.16,"height":0.19,"source":"Brief 08_toaster","guessed":[],"notes":"Chrome rounded body, two recessed bread slots on top, lever on the left end, browning knob on front, black plastic parts, four feet"}],
+ ["requirements", {"action":"set","items":["About 0.28 m long (X)","About 0.16 m deep (Y)","About 0.19 m tall (Z)","Rounded body","Two recessed bread slots on top","Push-down lever on one end","Browning knob on front","Four small feet","At least three materials: chrome, black plastic, dark slot interior","Clean mesh, applied transforms, sits on z=0"]}],
+ ["create_housing", {"name":"Toaster","size":[0.28,0.16,0.182],"location":[0,0,0],"corner_radius":0.04,"edge_radius":0.02,"preset":"chrome","color":[0.8,0.8,0.82],"trim":true,"trim_preset":"chrome","feet":true,"foot_height":0.008,"foot_radius":0.012}],
+ ["cut_details", {"object":"Toaster","view":"top","shapes":[{"kind":"recess","rect":[-0.062,-0.055,-0.032,0.055],"depth":0.03},{"kind":"recess","rect":[0.032,-0.055,0.062,0.055],"depth":0.03}]}],
+ ["create_primitive", {"type":"cube","name":"Slot_Dark_L","dimensions":[0.03,0.11,0.002],"location":[-0.047,0,0.16],"segments":4}],
+ ["create_primitive", {"type":"cube","name":"Slot_Dark_R","dimensions":[0.03,0.11,0.002],"location":[0.047,0,0.16],"segments":4}],
+ ["create_knob", {"name":"BrowningKnob","on":"Toaster","side":"front","at":[0.75,0.5],"style":"knob","radius":0.022,"preset":"bakelite","color":[0.05,0.05,0.05],"accent_preset":"chrome"}],
+ ["cut_details", {"object":"Toaster","view":"left","shapes":[{"kind":"recess","rect":[-0.02,0.09,0.02,0.15],"depth":0.006}]}],
+ ["create_primitive", {"type":"cube","name":"Lever","dimensions":[0.012,0.03,0.035],"location":[-0.146,0,0.12],"origin":"center"}],
+ ["scene_summary", {}]
+]

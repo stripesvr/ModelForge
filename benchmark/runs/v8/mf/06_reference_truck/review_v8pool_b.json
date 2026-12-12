@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Black post sticks up between cab and bed",
+  "Boxy primitive shapes",
+  "Wheels slightly oversized relative to body"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Cab, bed and round wheels with hubs"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black tires with grey hubs"
+  }
+ ]
+}

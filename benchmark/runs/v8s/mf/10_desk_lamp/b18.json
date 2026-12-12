@@ -1,0 +1,4 @@
+[
+ ["camera_preset", {"view":"three_quarter","name":"Cam_Beauty","orthographic":false,"margin":1.7}],
+ ["render_final", {"filepath":"<repo>-v080/benchmark/runs/v8s/mf/10_desk_lamp/beauty.png","camera":"Cam_Beauty"}]
+]

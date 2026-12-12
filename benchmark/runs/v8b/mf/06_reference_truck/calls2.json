@@ -1,0 +1,19 @@
+[
+ ["create_profile_mesh", {"method": "extrude", "reference": "Ref_right", "region": [-0.16, 0.03, 0.16, 0.25], "name": "Body_side", "depth": 0.2}],
+ ["create_profile_mesh", {"method": "extrude", "reference": "Ref_top", "name": "Body_top", "depth": 0.5}],
+ ["create_profile_mesh", {"method": "extrude", "reference": "Ref_front", "name": "Body_front", "depth": 0.5}],
+ ["modifier_add", {"object": "Body_side", "type": "BOOLEAN", "name": "Cut_top", "settings": {"operation": "INTERSECT", "object": "Body_top"}}],
+ ["modifier_apply", {"object": "Body_side", "modifier": "Cut_top"}],
+ ["modifier_add", {"object": "Body_side", "type": "BOOLEAN", "name": "Cut_front", "settings": {"operation": "INTERSECT", "object": "Body_front"}}],
+ ["modifier_apply", {"object": "Body_side", "modifier": "Cut_front"}],
+ ["delete_object", {"object": "Body_top"}],
+ ["delete_object", {"object": "Body_front"}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_FrontL", "dimensions": [0.06, 0.06, 0.025], "location": [-0.06, -0.10, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_FrontR", "dimensions": [0.06, 0.06, 0.025], "location": [0.06, -0.10, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_RearL", "dimensions": [0.06, 0.06, 0.025], "location": [-0.06, 0.09, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_RearR", "dimensions": [0.06, 0.06, 0.025], "location": [0.06, 0.09, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["material_create", {"name": "Body_Red", "base_color": [0.75, 0.08, 0.05, 1.0], "roughness": 0.45, "assign_to": "Body_side"}],
+ ["material_create", {"name": "Wheel_Black", "base_color": [0.03, 0.03, 0.03, 1.0], "roughness": 0.7, "assign_to": ["Wheel_FrontL", "Wheel_FrontR", "Wheel_RearL", "Wheel_RearR"]}],
+ ["rename_object", {"object": "Body_side", "name": "Truck_Body"}],
+ ["scene_summary", {}]
+]

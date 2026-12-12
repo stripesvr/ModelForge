@@ -1,0 +1,18 @@
+[
+["build_stage", {"action":"advance","looked":true,"notes":"plan: toy truck 0.21 tall, 0.30 long along Y, cab at -Y, bed at +Y, 3 references calibrated, 7 requirements written"}],
+["build_stage", {"action":"status"}],
+["create_primitive", {"type":"cube","name":"Chassis","dimensions":[0.11,0.30,0.03],"location":[0,0,0.03]}],
+["create_profile_mesh", {"method":"extrude","view":"right","name":"Cab","points":[[-0.15,0.03],[-0.15,0.105],[-0.12,0.15],[-0.06,0.15],[-0.06,0.03]],"depth":0.11}],
+["create_primitive", {"type":"cube","name":"CargoBed","dimensions":[0.12,0.18,0.10],"location":[0,0.05,0.06]}],
+["create_primitive", {"type":"cube","name":"ExhaustStack","dimensions":[0.016,0.016,0.06],"location":[0.042,-0.049,0.15]}],
+["create_wheel", {"name":"Wheel_FR","radius":0.03,"width":0.025,"location":[0.06,-0.10,0.03],"axis":"x","facing":"+","rim_ratio":0.5,"style":"disc","material_prefix":"Wheel"}],
+["create_wheel", {"name":"Wheel_FL","radius":0.03,"width":0.025,"location":[-0.06,-0.10,0.03],"axis":"x","facing":"-","rim_ratio":0.5,"style":"disc","material_prefix":"Wheel"}],
+["create_wheel", {"name":"Wheel_RR","radius":0.03,"width":0.025,"location":[0.06,0.09,0.03],"axis":"x","facing":"+","rim_ratio":0.5,"style":"disc","material_prefix":"Wheel"}],
+["create_wheel", {"name":"Wheel_RL","radius":0.03,"width":0.025,"location":[-0.06,0.09,0.03],"axis":"x","facing":"-","rim_ratio":0.5,"style":"disc","material_prefix":"Wheel"}],
+["material_create", {"name":"Paint_Red","base_color":[0.72,0.08,0.06,1.0],"roughness":0.45,"assign_to":["Chassis","Cab","CargoBed"]}],
+["material_create", {"name":"Metal_Dark","base_color":[0.15,0.15,0.16,1.0],"metallic":0.6,"roughness":0.4,"assign_to":["ExhaustStack"]}],
+["scene_summary", {}],
+["silhouette_compare", {"reference":"Ref_right","label":"blockout 1"}],
+["silhouette_compare", {"reference":"Ref_front","label":"blockout 1"}],
+["silhouette_compare", {"reference":"Ref_top","label":"blockout 1"}]
+]

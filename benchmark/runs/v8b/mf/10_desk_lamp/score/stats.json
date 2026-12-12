@@ -1,0 +1,265 @@
+{
+ "objects": [
+  "Base",
+  "Bracket_Base",
+  "Hinge_Base",
+  "Arm_Lower",
+  "Hinge_Elbow",
+  "Arm_Upper",
+  "Hinge_Head",
+  "Bulb",
+  "Cable",
+  "Shade",
+  "Spring_Lower",
+  "Spring_Upper",
+  "Bulb_Stem"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.303,
+  0.6854,
+  0.47
+ ],
+ "bbox": {
+  "min": [
+   -0.102,
+   -0.4115,
+   -0.0
+  ],
+  "max": [
+   0.201,
+   0.2739,
+   0.47
+  ]
+ },
+ "triangles": 10376,
+ "validate": {
+  "Base": {
+   "score": 96.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Bracket_Base": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hinge_Base": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Arm_Lower": {
+   "score": 97.4,
+   "problems": {},
+   "ngons": 0
+  },
+  "Hinge_Elbow": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Arm_Upper": {
+   "score": 97.4,
+   "problems": {},
+   "ngons": 0
+  },
+  "Hinge_Head": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Bulb": {
+   "score": 98.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "Cable": {
+   "score": 99.7,
+   "problems": {},
+   "ngons": 0
+  },
+  "Shade": {
+   "score": 100.0,
+   "problems": {
+    "boundary_edges": 80
+   },
+   "ngons": 0
+  },
+  "Spring_Lower": {
+   "score": 99.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper": {
+   "score": 99.9,
+   "problems": {},
+   "ngons": 0
+  },
+  "Bulb_Stem": {
+   "score": 98.6,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Arm_Lower": {
+   "overlap": 0.0001,
+   "stretch": 70.88,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Arm_Upper": {
+   "overlap": 0.0,
+   "stretch": 72.42,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Cable": {
+   "overlap": 0.0,
+   "stretch": 1.56,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Spring_Lower": {
+   "overlap": 0.0,
+   "stretch": 1.23,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Spring_Upper": {
+   "overlap": 0.0,
+   "stretch": 1.23,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Bulb_Stem": {
+   "overlap": 0.0,
+   "stretch": 6.75,
+   "out_of_bounds": 2,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "7 failed, 24 warnings, 53 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9895,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.9167
+ },
+ "rubric_score": 98.1,
+ "colour_families": [
+  "black",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "10-01",
+   "requirement": "About 0.45 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.470 m (wanted 0.35-0.6)"
+  },
+  {
+   "id": "10-02",
+   "requirement": "Round weighted base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-03",
+   "requirement": "Two arm segments",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-04",
+   "requirement": "Visible hinge joints between base, arms and shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-05",
+   "requirement": "A spring along an arm",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-06",
+   "requirement": "Conical shade angled down",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-07",
+   "requirement": "Bulb visible inside the shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-08",
+   "requirement": "Power cable leaving the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-09",
+   "requirement": "Painted metal with darker joints",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 96.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

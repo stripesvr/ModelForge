@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Slots only visible from above, flat sides and back are blank",
+  "Lever handle small and crumb tray is a thin plain bar",
+  "Chrome reads grey and flat in neutral views"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Body has rounded corners and edges in every view"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two dark slots in top, deep-looking in three-quarter view"
+  },
+  {
+   "id": "08-06",
+   "verdict": "met",
+   "evidence": "Handle with bracket on the right end, clearly a lever"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Dark knob with indicator mark on the front face"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Two small black feet visible per view, four total implied"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome body, black knob/lever/feet, dark slots all visible"
+  }
+ ]
+}

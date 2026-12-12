@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Springs are black rings on a tube, do not read as springs",
+  "Bulb barely visible inside the shade in beauty shot",
+  "Beauty background dark grey, lamp small in frame"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round red disc base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Lower and upper arm segments visible in side view"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks and a ball at base, arms, shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "partly",
+   "evidence": "Black rings around arms suggest a spring but look like ribs"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Red cone shade tilted downward"
+  },
+  {
+   "id": "10-07",
+   "verdict": "partly",
+   "evidence": "Small dark bulb under shade in front view, not visible in beauty"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Red paint with black joints"
+  }
+ ]
+}

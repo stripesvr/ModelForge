@@ -1,0 +1,6 @@
+[["set_transform",{"object":"Lamp_Base","dimensions":[0.2,0.2,0.04]}],
+["apply_transforms",{"objects":["Lamp_Base"]}],
+["requirements",{"action":"mark","items":[{"id":"R2","status":"met","evidence":"Base now 0.20 m dia and 40 mm thick, a heavier disc"}]}],
+["finalize_asset",{}],
+["lighting_preset",{"preset":"three_point"}],
+["render_final",{"filepath":"<repo>-v080/benchmark/runs/v8/mf/10_desk_lamp/beauty.png"}]]

@@ -1,0 +1,7 @@
+[
+ ["material_create", {"name":"SlotInterior_Dark","base_color":[0.02,0.02,0.02,1.0],"roughness":0.85,"metallic":0,"assign_to":["Slot_Dark_L","Slot_Dark_R"]}],
+ ["material_preset", {"name":"BlackPlastic_Lever","preset":"plastic","color":[0.03,0.03,0.03],"assign_to":"Lever"}],
+ ["render_view", {"view":"three_quarter","mode":"clay","resolution":768}],
+ ["render_view", {"view":"three_quarter","mode":"shaded","resolution":768}],
+ ["render_view", {"view":"top","mode":"shaded","resolution":512}]
+]

@@ -1,0 +1,4 @@
+[
+ ["bevel_hard_edges", {"objects":["LowerArm","UpperArm"],"segments":2}],
+ ["surface_scan", {}]
+]

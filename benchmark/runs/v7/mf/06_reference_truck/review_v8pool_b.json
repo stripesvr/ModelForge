@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Wheels partly buried in body, hardly visible",
+  "Red post sticks up between cab and bed",
+  "Primitive box shapes"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab and bed clear, wheels small and mostly hidden"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, dark wheels with hubs"
+  }
+ ]
+}

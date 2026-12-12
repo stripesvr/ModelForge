@@ -1,0 +1,6 @@
+[
+ ["delete_object", {"object":"Base"}],
+ ["create_profile_mesh", {"method":"lathe","name":"Base","points":[[0,0],[0.09,0],[0.09,0.035],[0.075,0.05],[0,0.05]],"segments":32}],
+ ["create_primitive", {"type":"cylinder","name":"Socket","dimensions":[0.02,0.02,0.04],"location":[0,0.02165,0.41427],"rotation_deg":[-25,0,0],"segments":16,"origin":"center"}],
+ ["build_stage", {"action":"check"}]
+]

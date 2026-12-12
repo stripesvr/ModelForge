@@ -1,0 +1,5 @@
+[
+ ["material_preset", {"name": "Truck_Red", "preset": "car_paint", "color": [0.8, 0.05, 0.04], "assign_to": "Truck_Body", "slot": 0}],
+ ["material_preset", {"name": "Truck_Grey", "preset": "plastic", "color": [0.12, 0.12, 0.13], "assign_to": "Truck_Body", "slot": 1}],
+ ["critique", {}]
+]

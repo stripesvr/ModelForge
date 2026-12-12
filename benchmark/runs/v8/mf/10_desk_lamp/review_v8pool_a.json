@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 4,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 3,
+  "appeal": 4
+ },
+ "flaws": [
+  "Spring is a translucent floating cage, not attached convincingly to the arm",
+  "Beauty shot is tiny on a flat dark background",
+  "Only one spring, hinge balls are plain spheres"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Flat disc base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arm segments"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black spheres at joints"
+  },
+  {
+   "id": "10-05",
+   "verdict": "partly",
+   "evidence": "One wide, transparent spring on the lower arm only"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Cream cone shade tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Bulb visible in front view"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable out of base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "partly",
+   "evidence": "Cream paint with black joints, but the spring is the only metal look"
+  }
+ ]
+}

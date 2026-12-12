@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 3,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Wheels are flat black blobs mostly hidden by the body",
+  "Vertical pole stuck above cab",
+  "Gap between cab and bed shows through"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab and bed read, wheels barely do"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels"
+  }
+ ]
+}

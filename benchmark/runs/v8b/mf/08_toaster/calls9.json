@@ -1,0 +1,13 @@
+[
+ ["requirements", {"action":"mark","items":[
+   {"id":"R4","status":"met","evidence":"create_housing rounded corners and edges; render three-quarter shows rounded body"},
+   {"id":"R5","status":"met","evidence":"two cut recesses in top (cut_details), dark SlotInterior material, visible in three_quarter render"},
+   {"id":"R6","status":"met","evidence":"lever box on +X end side, black plastic, bevelled"},
+   {"id":"R7","status":"met","evidence":"knurled black browning knob on front face, right of centre"},
+   {"id":"R8","status":"met","evidence":"four rubber feet from create_housing (Toaster_Feet), visible in front render"},
+   {"id":"R9","status":"met","evidence":"chrome body, black plastic lever/knob/crumb strip, dark slot interior"},
+   {"id":"R10","status":"partly","evidence":"transforms applied via finalize_asset; mesh verified by finalize"}
+ ]}],
+ ["finalize_asset", {"name_prefix":"Toaster"}],
+ ["studio_shot", {"style":"studio","azimuth_deg":35,"elevation_deg":18,"engine":"cycles"}]
+]

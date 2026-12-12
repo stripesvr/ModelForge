@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Springs thin and a little busy",
+  "Hinge blocks are plain",
+  "Shade is a simple cone"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round flat base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arms"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks and balls at all joints"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Coil springs on both arms"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Orange cone angled down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Glowing bulb in the shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Long black cable from base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Orange paint, black joints"
+  }
+ ]
+}

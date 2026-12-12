@@ -300,3 +300,36 @@ What the numbers show:
 - The radio, toad, character, car, bookcase, truck, barrel, toaster and lamp were not rebuilt. Their pool-2 grades
   (7.0, 6.83, 4.83, 6.0, 7.0, 3.67, 6.5, 4.67, 6.5) are re-reviews of the 0.7.0 pictures.
 
+### 0.8.0: staged building (truck, toaster and lamp re-benchmark)
+
+0.8.0 added `build_stage` (plan, blockout, forms, details, surface, finish, each with a measured gate and a picture),
+checks Blender has no button for, and guides drawn from 16 Blender tutorials. **Claude Haiku 5.5** built the truck,
+toaster and desk lamp three times with the unchanged builder instructions and tools from the 0.8.0 branch:
+
+- `v8`: the first 0.8.0 tools.
+- `v8b`: after the `start` guide, hints and a reminder were changed to point at `build_stage`.
+- `v8s`: the brief also said "Build in stages with the build_stage tool".
+
+Two **Claude Sonnet 5.5** reviewers graded one blind pool (`_pool_map_v8.json`, 12 packets: these nine builds and the
+three 0.7.0 builds of the same briefs, shuffled, the second reviewer in reverse order) with the unchanged
+`REVIEW_PROMPT.md`. Each cell is the mean of the two reviewers' six grades. Each run folder holds them as
+`review_v8pool_a.json` and `review_v8pool_b.json`.
+
+| Brief | 0.7.0 | 0.8.0 `v8` | 0.8.0 `v8b` | 0.8.0 `v8s` (told to stage) |
+|---|---|---|---|---|
+| Truck | 3.75 | 5.17 | 3.42 | 4.58 |
+| Toaster | 6.00 | 5.58 | 6.08 | **6.92** |
+| Desk lamp | 6.92 | 4.92 | 6.50 | 4.75 |
+| Mean | 5.56 | 5.22 | 5.33 | 5.42 |
+
+What the numbers show:
+- **No measured gain.** Every 0.8.0 mean is within 0.35 of 0.7.0, well inside the noise seen in earlier pools (up to
+  1.33 for the same picture).
+- **The small model did not stage on its own.** In `v8` and `v8b` Haiku read the guide but called `build_stage` in
+  0 of 6 builds. Told to in `v8s`, it went through every gate in all three (11 to 18 `build_stage` calls each), and
+  the truck matched the reference closely (silhouette IoU 0.98 side, 0.99 top). Staging cost calls: the lamp took 114
+  commands against 71 to 78 without it.
+- **What reviewers marked down is not what the gates check.** The truck lost points for a pole sticking up from the
+  cab and wheels hidden under the body. The `v8` and `v8s` lamps lost points for a beauty shot where the lamp is small
+  in a flat dark frame (lighting 3 to 4) and a spring made of rings. The toasters lost points for the lever and dark
+  chrome. Framing, reflections and the read of a part are what 0.9.0's audits (`render_audit`, `material_audit`) aim at.

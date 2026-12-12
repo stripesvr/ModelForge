@@ -1,0 +1,6 @@
+[
+ ["set_transform", {"object":"Joint_Head","location":[0,0.0301,0.4334]}],
+ ["set_transform", {"object":"Socket","location":[0,0.02165,0.41527]}],
+ ["set_transform", {"object":"Joint_Base","location":[0,0,0.051]}],
+ ["surface_scan", {}]
+]

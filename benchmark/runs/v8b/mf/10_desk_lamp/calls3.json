@@ -1,0 +1,12 @@
+[
+ ["bevel_hard_edges",{"objects":["Bracket_Base","Hinge_Base","Hinge_Elbow","Hinge_Head"]}],
+ ["shade",{"object":"Base","mode":"smooth"}],
+ ["shade",{"object":"Bulb","mode":"smooth"}],
+ ["shade",{"object":"Shade","mode":"auto"}],
+ ["material_preset",{"name":"Paint_Metal","preset":"painted_metal","color":[0.7,0.1,0.06],"assign_to":["Base","Arm_Lower","Arm_Upper","Shade","Bracket_Base"]}],
+ ["material_preset",{"name":"Joint_Dark","preset":"painted_metal","color":[0.08,0.08,0.09],"assign_to":["Hinge_Base","Hinge_Elbow","Hinge_Head"]}],
+ ["material_preset",{"name":"Spring_Steel","preset":"brushed_metal","color":[0.75,0.75,0.77],"assign_to":["Spring_Lower","Spring_Upper"]}],
+ ["material_preset",{"name":"Cable_Rubber","preset":"rubber","color":[0.02,0.02,0.02],"assign_to":["Cable"]}],
+ ["finalize_asset",{"name_prefix":"DeskLamp"}],
+ ["critique",{}]
+]

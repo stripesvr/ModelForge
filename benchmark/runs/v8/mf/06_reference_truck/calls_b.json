@@ -1,0 +1,14 @@
+[
+ ["delete_object", {"object": "Truck_Body"}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Chassis", "dimensions": [0.10, 0.30, 0.03], "location": [0, 0, 0.03]}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Bed", "dimensions": [0.12, 0.18, 0.10], "location": [0, 0.05, 0.06]}],
+ ["create_profile_mesh", {"method": "extrude", "view": "right", "depth": 0.11, "name": "Truck_Cab", "points": [[-0.15, 0.03], [-0.15, 0.105], [-0.12, 0.15], [-0.06, 0.15], [-0.06, 0.03]]}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Stack", "dimensions": [0.016, 0.023, 0.062], "location": [0.04, -0.05, 0.148]}],
+ ["material_create", {"name": "Truck_Red", "base_color": [0.8, 0.05, 0.04], "roughness": 0.4, "assign_to": ["Truck_Cab", "Truck_Bed", "Truck_Chassis"]}],
+ ["material_create", {"name": "Truck_Grey", "base_color": [0.12, 0.12, 0.13], "roughness": 0.6, "assign_to": ["Truck_Stack"]}],
+ ["join_objects", {"objects": ["Truck_Cab", "Truck_Bed", "Truck_Chassis", "Truck_Stack"], "name": "Truck_Body"}],
+ ["bevel_hard_edges", {"objects": ["Truck_Body"]}],
+ ["silhouette_compare", {"reference": "Ref_front", "label": "rebuilt stack overlaps cab and bed"}],
+ ["silhouette_compare", {"reference": "Ref_right", "label": "rebuilt stack overlaps cab and bed"}],
+ ["silhouette_compare", {"reference": "Ref_top", "label": "rebuilt stack overlaps cab and bed"}]
+]

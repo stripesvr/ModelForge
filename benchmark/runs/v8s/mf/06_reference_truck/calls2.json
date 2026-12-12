@@ -1,0 +1,11 @@
+[
+["subject_facts", {"action":"set","name":"toy truck","width":0.145,"depth":0.30,"height":0.21,"source":"brief: 0.21 m tall, 0.30 m long (along Y, front -Y, back +Y); overall width 0.145 incl. wheels measured from front and top views","guessed":[]}],
+["reference_load", {"filepath":"<repo>-v080/benchmark/briefs/06_reference_truck/front.png","axis":"front","name":"Ref_front","height":0.21,"center":[0,0,0.105]}],
+["reference_load", {"filepath":"<repo>-v080/benchmark/briefs/06_reference_truck/right.png","axis":"right","name":"Ref_right","height":0.21,"center":[0,0,0.105]}],
+["reference_load", {"filepath":"<repo>-v080/benchmark/briefs/06_reference_truck/top.png","axis":"top","name":"Ref_top","height":0.30,"center":[0,0,0]}],
+["reference_calibrate", {"reference":"Ref_front","target_length":0.21,"measure_axis":"vertical"}],
+["reference_calibrate", {"reference":"Ref_right","target_length":0.21,"measure_axis":"vertical"}],
+["reference_calibrate", {"reference":"Ref_top","target_length":0.30,"measure_axis":"vertical"}],
+["reference_list", {}],
+["build_stage", {"action":"start","subject":"toy truck with a cab, cargo bed, exhaust stack and four wheels, 0.30 m long, 0.21 m tall","kind":"vehicle","destination":"render"}]
+]

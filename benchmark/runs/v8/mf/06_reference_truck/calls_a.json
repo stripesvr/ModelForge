@@ -1,0 +1,30 @@
+[
+ ["requirements", {"action": "set", "request": "Toy truck built from front, side and top reference images: 0.21 m tall, 0.30 m long, silhouettes match each view (IoU >= 0.85), cab, cargo bed and wheels, at least two colours (body and wheels), clean mesh with applied transforms, sitting on the ground, Z up, +Y is the back.", "items": [
+   {"text": "Silhouette matches each view (IoU >= 0.85)", "kind": "other"},
+   {"text": "0.21 m tall", "kind": "proportion", "check": {"type": "dimension", "axis": "z", "value": 0.21, "tolerance": 0.05}},
+   {"text": "0.30 m long", "kind": "scale", "check": {"type": "dimension", "axis": "max", "value": 0.30, "tolerance": 0.05}},
+   {"text": "Reads as a toy truck with a cab, a cargo bed and wheels", "kind": "part"},
+   {"text": "Four wheels", "kind": "part", "check": {"type": "part", "name": "wheel", "count": 4}},
+   {"text": "Body colour red", "kind": "color", "check": {"type": "colour", "families": ["red"]}},
+   {"text": "Wheels colour black", "kind": "color", "check": {"type": "colour", "families": ["black"]}},
+   {"text": "Clean mesh with applied transforms, lowest point at z = 0", "kind": "other"}
+ ]}],
+ ["subject_facts", {"action": "set", "name": "Toy truck (cab-over box truck with exhaust stack)", "width": 0.145, "depth": 0.30, "height": 0.21, "source": "dimensions given in the brief: 0.21 m tall, 0.30 m long; width measured from the reference silhouettes", "guessed": [], "notes": "Cab at -Y (front), cargo bed at +Y (back). Exhaust stack sits on the X+ side above the cab/bed gap. Wheels radius 0.03 m, centred at X +-0.06."}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/front.png", "axis": "front", "name": "Ref_front", "height": 0.24144, "center": [0, 0, 0.105], "subject_px": [34, 50, 496, 718], "opacity": 0.5}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/right.png", "axis": "right", "name": "Ref_right", "height": 0.24192, "center": [0, 0, 0.105], "subject_px": [50, 35, 718, 502], "opacity": 0.5}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/top.png", "axis": "top", "name": "Ref_top", "height": 0.34491, "center": [0, 0, 0], "subject_px": [24, 50, 346, 718], "opacity": 0.5}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Chassis", "dimensions": [0.10, 0.30, 0.03], "location": [0, 0, 0.03]}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Bed", "dimensions": [0.12, 0.18, 0.10], "location": [0, 0.05, 0.06]}],
+ ["create_profile_mesh", {"method": "extrude", "view": "right", "depth": 0.11, "name": "Truck_Cab", "points": [[-0.15, 0.03], [-0.15, 0.105], [-0.12, 0.15], [-0.06, 0.15], [-0.06, 0.03]]}],
+ ["create_primitive", {"type": "cube", "name": "Truck_Stack", "dimensions": [0.016, 0.016, 0.06], "location": [0.04, -0.05, 0.15]}],
+ ["create_wheel", {"name": "Truck_Wheel_FL", "radius": 0.03, "width": 0.025, "location": [-0.06, -0.10, 0.03], "axis": "x", "facing": "-", "style": "disc", "rim_ratio": 0.5, "lug_nuts": 0, "tread_blocks": 0}],
+ ["create_wheel", {"name": "Truck_Wheel_FR", "radius": 0.03, "width": 0.025, "location": [0.06, -0.10, 0.03], "axis": "x", "facing": "+", "style": "disc", "rim_ratio": 0.5, "lug_nuts": 0, "tread_blocks": 0}],
+ ["create_wheel", {"name": "Truck_Wheel_RL", "radius": 0.03, "width": 0.025, "location": [-0.06, 0.09, 0.03], "axis": "x", "facing": "-", "style": "disc", "rim_ratio": 0.5, "lug_nuts": 0, "tread_blocks": 0}],
+ ["create_wheel", {"name": "Truck_Wheel_RR", "radius": 0.03, "width": 0.025, "location": [0.06, 0.09, 0.03], "axis": "x", "facing": "+", "style": "disc", "rim_ratio": 0.5, "lug_nuts": 0, "tread_blocks": 0}],
+ ["material_create", {"name": "Truck_Red", "base_color": [0.8, 0.05, 0.04], "roughness": 0.4, "assign_to": ["Truck_Cab", "Truck_Bed", "Truck_Chassis"]}],
+ ["material_create", {"name": "Truck_Grey", "base_color": [0.12, 0.12, 0.13], "roughness": 0.6, "assign_to": ["Truck_Stack"]}],
+ ["join_objects", {"objects": ["Truck_Cab", "Truck_Bed", "Truck_Chassis", "Truck_Stack"], "name": "Truck_Body"}],
+ ["silhouette_compare", {"reference": "Ref_front", "label": "first pass"}],
+ ["silhouette_compare", {"reference": "Ref_right", "label": "first pass"}],
+ ["silhouette_compare", {"reference": "Ref_top", "label": "first pass"}]
+]

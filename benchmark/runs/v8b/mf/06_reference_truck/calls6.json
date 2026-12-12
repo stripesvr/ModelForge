@@ -1,0 +1,4 @@
+[
+ ["studio_shot", {"filepath": "<repo>-v080/benchmark/runs/v8b/mf/06_reference_truck/studio.png", "azimuth_deg": 35}],
+ ["render_final", {"filepath": "<repo>-v080/benchmark/runs/v8b/mf/06_reference_truck/beauty.png"}]
+]

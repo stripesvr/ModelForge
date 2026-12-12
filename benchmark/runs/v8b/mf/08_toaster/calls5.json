@@ -1,0 +1,6 @@
+[
+ ["delete_object", {"object":"CrumbTray"}],
+ ["create_primitive", {"type":"cube","name":"CrumbTray","dimensions":[0.2,0.004,0.012],"location":[0,-0.081,0.05],"origin":"center"}],
+ ["material_create", {"name":"CrumbTrayBlack","base_color":[0.02,0.02,0.02,1],"roughness":0.6,"metallic":0.0,"assign_to":"CrumbTray"}],
+ ["bevel_hard_edges", {"objects":["Lever","CrumbTray"]}]
+]

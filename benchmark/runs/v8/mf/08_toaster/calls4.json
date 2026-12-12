@@ -1,0 +1,6 @@
+[
+ ["snap_to_surface", {"object":"Lever","target":"Toaster","direction":[1,0,0],"embed":0.0016}],
+ ["bevel_hard_edges", {"objects":["Slot_Dark_L","Slot_Dark_R","Lever"],"segments":1}],
+ ["critique", {}],
+ ["finalize_asset", {"objects":["Toaster","Toaster_Trim","Toaster_Feet","BrowningKnob","Slot_Dark_L","Slot_Dark_R","Lever"],"name_prefix":"Toaster"}]
+]

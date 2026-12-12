@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Lever is only a tiny black tab on each end, hardly a push-down lever",
+  "Inset front panel reads as a flat plate; slots appear shallow",
+  "Plain featureless side and back; no crumb tray edge"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Body has rounded corners and edges in every view"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two dark slots in top visible in beauty shot, look recessed"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Small black tab on the end, no handle or slot track"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Dark knob with indicator mark on the front face"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Two small black feet visible per view, four total implied"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome body, black knob/lever/feet, dark slots all visible"
+  }
+ ]
+}

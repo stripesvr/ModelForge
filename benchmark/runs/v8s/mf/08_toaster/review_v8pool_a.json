@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Slots are small and fairly shallow looking",
+  "Chrome reflects mostly dark",
+  "Lever sits on the side, a bit thin"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Rounded chrome body"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two recessed slots on top"
+  },
+  {
+   "id": "08-06",
+   "verdict": "met",
+   "evidence": "Black lever handle on right end"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Ridged black knob on front"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Four feet"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome, black plastic and dark slots"
+  }
+ ]
+}

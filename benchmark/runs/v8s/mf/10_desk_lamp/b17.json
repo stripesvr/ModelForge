@@ -1,0 +1,6 @@
+[
+ ["requirements", {"action":"check"}],
+ ["camera_preset", {"view":"three_quarter","name":"Cam_Beauty","orthographic":false,"margin":1.2}],
+ ["lighting_preset", {"preset":"three_point"}],
+ ["render_final", {"filepath":"<repo>-v080/benchmark/runs/v8s/mf/10_desk_lamp/beauty.png","camera":"Cam_Beauty"}]
+]

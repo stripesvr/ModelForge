@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.8.0 (2026-12-12)
+
+Built from 16 Blender tutorials (beginner to intermediate modelling, hard surface, characters, hair, materials,
+nature scenes and cities). They all teach the same order of work: reference first, then big shapes only, then
+supporting forms, then bevels and small parts, then materials, then presentation, checking from several views after
+every step. 0.8.0 makes an AI work that way and verify each step.
+
+- **Build in stages with gates.** `build_stage` runs plan, blockout, forms, details, surface, finish. `action=check`
+  measures that stage's gate (sizes from the brief, parts connected, scale applied, parts named, symmetry, shading
+  artifacts, bevelled edges, materials, colour count, triangle budget, requirements) and renders a contact sheet.
+  `action=advance` only moves on when the check passed, nothing changed since, and the AI says it looked
+  (`looked=true`, `notes` = what it saw). The silhouettes from front, side and top are kept when blockout, forms and
+  details pass; later stages fail if the approved form changed, and `action=back` returns to an earlier stage.
+  Tools from a later stage (bevels during blockout, materials during forms) add a `stage_note` to their result.
+- **Checks Blender has no button for.**
+  - `symmetry_check`: how much of the surface has no mirror match, where, and on which side; `fix=snap` pulls small
+    drift back.
+  - `surface_scan`: z-fighting (coplanar faces of two parts), surfaces passing through themselves, smooth shading over
+    hard corners, warped n-gons, 6+ edge poles under subdivision, spikes and needle triangles, each with world
+    locations and the fix.
+  - `edge_analysis`: the angle histogram of a mesh, what kind of surface it is, the angle that separates hard corners
+    from curves, and marking those edges as crease, bevel weight, sharp or seam with the matching modifier stack.
+  - `repetition_check`: groups of identical copies that all face the same way at the same size; `fix=vary`.
+- **Shaping by numbers.** `shape_along_axis` tapers, bulges, flares, points, bends and twists a mesh along an axis
+  from a profile (a monotone curve, adding loops first when the mesh has too few). `scatter_on_surface` scatters
+  copies with random size, turn and tilt, standing up or following the surface, filtered by slope, facing direction,
+  vertex group or distance, kept apart and out of other objects, with colour variants.
+- **Guides from the tutorials.** New `workflow` and `scenes` topics; `modeling`, `hard_surface_prop`, `texturing`
+  (building a procedural material step by step), `lighting_rendering` and `common_flaws` gained the techniques and
+  mistakes the tutorials teach. `start` now leads with the staged build.
+- **Bookcase kit fix.** `surface_scan` found coplanar faces where the side boards met the top and where the crown
+  moulding met its top board, which flicker in renders; the boards now stop inside the top and the crown top stands
+  1 mm proud.
+- **Measured** (blind Sonnet review, one Haiku build per brief, details in QUALITY.md): no measured quality gain.
+  Truck, toaster and lamp scored 5.22 to 5.42 on average across three 0.8.0 rounds against 5.56 for 0.7.0, inside
+  reviewer noise. Haiku used `build_stage` in 0 of 6 builds unless the brief told it to; told to, it passed every
+  gate, and its toaster was the best toaster so far (6.92), but its truck and lamp were not better.
+- 154 tools, 313 headless tests (327 with the bridge, install and window suites).
+
 ## 0.7.1 (2026-12-12)
 
 - **Four-legged species.** `create_creature` takes `species`: fox, wolf, dog, cat or bear. Each has its own build,

@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 4,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Wheels are half hidden dark shapes, flat and unconvincing",
+  "Chimney-like post sticks up from cab gap",
+  "Blocky primitive boxes with gap between cab and bed"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab, bed and wheels present but wheels mostly hidden"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, dark wheels"
+  }
+ ]
+}

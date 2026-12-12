@@ -1,0 +1,4 @@
+[
+ ["requirements", {"action":"mark","items":[{"id":"R11","status":"met","evidence":"finalize_asset applied transforms; no critical issues or warnings"}]}],
+ ["finalize_asset", {}]
+]

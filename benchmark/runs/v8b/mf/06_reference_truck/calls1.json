@@ -1,0 +1,11 @@
+[
+ ["subject_facts", {"action": "set", "name": "Toy truck with cab, cargo bed and four wheels", "width": 0.145, "depth": 0.30, "height": 0.21, "guessed": ["width"], "source": "brief: 0.21 m tall, 0.30 m long; width read from the front and top silhouette proportions", "notes": "Cab at -Y (front), cargo bed at +Y (back). Body and wheels in two colours. Wheel radius about 0.03 m, centres at X +/-0.06, Y -0.10 (front) and +0.09 (rear)."}],
+ ["requirements", {"action": "set", "items": ["Silhouette matches front, right and top views (IoU >= 0.85)", "0.21 m tall", "0.30 m long", "Reads as a toy truck with cab, cargo bed and wheels", "At least two colours: body and wheels", "Clean mesh with applied transforms", "Sits on the ground at z = 0, Z up, +Y is the back"]}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/front.png", "axis": "front", "name": "Ref_front"}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/right.png", "axis": "right", "name": "Ref_right"}],
+ ["reference_load", {"filepath": "<repo>-v080/benchmark/briefs/06_reference_truck/top.png", "axis": "top", "name": "Ref_top"}],
+ ["reference_calibrate", {"reference": "Ref_front", "target_length": 0.21, "measure_axis": "vertical"}],
+ ["reference_calibrate", {"reference": "Ref_right", "target_length": 0.21, "measure_axis": "vertical"}],
+ ["reference_calibrate", {"reference": "Ref_top", "target_length": 0.30, "measure_axis": "vertical", "ground": false}],
+ ["reference_list", {}]
+]

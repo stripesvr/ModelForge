@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Odd black speckled pole sticking up above the truck",
+  "Very blocky, wheels small and cab/bed are plain boxes",
+  "Texture on pole looks like an error"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Cab, box cargo bed and four wheels visible"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels"
+  }
+ ]
+}

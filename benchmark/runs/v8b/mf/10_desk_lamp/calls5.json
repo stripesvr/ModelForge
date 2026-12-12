@@ -1,0 +1,4 @@
+[
+ ["studio_shot",{"objects":["Base","Bracket_Base","Hinge_Base","Arm_Lower","Spring_Lower","Hinge_Elbow","Arm_Upper","Spring_Upper","Hinge_Head","Bulb","Bulb_Stem","Shade","Cable"],"style":"studio","azimuth_deg":35,"elevation_deg":18,"margin":0.2,"filepath":"<repo>-v080/benchmark/runs/v8b/mf/10_desk_lamp/out/preview_shot2.png"}],
+ ["render_final",{"filepath":"<repo>-v080/benchmark/runs/v8b/mf/10_desk_lamp/beauty.png"}]
+]

@@ -1,0 +1,12 @@
+[
+ ["requirements", {"action": "mark", "items": [
+   {"id": "R1", "status": "met", "evidence": "silhouette_compare IoU front 0.992, right 0.988, top 0.995 (threshold 0.85)"},
+   {"id": "R2", "status": "met", "evidence": "model height 0.2096 m top to ground (front/right extents); reference 0.21 m"},
+   {"id": "R3", "status": "met", "evidence": "model length 0.2991 m along Y (top extents); reference 0.30 m"},
+   {"id": "R4", "status": "met", "evidence": "beauty.png: raised cab with sloped nose, separate cargo bed, exhaust stack, four wheels"},
+   {"id": "R5", "status": "met", "evidence": "body Body_Red (0.75, 0.08, 0.05), wheels Wheel_Black (0.03 grey-black)"},
+   {"id": "R6", "status": "met", "evidence": "finalize_asset applied rotation and scale; asset_check ready, 0 failed"},
+   {"id": "R7", "status": "met", "evidence": "lowest point at z ~0 after finalize; Z up; cab at -Y, bed at +Y"}
+ ]}],
+ ["finalize_asset", {"name_prefix": "Truck"}]
+]

@@ -1,0 +1,4 @@
+[
+ ["build_stage", {"action":"advance","looked":true,"notes":"requirements listed with sizes, parts and colour; no reference image, so judged from front, side and top views"}],
+ ["build_stage", {"action":"check"}]
+]

@@ -1,0 +1,4 @@
+[
+ ["requirements", {"action":"mark","items":[{"id":"R10","status":"met","evidence":"finalize_asset ran: transforms applied, lowest point z=0, validation clean"}]}],
+ ["finalize_asset", {"objects":["Toaster","Toaster_Trim","Toaster_Feet","BrowningKnob","Slot_Dark_L","Slot_Dark_R","Lever"],"name_prefix":"Toaster"}]
+]

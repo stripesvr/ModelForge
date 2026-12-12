@@ -1,0 +1,16 @@
+[
+ ["requirements", {"action":"set","request":"Retro two-slot toaster, about 0.28 m long (X), 0.16 m deep (Y), 0.19 m tall (Z). Rounded chrome body, two recessed bread slots in top, push-down lever on one end, browning knob on the front, crumb tray edge at base, four small black feet. At least three materials: chrome, black plastic, dark slot interior. Clean mesh, applied transforms, sits on ground, +Y back.","items":[
+   {"text":"about 0.28 m long","kind":"scale","check":{"type":"dimension","axis":"x","value":0.28,"tolerance":0.05}},
+   {"text":"about 0.16 m deep","kind":"scale","check":{"type":"dimension","axis":"y","value":0.16,"tolerance":0.05}},
+   {"text":"about 0.19 m tall","kind":"scale","check":{"type":"dimension","axis":"z","value":0.19,"tolerance":0.05}},
+   {"text":"rounded body, not a plain box","kind":"style"},
+   {"text":"two recessed bread slots in top","kind":"part"},
+   {"text":"push-down lever on one end","kind":"part"},
+   {"text":"browning knob on front","kind":"part"},
+   {"text":"four small feet","kind":"part"},
+   {"text":"at least three materials: chrome, black plastic, dark slot interior","kind":"color"},
+   {"text":"clean mesh with applied transforms","kind":"other"}
+ ]}],
+ ["subject_facts", {"action":"set","name":"Retro two-slot toaster","width":0.28,"depth":0.16,"height":0.19,"source":"brief 08_toaster","guessed":[],"notes":"Chrome rounded body, two bread slots in top, lever on one end, browning knob on front, four black feet."}],
+ ["create_housing", {"name":"Toaster","size":[0.28,0.16,0.182],"location":[0,0,0],"corner_radius":0.035,"edge_radius":0.02,"segments":6,"preset":"chrome","feet":true,"foot_height":0.008,"foot_radius":0.009,"trim":false}]
+]

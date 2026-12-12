@@ -1,0 +1,4 @@
+[
+ ["shade", {"object":"Bulb","mode":"auto"}],
+ ["build_stage", {"action":"check"}]
+]

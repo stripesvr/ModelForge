@@ -1,0 +1,4 @@
+[
+ ["finalize_asset", {"name_prefix":"Toaster"}],
+ ["studio_shot", {"style":"studio","azimuth_deg":35,"elevation_deg":18,"engine":"cycles"}]
+]

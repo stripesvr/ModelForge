@@ -1,0 +1,4 @@
+[
+ ["bevel_hard_edges", {"objects":["Base","Shade","Joint_Base","Joint_Elbow","Joint_Head","Socket"],"segments":2}],
+ ["build_stage", {"action":"check"}]
+]

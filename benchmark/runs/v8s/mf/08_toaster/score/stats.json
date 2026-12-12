@@ -1,0 +1,173 @@
+{
+ "objects": [
+  "Browning_Knob",
+  "Push_Lever",
+  "Toaster_Body",
+  "Toaster_Body_Feet",
+  "Crumb_Tray_Edge"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.3095,
+  0.1823,
+  0.19
+ ],
+ "bbox": {
+  "min": [
+   -0.14,
+   -0.1023,
+   0.0
+  ],
+  "max": [
+   0.1695,
+   0.08,
+   0.19
+  ]
+ },
+ "triangles": 4030,
+ "validate": {
+  "Browning_Knob": {
+   "score": 99.0,
+   "problems": {
+    "boundary_edges": 328,
+    "ngons": 3
+   },
+   "ngons": 3
+  },
+  "Push_Lever": {
+   "score": 99.7,
+   "problems": {
+    "ngons": 6
+   },
+   "ngons": 6
+  },
+  "Toaster_Body": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 4
+   },
+   "ngons": 4
+  },
+  "Toaster_Body_Feet": {
+   "score": 96.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Crumb_Tray_Edge": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "5 failed, 9 warnings, 21 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.989,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8571
+ },
+ "rubric_score": 96.9,
+ "colour_families": [
+  "black",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "08-01",
+   "requirement": "About 0.28 m long",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.309 m (wanted 0.25-0.32)"
+  },
+  {
+   "id": "08-02",
+   "requirement": "About 0.16 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.182 m (wanted 0.13-0.2)"
+  },
+  {
+   "id": "08-03",
+   "requirement": "About 0.19 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.190 m (wanted 0.17-0.23)"
+  },
+  {
+   "id": "08-04",
+   "requirement": "Rounded body, not a plain box",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-05",
+   "requirement": "Two bread slots in the top that look recessed",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-06",
+   "requirement": "Push-down lever on one end",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-07",
+   "requirement": "Browning knob on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-08",
+   "requirement": "Four small feet",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-09",
+   "requirement": "At least three materials: chrome, black plastic, dark slot interior",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "08-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 96.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

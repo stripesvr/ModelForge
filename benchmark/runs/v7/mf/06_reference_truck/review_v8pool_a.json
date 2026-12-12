@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 3,
+  "surface_quality": 3,
+  "materials": 3,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Wheels almost hidden under the body",
+  "Pole sticking up from the cab looks odd",
+  "Plain box shapes with a visible gap behind the cab"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab and bed are boxes but wheels are barely visible"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels"
+  }
+ ]
+}

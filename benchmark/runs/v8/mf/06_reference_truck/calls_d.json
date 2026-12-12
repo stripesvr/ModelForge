@@ -1,0 +1,6 @@
+[
+ ["requirements", {"action": "check"}],
+ ["finalize_asset", {}],
+ ["studio_shot", {"filepath": "<repo>-v080/benchmark/runs/v8/mf/06_reference_truck/studio_shot.png", "style": "studio", "azimuth_deg": 35, "elevation_deg": 18}],
+ ["render_final", {"filepath": "<repo>-v080/benchmark/runs/v8/mf/06_reference_truck/beauty.png"}]
+]

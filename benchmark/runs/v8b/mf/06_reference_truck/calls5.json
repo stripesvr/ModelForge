@@ -1,0 +1,18 @@
+[
+ ["delete_object", {"object": "Exhaust_Stack"}],
+ ["create_primitive", {"type": "cube", "name": "Exhaust_Stack", "dimensions": [0.016, 0.02, 0.06], "location": [0.04, -0.048, 0.15]}],
+ ["modifier_add", {"object": "Truck_Body", "type": "BOOLEAN", "name": "Join_stack", "settings": {"operation": "UNION", "object": "Exhaust_Stack"}}],
+ ["modifier_apply", {"object": "Truck_Body", "modifier": "Join_stack"}],
+ ["delete_object", {"object": "Exhaust_Stack"}],
+ ["material_create", {"name": "Body_Red", "base_color": [0.75, 0.08, 0.05, 1.0], "roughness": 0.45, "assign_to": "Truck_Body"}],
+ ["silhouette_compare", {"reference": "Ref_right", "label": "stack joined to bed", "filepath": "<repo>-v080/benchmark/runs/v8b/mf/06_reference_truck/overlay_right.png"}],
+ ["silhouette_compare", {"reference": "Ref_front", "label": "stack joined to bed"}],
+ ["silhouette_compare", {"reference": "Ref_top", "label": "stack joined to bed"}],
+ ["uv_unwrap", {"object": "Truck_Body"}],
+ ["uv_unwrap", {"object": "Wheel_FrontL"}],
+ ["uv_unwrap", {"object": "Wheel_FrontR"}],
+ ["uv_unwrap", {"object": "Wheel_RearL"}],
+ ["uv_unwrap", {"object": "Wheel_RearR"}],
+ ["finalize_asset", {"name_prefix": "Truck"}],
+ ["asset_check", {}]
+]

@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 7,
+  "appeal": 6
+ },
+ "flaws": [
+  "Springs are thin and cover most of both arms, busy look",
+  "Hinge blocks are plain black cylinders with no detail",
+  "Shade is a plain smooth cone, no rim or vent detail"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round disc base with rim"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Lower and upper arm visible in side view"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black cylinder hinges at base, elbow, shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Coil springs along both arms"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Red cone tilted down in side view"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "White bulb visible under the shade in front view"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable runs out of base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Red paint with black joints"
+  }
+ ]
+}

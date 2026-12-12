@@ -1,0 +1,5 @@
+[
+ ["requirements", {"action":"mark","items":[{"id":"R10","status":"met","evidence":"finalize_asset applied rotation/scale (object_info unapplied=false), validated mesh"}]}],
+ ["finalize_asset", {"name_prefix":"Toaster"}],
+ ["render_final", {"filepath":"<repo>-v080/benchmark/runs/v8b/mf/08_toaster/beauty.png"}]
+]

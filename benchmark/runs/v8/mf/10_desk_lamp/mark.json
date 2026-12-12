@@ -1,0 +1,14 @@
+{"action":"mark","items":[
+{"id":"R1","status":"met","evidence":"Bounding box 0.432 x 0.344 x 0.452 m (critique dimensions)"},
+{"id":"R2","status":"partly","evidence":"Round base 0.18 m dia; it is a thin 22 mm disc, not heavy-looking"},
+{"id":"R3","status":"met","evidence":"Lamp_LowerArm and Lamp_UpperArm cylinders, 0.25 m each"},
+{"id":"R4","status":"met","evidence":"Dark spheres Lamp_BaseJoint, Lamp_ElbowJoint, Lamp_WristJoint"},
+{"id":"R5","status":"met","evidence":"Lamp_Spring helix coiled on the lower arm, chrome"},
+{"id":"R6","status":"met","evidence":"Lamp_Shade cone rotated -30 deg about X, opening faces down and forward"},
+{"id":"R7","status":"met","evidence":"Lamp_Bulb emissive sphere visible through the shade opening in beauty.png"},
+{"id":"R8","status":"met","evidence":"Lamp_Cable bezier tube leaving the base edge"},
+{"id":"R9","status":"met","evidence":"Single cream painted_metal preset; dark metal joints"},
+{"id":"R10","status":"met","evidence":"finalize_asset applied rotation and scale on arms and shade; spring and cable converted to mesh"},
+{"id":"R11","status":"met","evidence":"Lamp_* names, Desk_Lamp collection, lowest point z=0, Z up, shade opens toward -Y"},
+{"id":"R12","status":"met","evidence":"beauty.png rendered by render_final with three_point lights and framed camera"}
+]}

@@ -1,0 +1,4 @@
+[["lighting_preset",{"preset":"three_point"}],
+["camera_create",{"name":"Beauty_Cam","view":"three_quarter","orthographic":false,"lens":50}],
+["render_final",{"filepath":"<repo>-v080/benchmark/runs/v8/mf/10_desk_lamp/beauty.png"}],
+["render_view",{"view":"right","mode":"shaded","resolution":800,"orthographic":true}]]

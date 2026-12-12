@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 3,
+  "appeal": 5
+ },
+ "flaws": [
+  "Beauty shot small on flat dark background",
+  "Spring is black rings on the arm, reads as ribbing",
+  "Bulb not clearly visible, shade underside is dark"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arms"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge pieces"
+  },
+  {
+   "id": "10-05",
+   "verdict": "partly",
+   "evidence": "Black rings along the arms look like springs but are not coils"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Red cone tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "partly",
+   "evidence": "Only a tiny dot under the shade, no clear bulb"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable from base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Red paint with black joints"
+  }
+ ]
+}

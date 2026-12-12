@@ -1,0 +1,19 @@
+[
+ ["delete_object", {"object":"BrowningKnob"}],
+ ["delete_object", {"object":"Lever"}],
+ ["delete_object", {"object":"CrumbTray"}],
+ ["delete_object", {"object":"Toaster_Feet"}],
+ ["delete_object", {"object":"Toaster"}],
+ ["create_housing", {"name":"Toaster","size":[0.28,0.152,0.182],"location":[0,0,0],"corner_radius":0.035,"edge_radius":0.02,"segments":6,"preset":"chrome","feet":true,"foot_height":0.008,"foot_radius":0.009,"trim":false}],
+ ["cut_details", {"object":"Toaster","view":"top","shapes":[
+   {"kind":"recess","rect":[-0.1,-0.046,0.1,-0.018],"depth":0.035,"material":"SlotInterior"},
+   {"kind":"recess","rect":[-0.1,0.018,0.1,0.046],"depth":0.035,"material":"SlotInterior"}
+ ],"skip_blockout_check":true}],
+ ["create_knob", {"name":"BrowningKnob","on":"Toaster","side":"front","at":[0.8,0.55],"style":"knob","radius":0.018,"height":0.008,"flutes":24,"preset":"bakelite","color":[0.02,0.02,0.02],"accent_preset":"chrome"}],
+ ["create_primitive", {"type":"cube","name":"Lever","dimensions":[0.012,0.03,0.05],"location":[0.139,0.0,0.12]}],
+ ["material_create", {"name":"BlackPlastic","base_color":[0.02,0.02,0.02,1],"roughness":0.45,"metallic":0.0,"assign_to":"Lever"}],
+ ["create_primitive", {"type":"cube","name":"CrumbTray","dimensions":[0.2,0.004,0.012],"location":[0,-0.077,0.05],"origin":"center"}],
+ ["material_create", {"name":"CrumbTrayBlack","base_color":[0.02,0.02,0.02,1],"roughness":0.6,"metallic":0.0,"assign_to":"CrumbTray"}],
+ ["bevel_hard_edges", {"objects":["Lever","CrumbTray"]}],
+ ["object_info", {"object":"BrowningKnob"}]
+]

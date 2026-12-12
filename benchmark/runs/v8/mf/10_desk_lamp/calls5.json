@@ -1,0 +1,5 @@
+[["object_convert",{"object":"Lamp_Spring","target":"MESH"}],
+["object_convert",{"object":"Lamp_Cable","target":"MESH"}],
+["material_create",{"name":"Lamp_Spring_Steel","base_color":[0.8,0.8,0.82],"metallic":1.0,"roughness":0.22,"assign_to":["Lamp_Spring"]}],
+["material_create",{"name":"Lamp_Bulb_Glow","base_color":[1,0.97,0.9],"emission_color":[1,0.92,0.75],"emission_strength":10,"assign_to":["Lamp_Bulb"]}],
+["material_create",{"name":"Lamp_Cable_Black","base_color":[0.02,0.02,0.02],"metallic":0.0,"roughness":0.6,"assign_to":["Lamp_Cable"]}]]

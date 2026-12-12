@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Arms thin relative to shade",
+  "Base hinge is chunky black block",
+  "Cable is a flat straight line in neutral views"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round orange base disc"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arm segments visible"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks and ball joint"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Silver coil springs on both arms"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Orange cone shade angled down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Glowing bulb inside shade clearly visible"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable runs out from base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Orange paint with black joints"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+[
+ ["build_stage", {"action":"advance","looked":true,"notes":"transitions read as intended, no gaps or blobs; silhouette kept at 1.00 from blockout; symmetric; base, arms and shade in proportion"}],
+ ["curve_create", {"name":"Cable","points":[[0,0.08,0.025],[0,0.13,0.0035],[0.03,0.22,0.0035],[0.0,0.3,0.0035]],"kind":"bezier","bevel_depth":0.0035,"bevel_resolution":3}],
+ ["build_stage", {"action":"check"}]
+]

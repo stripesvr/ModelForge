@@ -1,0 +1,62 @@
+{
+ "01": [
+  "v8b",
+  "mf",
+  "10_desk_lamp"
+ ],
+ "02": [
+  "v8b",
+  "mf",
+  "08_toaster"
+ ],
+ "03": [
+  "v8s",
+  "mf",
+  "06_reference_truck"
+ ],
+ "04": [
+  "v7",
+  "mf",
+  "06_reference_truck"
+ ],
+ "05": [
+  "v8",
+  "mf",
+  "06_reference_truck"
+ ],
+ "06": [
+  "v8b",
+  "mf",
+  "06_reference_truck"
+ ],
+ "07": [
+  "v8",
+  "mf",
+  "10_desk_lamp"
+ ],
+ "08": [
+  "v7",
+  "mf",
+  "10_desk_lamp"
+ ],
+ "09": [
+  "v7",
+  "mf",
+  "08_toaster"
+ ],
+ "10": [
+  "v8s",
+  "mf",
+  "08_toaster"
+ ],
+ "11": [
+  "v8s",
+  "mf",
+  "10_desk_lamp"
+ ],
+ "12": [
+  "v8",
+  "mf",
+  "08_toaster"
+ ]
+}

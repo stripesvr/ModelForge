@@ -1,0 +1,15 @@
+[
+ ["requirements", {"action":"mark","items":[
+   {"id":"R1","status":"met","evidence":"z size 0.46 m, inside 0.414-0.486"},
+   {"id":"R2","status":"met","evidence":"round lathe base visible in beauty"},
+   {"id":"R3","status":"met","evidence":"lower and upper arm cylinders"},
+   {"id":"R4","status":"met","evidence":"black hinge joints at base, elbow and head"},
+   {"id":"R5","status":"met","evidence":"coil springs of rings along both arms"},
+   {"id":"R6","status":"met","evidence":"conical shade tilted down toward the front"},
+   {"id":"R7","status":"partly","evidence":"bulb sits inside the shade on a socket; it is hard to see from the beauty angle"},
+   {"id":"R8","status":"met","evidence":"black cable leaves the base"},
+   {"id":"R9","status":"met","evidence":"single red painted metal with darker joints"},
+   {"id":"R10","status":"met","evidence":"finalize_asset applied rotation and scale"}
+ ]}],
+ ["finalize_asset", {}]
+]

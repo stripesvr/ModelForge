@@ -1,0 +1,3 @@
+[
+["requirements", {"action":"mark","items":[{"id":"R1","status":"met","evidence":"silhouette_compare final: side IoU 0.979, top IoU 0.988, front ~0.98 (front run IoU 0.979 at iteration 1)"}]}]
+]
