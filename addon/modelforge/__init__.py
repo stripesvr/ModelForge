@@ -20,7 +20,8 @@ from bpy.app.handlers import persistent
 _TOOL_MODULES = ("checkpoints", "tools_inspect", "tools_objects", "tools_edit", "tools_modifiers",
                  "tools_surface", "tools_sculpt", "tools_eye", "tools_io", "tools_texture", "tools_general",
                  "tools_scene", "tools_anim", "tools_quality", "tools_pbr", "tools_editors", "tools_craft", "tools_shape", "tools_looks", "tools_kits", "tools_vehicle", "tools_beings", "tools_critic",
-                 "tools_analysis", "tools_shaping", "tools_stages")
+                 "tools_analysis", "tools_shaping", "tools_stages",
+                 "tools_nature", "tools_trees", "tools_built", "tools_wear", "tools_audit")
 
 
 def _load_modules():

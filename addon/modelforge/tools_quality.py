@@ -9,6 +9,9 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    subject="..." gives the plan; each stage ends with build_stage action=check (measured checks plus a contact sheet you
    open and judge), then action=advance looked=true notes="what you saw". Simple first, full quality last:
    plan -> blockout -> forms -> details -> surface -> finish. guide topic=workflow explains each stage.
+   The gates run the audits a senior artist would: topology_report, bevel_audit, detail_hierarchy, material_audit,
+   render_audit, proportion_check. Call them yourself any time (guide topics topology, pbr_values, proportions, presentation).
+   Landscapes, trees, rocks, buildings and cables come from generators: guide topic=nature_and_cities.
 0. KITS FIRST. If the subject is (or contains) a device or appliance, vehicle, character, creature, furniture, barrel or
    crate, build it with a kit: one call makes a finished, correctly proportioned assembly with real materials, and
    mounting tools put parts on surfaces with no gaps. Read guide topic=kits (which kit for what) and the recipe topic
@@ -552,6 +555,69 @@ def asset_check(a):
     return {"ready": not fails, "score": score,
             "summary": "%d failed, %d warnings, %d passed" % (len(fails), len(warns), len(checks) - len(fails) - len(warns)),
             "checks": checks, "totals": {"objects": len(objs), "triangles": tris, "materials": len(mats), "textures": len(images)}}
+
+
+GUIDES.update({
+    "topology": """TOPOLOGY THAT HOLDS UP (topology_report measures all of this)
+- Purpose decides the rules. subdivision (a Subdivision modifier): over 98% quads, edge loops that follow the form,
+  no 6+ edge poles on curved areas (they pinch), poles parked on flat areas or hidden in corners.
+  animation (an armature): the same, plus at least 3 loops around elbows, knees and shoulders, loops around eyes and mouth.
+  game: triangles are fine, the budget is what counts (prop 1-5k, hero 10-30k, character 20-60k on PC).
+  print: one closed, manifold solid, no zero-thickness walls, nothing under the printer's minimum wall (about 1 mm).
+  render: anything that shades cleanly; bevels and weighted normals matter more than quads.
+- Even density: neighbouring faces within about 2x of each other's size; a sudden jump shows as a crease under subsurf.
+- Supporting loops (or a Bevel with 2-3 segments, or creases) keep subdivided corners crisp; without them they melt.
+- Thin parts need at least 2 loops across their width to bend or subdivide without collapsing.
+- Texel density: about 512 px per meter for hero props seen close, 256 for scenery; keep it even across an asset.
+CHECK: topology_report purpose=... after blockout of anything you will subdivide or rig; fix poles before details.""",
+    "pbr_values": """MATERIAL VALUES THAT LOOK REAL (material_audit checks all of this; fix=safe repairs the numbers)
+- Base colour is reflectance, not paint seen under light. Non-metals: sRGB 30-240 (strict 50-240). Coal and black
+  rubber are about 30-50, fresh snow about 240. Pure black (0) and pure white (255) do not exist.
+- Metals: metallic 1 and base colour sRGB 180-255 (iron 196, aluminium 233, gold 255/226/155, copper 250/208/192).
+  Dark metal is a non-metal look: use rough metal or a dark coating (a non-metal layer) instead.
+- Metallic is 0 or 1. Between is only for blends (dust on metal, chipped paint), driven by a mask.
+- Car paint: metallic 0 with a Coat layer (coat 1, coat roughness 0.03). Glass: transmission 1, roughness 0-0.05.
+- Roughness (typical): chrome 0.05-0.15, polished plastic 0.2-0.35, painted metal 0.3-0.5, rubber 0.5-0.6,
+  skin 0.55-0.7, wood 0.5-0.8, concrete 0.8-0.95, fabric 0.8-0.95. Never leave everything at 0.5.
+- Roughness should vary across a surface (smudges, wear, edge polish): surface_pattern, apply_wear, or a noise.
+- Use few colour families (3-4 main plus accents); value contrast reads before hue.""",
+    "proportions": """PROPORTIONS (proportion_check measures head count and the eye line)
+- Head count (height in heads): realistic adult 7-7.5, heroic 8, fashion 9, stylised 4-6, chibi 2-3, child 5-6.
+- Eyes sit at half the head height (from chin to crown) on a realistic head, lower (0.45-0.7 up) on stylised ones.
+  The gap between the eyes is one eye width. The ears span from brow to nose base.
+- The body halves at the crotch; elbows at the waist; fingertips at mid-thigh; the shoulders are about 2 heads wide
+  on a man, slightly less on a woman. Knees sit halfway between hip and heel.
+- Stylisation exaggerates on purpose: bigger head and eyes, smaller nose and mouth, simpler hands. Pick one style and
+  keep every part in it.
+- Animals: measure the body in head lengths too; the eye sits about a third down the head on a predator, wider apart
+  and higher on prey; legs fold at the same joints as ours (the "backward knee" is the ankle).
+- Props: real sizes first (a door 2.0-2.1 m by 0.8-0.9 m, a seat 0.45 m high, a table 0.72-0.76 m, a step 0.17-0.19 m).
+CHECK: proportion_check style=... at blockout for any figure; fix the head before modelling the face.""",
+    "presentation": """PRESENTING THE MODEL (render_audit checks the frame, exposure and separation)
+- Frame: the subject fills 60-85% of the frame's width or height, never touching an edge, a little more room in the
+  direction it faces. Product lens 50-100 mm (short lenses distort), camera a little above the subject, 3/4 view.
+- Light: key light 15-45 degrees off the camera and above; fill on the other side at 1/2 to 1/4 of the key
+  (moody: 1/8); a rim light behind to separate the outline. lighting_preset preset=three_point does this.
+- Exposure: no large blown-out or crushed areas; the subject's middle tones sit around the middle of the range.
+  Use the camera's exposure, not brighter lights, when everything is too dark.
+- Background: a soft gradient or seamless sweep in a value that contrasts with the subject (dark subject, lighter
+  ground). A contact shadow anchors it to the floor.
+- Detail reads at the size it is shown: check details at the final picture size, not zoomed in.
+CHECK: render_audit (or build_stage finish) and open the picture.""",
+    "nature_and_cities": """NATURE AND BUILT SCENES (generators make these in one call each)
+- create_terrain: hills, mountains, plateau or dunes, eroded so valleys connect; slopes over about 35 degrees show
+  rock, flat ground grass, high level ground snow on mountains. Scale it to the scene first, then scatter.
+- create_rock: boulders, flat slabs, tall stones and chunks that rest on a face with a contact patch. Use several
+  seeds and sizes; nature never repeats one rock.
+- create_tree: oak, birch, pine, spruce, palm, bush, dead. Mix species and sizes; trees in groups with gaps.
+- scatter_on_surface: rocks, plants and props on terrain by slope and facing; vary size 0.7-1.3x and turn.
+- create_building: house, apartment, shop, tower, warehouse with floors, windows, roofs; a street is a row of
+  different seeds and types with consistent floor heights (3.0-3.6 m per floor).
+- create_cable: power lines, ropes and string lights with a real sag between points or objects.
+- apply_wear: edge wear, dirt in cavities and near the ground, dust on top faces, rust on metal: after materials,
+  before the final render. Everything that has been used shows some wear; nothing is spotless.
+- Composition: foreground, middle ground and background; big shapes first, small scatter last; one focal point.""",
+})
 
 
 @tool("guide")

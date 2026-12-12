@@ -291,6 +291,23 @@ def _gate(stage, d, objs, a):
         faceted = [i for i in crit["issues"] if "flat shaded" in i["problem"]]
         if faceted:
             add("smooth curves", "warn", faceted[0]["problem"], faceted[0]["fix"])
+        names = [o.name for o in objs]
+        bv = core.run("bevel_audit", objects=names)
+        worst = [i for i in bv["issues"] if i["severity"] in ("high", "medium")]
+        add("bevels sized right", "fail" if any(i["severity"] == "high" for i in worst) else "warn" if worst else "pass",
+            "; ".join(i["problem"] for i in worst[:3]) if worst else "bevel_audit: widths and segments fit the parts",
+            {"tool": "bevel_audit", "note": worst[0]["fix"]} if worst else None)
+        dh = core.run("detail_hierarchy", objects=names)
+        add("big, medium and small forms", "warn" if dh["issues"] else "pass",
+            "; ".join(i["problem"] for i in dh["issues"][:2]) if dh["issues"] else "parts in three sizes: %s" % dh["counts"],
+            {"tool": "detail_hierarchy", "note": dh["issues"][0]["fix"]} if dh["issues"] else None)
+        smooth = [o.name for o in objs if any(m.type == "SUBSURF" for m in o.modifiers)]
+        if smooth:
+            tp = core.run("topology_report", objects=smooth, purpose="subdivision")
+            bad = [i for i in tp["issues"] if i["severity"] in ("high", "medium")]
+            add("topology under subdivision", "warn" if bad else "pass",
+                "; ".join(i["problem"] for i in bad[:2]) if bad else "quads and poles fit the subdivided parts",
+                {"tool": "topology_report", "note": bad[0]["fix"]} if bad else None)
         budget = BUDGET.get(d.get("destination"))
         if budget:
             add("triangle budget", "pass" if tris <= budget else "warn", "%d triangles (budget for %s about %d)" % (tris, d["destination"], budget),
@@ -310,7 +327,25 @@ def _gate(stage, d, objs, a):
                                                 for n_ in s.material.node_tree.nodes) and not o.data.uv_layers]
         if need_uv:
             add("UVs for image textures", "fail", "image textures without UVs on %s" % need_uv[:6], {"tool": "auto_uv", "args": {"objects": need_uv}})
+        ma = core.run("material_audit", objects=[o.name for o in objs])
+        bad = [i for i in ma["issues"] if i["severity"] in ("high", "medium")]
+        add("material values physically plausible", "warn" if bad else "pass",
+            "; ".join(i["problem"] for i in bad[:3]) if bad else "albedo, metallic and roughness in real ranges",
+            {"tool": "material_audit", "args": {"fix": "safe"}, "note": bad[0]["fix"]} if bad else None)
     if stage == "finish":
+        if bpy.context.scene.camera:
+            try:
+                ra = core.run("render_audit", objects=[o.name for o in objs], max_size=360)
+                must = [i for i in ra["issues"] if i["severity"] == "high" or "fills only" in i["problem"]]
+                rest = [i for i in ra["issues"] if i["severity"] == "medium" and i not in must]
+                add("beauty shot reads", "fail" if must else "warn" if rest else "pass",
+                    "; ".join(i["problem"] for i in (must + rest)[:3]) if must or rest else
+                    "subject fills %s of the frame, exposure and outline fine" % ra.get("subject_fill"),
+                    {"tool": "render_audit", "note": (must + rest)[0]["fix"]} if must or rest else None)
+            except ToolError as e:
+                add("beauty shot reads", "warn", "could not render: %s" % e.message)
+        else:
+            add("beauty shot reads", "warn", "no camera yet", {"tool": "camera_frame"})
         high = [i for i in crit["issues"] if i["severity"] == "high"]
         add("critique", "fail" if high else "pass" if crit["score"] >= 85 else "warn", "score %d, %d high issues" % (crit["score"], len(high)),
             {"tool": "critique"} if high or crit["score"] < 85 else None)

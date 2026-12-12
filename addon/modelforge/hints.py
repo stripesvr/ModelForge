@@ -4,6 +4,14 @@ A caller that does not know the craft can follow these lines from an empty scene
 """
 
 NEXT = {
+    "create_rock": "Look with studio_shot or render_view. Vary seeds and sizes; scatter_on_surface spreads copies over terrain.",
+    "create_terrain": "Look from a low three-quarter view. Then scatter_on_surface for rocks and plants, create_tree for trees.",
+    "create_tree": "Look at it from 20 m and close up. Mix species, sizes and seeds; group trees with gaps between groups.",
+    "create_building": "Look with studio_shot. A street is several buildings with different seeds and types; apply_wear ages them.",
+    "create_cable": "Look with render_view view=front to judge the sag; attach ends to objects with start_object and end_object.",
+    "apply_wear": "Render with studio_shot and judge it at the final picture size; amount 0 removes a layer, calling again replaces it.",
+    "material_audit": "Fix what it lists (fix=safe repairs the numbers), then render_view mode=shaded.",
+    "render_audit": "Fix the frame or the light it names, render again and open the picture.",
     "create_primitive": "Shape it (edit_* tools, modifier_add), or add the next part. A box is rarely the real shape: create_profile_mesh gives a true outline, cut_details adds windows, panels and lines. Then bevel_hard_edges.",
     "create_profile_mesh": "This is a flat slab: shape_section gives it its real cross-section (round, chamfer, taper). Then silhouette_compare; cut_details and surface_pattern come after the block-out matches.",
     "shape_section": "Look with render_view view=three_quarter. Then silhouette_compare against the reference; details after that.",

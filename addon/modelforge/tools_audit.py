@@ -1,0 +1,869 @@
+"""0.9.0 audits: what a senior artist checks before signing a model off, measured instead of eyeballed.
+
+topology_report   edge flow for the use (poles on curved areas, triangles under subdivision, stretched faces, density jumps)
+material_audit    physically plausible materials (albedo range, metal reflectance, half-metals, default and uniform roughness)
+bevel_audit       edge treatment (razor-sharp corners, bevels too small or too big for the size, melted subdivision)
+render_audit      the final picture (framing, clipping, crushed shadows, exposure, subject against background, lighting ratio)
+detail_hierarchy  big, medium and small forms, and whether calm areas are left between the details
+proportion_check  head count and eye placement of a figure
+
+Thresholds come from the research behind 0.9.0 (Substance PBR guide, topology rules for subdivision, product
+photography lighting ratios); every finding says why it matters and which tool fixes it.
+"""
+import math
+import os
+
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.kdtree import KDTree
+
+from . import core
+from .core import ToolError, rnd, tool
+
+SEV = {"high": 25, "medium": 10, "low": 3}
+
+
+def _meshes(names):
+    from .tools_craft import subjects
+    return [o for o in subjects(names) if o.type == "MESH" and o.visible_get()]
+
+
+def _issues():
+    out = []
+
+    def add(sev, problem, objects, fix, why, **extra):
+        d = {"severity": sev, "problem": problem, "objects": list(objects)[:12], "fix": fix, "why": why}
+        d.update(extra)
+        out.append(d)
+    return out, add
+
+
+def _finish(issues, **rest):
+    order = {"high": 0, "medium": 1, "low": 2}
+    issues.sort(key=lambda i: order[i["severity"]])
+    score = max(0, 100 - sum(SEV[i["severity"]] for i in issues))
+    rest.update({"score": score, "passed": not any(i["severity"] in ("high", "medium") for i in issues), "issues": issues})
+    return rest
+
+
+def _arrays(me, M):
+    """World vertices, polygon starts/totals, loop vertices and edges, edge vertices as numpy arrays."""
+    nv, np_, nl, ne = len(me.vertices), len(me.polygons), len(me.loops), len(me.edges)
+    co = np.empty(nv * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    st = np.empty(np_, dtype=np.int64)
+    tot = np.empty(np_, dtype=np.int64)
+    me.polygons.foreach_get("loop_start", st)
+    me.polygons.foreach_get("loop_total", tot)
+    lv = np.empty(nl, dtype=np.int64)
+    le = np.empty(nl, dtype=np.int64)
+    me.loops.foreach_get("vertex_index", lv)
+    me.loops.foreach_get("edge_index", le)
+    ev = np.empty(ne * 2, dtype=np.int64)
+    me.edges.foreach_get("vertices", ev)
+    return co, st, tot, lv, le, ev.reshape(-1, 2)
+
+
+def _poly_normals_areas(co, st, tot, lv):
+    """Newell normals (unit) and areas per polygon, in world space; also loop->polygon index."""
+    lp = np.repeat(np.arange(len(st)), tot)
+    nxt = np.arange(len(lv)) + 1
+    nxt[st + tot - 1] = st
+    cr = np.cross(co[lv], co[lv[nxt]])
+    n = np.zeros((len(st), 3))
+    np.add.at(n, lp, cr)
+    ln = np.linalg.norm(n, axis=1)
+    return n / np.maximum(1e-20, ln)[:, None], ln * 0.5, lp
+
+
+def _edge_pairs(le, lp, efc):
+    """For edges shared by exactly two faces: (edge index, face a, face b)."""
+    order = np.argsort(le, kind="stable")
+    les, lps = le[order], lp[order]
+    two = efc[les] == 2
+    les, lps = les[two], lps[two]
+    return les[0::2], lps[0::2], lps[1::2]
+
+
+# ----------------------------------------------------------------------------------------------- topology
+@tool("topology_report")
+def topology_report(a):
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to check")
+    issues, add = _issues()
+    per = []
+    nrep = a["max_report"]
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in objs:
+        me = o.data
+        if not len(me.polygons):
+            continue
+        use = a["purpose"]
+        if use == "auto":
+            use = "subdivision" if any(m.type == "SUBSURF" and m.show_render for m in o.modifiers) else "render"
+        co, st, tot, lv, le, ev = _arrays(me, np.array(o.matrix_world))
+        nn, area, lp = _poly_normals_areas(co, st, tot, lv)
+        nv, nf = len(co), len(tot)
+        tris, quads, ngons = int((tot == 3).sum()), int((tot == 4).sum()), int((tot > 4).sum())
+        efc = np.bincount(le, minlength=len(ev))
+        open_v = np.zeros(nv, dtype=bool)
+        open_v[ev[efc != 2].ravel()] = True
+        valence = np.bincount(ev.ravel(), minlength=nv)
+        inner = ~open_v & (valence > 0)
+        # curvature at a vertex: the largest angle between its normal and the normals of the faces around it
+        vsum = np.zeros((nv, 3))
+        np.add.at(vsum, lv, nn[lp])
+        vn = vsum / np.maximum(1e-20, np.linalg.norm(vsum, axis=1))[:, None]
+        mind = np.ones(nv)
+        np.minimum.at(mind, lv, np.einsum("ij,ij->i", vn[lv], nn[lp]))
+        theta = np.arccos(np.clip(mind, -1, 1))
+        elen = np.linalg.norm(co[ev[:, 0]] - co[ev[:, 1]], axis=1)
+        esum = np.zeros(nv)
+        np.add.at(esum, ev[:, 0], elen)
+        np.add.at(esum, ev[:, 1], elen)
+        # local radius of curvature ~ edge length / bend angle; curved when it is smaller than the object (density-independent)
+        radius = (esum / np.maximum(1, valence)) / np.maximum(1e-9, theta)
+        size = float(np.linalg.norm(co.max(axis=0) - co.min(axis=0))) or 1.0
+        curved = radius < a["curve_radius"] * size
+        p3, p5, p6 = inner & (valence == 3), inner & (valence == 5), inner & (valence >= 6)
+        p6c, p35c = p6 & curved, (p3 | p5) & curved
+        fl = elen[le]
+        aspect = np.maximum.reduceat(fl, st) / np.maximum(1e-12, np.minimum.reduceat(fl, st))
+        stretched = float(((aspect > 6) & (tot == 4)).sum()) / max(1, quads)
+        _, fa, fb = _edge_pairs(le, lp, efc)
+        ratio = np.maximum(area[fa], area[fb]) / np.maximum(1e-20, np.minimum(area[fa], area[fb]))
+        jumps = float((ratio > 10).sum()) / max(1, len(ratio))
+        warped = 0
+        for fi in np.nonzero(tot > 4)[0][:5000]:
+            pts = co[lv[st[fi]:st[fi] + tot[fi]]]
+            span = np.linalg.norm(pts.max(axis=0) - pts.min(axis=0))
+            if span > 0 and np.abs((pts - pts.mean(axis=0)) @ nn[fi]).max() / span > 0.02:
+                warped += 1
+        nonman, holes = int((efc > 2).sum()), int((efc == 1).sum())
+        eo = o.evaluated_get(dg)
+        em = eo.to_mesh()
+        try:
+            em.calc_loop_triangles()
+            render_tris = len(em.loop_triangles)
+        finally:
+            eo.to_mesh_clear()
+
+        def where(mask):
+            return [rnd(list(co[i]), 4) for i in np.nonzero(mask)[0][:nrep]]
+        per.append({"object": o.name, "purpose": use, "faces": nf, "quads": quads, "triangles": tris, "ngons": ngons,
+                    "quad_share": round(quads / nf, 3), "poles": {"3": int(p3.sum()), "5": int(p5.sum()), "6_plus": int(p6.sum())},
+                    "poles_on_curves": int(p35c.sum() + p6c.sum()), "stretched_quad_share": round(stretched, 3),
+                    "density_jump_share": round(jumps, 3), "warped_ngons": warped, "non_manifold_edges": nonman,
+                    "open_edges": holes, "render_triangles": render_tris})
+        n = o.name
+        if use in ("subdivision", "animation"):
+            if p6c.any():
+                add("medium", "%d poles with 6 or more edges on curved areas of %s" % (int(p6c.sum()), n), [n],
+                    "Reroute the edge flow so the 6+ edge vertices go (dissolve an edge into each, or retopologize the area); "
+                    "keep poles on flat or hidden parts.", "Under subdivision a 6+ pole on a curve makes a pinch and a wobbly highlight.",
+                    where=where(p6c))
+            elif p6.any():
+                add("low", "%d poles with 6 or more edges on %s (on flat areas)" % (int(p6.sum()), n), [n],
+                    "Fine on flat parts that never bend; move them off anything that bends or catches a highlight.",
+                    "6+ poles are the usual source of subdivision pinching.", where=where(p6))
+            if tris / nf > 0.1:
+                add("medium", "%d%% triangles on a subdivided mesh (%s)" % (round(100 * tris / nf), n), [n],
+                    "Turn triangle pairs into quads (edit_convert_faces) or retopologize; aim for over 90% quads.",
+                    "Triangles under subdivision become 6-pole stars and dent smooth surfaces.")
+            if warped:
+                add("medium", "%d warped n-gons on a subdivided mesh (%s)" % (warped, n), [n],
+                    "Split them into quads (edit_convert_faces) or flatten them.", "A bent n-gon subdivides into a crease or a dimple.")
+            elif ngons:
+                add("low", "%d n-gons on a subdivided mesh (%s)" % (ngons, n), [n],
+                    "Keep n-gons only on flat areas away from edges; use quads elsewhere.", "N-gons subdivide into poles.")
+            if use == "animation" and p35c.sum() > max(8, 0.02 * nv):
+                add("low", "many 3- and 5-edge poles on curved areas of %s" % n, [n],
+                    "Keep poles away from joints, eyelids and mouth corners.", "Poles on bending areas pinch when the mesh deforms.")
+        if stretched > 0.15 and use in ("subdivision", "animation"):
+            add("low", "%d%% of the quads on %s are long and thin (over 6:1)" % (round(100 * stretched), n), [n],
+                "Add loops across the long direction (edit_loop_cut) or remesh.", "Long thin faces shade unevenly and bend badly.")
+        if jumps > 0.05 and use in ("subdivision", "animation"):
+            add("low", "abrupt changes of face size on %s (%d%% of edges join faces 10x different in area)" % (n, round(100 * jumps)), [n],
+                "Spread extra loops out gradually instead of packing them in one place.",
+                "Density jumps show as shading ripples and stretch textures.")
+        if use == "print" and (nonman or holes):
+            add("high", "%s is not a closed solid (%d open, %d non-manifold edges)" % (n, holes, nonman), [n],
+                "edit_fill the holes, edit_merge_by_distance, then validate_mesh.", "A slicer needs a watertight solid.")
+        if use == "game" and a.get("budget") and render_tris > a["budget"]:
+            add("medium", "%s has %d triangles, over the budget of %d" % (n, render_tris, a["budget"]), [n],
+                "retopologize with a face target, or decimate, then bake the detail to a normal map.",
+                "Game assets have a triangle budget; extra triangles cost frame time.")
+    if not per:
+        raise ToolError("NO_FACES", "The objects have no faces")
+    return _finish(issues, objects=per)
+
+
+# ----------------------------------------------------------------------------------------------- materials
+ROUGH_BY_NAME = [
+    (("chrome", "mirror"), (0.0, 0.15)), (("glass", "window", "lens"), (0.0, 0.1)), (("water", "liquid"), (0.0, 0.1)),
+    (("gold", "brass", "copper", "bronze", "silver"), (0.12, 0.45)), (("steel", "iron", "metal", "alumin"), (0.15, 0.6)),
+    (("rubber", "tire", "tyre"), (0.5, 0.9)), (("fabric", "cloth", "cotton", "wool", "felt", "denim", "canvas"), (0.7, 1.0)),
+    (("skin",), (0.4, 0.75)), (("wood", "oak", "pine", "walnut"), (0.35, 0.9)), (("stone", "rock", "concrete", "brick", "plaster"), (0.6, 1.0)),
+    (("plastic", "bakelite", "vinyl"), (0.08, 0.6)), (("paint", "lacquer", "enamel"), (0.15, 0.6)), (("leather",), (0.3, 0.75)),
+    (("bark", "soil", "dirt", "mud", "sand"), (0.75, 1.0)), (("leaf", "leaves", "grass"), (0.4, 0.8)),
+]
+DARK_OK = ("pupil", "hole", "interior", "inside", "cavity", "socket", "void", "opening", "slot", "shadow", "black_hole")
+SOFT_WORDS = ("hair", "fur", "leaf", "leaves", "grass", "cloth", "fabric", "feather", "fringe")
+METAL_WORDS = ("chrome", "gold", "brass", "copper", "bronze", "silver", "steel", "iron", "alumin", "metal")
+NOT_METAL_WORDS = ("painted", "paint", "plastic", "rust")
+LUMA = np.array([0.2126, 0.7152, 0.0722])
+
+
+def _to_srgb(c):
+    c = np.clip(np.asarray(c, dtype=np.float64), 0, None)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+
+
+def _to_linear(s):
+    s = np.clip(np.asarray(s, dtype=np.float64), 0, 1)
+    return np.where(s <= 0.04045, s / 12.92, np.power((s + 0.055) / 1.055, 2.4))
+
+
+def _bsdf(mat):
+    if not mat or not mat.use_nodes or not mat.node_tree:
+        return None
+    return next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+
+
+def _inp(node, ident):
+    return next((s for s in node.inputs if s.identifier == ident), None)
+
+
+def _upstream(sock):
+    """Nodes feeding a socket, nearest first (a few levels)."""
+    out, todo, seen = [], [s for s in [sock]], set()
+    for _ in range(6):
+        nxt = []
+        for s in todo:
+            for l in s.links:
+                n = l.from_node
+                if n.name in seen:
+                    continue
+                seen.add(n.name)
+                out.append(n)
+                nxt += [i for i in n.inputs if i.is_linked]
+        todo = nxt
+        if not todo:
+            break
+    return out
+
+
+def _image_range(img):
+    """Spread of an image's colours as shown (sRGB 0-1), from a sample of pixels."""
+    if not img or not img.size[0] or not img.has_data and not img.filepath:
+        return None
+    try:
+        px = np.empty(img.size[0] * img.size[1] * img.channels, dtype=np.float32)
+        img.pixels.foreach_get(px)
+    except Exception:
+        return None
+    px = px.reshape(-1, img.channels)[:, :3]
+    if len(px) > 60000:
+        px = px[:: len(px) // 60000]
+    if img.is_float and img.colorspace_settings.name != "sRGB":
+        px = _to_srgb(px)
+    mx = px.max(axis=1)
+    return {"low": float(np.percentile(px @ LUMA, 2)), "high": float(np.percentile(px @ LUMA, 98)),
+            "max_channel_98": float(np.percentile(mx, 98)), "max_channel_2": float(np.percentile(mx, 2))}
+
+
+def _expected_rough(name):
+    low = name.lower()
+    for words, rng in ROUGH_BY_NAME:
+        if any(w in low for w in words):
+            return words[0], rng
+    return None, None
+
+
+def _vary_roughness(mat, bsdf, base, amount=0.08):
+    """Replace a constant roughness by a gentle noise around it (macro variation)."""
+    nt = mat.node_tree
+    sock = _inp(bsdf, "Roughness")
+    if sock.is_linked:
+        return False
+    coord = nt.nodes.new("ShaderNodeTexCoord")
+    tex = nt.nodes.new("ShaderNodeTexNoise")
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    for nd in (coord, tex, mr):
+        nd.label = "MF roughness variation"
+    tex.inputs["Scale"].default_value = 6.0
+    tex.inputs["Detail"].default_value = 6.0
+    mr.inputs["From Min"].default_value = 0.3
+    mr.inputs["From Max"].default_value = 0.7
+    mr.inputs["To Min"].default_value = max(0.0, base - amount)
+    mr.inputs["To Max"].default_value = min(1.0, base + amount)
+    nt.links.new(coord.outputs["Object"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Fac"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], sock)
+    x, y = bsdf.location
+    coord.location, tex.location, mr.location = (x - 700, y - 300), (x - 500, y - 300), (x - 250, y - 300)
+    return True
+
+
+@tool("material_audit")
+def material_audit(a):
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to check")
+    fix = a["fix"]
+    dark = 50 if a["strict"] else 30
+    issues, add = _issues()
+    mats = {}
+    for o in objs:
+        for s in o.material_slots:
+            if s.material:
+                mats.setdefault(s.material.name, (s.material, []))[1].append(o.name)
+    if not mats:
+        raise ToolError("NO_MATERIALS", "None of the objects has a material", hint="material_create or material_preset first")
+    report, fixed = [], []
+    area_by_mat, total_area = {}, 0.0
+    for o in objs:
+        me = o.data
+        if not len(me.polygons) or not o.material_slots:
+            continue
+        ar = np.empty(len(me.polygons))
+        me.polygons.foreach_get("area", ar)
+        mi_ = np.empty(len(me.polygons), dtype=np.int64)
+        me.polygons.foreach_get("material_index", mi_)
+        k = abs(np.linalg.det(np.array(o.matrix_world)[:3, :3])) ** (2 / 3)
+        for idx in np.unique(mi_):
+            if idx < len(o.material_slots) and o.material_slots[idx].material:
+                nm = o.material_slots[idx].material.name
+                area_by_mat[nm] = area_by_mat.get(nm, 0.0) + float(ar[mi_ == idx].sum()) * k
+        total_area += float(ar.sum()) * k
+    for name, (mat, users) in sorted(mats.items()):
+        b = _bsdf(mat)
+        rec = {"material": name, "objects": users[:8]}
+        if b is None:
+            rec["checked"] = False
+            report.append(rec)
+            continue
+        bc, met, rough = _inp(b, "Base Color"), _inp(b, "Metallic"), _inp(b, "Roughness")
+        metallic = None if met.is_linked else float(met.default_value)
+        r = None if rough.is_linked else float(rough.default_value)
+        rec.update({"metallic": "texture" if metallic is None else round(metallic, 3), "roughness": "varied" if r is None else round(r, 3)})
+        is_metal = metallic is not None and metallic >= 0.5
+        low = name.lower()
+        tw = _inp(b, "Transmission Weight")
+        ew, ecol = _inp(b, "Emission Strength"), _inp(b, "Emission Color")
+        clear = (tw is not None and (tw.is_linked or tw.default_value > 0.3)) or any(w in low for w in ("glass", "window", "lens", "water"))
+        glowing = ew is not None and (ew.is_linked or ew.default_value > 0.05) and ecol is not None and (ecol.is_linked or max(ecol.default_value[:3]) > 0.02)
+        deliberate_dark = any(w in low for w in DARK_OK)
+        share = area_by_mat.get(name, 0.0) / max(1e-12, total_area)
+        rec["area_share"] = round(share, 3)
+        srgb = rng = None
+        if not bc.is_linked:
+            srgb = _to_srgb(bc.default_value[:3]) * 255
+            rec["base_color_srgb"] = [int(round(v)) for v in srgb]
+        else:
+            ups = _upstream(bc)
+            img = next((n.image for n in ups if n.type == "TEX_IMAGE" and n.image), None)
+            ramp = next((n for n in ups if n.type == "VALTORGB"), None)
+            if img is not None:
+                rng = _image_range(img)
+            elif ramp is not None:
+                s = _to_srgb(np.array([e.color[:3] for e in ramp.color_ramp.elements]))
+                mx = s.max(axis=1)
+                rng = {"low": float((s @ LUMA).min()), "high": float((s @ LUMA).max()), "max_channel_98": float(mx.max()),
+                       "max_channel_2": float(mx.min())}
+            if rng:
+                rec["base_color_range"] = {k: int(round(v * 255)) for k, v in rng.items()}
+        mi = []
+
+        def flag(sev, problem, fx, why):
+            mi.append(problem)
+            add(sev, "%s: %s" % (name, problem), users, fx, why)
+        if is_metal:
+            top = srgb.max() if srgb is not None else (rng["max_channel_98"] * 255 if rng else None)
+            if top is not None and top < 180:
+                flag("medium", "metal is too dark (brightest channel %d of 255; real metals reflect 180-255)" % top,
+                     "Raise the base colour: steel ~[0.75,0.76,0.77], aluminium ~[0.91,0.92,0.92], gold ~[1.0,0.86,0.57] (sRGB 0-1); or fix=safe.",
+                     "Dark metal reads as black plastic: a metal's base colour is its reflectance, not a paint colour.")
+        elif not clear and not glowing:
+            if srgb is not None:
+                if srgb.max() < dark and not deliberate_dark:
+                    flag("medium", "albedo darker than anything real (brightest channel %d of 255, floor %d)" % (srgb.max(), dark),
+                         "Lift it to at least %d (charcoal is about 50, black rubber 40-55); or fix=safe." % dark,
+                         "Pure black albedo swallows light: the part reads as a hole and kills bounce light.")
+                if srgb.max() > 243:
+                    flag("medium", "albedo brighter than snow (channel %d of 255, ceiling 240)" % srgb.max(),
+                         "Lower it to 240 or less (fresh snow ~235, white paint 220-230); or fix=safe.",
+                         "Albedo near 255 reflects more light than any real paint, so it blows out and loses its shading.")
+                if srgb.max() - srgb.min() > 200 and not any(w in low for w in ("emiss", "light", "led", "neon", "glow")):
+                    flag("low", "fully saturated colour (spread %d of 255)" % (srgb.max() - srgb.min()),
+                         "Real paints and plastics stay below about 150; pull it toward its own grey a little unless the look is a cartoon.",
+                         "Pure RGB primaries look computer-made.")
+            elif rng:
+                if rng["max_channel_98"] * 255 < dark and not deliberate_dark:
+                    flag("medium", "texture albedo almost all below %d of 255" % dark, "Brighten the texture (texture_adjust).",
+                         "Too-dark albedo swallows light.")
+                if rng["high"] * 255 > 245:
+                    flag("low", "texture albedo has areas over 245 of 255", "Lower the brightest values (texture_adjust).",
+                         "Albedo near white blows out.")
+            if any(w in low for w in METAL_WORDS) and not any(w in low for w in NOT_METAL_WORDS) and metallic is not None and metallic < 0.5:
+                flag("medium", "named like a metal but metallic is %.2f" % metallic,
+                     "Set metallic 1 with a bright base colour, or rename it if it is painted.",
+                     "A grey dielectric looks like grey plastic, not metal.")
+        if metallic is not None and 0.15 < metallic < 0.85 and (any(w in low for w in ("paint", "flake", "pearl")) or clear):
+            flag("low", "metallic %.2f on a %s" % (metallic, "clear material" if clear else "paint"),
+                 "Better: metallic 0 with a Coat layer (coat_weight 1, coat_roughness 0.03) for lacquer, or real transmission for glass.",
+                 "A uniform half-metal is a shortcut for a layered material; a coat layer gives the same sparkle correctly.")
+        elif metallic is not None and 0.15 < metallic < 0.85:
+            flag("medium", "half-metal (metallic %.2f)" % metallic, "Use 0 (non-metal) or 1 (metal); in-between values are only for "
+                 "thin dust, rust or paint over metal, painted on by a mask; or fix=safe.",
+                 "A surface is a metal or it is not; a uniform half value has no real counterpart and looks muddy.")
+        kind, want = _expected_rough(name)
+        if r is not None:
+            if abs(r - 0.5) < 1e-4:
+                flag("low", "roughness left at the default 0.5",
+                     "Pick it for the material%s." % (" (%s: %.2f-%.2f)" % (kind, want[0], want[1]) if want else
+                                                     " (gloss plastic 0.1-0.3, paint 0.3-0.5, wood 0.5-0.8, fabric 0.8-1)"),
+                     "Every material at 0.5 looks like the same satin plastic.")
+            elif want and not (want[0] - 0.05 <= r <= want[1] + 0.05):
+                flag("low", "roughness %.2f is unusual for %s (%.2f-%.2f)" % (r, kind, want[0], want[1]),
+                     "Move it into the range unless the look is deliberate.", "Roughness is what tells materials apart at a glance.")
+            elif share >= 0.12 and not clear and not glowing:
+                flag("low", "roughness is one constant value over %d%% of the surface" % round(100 * share), "material_audit fix=safe adds a gentle variation; apply_wear adds "
+                     "wear-driven variation.", "Real surfaces vary in gloss; a uniform value is one of the first things that reads as CG.")
+        rec["issues"] = mi
+        if fix == "safe":
+            done = []
+            if not bc.is_linked:
+                lin = np.array(bc.default_value[:3])
+                s = _to_srgb(lin) * 255
+                if is_metal and s.max() < 180:
+                    s = s * (200.0 / max(1.0, s.max())) if s.max() > 1 else np.full(3, 200.0)
+                elif not is_metal and s.max() < dark:
+                    s = s * (dark / s.max()) if s.max() > 1 else np.full(3, float(dark))
+                elif not is_metal and s.max() > 240:
+                    s = s * (240.0 / s.max())
+                new = _to_linear(np.clip(s, 0, 255) / 255)
+                if np.abs(new - lin).max() > 1e-4:
+                    bc.default_value = (float(new[0]), float(new[1]), float(new[2]), bc.default_value[3])
+                    done.append("base colour")
+            if metallic is not None and 0.15 < metallic < 0.85:
+                met.default_value = 1.0 if metallic >= 0.5 else 0.0
+                done.append("metallic")
+            if r is not None:
+                base = r
+                if abs(r - 0.5) < 1e-4 and want:
+                    base = (want[0] + want[1]) / 2
+                elif want and not (want[0] - 0.05 <= r <= want[1] + 0.05):
+                    base = min(max(r, want[0]), want[1])
+                rough.default_value = base
+                if _vary_roughness(mat, b, base):
+                    done.append("roughness variation")
+            if done:
+                fixed.append({"material": name, "changed": done})
+        report.append(rec)
+    out = _finish(issues, materials=report)
+    if fix == "safe":
+        out["fixed"] = fixed
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- bevels
+def _dihedral(me, M):
+    co, st, tot, lv, le, ev = _arrays(me, M)
+    nn, _, lp = _poly_normals_areas(co, st, tot, lv)
+    efc = np.bincount(le, minlength=len(ev))
+    e2, fa, fb = _edge_pairs(le, lp, efc)
+    ang = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", nn[fa], nn[fb]), -1, 1)))
+    ln = np.linalg.norm(co[ev[e2, 0]] - co[ev[e2, 1]], axis=1)
+    return ang, ln
+
+
+def _sharp_share(ang, ln, sharp_deg=75):
+    bent = ln[ang > 20].sum()
+    return float(ln[ang >= sharp_deg].sum() / bent) if bent > 0 else 0.0, float(ln[ang < 5].sum() / max(1e-12, ln.sum()))
+
+
+def _face_areas(o, dg):
+    """Face areas of the evaluated mesh as shares of its total area (a few big flat faces = a hard-surface panel object)."""
+    eo = o.evaluated_get(dg)
+    me = eo.to_mesh()
+    try:
+        ar = np.empty(len(me.polygons))
+        me.polygons.foreach_get("area", ar)
+    finally:
+        eo.to_mesh_clear()
+    return ar / max(1e-20, ar.sum()) if len(ar) else np.zeros(1)
+
+
+@tool("bevel_audit")
+def bevel_audit(a):
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to check")
+    issues, add = _issues()
+    dg = bpy.context.evaluated_depsgraph_get()
+    per, widths = [], []
+    lo_, hi_ = core.world_bbox(objs)
+    whole = max(1e-9, (hi_ - lo_).length)
+    for o in objs:
+        eo = o.evaluated_get(dg)
+        me = eo.to_mesh()
+        try:
+            if not len(me.polygons):
+                continue
+            ang, ln = _dihedral(me, np.array(o.matrix_world))
+        finally:
+            eo.to_mesh_clear()
+        dims = [d for d in o.dimensions if d > 1e-6]
+        if not dims:
+            continue
+        L, small = max(dims), min(dims)
+        sharp_share, flat_share = _sharp_share(ang, ln)
+        big_faces = float(np.sort(_face_areas(o, dg))[::-1][:24].sum())
+        hard = flat_share > 0.5 or sharp_share > 0.4 or big_faces > 0.55
+        soft = any(w in (o.name + " " + " ".join(s.material.name for s in o.material_slots if s.material)).lower() for w in SOFT_WORDS)
+        kind = a["kind"] if a["kind"] != "auto" else ("hard_surface" if hard and not soft else "organic")
+        bevels = [m for m in o.modifiers if m.type == "BEVEL" and m.show_render]
+        subs = [m for m in o.modifiers if m.type == "SUBSURF" and m.show_render]
+        scaled = any(abs(s - 1) > 1e-3 for s in o.scale)
+        rec = {"object": o.name, "kind": kind, "size": rnd(L, 4), "sharp_edge_share": round(sharp_share, 3),
+               "bevel_modifiers": [], "subdivision": bool(subs)}
+        n = o.name
+        for m in bevels:
+            if m.offset_type == "PERCENT":
+                rec["bevel_modifiers"].append({"name": m.name, "percent": m.width_pct, "segments": m.segments})
+                continue
+            ws = m.width * max(abs(s) for s in o.scale)
+            widths.append((n, ws))
+            ratio = ws / L
+            rec["bevel_modifiers"].append({"name": m.name, "width": rnd(ws, 5), "share_of_size": round(ratio, 5), "segments": m.segments,
+                                           "harden_normals": m.harden_normals})
+            if ws > 0.25 * small:
+                add("high", "bevel on %s (%.4f m) eats over a quarter of its thinnest side (%.4f m)" % (n, ws, small), [n],
+                    "modifier_configure the bevel width down to 1-5% of the thin side.",
+                    "An oversized bevel rounds the whole part into a pill and destroys the silhouette.")
+            elif kind == "hard_surface" and ratio > 0.03:
+                add("medium", "bevel on %s is %.1f%% of its size" % (n, 100 * ratio), [n],
+                    "Use about 0.2-1.5% of the longest side for a real object (a 30 cm radio: 1-3 mm).",
+                    "Big bevels make a real object read as a soft toy or a miniature.")
+            elif ratio < 0.0005:
+                add("low", "bevel on %s is only %.3f%% of its size" % (n, 100 * ratio), [n],
+                    "Raise it to about 0.2-1% of the longest side so the edge catches a highlight.",
+                    "A bevel smaller than a pixel at the camera distance does nothing.")
+            if m.segments == 1 and not m.harden_normals and not any(x.type == "WEIGHTED_NORMAL" for x in o.modifiers):
+                add("low", "single-segment bevel on %s without hardened or weighted normals" % n, [n],
+                    "Set segments 2-3, or harden_normals=true with a WeightedNormal modifier after it.",
+                    "A one-segment chamfer with smooth shading leaves dark gradients across the big faces.")
+        if scaled and bevels:
+            add("medium", "%s has unapplied scale under a bevel" % n, [n], "apply_transforms before bevelling.",
+                "Bevel width is measured before the object scale, so the edges come out uneven and the wrong size.")
+        if kind == "hard_surface" and not bevels and sharp_share > 0.5:
+            add("medium" if L >= 0.2 * whole else "low", "%s has razor-sharp edges (%d%% of its corner length is unbevelled)" % (n, round(100 * sharp_share)), [n],
+                "bevel_hard_edges objects=[\"%s\"], or edge_analysis mark=bevel_weight add_modifiers=true." % n,
+                "Nothing real has a perfectly sharp edge; a small bevel catches the light that defines the form.")
+        if subs and len(o.data.polygons) and len(o.data.polygons) < 4000:
+            me0 = o.data
+            ang0, ln0 = _dihedral(me0, np.array(o.matrix_world))
+            cage_sharp, _ = _sharp_share(ang0, ln0, 60)
+            attr = me0.attributes.get("crease_edge")
+            has_crease = False
+            if attr is not None and len(me0.edges):
+                cv = np.empty(len(me0.edges))
+                attr.data.foreach_get("value", cv)
+                has_crease = bool(cv.max() > 0.5)
+            if not has_crease and cage_sharp > 0.5:
+                add("medium", "subdivision melts the corners of %s (no creases or support loops)" % n, [n],
+                    "edge_analysis object=\"%s\" mark=crease add_modifiers=true, or add support loops next to each hard edge." % n,
+                    "Subdivision rounds every unsupported corner into a blob.")
+        per.append(rec)
+    if len(widths) >= 2:
+        ws = [w for _, w in widths]
+        if max(ws) / max(1e-9, min(ws)) > 4:
+            add("low", "bevel sizes vary %.0fx across the parts" % (max(ws) / min(ws)), [n for n, _ in widths],
+                "Use one bevel size for parts of the same material and scale (larger only for big cast parts).",
+                "Consistent edge sizes make an assembly read as one manufactured object.")
+    return _finish(issues, objects=per)
+
+
+# ----------------------------------------------------------------------------------------------- render
+def _dilate(mask, r):
+    out = mask.copy()
+    for _ in range(r):
+        m = out.copy()
+        m[1:, :] |= out[:-1, :]
+        m[:-1, :] |= out[1:, :]
+        m[:, 1:] |= out[:, :-1]
+        m[:, :-1] |= out[:, 1:]
+        out = m
+    return out
+
+
+@tool("render_audit")
+def render_audit(a):
+    from . import tools_eye as eye
+    sc = core.scene()
+    cam = bpy.data.objects.get(a["camera"]) if a.get("camera") else sc.camera
+    if cam is None or cam.type != "CAMERA":
+        raise ToolError("NO_CAMERA", "No camera to audit through", hint="camera_create objects=[...] or studio_shot first")
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to look for in the picture")
+    d = os.path.join(core.out_dir(), "audit")
+    os.makedirs(d, exist_ok=True)
+    path = a.get("image")
+    rendered = False
+    if path:
+        if not os.path.isfile(path):
+            raise ToolError("NOT_FOUND", "No image at %s" % path)
+    else:
+        path = os.path.join(d, "render_audit.png")
+        r = sc.render
+        keep = r.resolution_percentage
+        r.resolution_percentage = max(5, min(100, int(100 * 800 / max(1, r.resolution_x))))
+        try:
+            core.run("render_final", filepath=path, camera=cam.name)
+        finally:
+            r.resolution_percentage = keep
+        rendered = True
+    img = eye.read_png(path)
+    h, w = img.shape[:2]
+    step = max(1, int(math.ceil(max(w, h) / a["max_size"])))
+    img = img[::step, ::step]
+    h, w = img.shape[:2]
+    cd = cam.data
+    lens, ortho = None, 1.0
+    if cd.type == "ORTHO":
+        ortho = cd.ortho_scale
+    else:
+        fit = cd.sensor_fit if cd.sensor_fit != "AUTO" else ("HORIZONTAL" if w >= h else "VERTICAL")
+        sensor = cd.sensor_height if (fit == "VERTICAL" and cd.sensor_fit == "VERTICAL") else cd.sensor_width
+        lens = cd.lens * 36.0 / max(1e-6, sensor)
+    sil = os.path.join(d, "_mask.png")
+    eye.render_to_file(sil, cam.matrix_world.copy(), ortho, (w, h), "silhouette", "auto", objs, True, perspective_lens=lens)
+    mask = eye.read_png(sil)[..., 3] > 0.5
+    os.remove(sil)
+    if mask.shape != (h, w):
+        raise ToolError("MASK_MISMATCH", "The picture is %dx%d but the mask came out %dx%d" % (w, h, mask.shape[1], mask.shape[0]),
+                        hint="Pass a picture rendered from the scene camera, or leave image empty to render one.")
+    issues, add = _issues()
+    names = [o.name for o in objs]
+    rgb = np.clip(img[..., :3], 0, 1)
+    lum = rgb @ LUMA
+    m = {"image": path, "rendered": rendered, "size": [w, h]}
+    if mask.sum() < 20:
+        add("high", "the subject is not visible from the camera", names, "camera_create objects=[...] view=three_quarter, or studio_shot.",
+            "Nothing to judge: the camera does not see the model.")
+        return _finish(issues, **m)
+    ys, xs = np.nonzero(mask)
+    fill_w, fill_h = (xs.max() - xs.min() + 1) / w, (ys.max() - ys.min() + 1) / h
+    border = bool(mask[0, :].any() or mask[-1, :].any() or mask[:, 0].any() or mask[:, -1].any())
+    subj, bg = lum[mask], lum[~mask]
+    lin = _to_linear(subj)
+    p10, p90, med = np.percentile(lin, 10), np.percentile(lin, 90), float(np.median(subj))
+    ratio = float(p90 / max(1e-4, p10))
+    clipped = float((rgb[mask].max(axis=1) >= 0.995).mean())
+    crushed = float((subj < 0.02).mean())
+    ring_out = _dilate(mask, 4) & ~mask
+    ring_in = mask & _dilate(~mask, 4)
+    t = max(8, min(h, w) // 10)
+    diffs = []
+    for y0 in range(0, h, t):
+        for x0 in range(0, w, t):
+            ri, ro = ring_in[y0:y0 + t, x0:x0 + t], ring_out[y0:y0 + t, x0:x0 + t]
+            if ri.sum() >= 4 and ro.sum() >= 4:
+                L_ = lum[y0:y0 + t, x0:x0 + t]
+                diffs.append(abs(float(L_[ri].mean()) - float(L_[ro].mean())))
+    diffs = np.array(diffs) if diffs else np.array([1.0])
+    edge_contrast = float(np.median(diffs))
+    weak_outline = float((diffs < 0.04).mean())
+    m.update({"subject_fill": [round(float(fill_w), 3), round(float(fill_h), 3)], "subject_area": round(float(mask.mean()), 3),
+              "touches_frame": border, "subject_median": round(med, 3), "background_mean": round(float(bg.mean()), 3) if bg.size else None,
+              "clipped_share": round(clipped, 4), "crushed_share": round(crushed, 4), "light_ratio": round(ratio, 2),
+              "edge_contrast": round(edge_contrast, 3), "weak_outline_share": round(weak_outline, 3)})
+    if border:
+        add("high", "the subject is cut off by the frame", names, "studio_shot margin=1.2, or camera_create objects=[...] to frame it whole.",
+            "A cropped subject reads as a mistake unless it is a deliberate close-up.")
+    big = max(fill_w, fill_h)
+    if big < 0.45:
+        add("medium", "the subject fills only %d%% of the frame" % round(100 * big), names,
+            "Move the camera closer or use a longer lens; studio_shot frames it at about 70-85%.",
+            "A small subject in a big empty frame hides every detail you modelled.")
+    elif big > 0.97 and not border:
+        add("low", "no breathing room around the subject", names, "Pull back a little (studio_shot margin=1.15).",
+            "A subject touching the frame edges looks cramped.")
+    if clipped > 0.08:
+        add("medium", "%d%% of the subject is blown out to white" % round(100 * clipped), names,
+            "render_settings exposure=%.1f (or lower the key light), and view_transform AgX." % -max(0.5, round(math.log2(1 + 10 * clipped), 1)),
+            "Clipped highlights lose all shape and colour.")
+    if crushed > 0.2:
+        add("medium", "%d%% of the subject is crushed to black" % round(100 * crushed), names,
+            "Raise the fill light or the world strength (lighting_preset preset=three_point), or raise exposure.",
+            "Shadows with no detail hide the form; a fill at a half to a quarter of the key keeps it readable.")
+    if med < 0.18:
+        add("medium", "the subject is underexposed (median brightness %.2f)" % med, names,
+            "render_settings exposure=%.1f" % min(3.0, round(math.log2(0.45 / max(0.02, med)), 1)),
+            "A dark render hides the modelling and materials.")
+    elif med > 0.85:
+        add("medium", "the subject is washed out (median brightness %.2f)" % med, names,
+            "render_settings exposure=%.1f" % max(-3.0, round(math.log2(0.55 / med), 1)), "A washed-out render loses contrast and colour.")
+    if weak_outline > 0.6:
+        add("medium", "the subject blends into the background along %d%% of its outline" % round(100 * weak_outline), names,
+            "Make the backdrop clearly lighter or darker than the subject (studio_shot backdrop=...), or add a rim light.",
+            "Without separation the silhouette, the strongest read of a model, disappears.")
+    if ratio < 1.6:
+        add("low", "flat lighting (bright to dark ratio %.1f:1)" % ratio, names,
+            "lighting_preset preset=three_point: key about 2-4x the fill, 15-45 degrees off the camera and above it.",
+            "Shape comes from light falling off across the form; even light flattens it.")
+    return _finish(issues, **m)
+
+
+# ----------------------------------------------------------------------------------------------- detail hierarchy
+@tool("detail_hierarchy")
+def detail_hierarchy(a):
+    from .tools_analysis import _islands, world_mesh
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to check")
+    dg = bpy.context.evaluated_depsgraph_get()
+    parts = []      # (label, world verts)
+    for o in objs:
+        co, faces = world_mesh(o, dg)
+        if not faces:
+            continue
+        isl = np.array(_islands(len(co), faces))
+        fv = {}
+        for f, r in zip(faces, isl):
+            fv.setdefault(r, set()).update(f)
+        groups = sorted(fv.values(), key=len, reverse=True)[:400]
+        for k, vs in enumerate(groups):
+            parts.append(("%s#%d" % (o.name, k) if len(groups) > 1 else o.name, co[np.fromiter(vs, dtype=np.int64)]))
+    if not parts:
+        raise ToolError("NO_FACES", "Nothing with faces to measure")
+    allv = np.concatenate([p[1] for p in parts])
+    D = float(np.linalg.norm(allv.max(axis=0) - allv.min(axis=0)))
+    # a part's visual size is its second-largest extent: a long thin board is a secondary form, not a primary mass
+    sizes = [float(np.sort(p[1].max(axis=0) - p[1].min(axis=0))[1]) for p in parts]
+    tiers = {"big": [], "medium": [], "small": []}
+    for (label, _), s in zip(parts, sizes):
+        tiers["big" if s >= 0.35 * D else ("medium" if s >= 0.1 * D else "small")].append((label, s))
+    issues, add = _issues()
+    names = [o.name for o in objs]
+    counts = {k: len(v) for k, v in tiers.items()}
+    if counts["medium"] == 0 and counts["small"] == 0:
+        add("medium", "only primary shapes (%d big part%s, nothing medium or small)" % (counts["big"], "" if counts["big"] == 1 else "s"), names,
+            "Add secondary forms (panels, trims, a base, a lid: 10-35% of the size), then small details (screws, buttons, vents: under 10%) "
+            "with cut_details, surface_panel, create_knob, create_grille.",
+            "Viewers read a model big, then medium, then small; with only big shapes it still looks like a blockout.")
+    elif counts["medium"] == 0:
+        add("low", "no medium-sized forms between the big shapes and the small details", names,
+            "Add secondary forms (10-35% of the size) for the details to sit on.", "Details jumping straight from big to tiny look scattered.")
+    if len(sizes) >= 4 and max(sizes) / max(1e-9, min(sizes)) < 2:
+        add("low", "every part is about the same size", names, "Vary the scale of parts: a few big, some medium, many small.",
+            "Same-sized parts give the eye nowhere to rest and nothing to follow.")
+    coverage = None
+    big = [p[1] for p, s in zip(parts, sizes) if s >= 0.35 * D]
+    det = [p[1] for p, s in zip(parts, sizes) if s < 0.35 * D]
+    if big and det:
+        pts = np.concatenate(big)
+        if len(pts) > 4000:
+            pts = pts[np.random.default_rng(0).choice(len(pts), 4000, replace=False)]
+        dv = np.concatenate(det)
+        kd = KDTree(len(dv))
+        for i, v in enumerate(dv):
+            kd.insert(v, i)
+        kd.balance()
+        r = 0.06 * D
+        coverage = sum(1 for p in pts if kd.find(Vector(p))[2] <= r) / len(pts)
+        if coverage > 0.7 and counts["small"] >= 6:
+            add("low", "details cover %d%% of the main surfaces: no calm areas left" % round(100 * coverage), names,
+                "Cluster details where the object works (controls, joints, openings) and leave some large surfaces plain.",
+                "Rest areas are what make the detailed areas read; detail everywhere becomes noise.")
+    return _finish(issues, assembly_size=rnd(D, 4), counts=counts,
+                   tiers={k: [{"part": lbl, "size": rnd(s, 4)} for lbl, s in sorted(v, key=lambda x: -x[1])[:12]] for k, v in tiers.items()},
+                   detail_coverage=None if coverage is None else round(coverage, 3))
+
+
+# ----------------------------------------------------------------------------------------------- proportions
+STYLE_HEADS = {"realistic": (6.8, 8.0), "heroic": (7.8, 9.0), "stylized": (4.0, 6.5), "chibi": (2.0, 3.6)}
+
+
+@tool("proportion_check")
+def proportion_check(a):
+    from .tools_analysis import world_mesh
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to measure")
+    dg = bpy.context.evaluated_depsgraph_get()
+    allv = np.concatenate([world_mesh(o, dg)[0] for o in objs])
+    zmin, zmax = float(allv[:, 2].min()), float(allv[:, 2].max())
+    H = zmax - zmin
+    if H <= 1e-6:
+        raise ToolError("FLAT", "The figure has no height")
+    head_obj = bpy.data.objects.get(a["head"]) if a.get("head") else None
+    if a.get("head") and head_obj is None:
+        raise ToolError("NOT_FOUND", "No object named %r" % a["head"])
+    if head_obj is None and len(objs) > 1:
+        head_obj = next((o for o in objs if "head" in o.name.lower()), None)
+    if head_obj is not None:
+        method = "head object %s" % head_obj.name
+        hv = world_mesh(head_obj, dg)[0]
+        head_top, chin = float(hv[:, 2].max()), float(hv[:, 2].min())
+    else:
+        # the neck is the narrowest horizontal slice in the top third of the figure; the chin sits a little above it
+        method = "narrowest slice (the neck) in the top of the figure"
+        z0 = zmax - H * 0.4
+        top = allv[allv[:, 2] > z0]
+        bins = 40
+        edges = np.linspace(z0, zmax, bins + 1)
+        widths = np.full(bins, np.inf)
+        for i in range(bins):
+            s = top[(top[:, 2] >= edges[i]) & (top[:, 2] < edges[i + 1])]
+            if len(s) > 3:
+                widths[i] = np.ptp(s[:, 0]) + np.ptp(s[:, 1])
+        lo_i = int(np.argmin(widths[2:bins - 4]) + 2)
+        head_top, chin = zmax, float(edges[lo_i + 1])
+    head_h = max(1e-6, head_top - chin)
+    heads = H / head_h
+    style = a["style"]
+    lo, hi = STYLE_HEADS[style]
+    issues, add = _issues()
+    names = [o.name for o in objs]
+    out = {"height": rnd(H, 4), "head_height": rnd(head_h, 4), "heads_tall": round(heads, 2), "style": style,
+           "expected_heads": [lo, hi], "head_measured_by": method}
+    if heads < lo - 0.25:
+        add("medium", "the head is too big for a %s figure (%.1f heads tall, expected %.1f-%.1f)" % (style, heads, lo, hi), names,
+            "Scale the head down or lengthen the legs (most extra height belongs in the legs).",
+            "Head count is the first proportion anyone reads in a figure.")
+    elif heads > hi + 0.25:
+        add("medium", "the head is too small for a %s figure (%.1f heads tall, expected %.1f-%.1f)" % (style, heads, lo, hi), names,
+            "Scale the head up, or pick the style that matches.", "Head count is the first proportion anyone reads in a figure.")
+    eye_objs = [bpy.data.objects[n] for n in (a.get("eyes") or []) if n in bpy.data.objects]
+    if not eye_objs:
+        eye_objs = [o for o in core.scene_objects() if o.type == "MESH" and "eye" in o.name.lower()
+                    and not any(w in o.name.lower() for w in ("brow", "lash", "lid", "socket"))][:2]
+    if len(eye_objs) >= 2:
+        ec = []
+        for o in eye_objs[:2]:
+            ev_ = world_mesh(o, dg)[0]
+            ec.append((ev_.max(axis=0) + ev_.min(axis=0)) / 2 if len(ev_) else np.array(o.matrix_world.translation))
+        ew = float(np.mean([max(min(o.dimensions[0], o.dimensions[1]), 1e-6) for o in eye_objs[:2]]))
+        ez = float(np.mean([c[2] for c in ec]))
+        eye_line = (head_top - ez) / head_h
+        gap = float(np.linalg.norm(ec[0][:2] - ec[1][:2]) - ew)
+        out.update({"eye_line_from_top": round(eye_line, 3), "eye_gap_in_eye_widths": round(gap / ew, 2)})
+        want = (0.42, 0.56) if style in ("realistic", "heroic") else (0.45, 0.7)
+        if eye_line < want[0]:
+            add("medium", "the eyes sit too high on the head (%d%% down from the top, expected %d-%d%%)" % (100 * eye_line, 100 * want[0], 100 * want[1]),
+                names, "Move the eyes down toward the middle of the head (top of the skull to the chin).",
+                "Eyes too high are the most common face mistake: the skull above them looks missing.")
+        elif eye_line > want[1]:
+            add("low", "the eyes sit low on the head (%d%% down from the top)" % (100 * eye_line), names,
+                "Move them up toward the middle unless the style is a baby-faced cartoon.", "Low eyes read as a baby or a very stylised face.")
+        gw = (0.7, 1.4) if style in ("realistic", "heroic") else (0.3, 1.8)
+        if not gw[0] <= gap / ew <= gw[1]:
+            add("low", "the gap between the eyes is %.1f eye widths (expected %.1f-%.1f)" % (gap / ew, gw[0], gw[1]), names,
+                "Space the eyes about one eye width apart.", "Eye spacing sets the face: too close looks mean, too wide looks odd.")
+    return _finish(issues, **out)
