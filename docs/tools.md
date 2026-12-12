@@ -1,6 +1,6 @@
 # ModelForge tool reference
 
-Generated from `schema/tools.json` (schema version 0.7.1) by `python scripts/build.py`. Do not edit by hand.
+Generated from `schema/tools.json` (schema version 0.8.0) by `python scripts/build.py`. Do not edit by hand.
 
 154 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
