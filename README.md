@@ -14,13 +14,6 @@ and measure every result.
 built with Python scripts through a general-purpose Blender add-on, not with ModelForge's tools. It is here to
 show what an AI can do in Blender.*
 
-*This one was built with ModelForge tools only, from one side-view picture. [How it was made](examples/pistol/).*
-
-| | |
-|---|---|
-| ![Painted crate](docs/images/crate.png) | ![Generated materials](docs/images/materials.png) |
-| Painted with PBR maps: paint, rust, bare edges, rivets | Eight generated tiling materials |
-
 ## Start here
 
 | I want to... | Read |
