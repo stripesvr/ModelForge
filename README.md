@@ -2,6 +2,8 @@
 
 **Let an AI model in Blender, and check its own work.**
 
+**Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
+
 ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 133 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
