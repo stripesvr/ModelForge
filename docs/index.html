@@ -31,7 +31,8 @@ nav .wrap{display:flex;align-items:center;height:64px}
 .btn.sm{padding:8px 16px;font-size:14.5px}
 .btn.line{background:none;color:var(--text);border:1px solid var(--line2)} .btn.line:hover{background:var(--card2)}
 
-header{padding:84px 0 96px}
+header{min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:center;padding:56px 0 72px}
+header>.wrap{width:100%}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
 .tag{display:inline-block;font-size:13.5px;color:var(--accent);border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.08);padding:5px 12px;border-radius:999px;margin-bottom:22px}
 h1{font-size:clamp(40px,5.2vw,66px);line-height:1.03;letter-spacing:-.04em;margin:0 0 20px;font-weight:700}
@@ -118,7 +119,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:940px){.hero{grid-template-columns:1fr;gap:44px} .g3,.g4{grid-template-columns:1fr 1fr} header{padding:60px 0 72px}}
+@media (max-width:940px){.hero{grid-template-columns:1fr;gap:44px} .g3,.g4{grid-template-columns:1fr 1fr} header{padding:44px 0 56px}}
 @media (max-width:620px){
   .links a.hide{display:none} .links{gap:16px}
   .g3{grid-template-columns:1fr} .split{grid-template-columns:1fr} .chat{border-right:0;border-bottom:1px solid var(--line);min-height:0} #vp{min-height:260px}
