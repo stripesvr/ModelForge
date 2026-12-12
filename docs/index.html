@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ModelForge: let an AI model in Blender</title>
+<title>ModelForge: let AI model well in Blender</title>
 <meta name="description" content="A free Blender add-on that lets Claude and other AIs build 3D models in your Blender and check their own work.">
 <style>
 :root{
@@ -33,7 +33,7 @@ nav .wrap{display:flex;align-items:center;height:64px}
 
 header{min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);display:flex;align-items:center;padding:56px 0 72px}
 header>.wrap{width:100%}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:56px;align-items:center;max-width:1560px}
 .tag{display:inline-block;font-size:13.5px;color:var(--accent);border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.08);padding:5px 12px;border-radius:999px;margin-bottom:22px}
 h1{font-size:clamp(40px,5.2vw,66px);line-height:1.03;letter-spacing:-.04em;margin:0 0 20px;font-weight:700}
 h1 span{color:var(--accent)}
@@ -47,15 +47,18 @@ h1 span{color:var(--accent)}
 .demo .bar span{margin-left:8px}
 .demo .bar em{margin-left:auto;font-style:normal;display:flex;align-items:center;gap:7px;color:var(--mute)}
 .demo .bar em::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.split{display:grid;grid-template-columns:230px 1fr}
-.chat{padding:16px 14px;border-right:1px solid var(--line);min-height:330px;font-size:13px}
+.split{display:grid;grid-template-columns:270px 1fr}
+.chat{padding:20px 18px;border-right:1px solid var(--line);font-size:15px}
 .you{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);line-height:1.45;margin-bottom:14px;min-height:60px}
-.calls{font:12.5px/1.9 var(--mono);color:var(--mute)}
+.calls{font:14px/2.1 var(--mono);color:var(--mute)}
 .calls div{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calls div.on{opacity:1;transform:none}
 .calls div::before{content:"\2713";color:var(--ok);margin-right:8px}
 .calls div.done{color:var(--text)} .calls div.done::before{content:"\25CF";color:var(--accent)}
-#vp{display:block;width:100%;height:100%;min-height:330px;background:radial-gradient(120% 90% at 50% 20%,#1b1b20,#0d0d10)}
+.stage{position:relative;height:clamp(380px,62vh,680px);background:radial-gradient(120% 90% at 50% 20%,#1b1b20,#0d0d10)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block} #gl{opacity:0}
+.stage{cursor:grab;touch-action:pan-y;user-select:none} .stage.grab{cursor:grabbing}
+.hint{position:absolute;right:14px;bottom:12px;font-size:12.5px;color:var(--dim);pointer-events:none}
 
 section{padding:88px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.12;margin:0 0 12px;font-weight:650}
@@ -122,7 +125,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 @media (max-width:940px){.hero{grid-template-columns:1fr;gap:44px} .g3,.g4{grid-template-columns:1fr 1fr} header{padding:44px 0 56px}}
 @media (max-width:620px){
   .links a.hide{display:none} .links{gap:16px}
-  .g3{grid-template-columns:1fr} .split{grid-template-columns:1fr} .chat{border-right:0;border-bottom:1px solid var(--line);min-height:0} #vp{min-height:260px}
+  .g3{grid-template-columns:1fr} .split{grid-template-columns:1fr} .chat{border-right:0;border-bottom:1px solid var(--line);min-height:0} .stage{height:300px}
   .vs .r{grid-template-columns:1fr} .vs .r:first-child{display:none} .vs .r>*{padding:8px 16px} .vs .r>:nth-child(1){padding-top:14px;color:var(--text);font-weight:600}
   .vs .r>:nth-child(2)::before{content:"Script-based: "} .vs .r>:nth-child(3)::before{content:"ModelForge: ";color:var(--accent)}
   .vs .r>:nth-child(3){border-left:0;padding-bottom:14px}
@@ -147,12 +150,12 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 <header id="top"><div class="wrap hero">
   <div>
     <div class="tag">Free and open source</div>
-    <h1>Let an AI model in <span>Blender.</span></h1>
+    <h1>Let AI Model Well In <span>Blender.</span></h1>
     <p class="lede">An add-on that lets Claude and other AIs build 3D models in your Blender, and check their own work.</p>
     <div class="cta"><a class="btn" href="#setup">Set it up</a><a class="btn line" href="#does">See what it does</a></div>
   </div>
   <div class="demo" aria-hidden="true">
-    <div class="bar"><i></i><i></i><i></i><span>Blender</span><em>ModelForge connected</em></div>
+    <div class="bar"><i></i><i></i><i></i><span>Demo</span><em>ModelForge connected</em></div>
     <div class="split">
       <div class="chat">
         <div class="you" id="you"></div>
@@ -160,7 +163,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
           <div>guide</div><div>create_profile_mesh</div><div>create_profile_mesh</div><div>bevel_hard_edges</div><div>validate_mesh</div><div>studio_shot</div><div class="done">finished</div>
         </div>
       </div>
-      <canvas id="vp"></canvas>
+      <div class="stage"><canvas id="vp"></canvas><canvas id="gl"></canvas><span class="hint">Drag to look around</span></div>
     </div>
   </div>
 </div></header>
@@ -310,22 +313,105 @@ function draw(m){
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => draw(b.dataset.m));
 draw('strong');
 
-// hero demo: a request, the tool calls, and a mug taking shape. An illustration that loops; it turns on its own.
+// hero demo: a request, the tool calls, and a mug taking shape. An illustration drawn in the browser that loops;
+// it turns on its own. The finished mug is shaded with a small physically based shader (WebGL).
 (function(){
-  const cv = document.getElementById('vp'), g = cv.getContext('2d');
+  const cv = document.getElementById('vp'), g = cv.getContext('2d'), glc = document.getElementById('gl');
   const you = document.getElementById('you'), calls = [...document.getElementById('calls').children];
   const SAY = 'Make a coffee mug, 9.5 cm tall, with a handle.';
-  const AT = [2.0, 2.8, 5.0, 6.6, 7.4, 8.2, 10.0], LOOP = 15;       // seconds each call appears
+  const AT = [2.0, 2.8, 5.0, 6.6, 7.4, 8.2, 10.0], LOOP = 16;       // seconds each call appears
+  // coarse wireframe used while it is being built
   const S = 28, PROF = [[.02,0],[.70,0],[.78,.07],[.80,.5],[.80,1.0],[.80,1.5],[.80,1.86],[.77,1.92],[.70,1.9],[.69,1.5],[.69,.9],[.67,.3],[.02,.22]];
   const body = PROF.map(([r, z]) => Array.from({length: S}, (_, j) => { const a = 2 * Math.PI * j / S; return [r * Math.cos(a), r * Math.sin(a), z]; }));
   const HS = 14, HT = 8, handle = [];
-  for (let i = 0; i <= HS; i++) {
-    const u = -Math.PI / 2 + Math.PI * i / HS, cx = .78 + .46 * Math.cos(u), cz = 1.0 + .52 * Math.sin(u), ring = [];
-    for (let j = 0; j < HT; j++) { const v = 2 * Math.PI * j / HT, rr = .085; ring.push([cx + rr * Math.cos(v) * Math.cos(u), rr * Math.sin(v), cz + rr * Math.cos(v) * Math.sin(u)]); }
-    handle.push(ring);
+  const hring = (u, v, rr) => { const cx = .78 + .46 * Math.cos(u), cz = 1.0 + .52 * Math.sin(u); return [cx + rr * Math.cos(v) * Math.cos(u), rr * 1.25 * Math.sin(v), cz + rr * Math.cos(v) * Math.sin(u)]; };
+  for (let i = 0; i <= HS; i++) { const u = -Math.PI / 2 + Math.PI * i / HS, ring = []; for (let j = 0; j < HT; j++) ring.push(hring(u, 2 * Math.PI * j / HT, .085)); handle.push(ring); }
+
+  // fine mesh for the finished look
+  function fineMesh(){
+    const pos = [], nor = [], idx = [];
+    const FP = [[0,0],[.66,0],[.74,.02],[.78,.07],[.80,.16],[.80,.6],[.80,1.2],[.80,1.82],[.795,1.88],[.775,1.912],[.748,1.92],[.722,1.906],[.706,1.86],[.70,1.6],[.70,.5],[.68,.3],[.60,.22],[0,.20]];
+    const N = 96;
+    FP.forEach(([r, z], i) => {
+      const a = FP[Math.max(i - 1, 0)], b = FP[Math.min(i + 1, FP.length - 1)];
+      let tr = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tr, tz) || 1; tr /= l; tz /= l;
+      for (let j = 0; j <= N; j++) { const t = 2 * Math.PI * j / N, c = Math.cos(t), s = Math.sin(t); pos.push(r * c, r * s, z); nor.push(tz * c, tz * s, -tr); }
+    });
+    for (let i = 0; i < FP.length - 1; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, b = a + N + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    const base = pos.length / 3, A = 56, B = 20;
+    for (let i = 0; i <= A; i++) { const u = -Math.PI / 2 + Math.PI * i / A; for (let j = 0; j <= B; j++) { const v = 2 * Math.PI * j / B, p = hring(u, v, .085), c = hring(u, v, 0); pos.push(...p); const n = [p[0] - c[0], (p[1] - c[1]) / 1.5, p[2] - c[2]], l = Math.hypot(...n) || 1; nor.push(n[0] / l, n[1] / l, n[2] / l); } }
+    for (let i = 0; i < A; i++) for (let j = 0; j < B; j++) { const a = base + i * (B + 1) + j, b = a + B + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    return {pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx)};
   }
-  let W = 0, H = 0;
-  function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  const VS = `attribute vec3 aP; attribute vec3 aN; uniform vec4 uR; uniform vec3 uV; varying vec3 vP; varying vec3 vN;
+void main(){ vP = aP; vN = aN; vec3 p = aP; p.z -= .95;
+  float x1 = p.x*uR.x + p.y*uR.y, y1 = -p.x*uR.y + p.y*uR.x, d = y1*uR.z - p.z*uR.w, up = y1*uR.w + p.z*uR.z, k = 5./(5.+d);
+  gl_Position = vec4((uV.y*.5 + x1*uV.x*k)/uV.y*2.-1., 1.-(uV.z*.52 - up*uV.x*k)/uV.z*2., d*.25, 1.); }`;
+  const FS = `precision highp float; varying vec3 vP; varying vec3 vN; uniform vec4 uR;
+float h3(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+float speck(vec3 p, float s, float th){ vec3 c = floor(p*s), f = fract(p*s) - .5; float r = h3(c);
+  return r > th ? smoothstep(.34, .12, length(f + (vec3(h3(c+7.), h3(c+13.), h3(c+29.)) - .5)*.4)) : 0.; }
+float ggx(float nh, float a){ float a2 = a*a, d = nh*nh*(a2-1.)+1.; return a2/(3.14159*d*d); }
+vec3 env(vec3 r, vec3 R, vec3 U, vec3 D, float rough){
+  float y = dot(r, U); vec3 c = mix(vec3(.035,.036,.042), vec3(.20,.21,.24), smoothstep(-.3, .9, y));
+  vec3 l = vec3(dot(r, R), y, dot(r, -D)); float w = mix(.045, .22, rough);
+  c += vec3(1.9,1.8,1.65) * smoothstep(w, 0., abs(l.x + .52) - .20) * smoothstep(w, 0., abs(l.y - .50) - .30) * step(0., l.z);
+  c += vec3(.55,.62,.8) * smoothstep(w, 0., abs(l.x - .78) - .09) * smoothstep(w, 0., abs(l.y - .1) - .42);
+  return c; }
+void main(){
+  vec3 R = vec3(uR.x, uR.y, 0.), U = vec3(-uR.y*uR.w, uR.x*uR.w, uR.z), D = vec3(-uR.y*uR.z, uR.x*uR.z, -uR.w);
+  vec3 cam = -D*5. + vec3(0,0,.95), V = normalize(cam - vP), N = normalize(vN);
+  float rad = length(vP.xy), z = vP.z; bool hand = rad > .815;
+  float inside = (!hand && rad < .76 && z > .19) ? 1. : 0.;
+  float n1 = vn(vP*5.), n2 = vn(vP*23.);
+  N = normalize(N + (vec3(n2, vn(vP*23.+9.), vn(vP*23.+31.)) - .5)*.035 + vec3(0,0,sin(z*95.)*.02*(1.-inside)*(hand?0.:1.)));
+  if (dot(N, V) < 0.) N = -N;
+  vec3 glaze = mix(vec3(.90,.855,.76), vec3(.84,.79,.69), n1);
+  float sp = max(speck(vP, 24., .93), speck(vP + 3.7, 47., .90)*.8);
+  glaze = mix(glaze, vec3(.30,.17,.09), sp*.85);
+  float rim = smoothstep(1.83, 1.915, z) * (hand ? 0. : 1.);
+  glaze = mix(glaze, vec3(.50,.29,.14), rim*.8);
+  vec3 teal = mix(vec3(.06,.25,.29), vec3(.10,.34,.37), n1);
+  vec3 clay = mix(vec3(.58,.36,.24), vec3(.48,.29,.19), n2);
+  float foot = hand ? 0. : smoothstep(.17, .13, z + (n1 - .5)*.05) * (1. - inside);
+  vec3 alb = mix(mix(glaze, teal, inside), clay, foot);
+  float rough = mix(mix(.16 + n2*.08, .10, inside), .82, foot);
+  float ao = mix(1., .42, inside*smoothstep(1.9, .25, z)) * mix(.55, 1., smoothstep(0., .22, z + (1.-foot)));
+  if (hand) ao *= mix(.6, 1., smoothstep(.8, .9, rad));
+  vec3 Lk = normalize(-.52*R + .62*U - .58*D), Lf = normalize(.8*R + .1*U - .45*D), Lr = normalize(.35*R + .45*U + .82*D);
+  vec3 col = alb * (.10 + .16*(dot(N, U)*.5 + .5)) * ao;
+  float nv = max(dot(N, V), 1e-3), a = rough*rough;
+  vec3 Ls[3]; Ls[0] = Lk; Ls[1] = Lf; Ls[2] = Lr; vec3 Lc[3]; Lc[0] = vec3(2.5,2.36,2.15); Lc[1] = vec3(.38,.44,.6); Lc[2] = vec3(1.1,1.0,.9);
+  for (int i = 0; i < 3; i++){ vec3 L = Ls[i], H = normalize(L + V); float nl = max(dot(N, L), 0.), nh = max(dot(N, H), 0.);
+    float F = .04 + .96*pow(1. - max(dot(V, H), 0.), 5.), k = (rough+1.)*(rough+1.)/8.;
+    float G = (nl/(nl*(1.-k)+k)) * (nv/(nv*(1.-k)+k));
+    col += (alb/3.14159*(1.-F) + vec3(ggx(nh, a)*F*G/(4.*nl*nv + 1e-3))) * Lc[i] * nl * ao; }
+  float Fe = .04 + (max(1.-rough, .04) - .04)*pow(1. - nv, 5.);
+  col += env(reflect(-V, N), R, U, D, rough) * Fe * 1.5 * mix(.5, 1., ao);
+  col = col*(2.51*col + .03)/(col*(2.43*col + .59) + .14);
+  gl_FragColor = vec4(pow(clamp(col, 0., 1.), vec3(1./2.2)), 1.); }`;
+  let gl = null, uR, uV, count = 0;
+  try {
+    gl = glc.getContext('webgl', {antialias: true, alpha: true, premultipliedAlpha: false});
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr); const m = fineMesh(); count = m.idx.length;
+    [['aP', m.pos], ['aN', m.nor]].forEach(([n, d]) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    uR = gl.getUniformLocation(pr, 'uR'); uV = gl.getUniformLocation(pr, 'uV'); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  } catch (e) { console.warn('ModelForge demo: WebGL not available, using the flat look.', e); gl = null; }
+
+  let W = 0, H = 0, dAz = 0, el = .36, grab = null;
+  // drag to look around; the camera stays above the floor so the underside is never shown
+  const stage = cv.parentNode;
+  stage.addEventListener('pointerdown', e => { grab = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); stage.classList.add('grab'); });
+  stage.addEventListener('pointermove', e => { if (!grab) return; dAz -= (e.clientX - grab[0]) * .008; el = Math.max(.1, Math.min(1.25, el + (e.clientY - grab[1]) * .006)); grab = [e.clientX, e.clientY]; if (calm) requestAnimationFrame(frame); });
+  ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { grab = null; stage.classList.remove('grab'); }));
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = glc.width = W * d; cv.height = glc.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); if (gl) gl.viewport(0, 0, glc.width, glc.height); }
   size(); addEventListener('resize', size);
   const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 
@@ -333,36 +419,33 @@ draw('strong');
     const t = calm ? 12 : (ms / 1000) % LOOP;
     you.textContent = SAY.slice(0, Math.floor(t / 1.6 * SAY.length));
     calls.forEach((c, i) => c.classList.toggle('on', t > AT[i] && t < LOOP - .6));
-    const bodyP = ease((t - AT[1]) / 2.0), handP = ease((t - AT[2]) / 1.3), fillP = ease((t - AT[5]) / 1.4), fade = 1 - ease((t - (LOOP - 1)) / .8);
-    const az = .5 + ms * .00035, el = .36, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), sc = Math.min(W, H) * .30;
-    const P = ([x, y, z]) => { z -= .95; const x1 = x * ca + y * sa, y1 = -x * sa + y * ca, d = y1 * ce + z * se, up = -y1 * se + z * ce, k = 5 / (5 + d); return [W / 2 + x1 * sc * k, H * .52 - up * sc * k, d]; };
-    g.clearRect(0, 0, W, H);
-    // floor grid
-    g.lineWidth = 1;
+    const bodyP = ease((t - AT[1]) / 2.0), handP = ease((t - AT[2]) / 1.3), fillP = ease((t - AT[5]) / 1.5), fade = 1 - ease((t - (LOOP - 1)) / .8);
+    const az = 2.6 + t * (2 * Math.PI / LOOP) + dAz, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), sc = Math.min(W, H) * .34;
+    const P = ([x, y, z]) => { z -= .95; const x1 = x * ca + y * sa, y1 = -x * sa + y * ca, d = y1 * ce - z * se, up = y1 * se + z * ce, k = 5 / (5 + d); return [W / 2 + x1 * sc * k, H * .52 - up * sc * k, d]; };
+    g.clearRect(0, 0, W, H); g.lineWidth = 1;
     for (let i = -6; i <= 6; i++) {
       const a = .16 * (1 - Math.abs(i) / 7); g.strokeStyle = `rgba(255,255,255,${a})`;
       let p = P([i * .5, -3, 0]), q = P([i * .5, 3, 0]); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
       p = P([-3, i * .5, 0]); q = P([3, i * .5, 0]); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
     }
-    // gather quads
-    const quads = [];
-    const nb = Math.floor(bodyP * (body.length - 1) + 1e-6);
+    if (fillP > 0) {                                   // soft contact shadow on the floor
+      const c = P([.12, 0, 0]), rx = sc * 1.25, ry = rx * se * 1.15, gr = g.createRadialGradient(c[0], c[1], 0, c[0], c[1], rx);
+      gr.addColorStop(0, `rgba(0,0,0,${.75 * fillP * fade})`); gr.addColorStop(.55, `rgba(0,0,0,${.4 * fillP * fade})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.save(); g.translate(c[0], c[1]); g.scale(1, ry / rx); g.translate(-c[0], -c[1]); g.fillStyle = gr; g.fillRect(c[0] - rx, c[1] - rx, rx * 2, rx * 2); g.restore();
+    }
+    const quads = [], nb = Math.floor(bodyP * (body.length - 1) + 1e-6), nh = Math.floor(handP * HS + 1e-6);
     for (let i = 0; i < nb; i++) for (let j = 0; j < S; j++) quads.push([body[i][j], body[i][(j + 1) % S], body[i + 1][(j + 1) % S], body[i + 1][j]]);
-    const nh = Math.floor(handP * HS + 1e-6);
     for (let i = 0; i < nh; i++) for (let j = 0; j < HT; j++) quads.push([handle[i][j], handle[i][(j + 1) % HT], handle[i + 1][(j + 1) % HT], handle[i + 1][j]]);
-    const L = [.45, -.5, .74];
-    const drawn = quads.map(q => {
-      const p = q.map(P), a = q[0], b = q[1], c = q[3];
-      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const n = Math.hypot(nx, ny, nz) || 1;
-      return {p, d: (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, s: Math.abs((nx * L[0] + ny * L[1] + nz * L[2]) / n)};
-    }).sort((a, b) => b.d - a.d);
-    drawn.forEach(({p, d, s}) => {
+    const wireA = (gl ? 1 - fillP : 1 - fillP * .82) * fade;
+    if (wireA > .01 || !gl) quads.map(q => { const p = q.map(P); return {p, d: (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4}; }).sort((a, b) => b.d - a.d).forEach(({p, d}) => {
       g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let k = 1; k < 4; k++) g.lineTo(p[k][0], p[k][1]); g.closePath();
-      const near = Math.max(0, Math.min(1, .5 - d * .45));
-      if (fillP > 0) { const v = Math.round(34 + s * 150); g.fillStyle = `rgba(${v + 22},${v},${v - 10},${fillP * fade})`; g.fill(); }
-      g.strokeStyle = `rgba(255,138,61,${(.12 + .5 * near) * (1 - fillP * .82) * fade})`; g.stroke();
+      if (!gl && fillP > 0) { g.fillStyle = `rgba(190,170,150,${fillP * fade})`; g.fill(); }
+      g.strokeStyle = `rgba(255,138,61,${(.12 + .5 * Math.max(0, Math.min(1, .5 - d * .45))) * wireA})`; g.stroke();
     });
+    if (gl) {
+      glc.style.opacity = fillP * fade;
+      if (fillP > 0) { gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform4f(uR, ca, sa, ce, se); gl.uniform3f(uV, sc, W, H); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); }
+    }
     if (!calm) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
