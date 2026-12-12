@@ -136,6 +136,16 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
   section{padding:64px 0} .row{grid-template-columns:74px 1fr 44px;gap:8px} .track{margin-right:40px} .stat b{font-size:30px} .chart{padding:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important} .rv{opacity:1;transform:none} html{scroll-behavior:auto}}
+.viewer{position:relative;height:min(72vh,640px);min-height:420px;padding:0;overflow:hidden;background:#050506}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}
+.viewer canvas:active{cursor:grabbing}
+.viewer .vhud{position:absolute;left:18px;bottom:16px;display:flex;gap:8px;align-items:center}
+.viewer .vhud button{font:600 13px system-ui;color:var(--text);background:rgba(20,20,24,.72);border:1px solid var(--line2);border-radius:9px;padding:8px 13px;cursor:pointer;backdrop-filter:blur(8px)}
+.viewer .vhud{flex-wrap:wrap;right:18px}
+.viewer .vhud button:hover{border-color:var(--accent)}
+.viewer .vhud button.hot{background:var(--accent);color:#160a02;border-color:var(--accent)}
+.viewer .vhint{position:absolute;right:18px;bottom:20px;font-size:12px;color:var(--mute)}
+.viewer .vload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;transition:opacity .6s;pointer-events:none}
 </style>
 </head>
 <body>
@@ -235,6 +245,16 @@ change anything else on my computer, and if a step fails show me the error
 and stop instead of working around it.</pre>
   </div>
   <p class="next rv">Then open Blender, start a new AI session, and ask for something. &nbsp; <a href="tutorial.html">Set it up by hand</a> &nbsp; <a href="prompting.html">How to prompt it</a></p>
+</div></section>
+
+<section id="viewer"><div class="wrap">
+  <h2 class="rv">View A Model</h2>
+  <p class="sub rv">The real game model with its full textures, running in your browser. Drag to look around, click it to zoom with the wheel.</p>
+  <div class="card viewer rv" id="vcard">
+    <canvas id="v3d" tabindex="0" aria-label="3D view of a clown monster model. Drag to rotate."></canvas>
+    <div class="vload" id="vload">Loading model…</div>
+    <div class="vhud"><button data-clip="knives" id="vknives">Extend knives</button><button id="vspin" aria-pressed="false">Turntable: off</button><button id="vreset">Reset view</button></div>
+  </div>
 </div></section>
 
 <section id="benchmarks"><div class="wrap">
@@ -456,6 +476,164 @@ void main(){
   }
   requestAnimationFrame(frame);
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+// 3D viewer: loads when it scrolls near the screen
+const card = document.getElementById('vcard');
+const start = async () => {
+  const THREE = await import('three');
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const cv = document.getElementById('v3d'), load = document.getElementById('vload');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r = new THREE.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .72;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x030102); sc.fog = new THREE.Fog(0x030102, 4.5, 10.5);
+  const pm = new THREE.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), .04).texture; sc.environmentIntensity = .06;
+  const cam = new THREE.PerspectiveCamera(34, 1, .05, 50);
+  const key = new THREE.SpotLight(0xdfe8ff, 0, 0, .34, .7, 1.4); key.position.set(.5, 6.2, 1.5);   // one hard bulb almost straight overhead: black eye sockets, long shadows key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.radius = 5; sc.add(key, key.target);
+  const rimA = new THREE.DirectionalLight(0xff3520, 0); rimA.position.set(-3, 1.6, -2.6); sc.add(rimA);
+  const rimB = new THREE.DirectionalLight(0x3a6a78, 0); rimB.position.set(3, 1.2, -3); sc.add(rimB);
+  const under = new THREE.PointLight(0xff1a08, 0, 7, 1.6); under.position.set(0, .12, 1.7); sc.add(under);   // red glow from the floor in front, lighting the face from below
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(7, 72), new THREE.MeshStandardMaterial({color: 0x0c0c0f, roughness: .55, metalness: .1}));
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+  const ctl = new OrbitControls(cam, cv);
+  ctl.enableDamping = true; ctl.dampingFactor = .08; ctl.enablePan = false; ctl.enableZoom = false; ctl.maxPolarAngle = Math.PI * .52; ctl.minPolarAngle = .25;
+  cv.addEventListener('pointerdown', () => { ctl.enableZoom = true; });
+  cv.addEventListener('pointerleave', () => { ctl.enableZoom = false; });
+  const gltf = await new GLTFLoader().loadAsync('models/clown.glb');
+  const root = gltf.scene; sc.add(root);
+  const B = {}; root.traverse(o => { if (o.isBone) B[o.name.replace(/_\d+$/, '')] = o; if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material.normalScale) o.material.envMapIntensity = 1; } });
+  const rest = {}; for (const k in B) rest[k] = B[k].quaternion.clone();
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3();                       // a skinned mesh's real bounds come from its bones, not its stored geometry
+  root.traverse(o => { if (o.isSkinnedMesh) { o.computeBoundingBox(); box.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } else if (o.isMesh) box.expandByObject(o); });
+  const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+  const H = size.y * 1.15, dist = H * 2.15;
+  ctl.target.set(mid.x, mid.y, mid.z); ctl.minDistance = H * .7; ctl.maxDistance = H * 5;
+  key.target.position.copy(ctl.target);
+  const home = new THREE.Vector3(mid.x, mid.y + H * .03, mid.z + dist * .95);   // straight on, eye level
+  const fit = () => { const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  new ResizeObserver(fit).observe(cv); fit();
+  // bone motion, applied on top of the rest pose every frame
+  const ax = {x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1)}, q = new THREE.Quaternion();
+  const turn = (name, a, ang) => { const b = B[name]; if (b && ang) b.quaternion.multiply(q.setFromAxisAngle(ax[a], ang)); };
+  const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x), seg = (t, a, b) => ease((t - a) / (b - a)), mix = (a, b, w) => a + (b - a) * w;
+  const restS = {}, restP = B.Root ? B.Root.position.clone() : null; for (const k in B) restS[k] = B[k].scale.clone();
+  const DIGIT = ['Thumb', 'Finger1', 'Finger2'], SIDES = [['L', 1], ['R', -1]];
+  // clips: each returns what the body should do at time t (seconds). k = how far each of the six digits has turned into a knife.
+  let knives = 0;                                           // the state the hands rest in: 0 fingers, 1 knives
+  const digits = f => [0, 1, 2, 3, 4, 5].map(f), hold = () => digits(() => knives);
+  const CLIPS = {
+    knives: {len: 1.9, run(t) { const to = 1 - this.from; return {k: digits(i => mix(this.from, to, seg(t, .22 * i, .22 * i + .5))), flash: to ? pop(t, i => .22 * i + .12) : 0}; }, end() { knives = 1 - this.from; }},
+    scream: {len: 2.5, run(t) { const s = seg(t, 0, .28) * (1 - seg(t, 1.6, 2.4)); return {k: hold(), s, shake: s * .5}; }},
+    walk: {len: 10, trav: 1, run(t) { return {k: hold(), gait: seg(t, 0, .9) * (1 - seg(t, 9, 10)), pace: 0, snarl: .25, travel: 2 * Math.PI * ease((t - .5) / 9), tin: seg(t, 0, .9), turn: seg(t, 0, .9) * (1 - seg(t, 8.8, 10))}; }},   // one lap, back to where it started
+    run: {len: 8.5, trav: 1, run(t) { const w = seg(t, 0, .7) * (1 - seg(t, 7.6, 8.5)); return {k: digits(i => Math.max(knives, seg(t, .08 * i, .08 * i + .45))), gait: w, pace: seg(t, .2, 1.1) * (1 - seg(t, 7.3, 8.3)), snarl: w, shake: w * .08, travel: 4 * Math.PI * ease((t - .4) / 7.7), tin: seg(t, 0, .7), turn: seg(t, 0, .7) * (1 - seg(t, 7.6, 8.5))}   /* two laps */; }, end() { knives = 1; }},
+    show: {len: 10.5, run(t) {                              // the showpiece: lights drop, the fingers turn to knives one by one, then it rears up and attacks
+      const dark = seg(t, 0, .9) * (1 - seg(t, 8.6, 10.2)), s = seg(t, 4.5, 4.85) * (1 - seg(t, 6.3, 6.9));
+      return {dark, zoom: seg(t, .4, 3.6) * (1 - seg(t, 4.3, 4.8)) * .34 - seg(t, 4.4, 4.9) * (1 - seg(t, 8.6, 10)) * .12,
+              crouch: seg(t, .3, 1.3) * (1 - seg(t, 4.1, 4.6)), k: digits(i => seg(t, 1.5 + .4 * i, 1.5 + .4 * i + .32)), flash: pop(t, i => 1.5 + .4 * i + .08) + s * (.5 + .5 * Math.sin(t * 47)),
+              s, shake: s * .7 + bump(t, 7.42, .25) * .5 + bump(t, 8.02, .25) * .5, rise: s,
+              wR: seg(t, 6.8, 7.1) * (1 - seg(t, 7.8, 8.3)), aR: seg(t, 7.3, 7.44), wL: seg(t, 7.4, 7.7) * (1 - seg(t, 8.4, 9.0)), aL: seg(t, 7.9, 8.04), lunge: seg(t, 8.5, 8.85) * (1 - seg(t, 9.3, 10.2)), snarl: seg(t, 6.6, 7) * (1 - seg(t, 9.4, 10.2)), face: 1}; }, end() { knives = 1; }},
+  };
+  function bump(t, at, w) { const x = (t - at) / w; return x < 0 || x > 1 ? 0 : Math.sin(Math.PI * x) * (1 - x); }
+  function pop(t, at) { let f = 0; for (let i = 0; i < 6; i++) f += bump(t, at(i), .3); return f; }
+  let clip = null, clipT = 0, spin = false, t0 = performance.now(), intro = calm ? 1 : 0, user = false;
+  const kb = document.getElementById('vknives');
+  const play = name => { if (clip && clip.end) clip.end(); clip = CLIPS[name]; clip.from = knives; clip.rc = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); clip.r0 = clip.rc + Math.atan2(Math.sin(root.rotation.y - clip.rc), Math.cos(root.rotation.y - clip.rc)); clipT = (performance.now() - t0) / 1000; };
+  document.querySelectorAll('[data-clip]').forEach(b => b.onclick = () => play(b.dataset.clip));
+  ctl.addEventListener('start', () => { user = true; });
+  const sb = document.getElementById('vspin');
+  sb.onclick = () => { spin = !spin; sb.textContent = 'Turntable: ' + (spin ? 'on' : 'off'); sb.setAttribute('aria-pressed', spin); };
+  document.getElementById('vreset').onclick = () => { cam.position.copy(home).add(fol); root.rotation.y = 0; };
+  cam.position.copy(home);
+  load.style.opacity = 0;
+  let vis = true; new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+  let last = t0; const GW = {L: 0, R: 0}, fol = new THREE.Vector3(), folD = new THREE.Vector3();
+  const v3 = new THREE.Vector3(), lp = new THREE.Vector3(), sh = new THREE.Vector3(), qp = new THREE.Quaternion(), qw = new THREE.Quaternion(), qi = new THREE.Quaternion();
+  const TIPS = [['Hand', 0], ['Forearm', 0], ['Blade1', .98], ['Blade2', .98], ['Blade3', .98], ['ThumbTip', .16], ['Finger1Tip', .16], ['Finger2Tip', .16]];
+  const Z = {k: null, s: 0, shake: 0, wR: 0, aR: 0, wL: 0, aL: 0, lunge: 0, crouch: 0, dark: 0, zoom: 0, flash: 0, rise: 0, face: 0, gait: 0, pace: 0, snarl: 0, travel: 0, tin: 0, turn: 0};
+  const S = Object.assign({}, Z, {k: [0, 0, 0, 0, 0, 0]}); let gph = 0, lookS = 0;      // S: the pose actually shown, eased toward what the clip asks for so nothing snaps
+  r.setAnimationLoop(now => {
+    if (!vis) return;
+    const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+    intro = Math.min(1, intro + dt / 3.2); const e = ease(intro);
+    let P = Z;
+    if (clip) { const ct = t - clipT; if (ct >= clip.len) { if (clip.end) clip.end(); clip = null; } else P = Object.assign({}, Z, clip.run(ct)); }
+    { const a = 1 - Math.exp(-dt * 11), kk = P.k || hold();
+      for (const n in Z) { if (n === 'k') kk.forEach((v, i) => { S.k[i] += (v - S.k[i]) * a; }); else if (n === 'shake' || n === 'flash' || n === 'face' || n === 'travel' || n === 'tin' || n === 'turn') S[n] = P[n]; else S[n] += (P[n] - S[n]) * a; }
+      P = S; }
+    const k = S.k; kb.textContent = (clip ? 1 - clip.from : knives) ? 'Retract knives' : 'Extend knives';
+
+    // lights: come up one by one at the start; the showpiece drops them to a red glow with a flash for every knife
+    const up = 1 - .88 * P.dark;
+    // the bulb is failing: it buzzes, dips, and now and then cuts out for a moment
+    const cut = calm ? 0 : Math.max(bump(t % 5.3, 0, .16), bump(t % 5.3, .26, .1), bump((t + 2) % 8.9, 0, .28));
+    const flick = calm ? 1 : (1 - .9 * Math.min(1, cut * 2.2)) * (.9 + .1 * Math.sin(t * 61) * Math.sin(t * 23));
+    key.intensity = 210 * ease((intro - .25) / .5) * up * flick + 420 * P.flash; rimA.intensity = 1.1 * ease(intro / .35) * (1 + 2.2 * P.dark); rimB.intensity = .5 * ease((intro - .15) / .5) * up + 5 * P.flash;
+    under.intensity = (1.6 + .5 * Math.sin(t * 1.3)) * ease(intro / .5) * (1 + 1.5 * P.dark + .8 * (1 - flick));
+    sc.environmentIntensity = .06 * up * flick;
+    cam.fov = 34 * (1 - P.zoom); cam.updateProjectionMatrix();
+    if (!user && intro < 1) cam.position.copy(home).sub(ctl.target).multiplyScalar(.45 + .55 * e).applyAxisAngle(ax.y, (1 - e) * -1.9).add(ctl.target);
+    if (P.face) root.rotation.y = Math.atan2(Math.sin(root.rotation.y), Math.cos(root.rotation.y)) * (1 - Math.min(1, dt * 5));
+    else if (spin && intro >= 1 && !clip) root.rotation.y += dt * .22;
+    if (clip && clip.trav) root.rotation.y = mix(clip.r0, clip.rc + P.travel + Math.PI / 2 * P.turn, P.tin);   // turn side-on, circle away behind its spot, come back facing you
+    for (const n in B) { B[n].quaternion.copy(rest[n]); B[n].scale.copy(restS[n]); }
+    const s = P.s, f = 1 - Math.max(s, P.rise), live = calm ? 0 : 1, br = Math.sin(t * 2.3), sw = Math.sin(t * .9), c = P.crouch, l = P.lunge, g = P.gait, pc = P.pace;
+    const gsp = mix(5.2, 7.6, pc); gph += dt * gsp; const gs = Math.sin(gph), amp = g * (1 + .7 * pc), offR = mix(Math.PI, .45, pc);   // walk: hands take turns. run: both slam down together and vault
+    // each stride is half on the hands, half in the air. In the air the body follows a real parabola: height = g * airtime^2 / 8.
+    const u = (((gph + offR / 2) / (2 * Math.PI)) % 1 + 1) % 1, onG = u < .5, v = onG ? u / .5 : (u - .5) / .5, tAir = Math.PI / gsp;
+    const air = onG ? 0 : 4 * v * (1 - v), load = onG ? Math.sin(Math.PI * v) : 0;                                // load: how hard the arms are carrying the body
+    const hop = g * (mix(.035, 9.81 * tAir * tAir / 8, pc) * air - mix(.05, .16, pc) * load), hit = amp * pc * (onG ? Math.pow(1 - v, 6) : 0);
+    // hostile: it never stops watching the camera, twitches, and snaps its jaw
+    let look = Math.atan2(cam.position.x - root.position.x, cam.position.z - root.position.z) - root.rotation.y; look = Math.atan2(Math.sin(look), Math.cos(look));
+    lookS += (Math.max(-1, Math.min(1, look)) * live - lookS) * (1 - Math.exp(-dt * 5));
+    const tw = bump(t % 3.1, 0, .22) * (Math.sin(Math.floor(t / 3.1) * 7) > 0 ? 1 : -1) * live * f, snap = bump(t % 4.3, 0, .32) * live, sn = Math.max(P.snarl, .3 * (1 - s));
+    if (restP) B.Root.position.set(restP.x, restP.y, restP.z).add(new THREE.Vector3(0, 0, 0)), root.position.set(Math.sin(root.rotation.y) * (.5 * l + amp * .2 * pc * air), -.12 * c - .1 * l + .08 * P.rise + hop, Math.cos(root.rotation.y) * (.5 * l + amp * .2 * pc * air));
+    if (clip && clip.trav) { const a = P.travel, r0 = clip.rc, lx = 1.0 * Math.sin(a), lz = -1.0 * (1 - Math.cos(a)); root.position.x += lx * Math.cos(r0) + lz * Math.sin(r0); root.position.z += lz * Math.cos(r0) - lx * Math.sin(r0); }
+    turn('Spine1', 'x', .2 * f + .035 * br * live - .16 * s + .16 * c + .2 * l + .05 * sw * live + g * (.05 + .1 * pc) + g * (.1 + .16 * pc) * load - g * pc * .14 * air);   // folds over its arms under its own weight, opens up in the air turn('Spine2', 'x', .16 * f + .04 * br * live - .14 * s + .16 * c + .14 * l + g * .05 * pc);
+    turn('Spine2', 'y', amp * .16 * gs * (1 - pc)); turn('Spine3', 'z', .04 * sw * live + amp * .12 * gs * (1 - pc)); turn('Spine3', 'y', .5 * (P.wR * (P.aR - .45) - P.wL * (P.aL - .45)) + .25 * lookS);
+    turn('Neck', 'y', .35 * lookS); turn('Neck', 'z', .06 * sw * live + .2 * tw);
+    turn('Head', 'x', -.3 * f - .03 * br * live - .30 * s + .3 * c - .25 * l - g * (.12 + .3 * pc) + .1 * sn); turn('Head', 'y', .4 * lookS); turn('Head', 'z', .16 * tw - amp * .06 * gs); turn('Neck', 'x', g * (.1 + .12 * pc) * load);   // the head dips late as the weight lands
+    turn('Jaw', 'x', .05 + .04 * br * live + .62 * s + .03 * s * Math.sin(t * 40) + .3 * snap * (1 - s) + sn * (.2 + .06 * Math.sin(t * 31)));
+    SIDES.forEach(([sd, m], h) => {
+      const ph = m > 0 ? 0 : 1.3, w = sd === 'R' ? P.wR : P.wL, a = sd === 'R' ? P.aR : P.aL;
+      // stance, then scream, then a slash (wind up high and back, cut down across the body)
+      let ux = -.55 * f + .04 * Math.sin(t * 1.5 + ph) * live + .55 * s - .12 * c + .5 * l, uz = .8 * f + .05 * sw * live + .55 * s + .3 * c + .75 * l;
+      let fz = 1.0 * f + .06 * Math.sin(t * 1.1 + ph) * live + .35 * s + .35 * c - .3 * l, fx = .25 * f + .45 * s, hx = .35 * f + .08 * Math.sin(t * 1.9 + ph) * live + .2 * s;
+      { const th = gph + (m > 0 ? 0 : offR), sw2 = Math.max(0, -Math.sin(th)), dn = Math.max(0, Math.sin(th));   // hand on the ground for the first half (front to back), then it whips up and forward
+        uz += amp * (.36 * Math.cos(th) - .05); ux += amp * ((.42 + .25 * pc) * sw2 - (.16 + .1 * pc) * dn); fz += amp * (.5 * sw2 - .2 * dn); fx += amp * .25 * sw2; hx += amp * (.45 * sw2 - .3 * dn); GW[sd] = 0; }
+      ux = mix(ux, mix(1.05, -.62, a), w); uz = mix(uz, mix(-.35, 1.25, a), w); fz = mix(fz, mix(.75, .12, a), w); fx = mix(fx, mix(.5, 0, a), w); hx = mix(hx, mix(.4, -.2, a), w);
+      turn('UpperArm_' + sd, 'x', ux); turn('UpperArm_' + sd, 'z', -m * uz); turn('Forearm_' + sd, 'z', -m * fz); turn('Forearm_' + sd, 'x', fx); turn('Hand_' + sd, 'x', hx);
+      DIGIT.forEach((d, i) => {
+        const kk = k[h * 3 + i], out = kk * (1 + .22 * Math.sin(Math.PI * kk)), fin = Math.max(.001, 1 - kk);
+        const bl = B['Blade' + (i + 1) + '_' + sd], fg = B[d + '_' + sd];
+        if (bl) bl.scale.set(Math.max(.001, Math.min(1, kk * 3)), Math.max(.001, out), Math.max(.001, Math.min(1, kk * 3)));   // the knife slides out of the hand
+        if (fg) fg.scale.setScalar(fin);                                                                                           // as its finger draws in
+        turn('Blade' + (i + 1) + '_' + sd, 'z', m * (i - 1) * kk * (.05 + .04 * Math.sin(t * 2 + i) * live + .32 * Math.max(s, w)));
+        turn(d + '_' + sd, 'x', (1 - kk) * (.12 + .1 * Math.sin(t * 1.7 + i + ph) * live + .5 * c));                             // fingers curl and flex while they are fingers
+      });
+    });
+    folD.set(root.position.x * .85, 0, root.position.z * .85).sub(fol).multiplyScalar(1 - Math.exp(-dt * 3.5)); fol.add(folD); cam.position.add(folD); ctl.target.add(folD);   // the camera drifts after it, so it stays in frame while the lit floor shows it moving
+    for (const sd of 'LR') for (let it = 0; it < 4; it++) {   // lift an arm until its hand, fingers and knife tips clear the floor
+      root.updateMatrixWorld(true); let low = 1e9;
+      for (const [n, len] of TIPS) { const b = B[n + '_' + sd]; if (!b) continue; v3.set(0, len, 0); b.localToWorld(v3); if (v3.y < low) { low = v3.y; lp.copy(v3); } }
+      let pen = .05 - low; if (pen < 0) pen *= GW[sd]; if (Math.abs(pen) < .004) break;   // too low: lift it. Carrying weight but hanging in the air: press it down onto the floor
+      const ua = B['UpperArm_' + sd]; ua.getWorldPosition(sh); lp.sub(sh); const hl = Math.hypot(lp.x, lp.z); if (hl < .05) break;
+      qw.setFromAxisAngle(lp.cross(ax.y).normalize(), Math.max(-.5, Math.min(.7, pen / hl * 1.05))); ua.parent.getWorldQuaternion(qp);
+      ua.quaternion.premultiply(qi.copy(qp).invert().multiply(qw).multiply(qp));
+    }
+    root.updateMatrixWorld(true);
+    const shk = P.shake + .5 * hit; if (shk) { const a = shk * .012 * H; cam.position.x += (Math.random() - .5) * a; cam.position.y += (Math.random() - .5) * a; }
+    ctl.update(); r.render(sc, cam);
+  });
+};
+if (card) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); start().catch(err => { document.getElementById('vload').textContent = 'This browser could not show the 3D view.'; console.error(err); }); } }, {rootMargin: '300px'}).observe(card);
 </script>
 </body>
 </html>
