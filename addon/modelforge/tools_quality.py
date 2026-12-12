@@ -118,7 +118,7 @@ Start: build_stage action=start subject="<the request>" kind=<hard_surface|vehic
   for finished looks; auto_uv before image textures. Subtle variation in roughness and bump: real surfaces are never
   one value. Check the shaded sheet: do parts separate, does each material read as what it is?
 6 FINISH. critique until no high issues, requirements check and mark, finalize_asset finished=true, studio_shot.
-At every gate: open the picture and judge it against look_for before advancing; write what you saw in notes.
+At every gate: open the picture and answer the questions the check lists before advancing; write what you saw in notes.
 A failed check blocks advancing; force=true with a reason exists for the rare case the check is wrong, and is recorded.""",
 
     "scenes": """SCENES AND ENVIRONMENTS (nature, streets, rooms, cities)
