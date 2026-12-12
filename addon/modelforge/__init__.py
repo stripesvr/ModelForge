@@ -3,7 +3,7 @@
 bl_info = {
     "name": "ModelForge MCP",
     "author": "ModelForge",
-    "version": (0, 8, 0),
+    "version": (0, 9, 0),
     "blender": (4, 2, 0),
     "location": "3D View > Sidebar > ModelForge",
     "description": "Typed modeling, sculpting and inspection tools for Claude over MCP",

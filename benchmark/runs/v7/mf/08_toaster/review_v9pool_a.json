@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Lever is a flat black slab, no real lever/handle",
+  "Bread slots are flat black shapes, depth barely read; both parallel to length",
+  "Body is plain featureless surface, no details besides knob"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Corners and edges are clearly rounded"
+  },
+  {
+   "id": "08-05",
+   "verdict": "partly",
+   "evidence": "Two dark slots in top but shallow looking"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Black slab on right end, not lever-shaped"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Knob on front with pointer"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Feet visible in front/back views"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome, black plastic and dark slots visible"
+  }
+ ]
+}

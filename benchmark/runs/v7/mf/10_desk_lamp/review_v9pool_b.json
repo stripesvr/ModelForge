@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Cable is long and flat-looking, runs straight out",
+  "Spring is thin and wire like, base joint block is chunky",
+  "Joints are simple black blocks without detail"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round orange base with rim"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Lower and upper arm clear with an elbow joint"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black joints at base, elbow and shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Clear silver helix springs along both arms"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Orange cone shade angled down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Glowing bulb visible inside shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Orange paint with black joints"
+  }
+ ]
+}

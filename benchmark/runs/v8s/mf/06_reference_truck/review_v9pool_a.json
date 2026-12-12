@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 5,
+  "materials": 5,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Black stack has odd noisy texture",
+  "Cab and bed boxes simple, wheel arches missing",
+  "Bed floats over frame; blocky"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Cab, bed and tyres with hubcaps"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black tyres and chrome hubs"
+  }
+ ]
+}

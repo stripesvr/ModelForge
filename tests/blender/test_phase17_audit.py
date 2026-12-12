@@ -152,3 +152,18 @@ class StageGates(ToolCase):
         g = self._gate("finish", ["Box"])
         self.assertEqual(g["beauty shot reads"]["status"], "fail")
         self.assertIn("fills only", g["beauty shot reads"]["detail"])
+
+
+class FinalizeRunsAudits(ToolCase):
+    def test_tiny_subject_blocks_and_medium_findings_are_listed(self):
+        self.ok("create_primitive", type="cube", name="Box", dimensions=[0.3, 0.3, 0.3])
+        self.ok("material_create", assign_to="Box", name="Ink", base_color=[0, 0, 0], roughness=0.6)
+        self.ok("lighting_preset", preset="three_point", objects=["Box"])
+        self.ok("camera_create", location=[8, -8, 5], look_at=[0, 0, 0.15])
+        r = self.ok("finalize_asset")
+        self.assertFalse(r["finished"])
+        self.assertTrue(any("fills only" in i["issue"] for i in r["critical_issues"]), r["critical_issues"])
+        self.assertTrue(any(q["audit"] == "material_audit" for q in r["quality_issues"]), r.get("quality_issues"))
+        r = self.ok("finalize_asset", audits=False)
+        self.assertNotIn("quality_issues", r)
+        self.assertFalse(any("fills only" in i["issue"] for i in r["critical_issues"]))

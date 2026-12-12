@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 5,
+  "surface_quality": 6,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Bulb not visible in shade",
+  "Beauty shot has dark flat background and small subject",
+  "Spring reads as a stack of black rings rather than a coil"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Thick round base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arm segments"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks"
+  },
+  {
+   "id": "10-05",
+   "verdict": "partly",
+   "evidence": "Black rings along arms resemble springs but crude"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Cone angled down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "not met",
+   "evidence": "No bulb visible in shade views"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable curves away from base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Red paint with black joints"
+  }
+ ]
+}

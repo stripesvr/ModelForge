@@ -845,9 +845,31 @@ def finalize_asset(a):
                 it["status"], it["evidence"], it["judged_by"] = st, ev, "measured"
         _save_reqs(d)
         open_reqs = [{"id": x["id"], "text": x["text"], "status": x["status"], "evidence": x["evidence"]} for x in d["items"] if x["status"] != "met"]
+    quality = []
+    audit_names = [o.name for o in objs]
+    if a.get("audits", True):
+        # the checks a senior artist runs before signing off, whether or not the build was staged
+        runs = [("bevel_audit", {}), ("material_audit", {}), ("detail_hierarchy", {})]
+        if bpy.context.scene.camera:
+            runs.append(("render_audit", {"max_size": 360}))
+        for tool_name, extra in runs:
+            try:
+                r = core.run(tool_name, objects=audit_names, **extra)
+            except ToolError as e:
+                quality.append({"audit": tool_name, "severity": "low", "problem": "could not run: %s" % e.message, "fix": None})
+                continue
+            for i in r["issues"]:
+                blocks = i["severity"] == "high" or (tool_name == "render_audit" and "fills only" in i["problem"])
+                if blocks:
+                    issues.append({"object": ", ".join(i.get("objects", [])[:4]), "issue": i["problem"], "fix": "%s: %s" % (tool_name, i["fix"])})
+                elif i["severity"] == "medium":
+                    quality.append({"audit": tool_name, "severity": i["severity"], "problem": i["problem"], "fix": i["fix"]})
     finished = not issues and not open_reqs
     core.scene()["mf_finished"] = bool(finished)
     res = {"finished": finished, "objects": done, "critical_issues": issues, "warnings": warn, "requirements_not_met": open_reqs}
+    if quality:
+        res["quality_issues"] = quality[:12]
+        res["quality_note"] = "Not blocking, but each one is a flaw a reviewer will see: fix them or say why it is on purpose."
     if not finished:
         res["blocked_because"] = ("%d critical issues" % len(issues) if issues else "") + (" and " if issues and open_reqs else "") + \
                                  ("%d requirements not met or not yet judged" % len(open_reqs) if open_reqs else "")

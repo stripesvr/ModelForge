@@ -1,0 +1,10 @@
+[
+["material_create", {"name": "dark", "base_color": [0.01, 0.01, 0.01], "roughness": 0.9}],
+["cut_details", {"object": "Toaster", "view": "top", "shapes": [{"kind": "recess", "rect": [-0.0825, -0.05, -0.0475, 0.05], "depth": 0.02, "material": "dark"}, {"kind": "recess", "rect": [0.0475, -0.05, 0.0825, 0.05], "depth": 0.02, "material": "dark"}]}],
+["create_knob", {"name": "BrowningKnob", "on": "Toaster", "side": "front", "at": [0.78, 0.5], "style": "knob", "radius": 0.02, "height": 0.02, "preset": "bakelite", "color": [0.03, 0.03, 0.03], "accent_preset": "chrome"}],
+["create_primitive", {"type": "cube", "name": "Lever", "dimensions": [0.02, 0.03, 0.05], "location": [0.14, 0.0, 0.12]}],
+["create_primitive", {"type": "cube", "name": "CrumbTray", "dimensions": [0.2, 0.012, 0.022], "location": [0, -0.082, 0.008]}],
+["material_create", {"name": "BlackPlastic", "base_color": [0.02, 0.02, 0.02], "roughness": 0.35, "assign_to": ["Lever", "CrumbTray"]}],
+["material_create", {"name": "Chrome", "base_color": [0.8, 0.8, 0.82], "metallic": 1.0, "roughness": 0.12, "assign_to": "Toaster"}],
+["scene_summary", {}]
+]

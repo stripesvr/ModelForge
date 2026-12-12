@@ -1,0 +1,19 @@
+[
+ ["requirements", {"action": "set", "items": ["Silhouette matches front, right and top views (IoU >= 0.85 each)", "Height 0.21 m (Z)", "Length 0.30 m (Y), +Y is the back", "Reads as toy truck: cab with chamfered front, stack, cargo bed, four wheels", "At least two colours: body red, wheels black", "Clean mesh with applied transforms", "Lowest point at z = 0", "beauty.png rendered to run folder"]}],
+ ["subject_facts", {"action": "set", "name": "Toy truck", "width": 0.145, "depth": 0.30, "height": 0.21, "source": "brief: 0.21 m tall, 0.30 m long; width estimated from reference silhouettes", "guessed": ["width"]}],
+ ["reference_load", {"filepath": "D:/ModelForge-v090/benchmark/briefs/06_reference_truck/front.png", "axis": "front", "name": "Ref_front", "height": 1.0, "center": [0, 0, 0.5]}],
+ ["reference_load", {"filepath": "D:/ModelForge-v090/benchmark/briefs/06_reference_truck/right.png", "axis": "right", "name": "Ref_right", "height": 1.0, "center": [0, 0, 0.5]}],
+ ["reference_load", {"filepath": "D:/ModelForge-v090/benchmark/briefs/06_reference_truck/top.png", "axis": "top", "name": "Ref_top", "height": 1.0, "center": [0, 0, 0]}],
+ ["reference_calibrate", {"reference": "Ref_front", "target_length": 0.21, "measure_axis": "vertical", "ground": true}],
+ ["reference_calibrate", {"reference": "Ref_right", "target_length": 0.21, "measure_axis": "vertical", "ground": true}],
+ ["reference_calibrate", {"reference": "Ref_top", "target_length": 0.30, "measure_axis": "vertical", "ground": false}],
+ ["create_primitive", {"type": "cube", "name": "Chassis", "dimensions": [0.12, 0.30, 0.03], "location": [0, 0, 0.03]}],
+ ["create_primitive", {"type": "cube", "name": "Bed", "dimensions": [0.12, 0.18, 0.099], "location": [0, 0.05, 0.06]}],
+ ["create_primitive", {"type": "cube", "name": "Stack", "dimensions": [0.016, 0.016, 0.061], "location": [0.040, -0.050, 0.149]}],
+ ["create_profile_mesh", {"method": "extrude", "name": "Cab", "view": "right", "points": [[-0.15, 0.03], [-0.15, 0.104], [-0.12, 0.149], [-0.06, 0.149], [-0.06, 0.03]], "depth": 0.11}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_FR", "dimensions": [0.06, 0.06, 0.025], "location": [0.06, -0.10, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_FL", "dimensions": [0.06, 0.06, 0.025], "location": [-0.06, -0.10, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_RR", "dimensions": [0.06, 0.06, 0.025], "location": [0.06, 0.09, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["create_primitive", {"type": "cylinder", "name": "Wheel_RL", "dimensions": [0.06, 0.06, 0.025], "location": [-0.06, 0.09, 0.03], "rotation_deg": [0, 90, 0], "origin": "center", "segments": 24}],
+ ["scene_summary", {}]
+]

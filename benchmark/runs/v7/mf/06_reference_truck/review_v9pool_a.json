@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 4,
+  "surface_quality": 4,
+  "materials": 4,
+  "lighting": 5,
+  "appeal": 3
+ },
+ "flaws": [
+  "Chimney/stack stands oddly beside cab with a gap in side view",
+  "Wheels are tiny and black, partly hidden",
+  "Boxy and blocky; strange offsets between cab and bed"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab, box bed and wheels present but bed floats and stack odd"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels"
+  }
+ ]
+}

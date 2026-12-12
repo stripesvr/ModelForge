@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.9.0 (2026-12-12)
+
+Built from a research pass over published modelling, topology, PBR, lighting, proportion and procedural-generation
+guides (the numbers each check uses are in the guide topics below). 0.8.0 showed that a small model skips optional
+checks, so 0.9.0 puts the checks where every build passes: the stage gates and `finalize_asset`.
+
+- **Audits a senior artist runs before signing off** (group "Checks Blender does not have"):
+  - `topology_report`: quads, triangles and n-gons; poles by valence and whether 6+ poles sit on curved areas; warped
+    n-gons, stretched quads and density jumps, judged by what the mesh is for (subdivision, animation, game, print,
+    render), with a triangle budget for games and a closed-solid check for printing.
+  - `material_audit`: base colour against real reflectance ranges (non-metals sRGB 30-240, metals 180-255),
+    metallic that is neither 0 nor 1, roughness left at the default or constant over a large area, metal-named
+    materials that are not metallic. Glass, glowing materials and deliberate dark parts (pupils, holes) are exempt.
+    `fix=safe` clamps the colours, snaps metallic and adds roughness variation.
+  - `bevel_audit`: hard edges with no bevel on hard-surface parts, bevels too wide for the part or too small to
+    catch light, one-segment bevels without harden normals, unapplied scale under a bevel, subdivision without
+    support loops, and bevel sizes that disagree across an assembly.
+  - `render_audit`: renders (or reads) the beauty shot and measures how much of the frame the subject fills,
+    whether it touches the edge, clipped highlights, crushed shadows, exposure, how much of its outline blends into
+    the background and the light ratio.
+  - `detail_hierarchy`: sorts parts into big, medium and small forms and flags blockout-only models, missing
+    secondary forms, everything the same size, and detail spread over every surface with no calm areas.
+  - `proportion_check`: head count and eye line for a figure in a chosen style (realistic, heroic, stylised, chibi).
+- **The checks run without being asked.** `build_stage` gates now use them: details checks bevels, the size
+  hierarchy and (for subdivided parts) topology; surface checks material values; finish renders the beauty shot and
+  fails if the subject touches the frame or fills too little of it. `finalize_asset` runs the bevel, material,
+  hierarchy and (with a camera) render audits: high-severity findings and a too-small subject block `finished`, and
+  medium ones come back as `quality_issues` (`audits=false` skips them).
+- **Generators** (new group): `create_terrain` (hills, mountains, plateau, dunes; noise with thermal and drainage
+  erosion, grass, rock and snow by slope and height, optional water), `create_rock` (boulders, slabs, tall stones,
+  chunks with cut faces, resting on a face), `create_tree` (oak, birch, pine, spruce, palm, bush, dead; branching
+  trunk mesh and leaf cards, conifers with branch planes), `create_building` (house, apartment, shop, tower,
+  warehouse with recessed windows, floor bands, cornices, balconies, roofs) and `create_cable` (cables, ropes and
+  string lights with real sag between points or objects).
+- **`apply_wear`**: edge wear, dirt in cavities and near the ground, dust on top faces, rust on metal and scratches,
+  from curvature masks it computes; coarse meshes get extra vertices first without changing their shape.
+- **Guides:** new topics `topology`, `pbr_values`, `proportions`, `presentation` and `nature_and_cities`; `start`
+  points at the audits and generators.
+- **Measured** (blind Sonnet review, one Haiku build per brief, details in QUALITY.md): no measured quality gain on the
+  truck, toaster and lamp (5.39 against 5.56 for 0.7.0 and 5.36 for 0.8.0 told to stage, inside reviewer noise).
+  Without being told to, every builder acted on the audits (two to four `finalize_asset` calls each) and used 44 to
+  55 commands against 48 to 114 for staged 0.8.0 builds. The generators are not covered by any brief yet.
+- 166 tools, 358 headless tests (372 with the bridge, install and window suites).
+
+
 ## 0.8.0 (2026-12-12)
 
 Built from 16 Blender tutorials (beginner to intermediate modelling, hard surface, characters, hair, materials,

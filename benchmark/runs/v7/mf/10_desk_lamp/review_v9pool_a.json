@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 7,
+  "materials": 7,
+  "lighting": 7,
+  "appeal": 7
+ },
+ "flaws": [
+  "Shade-end spring fully overlapped by shade",
+  "Base slightly thin for weighted look",
+  "Cable thin and straight"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Two arms"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks and ball"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Springs on both arms"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Cone tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Bright bulb in shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Orange paint with black joints"
+  }
+ ]
+}

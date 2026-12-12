@@ -1,0 +1,11 @@
+00:02.078  blend            | Read blend: "D:\ModelForge-v090\benchmark\runs\v9\mf\06_reference_truck\result.blend"
+D:\ModelForge-v090\benchmark\_score_blender.py:185: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m.use_nodes:
+D:\ModelForge-v090\benchmark\_score_blender.py:198: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  procedural = m.use_nodes and not any(n.type == "TEX_IMAGE" and n.image for n in m.node_tree.nodes)
+D:\ModelForge-v090\benchmark\_score_blender.py:234: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if m is not None and m.use_nodes:
+SCORED rubric=97.2
+Blender 5.1.1 (hash b70da489d7f4 built 2026-04-14 01:37:22)
+
+Blender quit

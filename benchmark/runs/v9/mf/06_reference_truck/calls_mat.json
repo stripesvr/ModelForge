@@ -1,0 +1,13 @@
+[
+ ["apply_transforms", {"object": "Wheel_FR"}],
+ ["apply_transforms", {"object": "Wheel_FL"}],
+ ["apply_transforms", {"object": "Wheel_RR"}],
+ ["apply_transforms", {"object": "Wheel_RL"}],
+ ["object_info", {"object": "Wheel_FR"}],
+ ["material_create", {"name": "Body_Red", "base_color": [0.72, 0.06, 0.04], "roughness": 0.4, "assign_to": ["Bed", "Cab", "Stack"]}],
+ ["material_create", {"name": "Chassis_Grey", "base_color": [0.25, 0.25, 0.27], "roughness": 0.6, "assign_to": ["Chassis"]}],
+ ["material_create", {"name": "Tyre_Black", "base_color": [0.02, 0.02, 0.02], "roughness": 0.8, "assign_to": ["Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"]}],
+ ["silhouette_compare", {"reference": "Ref_front", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "block-out v1", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_front_v1.png"}],
+ ["silhouette_compare", {"reference": "Ref_right", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "block-out v1", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_right_v1.png"}],
+ ["silhouette_compare", {"reference": "Ref_top", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "block-out v1", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_top_v1.png"}]
+]

@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 7,
+  "proportion": 7,
+  "surface_quality": 6,
+  "materials": 7,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Body surfaces featureless apart from knob",
+  "Lever sits on a small stub, a bit thin",
+  "Slots shallow and plain"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Well rounded body"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two slots with dark recessed interior"
+  },
+  {
+   "id": "08-06",
+   "verdict": "met",
+   "evidence": "Handle-shaped lever on right end, with a bracket"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Knob with notched edge on front"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Four feet in views"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome, black plastic, dark slot interior"
+  }
+ ]
+}

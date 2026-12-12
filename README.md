@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 154 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 166 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 154, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 166, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -68,6 +68,17 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Staged building with checks** (0.8.0): `build_stage` takes a model from plan through blockout, forms, details,
+  surface and finish. Each stage ends with measured checks and a contact sheet, and the next stage opens only when
+  they pass. The approved silhouette is kept, so later stages cannot drift from it.
+- **Audits an artist runs before signing off** (0.9.0): `topology_report`, `material_audit` (real reflectance and
+  roughness ranges, `fix=safe`), `bevel_audit`, `render_audit` (framing, exposure, separation from the background),
+  `detail_hierarchy` (big, medium and small forms) and `proportion_check` (head count, eye line). The stage gates and
+  `finalize_asset` run them without being asked. Also `symmetry_check`, `surface_scan` (z-fighting, self-intersection,
+  bad shading), `edge_analysis` and `repetition_check`.
+- **Generators** (0.9.0): `create_terrain` (eroded hills, mountains, plateaus, dunes), `create_rock`, `create_tree`
+  (oak, birch, pine, spruce, palm, bush, dead), `create_building` (house, apartment, shop, tower, warehouse),
+  `create_cable` (cables, ropes, string lights with real sag) and `apply_wear` (edge wear, dirt, dust, rust).
 - **Kits: finished subjects in one call** (0.7.0): `create_vehicle` (hatchback, sedan, coupe, SUV, van, pickup with
   cut arches, recessed glass, lights, mirrors, wheels), `create_character` (proportioned by head count, one fused
   skin, eyes, hair, a 19-bone rig and a looping walk), `create_creature` (a toad, or a fox, wolf, dog, cat or bear
@@ -245,7 +256,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (313 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (358 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

@@ -1,0 +1,22 @@
+[
+["subject_facts", {"action": "set", "name": "Retro two-slot toaster", "width": 0.28, "depth": 0.16, "height": 0.19, "source": "brief", "notes": "Rounded chrome body, two bread slots in top, push-down lever on one end, browning knob on front, crumb tray edge at base, four small black feet."}],
+["requirements", {"action": "set", "request": "Retro two-slot toaster about 0.28 m long (X), 0.16 m deep (Y), 0.19 m tall (Z), rounded chrome body, two recessed bread slots in top, push-down lever on one end, browning knob on front, crumb tray edge at base, four small black feet, at least three materials (chrome, black plastic, dark slot interior), clean mesh with applied transforms, sitting on ground Z up, +Y back.", "items": [
+ {"text": "about 0.28 m long", "kind": "scale", "check": {"type": "dimension", "axis": "x", "value": 0.28}},
+ {"text": "about 0.16 m deep", "kind": "scale", "check": {"type": "dimension", "axis": "y", "value": 0.16}},
+ {"text": "about 0.19 m tall", "kind": "scale", "check": {"type": "dimension", "axis": "z", "value": 0.19}},
+ {"text": "rounded body, not a plain box", "kind": "style"},
+ {"text": "two bread slots in top that look recessed", "kind": "part"},
+ {"text": "push-down lever on one end", "kind": "part"},
+ {"text": "browning knob on front", "kind": "part"},
+ {"text": "four small feet", "kind": "part", "check": {"type": "part", "name": "Feet", "count": 4}},
+ {"text": "at least three materials: chrome, black plastic, dark slot interior", "kind": "color"},
+ {"text": "clean mesh with applied transforms", "kind": "other"}
+]}],
+["create_housing", {"name": "Toaster", "size": [0.28, 0.16, 0.182], "corner_radius": 0.04, "edge_radius": 0.03, "preset": "chrome", "color": [0.8, 0.8, 0.82], "trim": false, "feet": true, "foot_height": 0.008, "foot_radius": 0.01}],
+["cut_details", {"object": "Toaster", "view": "top", "shapes": [{"kind": "recess", "rect": [-0.0825, -0.05, -0.0475, 0.05], "depth": 0.02, "material": "dark"}, {"kind": "recess", "rect": [0.0475, -0.05, 0.0825, 0.05], "depth": 0.02, "material": "dark"}]}],
+["create_knob", {"name": "BrowningKnob", "on": "Toaster", "side": "front", "at": [0.78, 0.5], "style": "knob", "radius": 0.02, "height": 0.02, "preset": "bakelite", "color": [0.03, 0.03, 0.03], "accent_preset": "chrome"}],
+["create_primitive", {"type": "cube", "name": "Lever", "dimensions": [0.02, 0.03, 0.05], "location": [0.14, 0.0, 0.12]}],
+["create_primitive", {"type": "cube", "name": "CrumbTray", "dimensions": [0.2, 0.012, 0.022], "location": [0, -0.082, 0.008]}],
+["material_create", {"name": "BlackPlastic", "base_color": [0.02, 0.02, 0.02], "roughness": 0.35, "assign_to": ["Lever", "CrumbTray"]}],
+["material_create", {"name": "Chrome", "base_color": [0.8, 0.8, 0.82], "metallic": 1.0, "roughness": 0.12, "assign_to": "Toaster"}]
+]

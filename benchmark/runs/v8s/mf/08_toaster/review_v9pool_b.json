@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Body is a bare rounded slab with no detail, bevel bands or trim",
+  "Slots are shallow dark cut-outs with little visible depth",
+  "Chrome reads dark and flat in beauty shot; lever is a small loop handle that looks tacked on"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Soft rounded corners and top edges in all views, clearly not a box"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two dark rectangular openings in the top, visible in three-quarter view"
+  },
+  {
+   "id": "08-06",
+   "verdict": "met",
+   "evidence": "Black handle loop on the right end, hinged with small brackets"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Black ribbed dial on the front face, right side"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Small black feet visible under the body in front/side views"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome body, black plastic knob/tray/lever, dark slots"
+  }
+ ]
+}

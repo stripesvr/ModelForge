@@ -1,0 +1,7 @@
+[
+ ["finalize_asset", {"audits": true}],
+ ["camera_create", {"name": "Beauty_Cam", "view": "three_quarter", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "lens": 70}],
+ ["lighting_preset", {"preset": "three_point", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"]}],
+ ["critique", {}],
+ ["render_final", {"filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/beauty.png", "camera": "Beauty_Cam"}]
+]

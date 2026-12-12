@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 5,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Lever is just a flat black rectangle stuck on the end, not a real lever",
+  "Slots are plain dark patches with little depth",
+  "Flat grey body with minimal detail; crumb tray is a flat black strip"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Soft rounded corners and top edges in all views, clearly not a box"
+  },
+  {
+   "id": "08-05",
+   "verdict": "partly",
+   "evidence": "Dark rectangles in the top, depth is not convincing"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Flat black plate on right end; reads as a panel more than a push-down lever"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Black ribbed dial on the front face, right side"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Small black feet visible under the body in front/side views"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome body, black plastic knob/tray/lever, dark slots"
+  }
+ ]
+}

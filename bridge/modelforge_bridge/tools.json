@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "defs": {
     "vec3": {
       "type": "array",
@@ -1150,9 +1150,14 @@
           "default": 1e-05,
           "minimum": 0,
           "description": "Vertices closer than this are merged."
+        },
+        "audits": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues."
         }
       },
-      "returns": "{finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], blocked_because}",
+      "returns": "{finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], quality_issues:[{audit, severity, problem, fix}], blocked_because}",
       "example": {
         "name_prefix": "Radio"
       }
@@ -9555,6 +9560,809 @@
       }
     },
     {
+      "name": "create_rock",
+      "group": "generate",
+      "mutates": true,
+      "description": "Make a boulder, stone, or cliff chunk in one call: an irregular lumpy mass with flat cut faces (1 to 3 plane cuts, more for chunks), small corner chips, and fine detail at two or three scales, with a stone material whose colour and roughness vary. It is set on the ground on its flattest face, lowest point at z=0, longest side equal to size. Use count>1 for a set of different rocks in a row (in a collection).",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Rock",
+          "description": "Object name (the collection name when count > 1)."
+        },
+        "size": {
+          "type": "number",
+          "description": "Longest side in metres.",
+          "default": 1.0,
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "count": {
+          "type": "integer",
+          "default": 1,
+          "description": "How many different rocks to make, in a row spaced 1.6 sizes apart, each with its own seed offset. Above 1 they go in a collection.",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Random seed. Same arguments give the same rock.",
+          "minimum": 0
+        },
+        "shape": {
+          "type": "string",
+          "default": "boulder",
+          "description": "boulder: round-ish block. flat: slab with top and bottom faces (1 : 0.8 : 0.45). tall: column-like (0.7 : 0.7 : 1.3). chunk: a broken block with more and deeper cuts.",
+          "enum": [
+            "boulder",
+            "flat",
+            "tall",
+            "chunk"
+          ]
+        },
+        "roughness": {
+          "type": "number",
+          "description": "Strength of the surface noise: 0 is a smooth lump, 1 is very lumpy.",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cuts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Number of main planar cuts (flat faces). Default by shape: boulder 3, flat 2, tall 2, chunk 4. Small corner chips are always added."
+        },
+        "detail": {
+          "type": "integer",
+          "default": 4,
+          "description": "Icosphere subdivisions, 2 to 5. 4 is about 5000 triangles per rock.",
+          "minimum": 2,
+          "maximum": 5
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Centre of the rock on the ground (x, y) and the ground level z.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "material": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give it a stone material."
+        },
+        "base_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "default": [
+            0.42,
+            0.4,
+            0.37
+          ],
+          "description": "Base colour of the stone, sRGB 0 to 1. The colour is varied about +-12% over the surface."
+        }
+      },
+      "required": [],
+      "returns": "{object or objects, collection, dimensions, lowest_z, shape, seed, faces, triangles, location, material}",
+      "example": {
+        "name": "Boulder",
+        "size": 1.2,
+        "shape": "boulder",
+        "roughness": 0.55,
+        "seed": 4
+      }
+    },
+    {
+      "name": "create_terrain",
+      "group": "generate",
+      "mutates": true,
+      "description": "Make a landscape tile in one call: a grid mesh of noise terrain in the style chosen (hills, mountains with sharp crests, a plateau with a terraced top, or dunes), eroded by talus (steep faces shed material into scree aprons) and a drainage pass (valleys that connect), with a grass / rock / snow material that follows slope and height. The lowest point is at z=0 and the highest at height. Optional water_level adds a flat water plane. Use for ground, hills, mountain backdrops, desert dunes.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Terrain",
+          "description": "Object name. The water plane is named <name>_Water."
+        },
+        "size": {
+          "type": "number",
+          "description": "Tile width and depth in metres.",
+          "default": 100.0,
+          "minimum": 5,
+          "maximum": 2000
+        },
+        "height": {
+          "type": "number",
+          "description": "Maximum relief in metres (from the lowest to the highest point).",
+          "default": 18.0,
+          "minimum": 0.1,
+          "maximum": 1000
+        },
+        "resolution": {
+          "type": "integer",
+          "default": 200,
+          "description": "Grid cells per side. 200 gives about 80k triangles; higher is slower and heavier.",
+          "minimum": 16,
+          "maximum": 600
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Random seed. Same arguments give the same terrain.",
+          "minimum": 0
+        },
+        "style": {
+          "type": "string",
+          "default": "hills",
+          "description": "hills: rolling. mountains: sharp ridges and deep valleys, snow high up. plateau: flat top with a steep edge. dunes: directional sine ridges.",
+          "enum": [
+            "hills",
+            "mountains",
+            "plateau",
+            "dunes"
+          ]
+        },
+        "erosion": {
+          "type": "integer",
+          "default": 40,
+          "description": "Thermal (talus) iterations. 0 turns off all erosion. The drainage pass runs with any value above 0.",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "talus_deg": {
+          "type": "number",
+          "description": "Steepest slope the loose material keeps, in degrees; steeper faces shed material.",
+          "default": 33.0,
+          "minimum": 5,
+          "maximum": 80
+        },
+        "water_level": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Add a flat water plane at this many metres above the lowest point. Leave out for no water."
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Centre of the tile on the ground (x, y) and ground level z.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "material": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give it a grass, rock and snow material."
+        }
+      },
+      "required": [],
+      "returns": "{object, dimensions, lowest_z, relief, style, seed, vertices, triangles, location, water}",
+      "example": {
+        "name": "Peaks",
+        "size": 120,
+        "height": 30,
+        "style": "mountains",
+        "seed": 7
+      }
+    },
+    {
+      "name": "create_tree",
+      "group": "generate",
+      "mutates": true,
+      "description": "Grow a tree or bush that looks grown, not assembled: a curved trunk with root flare and taper, branches that leave the trunk at species-specific heights and angles (whorls for pine and spruce, spiral spacing elsewhere), pipe-model radii so children are thinner than their parent, gravity and curvature so tips bend, and a crown shape (round oak, narrow birch, conical pine and spruce, dome bush). Leaves are clumps of cards at twig ends. Species: oak, birch, pine, spruce, palm (ringed trunk with arching fronds), bush, dead (bare, broken branches). Makes two objects in a collection named after the tree: <name>_Trunk (all branches as one mesh) and <name>_Leaves (one mesh). Same seed, same tree.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Tree",
+          "description": "Base name of the objects and collection."
+        },
+        "species": {
+          "type": "string",
+          "default": "oak",
+          "description": "Tree type.",
+          "enum": [
+            "oak",
+            "birch",
+            "pine",
+            "spruce",
+            "palm",
+            "bush",
+            "dead"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "description": "Height in metres. Default by species: oak 9, birch 12, pine 16, spruce 14, palm 8, bush 1.6, dead 7.",
+          "exclusiveMinimum": 0
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Random seed. Same arguments give the same tree.",
+          "minimum": 0
+        },
+        "leaves": {
+          "type": "string",
+          "default": "full",
+          "description": "full: dense clumps. sparse: about 40% of the clumps. none: bare (dead is always bare).",
+          "enum": [
+            "full",
+            "sparse",
+            "none"
+          ]
+        },
+        "lod": {
+          "type": "string",
+          "default": "medium",
+          "description": "Detail: ring sides, segments per branch and leaf cards. low is about half the triangles of medium, high about one and a half times.",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Where the base of the trunk sits (it stands on the ground at z = 0 plus this).",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "material": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give the bark and leaves Principled materials (bark noise, leaf colour variation per card)."
+        },
+        "bark_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "Bark colour as sRGB 0 to 1. Default by species."
+        },
+        "leaf_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "Leaf colour as sRGB 0 to 1 (variation is made around it). Default green by species."
+        }
+      },
+      "required": [],
+      "returns": "{objects:[trunk, leaves], collection, dimensions:[x,y,z], triangles, branch_count, leaf_count, species, height, seed, lod, leaves, location}",
+      "example": {
+        "name": "Oak",
+        "species": "oak",
+        "height": 9,
+        "seed": 4,
+        "leaves": "full",
+        "lod": "medium"
+      }
+    },
+    {
+      "name": "create_building",
+      "group": "generate",
+      "mutates": true,
+      "description": "Make a building that reads as architecture, built from a facade grammar in one call: a plinth band, a ground floor taller than the rest (doors, and for shops large display windows under an awning and sign band), upper floors split into bays with real recessed windows (reveals 0.13 to 0.2 m deep, glass set at the back, frames and mullions, sills that stick out), floor bands, a cornice, and a parapet with a cap on flat roofs (with AC boxes, stair housing and a water tank on towers). Gable or hip roofs have an overhang and fascia. Window units vary with the seed and variation: shutters open or closed, AC units, balconies on apartments and towers, and some lit or dark windows. Corners keep piers so windows never reach them. Returns separate meshes (walls, trim, roof, details) in a collection named after the building. Sits on the ground at location (bottom centre of the footprint).",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Building",
+          "description": "Name of the building; the parts get suffixes (_Trim, _Roof, _Details) and the collection takes this name."
+        },
+        "style": {
+          "type": "string",
+          "default": "apartment",
+          "description": "house: two floors with a gable roof and a centre door. apartment: five floors of brick with a flat parapet roof, balconies and rooftop clutter. shop: two floors with a display front, awning and sign band. tower: fourteen floors of plaster with a water tank on the roof. warehouse: one tall storey of concrete with a roller door and a strip of high windows.",
+          "enum": [
+            "house",
+            "apartment",
+            "shop",
+            "tower",
+            "warehouse"
+          ]
+        },
+        "floors": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40,
+          "description": "Number of storeys, the ground floor included. Default by style: house 2, apartment 5, shop 2, tower 14, warehouse 1."
+        },
+        "width": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 200,
+          "description": "Front width in metres (X). Default by style: house 9, apartment 14, shop 10, tower 18, warehouse 24."
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 200,
+          "description": "Depth in metres (Y). Default by style: house 8, apartment 12, shop 9, tower 18, warehouse 30."
+        },
+        "floor_height": {
+          "type": "number",
+          "minimum": 2.4,
+          "maximum": 8,
+          "description": "Height of an upper floor in metres. Default 3.2 (warehouse 6). The ground floor is 1.25 times this."
+        },
+        "roof": {
+          "type": "string",
+          "enum": [
+            "flat",
+            "gable",
+            "hip"
+          ],
+          "description": "Roof form. Default by style: house gable, the others flat with a parapet."
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Seed for window variation, roof overhang and clutter. Same seed, same building.",
+          "minimum": 0
+        },
+        "variation": {
+          "type": "number",
+          "description": "Share of window units altered (shutters, AC units, balconies, lit or dark glass). 0 gives a plain repeat; 1 alters them all.",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "location": {
+          "$ref": "vec3",
+          "description": "Bottom centre of the footprint on the ground.",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "material": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give the parts finished materials: brick or render or concrete walls, trim, glass, frames, roof."
+        },
+        "wall_color": {
+          "$ref": "vec3",
+          "description": "Wall colour as seen on screen (sRGB 0-1). Default by style: brick red-brown, render cream or grey, concrete grey."
+        }
+      },
+      "required": [],
+      "returns": "{object, objects, collection, style, floors, roof, dimensions, height, windows, altered_windows, faces, triangles, note}",
+      "example": {
+        "name": "Flats",
+        "style": "apartment",
+        "seed": 3,
+        "location": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "create_cable",
+      "group": "generate",
+      "mutates": true,
+      "description": "Make a cable, rope or chain of lights hanging between two points in one call: a true catenary through both ends (given the length, or the sag you want), swept as a round tube with tapered clamps and a slight sway. Give start and end points, or the names of two objects to hang between (their top centre is used). kind rope twists three strands; chain_lights adds emissive bulbs along the curve. count makes parallel runs spaced sideways, each with its own sag (0.9 to 1.1 times). Returns the real sag and length so you can check them.",
+      "args": {
+        "name": {
+          "type": "string",
+          "default": "Cable",
+          "description": "Name of the cable; parallel runs are named _01, _02 ... in a collection with this name."
+        },
+        "start": {
+          "$ref": "vec3",
+          "description": "One end, as a world point (metres)."
+        },
+        "end": {
+          "$ref": "vec3",
+          "description": "The other end, as a world point (metres)."
+        },
+        "start_object": {
+          "type": "string",
+          "description": "Hang from this object's top centre instead of the start point."
+        },
+        "end_object": {
+          "type": "string",
+          "description": "Hang to this object's top centre instead of the end point."
+        },
+        "length": {
+          "type": "number",
+          "description": "Cable length in metres. Default: 1.03 times the distance between the ends. Must be longer than that distance.",
+          "exclusiveMinimum": 0
+        },
+        "sag": {
+          "type": "number",
+          "description": "Sag in metres: how far the cable dips below the straight line between the ends. If given, it overrides length.",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "description": "Radius of the cable in metres.",
+          "default": 0.01,
+          "minimum": 0.001,
+          "maximum": 0.2
+        },
+        "count": {
+          "type": "integer",
+          "default": 1,
+          "description": "Number of parallel cables, spaced sideways by spacing.",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "spacing": {
+          "type": "number",
+          "description": "Distance between parallel cables in metres.",
+          "default": 0.25,
+          "minimum": 0.01
+        },
+        "segments": {
+          "type": "integer",
+          "default": 48,
+          "description": "Samples along each cable.",
+          "minimum": 4,
+          "maximum": 400
+        },
+        "kind": {
+          "type": "string",
+          "default": "cable",
+          "description": "cable: plain round cable. rope: three twisted strands. chain_lights: thin wire with small emissive bulbs along it.",
+          "enum": [
+            "cable",
+            "rope",
+            "chain_lights"
+          ]
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Seed for the sag variation and sway. Same seed, same cables.",
+          "minimum": 0
+        },
+        "material": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give the cables materials (black cable, hemp rope, emissive bulbs)."
+        }
+      },
+      "required": [],
+      "returns": "{object, objects, collection, kind, span, length, sag, lengths, sags, dimensions, faces, triangles, start, end}",
+      "example": {
+        "name": "String_Lights",
+        "start_object": "Pole_L",
+        "end_object": "Pole_R",
+        "sag": 1.2,
+        "kind": "chain_lights",
+        "count": 1
+      }
+    },
+    {
+      "name": "apply_wear",
+      "group": "craft",
+      "mutates": true,
+      "description": "Make a clean model look used and real by putting wear where it naturally happens. Masks come from the geometry: convex edges and corners (edge), cavities (cavity), upward-facing surfaces (up) and low ground (low), written as colour attributes mf_edge, mf_cavity, mf_up, mf_low. Each material then gets a labelled MF Wear node frame: paint lifts on edges (to bare metal under painted-metal names or presets), dirt collects in creases and near the bottom, dust sits on upward faces, rust grows in cavities and streaks down metal materials, scratches are thin lines that polish the surface. All wear is broken up by noise into patches, never an even outline. A second call replaces the wear; an amount of 0 removes that layer. Shared materials are copied per object first. Masks come from the base mesh; coarse objects (large faces) need subdivide_for_masks or a bevel first.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to wear. Defaults to the selected meshes, or every visible mesh if none are selected."
+        },
+        "edge_wear": {
+          "type": "number",
+          "description": "Paint or polish loss on protruding edges and corners, 0 to 1.",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dirt": {
+          "type": "number",
+          "description": "Grime in creases and near the ground, 0 to 1.",
+          "default": 0.3,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "dust": {
+          "type": "number",
+          "description": "Dust on upward-facing surfaces, 0 to 1.",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rust": {
+          "type": "number",
+          "description": "Rust in cavities and on lower edges of metal materials (ignored on non-metal materials), 0 to 1.",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scratches": {
+          "type": "number",
+          "description": "Thin scuff lines that polish the surface, 0 to 1.",
+          "default": 0.0,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0,
+          "description": "Pattern seed for the noise breakup.",
+          "minimum": 0
+        },
+        "edge_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "Colour where the edges wear. Default: a lighter, desaturated version of the base colour; bare metal under painted-metal names."
+        },
+        "dirt_color": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 4,
+          "description": "Colour of the dirt. Default warm dark brown-grey, sRGB [0.27, 0.24, 0.20]."
+        },
+        "subdivide_for_masks": {
+          "type": "string",
+          "default": "auto",
+          "description": "auto: when the the 75th-percentile edge is over 3% of the object's size, add edge cuts (surface unchanged) until it is about 1%, so wear runs along every edge. always: do it regardless. never: keep the base vertices (masks smear across big faces).",
+          "enum": [
+            "auto",
+            "always",
+            "never"
+          ]
+        }
+      },
+      "required": [],
+      "returns": "{objects:[{object, vertices, vertices_before, subdivided, coarse, edge_ratio, masks, materials_changed, mask_means, materials:[{material, changed, layers, reveal_metal, rust_on, skipped}]}], layers, subdivide_for_masks, seed, note}",
+      "example": {
+        "objects": [
+          "Crate"
+        ],
+        "edge_wear": 0.5,
+        "dirt": 0.35,
+        "dust": 0.2,
+        "rust": 0.0,
+        "scratches": 0.2,
+        "seed": 3
+      }
+    },
+    {
+      "name": "topology_report",
+      "group": "analysis",
+      "mutates": false,
+      "description": "Judge a mesh's edge flow for what it is for, the way a topology reviewer does: share of quads, triangles and n-gons, poles (vertices with 3, 5, or 6+ edges) and how many sit on curved areas where they pinch under subdivision, warped n-gons, long thin quads, abrupt changes of face size, open and non-manifold edges, and the triangles it renders with. purpose=auto treats a mesh with a Subdivision modifier as a subdivision cage.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        },
+        "purpose": {
+          "type": "string",
+          "default": "auto",
+          "description": "What the mesh is for: subdivision (smooth cage), animation (deforms), game (triangle budget), print (closed solid), render.",
+          "enum": [
+            "auto",
+            "subdivision",
+            "animation",
+            "game",
+            "print",
+            "render"
+          ]
+        },
+        "budget": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "purpose=game: the triangle budget."
+        },
+        "curve_radius": {
+          "type": "number",
+          "description": "A vertex counts as on a curve when the surface there bends with a radius smaller than this share of the object's size.",
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "max_report": {
+          "type": "integer",
+          "default": 5,
+          "description": "Locations listed per problem.",
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [],
+      "returns": "{objects:[{object, purpose, faces, quads, triangles, ngons, quad_share, poles:{3,5,6_plus}, poles_on_curves, stretched_quad_share, density_jump_share, warped_ngons, non_manifold_edges, open_edges, render_triangles}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "objects": [
+          "Body"
+        ],
+        "purpose": "subdivision"
+      }
+    },
+    {
+      "name": "material_audit",
+      "group": "analysis",
+      "mutates": true,
+      "description": "Check materials against measured real-world values (the PBR rules texture artists work to): non-metal colours between sRGB 30 and 240 (nothing real is blacker than charcoal or whiter than snow), metals bright (180-255) because their colour is their reflectance, metallic 0 or 1 and never a uniform half, roughness not left at the default 0.5, not one flat value, and in the usual range for the material its name suggests (chrome, rubber, wood, fabric, skin ...), fully saturated colours, metal-named materials that are not metallic. Image textures and colour ramps are sampled. fix=safe repairs what can be repaired without changing the look: clamps colours into range, snaps half-metals, and replaces constant roughness by a gentle noise around a sensible value.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        },
+        "fix": {
+          "type": "string",
+          "default": "none",
+          "description": "none: report only. safe: repair the plain-value problems.",
+          "enum": [
+            "none",
+            "safe"
+          ]
+        },
+        "strict": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use the strict dark limit (sRGB 50) instead of the tolerant one (30)."
+        }
+      },
+      "required": [],
+      "returns": "{materials:[{material, objects, base_color_srgb | base_color_range, metallic, roughness, issues}], fixed, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "fix": "safe"
+      }
+    },
+    {
+      "name": "bevel_audit",
+      "group": "analysis",
+      "mutates": false,
+      "description": "Check edge treatment: razor-sharp corners on hard-surface parts (nothing real has a perfectly sharp edge), bevels too small to catch light or so big the object reads as a toy (about 0.2-1.5% of the longest side is right for a real object), bevels eating a thin part, one-segment bevels without hardened or weighted normals, unapplied scale under a bevel, subdivision without creases or support loops that melts corners, and bevel sizes that vary a lot across one assembly.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        },
+        "kind": {
+          "type": "string",
+          "default": "auto",
+          "description": "hard_surface or organic; auto decides from the mesh (flat panels and sharp corners = hard surface).",
+          "enum": [
+            "auto",
+            "hard_surface",
+            "organic"
+          ]
+        }
+      },
+      "required": [],
+      "returns": "{objects:[{object, kind, size, sharp_edge_share, bevel_modifiers:[{name, width, share_of_size, segments, harden_normals}], subdivision}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "objects": [
+          "Housing",
+          "Knob"
+        ]
+      }
+    },
+    {
+      "name": "render_audit",
+      "group": "analysis",
+      "mutates": true,
+      "description": "Judge the final picture the way a portfolio reviewer does, with the model's exact outline from the camera as a mask: subject cut off by the frame, too small or cramped in the frame, highlights blown to white, shadows crushed to black, under- or over-exposure (with the exposure change in stops), the subject blending into the background at its edges, and lighting that is flat (no shape) or harsh (bright-to-dark ratio; 2:1 to 8:1 is the usual range). Leave image empty to render a small picture through the scene camera, or pass the path of a picture rendered from that camera.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        },
+        "image": {
+          "type": "string",
+          "description": "A picture rendered from the scene camera (render_final). Default: render one now."
+        },
+        "camera": {
+          "type": "string",
+          "description": "Camera the picture was rendered from. Default: the scene camera."
+        },
+        "max_size": {
+          "type": "integer",
+          "default": 480,
+          "description": "Longest side the picture is analysed at.",
+          "minimum": 64,
+          "maximum": 2048
+        }
+      },
+      "required": [],
+      "returns": "{image, rendered, size, subject_fill:[x,y], subject_area, touches_frame, subject_median, background_mean, clipped_share, crushed_share, light_ratio, edge_contrast, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "objects": [
+          "Toaster"
+        ]
+      }
+    },
+    {
+      "name": "detail_hierarchy",
+      "group": "analysis",
+      "mutates": false,
+      "description": "Sort the parts of a model into big, medium and small forms (35% of the overall size and up, 10-35%, under 10%) and check the hierarchy artists design to: only primary shapes (still a blockout), no medium forms between big and small, every part the same size, and details covering the main surfaces with no calm areas left. A single object is split into its separate pieces.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        }
+      },
+      "required": [],
+      "returns": "{assembly_size, counts:{big, medium, small}, tiers:{big|medium|small:[{part, size}]}, detail_coverage, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "objects": [
+          "Radio_Body",
+          "Radio_Knob",
+          "Radio_Grille"
+        ]
+      }
+    },
+    {
+      "name": "proportion_check",
+      "group": "analysis",
+      "mutates": false,
+      "description": "Measure a figure's proportions: height in heads (realistic 7-8, heroic 8-9, stylized 4-6.5, chibi 2-3.5), and with two eye objects where the eyes sit on the head (about halfway between the top of the skull and the chin) and how far apart they are (about one eye width). The head is the object named head, or found as the part above the narrowest slice (the neck) near the top.",
+      "args": {
+        "objects": {
+          "$ref": "names",
+          "description": "Objects to include. Defaults to every visible mesh."
+        },
+        "style": {
+          "type": "string",
+          "default": "realistic",
+          "description": "The intended proportions.",
+          "enum": [
+            "realistic",
+            "heroic",
+            "stylized",
+            "chibi"
+          ]
+        },
+        "head": {
+          "type": "string",
+          "description": "The head object, if separate."
+        },
+        "eyes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The two eye objects. Default: objects named eye."
+        }
+      },
+      "required": [],
+      "returns": "{height, head_height, heads_tall, expected_heads, head_measured_by, eye_line_from_top, eye_gap_in_eye_widths, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+      "example": {
+        "style": "stylized"
+      }
+    },
+    {
       "name": "asset_check",
       "group": "inspect",
       "mutates": false,
@@ -9624,7 +10432,12 @@
             "video",
             "effects",
             "anything_else",
-            "quality"
+            "quality",
+            "topology",
+            "pbr_values",
+            "proportions",
+            "presentation",
+            "nature_and_cities"
           ],
           "description": "Which guide.",
           "default": "start"

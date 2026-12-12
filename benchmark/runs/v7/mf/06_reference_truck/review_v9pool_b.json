@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 3,
+  "proportion": 4,
+  "surface_quality": 3,
+  "materials": 5,
+  "lighting": 6,
+  "appeal": 3
+ },
+ "flaws": [
+  "Cab and bed fused into one slab with a gap, crude blocks",
+  "Wheels mostly hidden under body, odd side blocks",
+  "Stray vertical post on top"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "partly",
+   "evidence": "Cab, bed and wheels present but wheels are mostly hidden and shapes crude"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black tyres with silver hubs"
+  }
+ ]
+}

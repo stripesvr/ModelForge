@@ -1,0 +1,27 @@
+{
+ "grades": {
+  "form": 4,
+  "proportion": 5,
+  "surface_quality": 4,
+  "materials": 5,
+  "lighting": 5,
+  "appeal": 4
+ },
+ "flaws": [
+  "Blocky boxes with a floating black chimney that is textured oddly",
+  "Wheels sit under flat slab with no arches, body is a plain box",
+  "Red texture is blotchy and flat"
+ ],
+ "checklist": [
+  {
+   "id": "06-04",
+   "verdict": "met",
+   "evidence": "Cab, box bed and four wheels are readable"
+  },
+  {
+   "id": "06-05",
+   "verdict": "met",
+   "evidence": "Red body, black wheels with silver hubs"
+  }
+ ]
+}

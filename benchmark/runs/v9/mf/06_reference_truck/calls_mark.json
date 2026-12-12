@@ -1,0 +1,11 @@
+[
+ ["requirements", {"action": "mark", "items": [
+   {"id": "R1", "status": "met", "evidence": "silhouette_compare IoU front 0.989, right 0.977, top 0.972 (threshold 0.85)"},
+   {"id": "R2", "status": "met", "evidence": "Z extent 0 to 0.210 m in silhouette and object bounds"},
+   {"id": "R3", "status": "met", "evidence": "Y extent -0.150 to +0.150 m (0.30 m), cab at -Y, cargo bed at +Y"},
+   {"id": "R4", "status": "met", "evidence": "render shows cab with chamfered front, exhaust stack, cargo bed, four wheels"},
+   {"id": "R5", "status": "met", "evidence": "Body_Red on cab, bed and stack; Chassis_Grey; Tyre_Black on wheels"},
+   {"id": "R6", "status": "met", "evidence": "rotation/scale applied on wheels; finalize_asset ran; no critical issues"}
+ ]}],
+ ["finalize_asset", {"audits": true}]
+]

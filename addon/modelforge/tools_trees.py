@@ -40,10 +40,12 @@ SPECIES = {
                   levels=[dict(n=(7, 10), down=(30, 40), frac=0.30, grav=0.05, curv=10),
                           dict(n=(3, 4), down=(30, 40), frac=0.45, grav=0.25, curv=14),
                           dict(n=(2, 3), down=(28, 38), frac=0.45, grav=0.50, curv=20)]),
-    "pine": dict(height=16.0, ratio=0.025, clear=0.35, lean=3.0, curv=10.0, flare=1.3, lobes=0, lobe_amp=0.0, taper=0.6,
-                 crown="dome", tip=0.2, card=0.024, cards=3, spread=0.5, width=0.36, needle=True,
-                 bark=((80, 60, 44), (124, 96, 72)), leaf=((35, 55, 38), (60, 85, 55)), strip_t0=0.15,
-                 levels=[dict(centres=(0.72, 0.84, 0.95), per=(6, 9), down=(68, 88), frac=0.42, grav=0.12, curv=8)]),
+    "pine": dict(height=16.0, ratio=0.025, clear=0.60, lean=6.0, curv=6.0, flare=1.3, lobes=0, lobe_amp=0.0, taper=0.6,
+                 crown="dome", tip=0.2, card=0.04, cards=0, spread=0.5, width=0.5, needle=True, tufts=True,
+                 warm_top=True, bark=((80, 60, 44), (124, 96, 72)), leaf=((35, 55, 38), (60, 85, 55)), strip_t0=0.0,
+                 levels=[dict(n=(5, 9), down=(40, 65), frac=0.34, grav=0.05, curv=22),
+                         dict(n=(3, 4), down=(35, 55), frac=0.50, grav=0.05, curv=16),
+                         dict(n=(2, 3), down=(30, 50), frac=0.50, grav=0.05, curv=16)]),
     "spruce": dict(height=14.0, ratio=0.022, clear=0.10, lean=2.0, curv=4.0, flare=1.25, lobes=0, lobe_amp=0.0, taper=0.6,
                    crown="cone", tip=0.2, card=0.021, cards=3, spread=0.5, width=0.5, needle=True,
                    bark=((70, 52, 40), (104, 82, 64)), leaf=((35, 55, 38), (60, 85, 55)), strip_t0=0.0,
@@ -247,6 +249,28 @@ def _conifer_foliage(rng, branches, trunk, P, H, sparse):
     def strip(b, t0, n, wf):
         pieces.append(_strip_geo(b, t0, n, wf))
 
+    if P.get("tufts"):
+        # a flat rosette of 4-7 short strips at every twig end, fanned outward and facing mostly up
+        spots = []
+        for b in branches:
+            if b["level"] == 0 or (sparse and rng.random() > 0.5):
+                continue
+            spots.append((b["pts"][-1], 1.0))                # every twig end
+            if b["level"] in (1, 2):
+                for t in (0.45, 0.7):                        # and pads part way along each limb and fork
+                    spots.append((_sample(b, t)[0], 0.8))
+        for p, scale in spots:
+            # a foliage pad: a wide flat rosette with a smaller, raised one turned half a step over it to fill the gaps
+            k = int(rng.integers(8, 11))
+            L = H * rng.uniform(0.05, 0.065) * scale
+            ph = rng.uniform(0, TWO_PI)
+            for layer, (lk, ang, lift) in enumerate(((1.0, (74.0, 82.0), 0.0), (0.65, (55.0, 65.0), 0.12))):
+                q = p + np.array([0.0, 0.0, lift * L])
+                for j in range(k):
+                    sb = _side(rng, q, ZUP, L * lk * rng.uniform(0.85, 1.1), rng.uniform(*ang),
+                               ph + TWO_PI * (j + 0.5 * layer) / k + rng.normal(0, 0.15), 0.0)
+                    strip(sb, 0.0, 3, 0.9)
+        branches = []
     for b in branches:
         if b["level"] != 1 or (sparse and rng.random() > 0.4):
             continue
@@ -256,7 +280,7 @@ def _conifer_foliage(rng, branches, trunk, P, H, sparse):
             sb = _side(rng, p, tg, 0.4 * b["total"], rng.uniform(40.0, 60.0), rng.uniform(0, TWO_PI), grav)
             strip(sb, 0.0, 4, 0.4)
     top = trunk["pts"][-1]
-    for k in range(3):
+    for k in (range(0) if P.get("tufts") else range(3)):
         sb = _side(rng, top, ZUP, 0.08 * H, rng.uniform(12.0, 22.0), k * 2.1, 0.0)
         strip(sb, 0.0, 4, 0.5)
     if not pieces:
@@ -383,7 +407,7 @@ def _pair(base, dark, light):
     return (tuple(min(1.0, c * dark) for c in base), tuple(min(1.0, c * light) for c in base))
 
 
-def _bark_material(name, P, override, marks):
+def _bark_material(name, P, override, marks, H):
     mat = bpy.data.materials.new(name)
     checkpoints.note_new("materials", mat.name)
     mat.use_nodes = True
@@ -398,6 +422,7 @@ def _bark_material(name, P, override, marks):
     tc = nodes.new("ShaderNodeTexCoord")
     mp = nodes.new("ShaderNodeMapping")
     nz = nodes.new("ShaderNodeTexNoise")
+    warm = P.get("warm_top") and override is None
     if marks:                                  # birch: pale bark with dark horizontal lenticels
         mp.inputs["Scale"].default_value = (2.0, 2.0, 12.0)
         ramp = _ramp(nodes, [(0.0, light), (0.5, light), (0.54, dark), (1.0, light)])
@@ -409,7 +434,28 @@ def _bark_material(name, P, override, marks):
     links.new(tc.outputs["Object"], mp.inputs["Vector"])
     links.new(mp.outputs["Vector"], nz.inputs["Vector"])
     links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
-    links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    if warm:
+        # the upper trunk (above 40% of the height) shifts to a warm orange-brown
+        sep = nodes.new("ShaderNodeSeparateXYZ")
+        links.new(tc.outputs["Object"], sep.inputs["Vector"])
+        mr = nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value = 0.4 * H
+        mr.inputs["From Max"].default_value = 0.9 * H
+        mr.inputs["To Min"].default_value = 0.0
+        mr.inputs["To Max"].default_value = 1.0
+        links.new(sep.outputs["Z"], mr.inputs["Value"])
+        mix = nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        floats = [i for i in mix.inputs if i.type == "VALUE"]
+        cols = [i for i in mix.inputs if i.type == "RGBA"]
+        out = next(o for o in mix.outputs if o.type == "RGBA")
+        warm_rgb = core.to_linear([0.62, 0.36, 0.20, 1.0])
+        links.new(mr.outputs["Result"], floats[0])
+        links.new(ramp.outputs["Color"], cols[0])
+        cols[1].default_value = warm_rgb
+        links.new(out, bsdf.inputs["Base Color"])
+    else:
+        links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.9
     return mat
 
@@ -619,7 +665,7 @@ def create_tree(a):
     coll = geo.kit_collection(name)
     trunk_mat = leaf_mat = None
     if a.get("material", True):
-        trunk_mat = _bark_material(name + "_Bark", P, bark_override, P.get("marks", False))
+        trunk_mat = _bark_material(name + "_Bark", P, bark_override, P.get("marks", False), H)
         if n_cards:
             leaf_mat = _leaf_material(name + "_Leaves_Mat", *_leaf_colours(P, leaf_override))
     trunk_obj = _mesh_object(name + "_Trunk", trunk_v, trunk_q, trunk_t, coll, loc, smooth=True, mat=trunk_mat)

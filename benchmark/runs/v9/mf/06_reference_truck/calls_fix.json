@@ -1,0 +1,10 @@
+[
+ ["set_transform", {"object": "Stack", "location": [0.04, -0.056, 0.149]}],
+ ["silhouette_compare", {"reference": "Ref_right", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "stack overlaps cab top", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_right_v2.png"}],
+ ["silhouette_compare", {"reference": "Ref_front", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "stack overlaps cab top", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_front_v2.png"}],
+ ["silhouette_compare", {"reference": "Ref_top", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "stack overlaps cab top", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_top_v2.png"}],
+ ["bevel_hard_edges", {"objects": ["Chassis", "Bed", "Stack", "Cab"], "width": 0.003}],
+ ["critique", {}],
+ ["finalize_asset", {"audits": true}],
+ ["render_final", {"filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/beauty.png", "camera": "Beauty_Cam"}]
+]

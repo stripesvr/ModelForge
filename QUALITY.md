@@ -333,3 +333,29 @@ What the numbers show:
   cab and wheels hidden under the body. The `v8` and `v8s` lamps lost points for a beauty shot where the lamp is small
   in a flat dark frame (lighting 3 to 4) and a spring made of rings. The toasters lost points for the lever and dark
   chrome. Framing, reflections and the read of a part are what 0.9.0's audits (`render_audit`, `material_audit`) aim at.
+
+### 0.9.0: audits that run without being asked (truck, toaster and lamp re-benchmark)
+
+0.9.0 added artist audits (`topology_report`, `material_audit`, `bevel_audit`, `render_audit`, `detail_hierarchy`,
+`proportion_check`) and runs them inside `build_stage` gates and `finalize_asset`, after 0.8.0 showed the small model
+skips optional checks. **Claude Haiku 5.5** built the truck, toaster and lamp once each with the unchanged builder
+instructions (`v9`, no instruction to stage). Two **Claude Sonnet 5.5** reviewers graded one blind pool
+(`_pool_map_v9.json`, 9 packets: these builds, the 0.7.0 builds and the staged 0.8.0 builds of the same briefs) with
+the unchanged `REVIEW_PROMPT.md`. Each run folder holds the reviews as `review_v9pool_a.json` and `review_v9pool_b.json`.
+
+| Brief | 0.7.0 | 0.8.0 `v8s` (told to stage) | 0.9.0 `v9` |
+|---|---|---|---|
+| Truck | 4.00 | 4.83 | 4.67 |
+| Toaster | 5.75 | 6.17 | 5.58 |
+| Desk lamp | 6.92 | 5.08 | 5.92 |
+| Mean | 5.56 | 5.36 | 5.39 |
+
+What the numbers show:
+- **No measured gain.** The three means are within 0.2 of each other, well inside the noise. (The same 0.7.0 and
+  0.8.0 pictures moved by up to 0.5 between this pool and the 0.8.0 pool.)
+- **The audits were used.** Each builder called `finalize_asset` two to four times and fixed what it reported before
+  finishing; the lamp's beauty shot now fills the frame, where the staged 0.8.0 lamp lost points for a small subject.
+  Builds took 44 to 55 commands.
+- **What reviewers still mark down is the read of a part:** the truck's exhaust stack as a thin pole, the toaster's
+  lever as a flat slab, the lamp's tiny hinge discs. No audit measures whether a part looks like what it is.
+- The terrain, rock, tree, building, cable and wear generators are not covered by any benchmark brief yet.

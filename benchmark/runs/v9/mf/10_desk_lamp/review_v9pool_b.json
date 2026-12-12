@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 5,
+  "appeal": 6
+ },
+ "flaws": [
+  "Spring is a thin coil, only on lower arm",
+  "Joints are small grey discs, weak contrast with the yellow body",
+  "Beauty shot is dark on one side and subject is small in frame"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round yellow base, thick disc"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Lower arm and upper arm with elbow disc"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Grey hinge discs at base, elbow, shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Coil visible on lower arm"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Yellow cone shade tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "White bulb visible in shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "partly",
+   "evidence": "Yellow paint but joints are mid grey, not clearly darker"
+  }
+ ]
+}

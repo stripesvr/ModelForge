@@ -1,0 +1,47 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 5,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 5
+ },
+ "flaws": [
+  "Lever is a flat black slab on end",
+  "Slots oriented across the width, rims look sketchy",
+  "Large blank body sides, crumb tray is a plain slab"
+ ],
+ "checklist": [
+  {
+   "id": "08-04",
+   "verdict": "met",
+   "evidence": "Soft rounded body"
+  },
+  {
+   "id": "08-05",
+   "verdict": "met",
+   "evidence": "Two slots with visible inner walls"
+  },
+  {
+   "id": "08-06",
+   "verdict": "partly",
+   "evidence": "Black rectangular plate on end, no handle"
+  },
+  {
+   "id": "08-07",
+   "verdict": "met",
+   "evidence": "Knob on front"
+  },
+  {
+   "id": "08-08",
+   "verdict": "met",
+   "evidence": "Four feet visible in front and side views"
+  },
+  {
+   "id": "08-09",
+   "verdict": "met",
+   "evidence": "Chrome, black, dark slots"
+  }
+ ]
+}

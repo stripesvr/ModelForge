@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "defs": {
     "vec3": {
       "type": "array",
@@ -1150,9 +1150,14 @@
           "default": 1e-05,
           "minimum": 0,
           "description": "Vertices closer than this are merged."
+        },
+        "audits": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues."
         }
       },
-      "returns": "{finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], blocked_because}",
+      "returns": "{finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], quality_issues:[{audit, severity, problem, fix}], blocked_because}",
       "example": {
         "name_prefix": "Radio"
       }
@@ -10427,7 +10432,12 @@
             "video",
             "effects",
             "anything_else",
-            "quality"
+            "quality",
+            "topology",
+            "pbr_values",
+            "proportions",
+            "presentation",
+            "nature_and_cities"
           ],
           "description": "Which guide.",
           "default": "start"

@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 5,
+  "surface_quality": 6,
+  "materials": 5,
+  "lighting": 4,
+  "appeal": 5
+ },
+ "flaws": [
+  "Arm is stacked black rings that look like a coil, not a clear spring; no distinct two-arm shape",
+  "Beauty shot has flat dark background and small framed subject",
+  "Shade is oversized and top-heavy; red and black coloring reads toy-like"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Wide red round base with chamfered edge"
+  },
+  {
+   "id": "10-03",
+   "verdict": "partly",
+   "evidence": "One long jointed stem with a middle joint; two segments are implied but unclear"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Black hinge blocks at base, middle and shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "partly",
+   "evidence": "Black rings along arm suggest a spring but are not a real helix"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Red cone shade tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "partly",
+   "evidence": "Bulb barely visible inside the shade; mostly seen as a small dot in front view"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable curls out from base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "met",
+   "evidence": "Red painted metal with black joints"
+  }
+ ]
+}

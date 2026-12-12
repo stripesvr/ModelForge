@@ -1,8 +1,8 @@
 # ModelForge tool reference
 
-Generated from `schema/tools.json` (schema version 0.8.0) by `python scripts/build.py`. Do not edit by hand.
+Generated from `schema/tools.json` (schema version 0.9.0) by `python scripts/build.py`. Do not edit by hand.
 
-154 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+166 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -25,7 +25,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 
 ## Contents
 
-- **One-call good practice**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset), [`shape_along_axis`](#shape_along_axis), [`scatter_on_surface`](#scatter_on_surface)
+- **One-call good practice**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset), [`shape_along_axis`](#shape_along_axis), [`scatter_on_surface`](#scatter_on_surface), [`apply_wear`](#apply_wear)
 - **Inspection**: [`scene_summary`](#scene_summary), [`object_info`](#object_info), [`validate_mesh`](#validate_mesh), [`measure`](#measure), [`asset_check`](#asset_check), [`guide`](#guide)
 - **Creating objects**: [`create_primitive`](#create_primitive), [`create_profile_mesh`](#create_profile_mesh)
 - **Objects, transforms and hierarchy**: [`delete_object`](#delete_object), [`duplicate_object`](#duplicate_object), [`join_objects`](#join_objects), [`set_transform`](#set_transform), [`apply_transforms`](#apply_transforms), [`set_origin`](#set_origin), [`rename_object`](#rename_object), [`set_parent`](#set_parent), [`collection_manage`](#collection_manage), [`shade`](#shade)
@@ -51,7 +51,8 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
 - **Quality**: [`critique`](#critique)
 - **Building in stages (start here)**: [`build_stage`](#build_stage)
-- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check)
+- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check)
+- **Generators: terrain, rocks, trees, buildings, cables**: [`create_rock`](#create_rock), [`create_terrain`](#create_terrain), [`create_tree`](#create_tree), [`create_building`](#create_building), [`create_cable`](#create_cable)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
 ## One-call good practice
@@ -382,8 +383,9 @@ Finish a model: apply rotation and scale, remove loose and duplicate vertices, t
 | `name_prefix` | string |  |  | Rename parts still called Cube, Sphere.001 and so on to <prefix>_Part01. |
 | `ground` | boolean |  | `true` | Move the model so its lowest point is at z = 0. |
 | `merge_distance` | number |  | `1e-05` | Vertices closer than this are merged. |
+| `audits` | boolean |  | `true` | Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues. |
 
-**Returns:** {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], blocked_because}
+**Returns:** {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], quality_issues:[{audit, severity, problem, fix}], blocked_because}
 
 **Example:**
 
@@ -460,6 +462,33 @@ Scatter copies of one or more objects over a surface with the variation that hid
 
 ```json
 {"tool": "scatter_on_surface", "args": {"target": "Ground", "sources": ["Rock_A", "Rock_B"], "count": 40, "scale_range": [0.5, 1.4], "tilt_deg": 15, "vary_color": 0.15, "min_distance": 0.3}}
+```
+
+### apply_wear
+
+Make a clean model look used and real by putting wear where it naturally happens. Masks come from the geometry: convex edges and corners (edge), cavities (cavity), upward-facing surfaces (up) and low ground (low), written as colour attributes mf_edge, mf_cavity, mf_up, mf_low. Each material then gets a labelled MF Wear node frame: paint lifts on edges (to bare metal under painted-metal names or presets), dirt collects in creases and near the bottom, dust sits on upward faces, rust grows in cavities and streaks down metal materials, scratches are thin lines that polish the surface. All wear is broken up by noise into patches, never an even outline. A second call replaces the wear; an amount of 0 removes that layer. Shared materials are copied per object first. Masks come from the base mesh; coarse objects (large faces) need subdivide_for_masks or a bevel first.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to wear. Defaults to the selected meshes, or every visible mesh if none are selected. |
+| `edge_wear` | number |  | `0.4` | Paint or polish loss on protruding edges and corners, 0 to 1. |
+| `dirt` | number |  | `0.3` | Grime in creases and near the ground, 0 to 1. |
+| `dust` | number |  | `0.0` | Dust on upward-facing surfaces, 0 to 1. |
+| `rust` | number |  | `0.0` | Rust in cavities and on lower edges of metal materials (ignored on non-metal materials), 0 to 1. |
+| `scratches` | number |  | `0.0` | Thin scuff lines that polish the surface, 0 to 1. |
+| `seed` | integer |  | `0` | Pattern seed for the noise breakup. |
+| `edge_color` | list of number |  |  | Colour where the edges wear. Default: a lighter, desaturated version of the base colour; bare metal under painted-metal names. |
+| `dirt_color` | list of number |  |  | Colour of the dirt. Default warm dark brown-grey, sRGB [0.27, 0.24, 0.20]. |
+| `subdivide_for_masks` | one of `auto`, `always`, `never` |  | `"auto"` | auto: when the the 75th-percentile edge is over 3% of the object's size, add edge cuts (surface unchanged) until it is about 1%, so wear runs along every edge. always: do it regardless. never: keep the base vertices (masks smear across big faces). |
+
+**Returns:** {objects:[{object, vertices, vertices_before, subdivided, coarse, edge_ratio, masks, materials_changed, mask_means, materials:[{material, changed, layers, reveal_metal, rust_on, skipped}]}], layers, subdivide_for_masks, seed, note}
+
+**Example:**
+
+```json
+{"tool": "apply_wear", "args": {"objects": ["Crate"], "edge_wear": 0.5, "dirt": 0.35, "dust": 0.2, "rust": 0.0, "scratches": 0.2, "seed": 3}}
 ```
 
 ## Inspection
@@ -569,7 +598,7 @@ How to do good work with these tools, written for any AI model: step-by-step wor
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -3761,6 +3790,272 @@ Find copies that read as a repeated stamp: groups of identical objects that all 
 
 ```json
 {"tool": "repetition_check", "args": {"fix": "vary"}}
+```
+
+### topology_report
+
+Judge a mesh's edge flow for what it is for, the way a topology reviewer does: share of quads, triangles and n-gons, poles (vertices with 3, 5, or 6+ edges) and how many sit on curved areas where they pinch under subdivision, warped n-gons, long thin quads, abrupt changes of face size, open and non-manifold edges, and the triangles it renders with. purpose=auto treats a mesh with a Subdivision modifier as a subdivision cage.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `purpose` | one of `auto`, `subdivision`, `animation`, `game`, `print`, `render` |  | `"auto"` | What the mesh is for: subdivision (smooth cage), animation (deforms), game (triangle budget), print (closed solid), render. |
+| `budget` | integer |  |  | purpose=game: the triangle budget. |
+| `curve_radius` | number |  | `1.0` | A vertex counts as on a curve when the surface there bends with a radius smaller than this share of the object's size. |
+| `max_report` | integer |  | `5` | Locations listed per problem. |
+
+**Returns:** {objects:[{object, purpose, faces, quads, triangles, ngons, quad_share, poles:{3,5,6_plus}, poles_on_curves, stretched_quad_share, density_jump_share, warped_ngons, non_manifold_edges, open_edges, render_triangles}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "topology_report", "args": {"objects": ["Body"], "purpose": "subdivision"}}
+```
+
+### material_audit
+
+Check materials against measured real-world values (the PBR rules texture artists work to): non-metal colours between sRGB 30 and 240 (nothing real is blacker than charcoal or whiter than snow), metals bright (180-255) because their colour is their reflectance, metallic 0 or 1 and never a uniform half, roughness not left at the default 0.5, not one flat value, and in the usual range for the material its name suggests (chrome, rubber, wood, fabric, skin ...), fully saturated colours, metal-named materials that are not metallic. Image textures and colour ramps are sampled. fix=safe repairs what can be repaired without changing the look: clamps colours into range, snaps half-metals, and replaces constant roughness by a gentle noise around a sensible value.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `fix` | one of `none`, `safe` |  | `"none"` | none: report only. safe: repair the plain-value problems. |
+| `strict` | boolean |  | `false` | Use the strict dark limit (sRGB 50) instead of the tolerant one (30). |
+
+**Returns:** {materials:[{material, objects, base_color_srgb | base_color_range, metallic, roughness, issues}], fixed, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "material_audit", "args": {"fix": "safe"}}
+```
+
+### bevel_audit
+
+Check edge treatment: razor-sharp corners on hard-surface parts (nothing real has a perfectly sharp edge), bevels too small to catch light or so big the object reads as a toy (about 0.2-1.5% of the longest side is right for a real object), bevels eating a thin part, one-segment bevels without hardened or weighted normals, unapplied scale under a bevel, subdivision without creases or support loops that melts corners, and bevel sizes that vary a lot across one assembly.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `kind` | one of `auto`, `hard_surface`, `organic` |  | `"auto"` | hard_surface or organic; auto decides from the mesh (flat panels and sharp corners = hard surface). |
+
+**Returns:** {objects:[{object, kind, size, sharp_edge_share, bevel_modifiers:[{name, width, share_of_size, segments, harden_normals}], subdivision}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "bevel_audit", "args": {"objects": ["Housing", "Knob"]}}
+```
+
+### render_audit
+
+Judge the final picture the way a portfolio reviewer does, with the model's exact outline from the camera as a mask: subject cut off by the frame, too small or cramped in the frame, highlights blown to white, shadows crushed to black, under- or over-exposure (with the exposure change in stops), the subject blending into the background at its edges, and lighting that is flat (no shape) or harsh (bright-to-dark ratio; 2:1 to 8:1 is the usual range). Leave image empty to render a small picture through the scene camera, or pass the path of a picture rendered from that camera.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `image` | string |  |  | A picture rendered from the scene camera (render_final). Default: render one now. |
+| `camera` | string |  |  | Camera the picture was rendered from. Default: the scene camera. |
+| `max_size` | integer |  | `480` | Longest side the picture is analysed at. |
+
+**Returns:** {image, rendered, size, subject_fill:[x,y], subject_area, touches_frame, subject_median, background_mean, clipped_share, crushed_share, light_ratio, edge_contrast, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "render_audit", "args": {"objects": ["Toaster"]}}
+```
+
+### detail_hierarchy
+
+Sort the parts of a model into big, medium and small forms (35% of the overall size and up, 10-35%, under 10%) and check the hierarchy artists design to: only primary shapes (still a blockout), no medium forms between big and small, every part the same size, and details covering the main surfaces with no calm areas left. A single object is split into its separate pieces.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+
+**Returns:** {assembly_size, counts:{big, medium, small}, tiers:{big|medium|small:[{part, size}]}, detail_coverage, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "detail_hierarchy", "args": {"objects": ["Radio_Body", "Radio_Knob", "Radio_Grille"]}}
+```
+
+### proportion_check
+
+Measure a figure's proportions: height in heads (realistic 7-8, heroic 8-9, stylized 4-6.5, chibi 2-3.5), and with two eye objects where the eyes sit on the head (about halfway between the top of the skull and the chin) and how far apart they are (about one eye width). The head is the object named head, or found as the part above the narrowest slice (the neck) near the top.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `style` | one of `realistic`, `heroic`, `stylized`, `chibi` |  | `"realistic"` | The intended proportions. |
+| `head` | string |  |  | The head object, if separate. |
+| `eyes` | list of string |  |  | The two eye objects. Default: objects named eye. |
+
+**Returns:** {height, head_height, heads_tall, expected_heads, head_measured_by, eye_line_from_top, eye_gap_in_eye_widths, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "proportion_check", "args": {"style": "stylized"}}
+```
+
+## Generators: terrain, rocks, trees, buildings, cables
+
+### create_rock
+
+Make a boulder, stone, or cliff chunk in one call: an irregular lumpy mass with flat cut faces (1 to 3 plane cuts, more for chunks), small corner chips, and fine detail at two or three scales, with a stone material whose colour and roughness vary. It is set on the ground on its flattest face, lowest point at z=0, longest side equal to size. Use count>1 for a set of different rocks in a row (in a collection).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Rock"` | Object name (the collection name when count > 1). |
+| `size` | number |  | `1.0` | Longest side in metres. |
+| `count` | integer |  | `1` | How many different rocks to make, in a row spaced 1.6 sizes apart, each with its own seed offset. Above 1 they go in a collection. |
+| `seed` | integer |  | `0` | Random seed. Same arguments give the same rock. |
+| `shape` | one of `boulder`, `flat`, `tall`, `chunk` |  | `"boulder"` | boulder: round-ish block. flat: slab with top and bottom faces (1 : 0.8 : 0.45). tall: column-like (0.7 : 0.7 : 1.3). chunk: a broken block with more and deeper cuts. |
+| `roughness` | number |  | `0.5` | Strength of the surface noise: 0 is a smooth lump, 1 is very lumpy. |
+| `cuts` | integer |  |  | Number of main planar cuts (flat faces). Default by shape: boulder 3, flat 2, tall 2, chunk 4. Small corner chips are always added. |
+| `detail` | integer |  | `4` | Icosphere subdivisions, 2 to 5. 4 is about 5000 triangles per rock. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Centre of the rock on the ground (x, y) and the ground level z. |
+| `material` | boolean |  | `true` | Give it a stone material. |
+| `base_color` | [number, number, number] |  | `[0.42, 0.4, 0.37]` | Base colour of the stone, sRGB 0 to 1. The colour is varied about +-12% over the surface. |
+
+**Returns:** {object or objects, collection, dimensions, lowest_z, shape, seed, faces, triangles, location, material}
+
+**Example:**
+
+```json
+{"tool": "create_rock", "args": {"name": "Boulder", "size": 1.2, "shape": "boulder", "roughness": 0.55, "seed": 4}}
+```
+
+### create_terrain
+
+Make a landscape tile in one call: a grid mesh of noise terrain in the style chosen (hills, mountains with sharp crests, a plateau with a terraced top, or dunes), eroded by talus (steep faces shed material into scree aprons) and a drainage pass (valleys that connect), with a grass / rock / snow material that follows slope and height. The lowest point is at z=0 and the highest at height. Optional water_level adds a flat water plane. Use for ground, hills, mountain backdrops, desert dunes.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Terrain"` | Object name. The water plane is named <name>_Water. |
+| `size` | number |  | `100.0` | Tile width and depth in metres. |
+| `height` | number |  | `18.0` | Maximum relief in metres (from the lowest to the highest point). |
+| `resolution` | integer |  | `200` | Grid cells per side. 200 gives about 80k triangles; higher is slower and heavier. |
+| `seed` | integer |  | `0` | Random seed. Same arguments give the same terrain. |
+| `style` | one of `hills`, `mountains`, `plateau`, `dunes` |  | `"hills"` | hills: rolling. mountains: sharp ridges and deep valleys, snow high up. plateau: flat top with a steep edge. dunes: directional sine ridges. |
+| `erosion` | integer |  | `40` | Thermal (talus) iterations. 0 turns off all erosion. The drainage pass runs with any value above 0. |
+| `talus_deg` | number |  | `33.0` | Steepest slope the loose material keeps, in degrees; steeper faces shed material. |
+| `water_level` | number |  |  | Add a flat water plane at this many metres above the lowest point. Leave out for no water. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Centre of the tile on the ground (x, y) and ground level z. |
+| `material` | boolean |  | `true` | Give it a grass, rock and snow material. |
+
+**Returns:** {object, dimensions, lowest_z, relief, style, seed, vertices, triangles, location, water}
+
+**Example:**
+
+```json
+{"tool": "create_terrain", "args": {"name": "Peaks", "size": 120, "height": 30, "style": "mountains", "seed": 7}}
+```
+
+### create_tree
+
+Grow a tree or bush that looks grown, not assembled: a curved trunk with root flare and taper, branches that leave the trunk at species-specific heights and angles (whorls for pine and spruce, spiral spacing elsewhere), pipe-model radii so children are thinner than their parent, gravity and curvature so tips bend, and a crown shape (round oak, narrow birch, conical pine and spruce, dome bush). Leaves are clumps of cards at twig ends. Species: oak, birch, pine, spruce, palm (ringed trunk with arching fronds), bush, dead (bare, broken branches). Makes two objects in a collection named after the tree: <name>_Trunk (all branches as one mesh) and <name>_Leaves (one mesh). Same seed, same tree.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Tree"` | Base name of the objects and collection. |
+| `species` | one of `oak`, `birch`, `pine`, `spruce`, `palm`, `bush`, `dead` |  | `"oak"` | Tree type. |
+| `height` | number |  |  | Height in metres. Default by species: oak 9, birch 12, pine 16, spruce 14, palm 8, bush 1.6, dead 7. |
+| `seed` | integer |  | `0` | Random seed. Same arguments give the same tree. |
+| `leaves` | one of `full`, `sparse`, `none` |  | `"full"` | full: dense clumps. sparse: about 40% of the clumps. none: bare (dead is always bare). |
+| `lod` | one of `low`, `medium`, `high` |  | `"medium"` | Detail: ring sides, segments per branch and leaf cards. low is about half the triangles of medium, high about one and a half times. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Where the base of the trunk sits (it stands on the ground at z = 0 plus this). |
+| `material` | boolean |  | `true` | Give the bark and leaves Principled materials (bark noise, leaf colour variation per card). |
+| `bark_color` | list of number |  |  | Bark colour as sRGB 0 to 1. Default by species. |
+| `leaf_color` | list of number |  |  | Leaf colour as sRGB 0 to 1 (variation is made around it). Default green by species. |
+
+**Returns:** {objects:[trunk, leaves], collection, dimensions:[x,y,z], triangles, branch_count, leaf_count, species, height, seed, lod, leaves, location}
+
+**Example:**
+
+```json
+{"tool": "create_tree", "args": {"name": "Oak", "species": "oak", "height": 9, "seed": 4, "leaves": "full", "lod": "medium"}}
+```
+
+### create_building
+
+Make a building that reads as architecture, built from a facade grammar in one call: a plinth band, a ground floor taller than the rest (doors, and for shops large display windows under an awning and sign band), upper floors split into bays with real recessed windows (reveals 0.13 to 0.2 m deep, glass set at the back, frames and mullions, sills that stick out), floor bands, a cornice, and a parapet with a cap on flat roofs (with AC boxes, stair housing and a water tank on towers). Gable or hip roofs have an overhang and fascia. Window units vary with the seed and variation: shutters open or closed, AC units, balconies on apartments and towers, and some lit or dark windows. Corners keep piers so windows never reach them. Returns separate meshes (walls, trim, roof, details) in a collection named after the building. Sits on the ground at location (bottom centre of the footprint).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Building"` | Name of the building; the parts get suffixes (_Trim, _Roof, _Details) and the collection takes this name. |
+| `style` | one of `house`, `apartment`, `shop`, `tower`, `warehouse` |  | `"apartment"` | house: two floors with a gable roof and a centre door. apartment: five floors of brick with a flat parapet roof, balconies and rooftop clutter. shop: two floors with a display front, awning and sign band. tower: fourteen floors of plaster with a water tank on the roof. warehouse: one tall storey of concrete with a roller door and a strip of high windows. |
+| `floors` | integer |  |  | Number of storeys, the ground floor included. Default by style: house 2, apartment 5, shop 2, tower 14, warehouse 1. |
+| `width` | number |  |  | Front width in metres (X). Default by style: house 9, apartment 14, shop 10, tower 18, warehouse 24. |
+| `depth` | number |  |  | Depth in metres (Y). Default by style: house 8, apartment 12, shop 9, tower 18, warehouse 30. |
+| `floor_height` | number |  |  | Height of an upper floor in metres. Default 3.2 (warehouse 6). The ground floor is 1.25 times this. |
+| `roof` | one of `flat`, `gable`, `hip` |  |  | Roof form. Default by style: house gable, the others flat with a parapet. |
+| `seed` | integer |  | `0` | Seed for window variation, roof overhang and clutter. Same seed, same building. |
+| `variation` | number |  | `0.3` | Share of window units altered (shutters, AC units, balconies, lit or dark glass). 0 gives a plain repeat; 1 alters them all. |
+| `location` | [number, number, number] |  | `[0, 0, 0]` | Bottom centre of the footprint on the ground. |
+| `material` | boolean |  | `true` | Give the parts finished materials: brick or render or concrete walls, trim, glass, frames, roof. |
+| `wall_color` | [number, number, number] |  |  | Wall colour as seen on screen (sRGB 0-1). Default by style: brick red-brown, render cream or grey, concrete grey. |
+
+**Returns:** {object, objects, collection, style, floors, roof, dimensions, height, windows, altered_windows, faces, triangles, note}
+
+**Example:**
+
+```json
+{"tool": "create_building", "args": {"name": "Flats", "style": "apartment", "seed": 3, "location": [0, 0, 0]}}
+```
+
+### create_cable
+
+Make a cable, rope or chain of lights hanging between two points in one call: a true catenary through both ends (given the length, or the sag you want), swept as a round tube with tapered clamps and a slight sway. Give start and end points, or the names of two objects to hang between (their top centre is used). kind rope twists three strands; chain_lights adds emissive bulbs along the curve. count makes parallel runs spaced sideways, each with its own sag (0.9 to 1.1 times). Returns the real sag and length so you can check them.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Cable"` | Name of the cable; parallel runs are named _01, _02 ... in a collection with this name. |
+| `start` | [number, number, number] |  |  | One end, as a world point (metres). |
+| `end` | [number, number, number] |  |  | The other end, as a world point (metres). |
+| `start_object` | string |  |  | Hang from this object's top centre instead of the start point. |
+| `end_object` | string |  |  | Hang to this object's top centre instead of the end point. |
+| `length` | number |  |  | Cable length in metres. Default: 1.03 times the distance between the ends. Must be longer than that distance. |
+| `sag` | number |  |  | Sag in metres: how far the cable dips below the straight line between the ends. If given, it overrides length. |
+| `radius` | number |  | `0.01` | Radius of the cable in metres. |
+| `count` | integer |  | `1` | Number of parallel cables, spaced sideways by spacing. |
+| `spacing` | number |  | `0.25` | Distance between parallel cables in metres. |
+| `segments` | integer |  | `48` | Samples along each cable. |
+| `kind` | one of `cable`, `rope`, `chain_lights` |  | `"cable"` | cable: plain round cable. rope: three twisted strands. chain_lights: thin wire with small emissive bulbs along it. |
+| `seed` | integer |  | `0` | Seed for the sag variation and sway. Same seed, same cables. |
+| `material` | boolean |  | `true` | Give the cables materials (black cable, hemp rope, emissive bulbs). |
+
+**Returns:** {object, objects, collection, kind, span, length, sag, lengths, sags, dimensions, faces, triangles, start, end}
+
+**Example:**
+
+```json
+{"tool": "create_cable", "args": {"name": "String_Lights", "start_object": "Pole_L", "end_object": "Pole_R", "sag": 1.2, "kind": "chain_lights", "count": 1}}
 ```
 
 ## Escape hatch

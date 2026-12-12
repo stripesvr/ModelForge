@@ -230,11 +230,22 @@ def main(extra=()):
     src = open(os.path.join(ROOT, "addon", "modelforge", "tools_quality.py"), encoding="utf-8").read()
     tree = ast.parse(src)
     keys = next([k.value for k in n.value.keys] for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "GUIDES")
+    for n in tree.body:     # topics added later with GUIDES.update({...})
+        if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call) and getattr(n.value.func, "attr", "") == "update" \
+                and getattr(n.value.func.value, "id", "") == "GUIDES" and n.value.args and isinstance(n.value.args[0], ast.Dict):
+            keys += [k.value for k in n.value.args[0].keys if k.value not in keys]
     g = next(t for t in tools if t["name"] == "guide")
     g["args"]["topic"]["enum"] = keys
     g["description"] = ("How to do good work with these tools, written for any AI model: step-by-step workflows and per-subject recipes with "
                         "the exact tool calls and proportions, and the flaws reviewers mark down. Read 'start' first in a new session, then "
                         "'kits' and the recipe for your subject (hard_surface_prop, vehicle, character, creature, furniture, container).")
+    fa = next(t for t in tools if t["name"] == "finalize_asset")
+    fa["args"]["audits"] = {"type": "boolean", "default": True,
+                            "description": "Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. "
+                                           "High-severity findings and a subject that fills too little of the frame block finished; "
+                                           "medium ones come back as quality_issues."}
+    if "quality_issues" not in fa["returns"]:
+        fa["returns"] = fa["returns"].replace(", blocked_because}", ", quality_issues:[{audit, severity, problem, fix}], blocked_because}")
     d["tools"] = tools
     with open(PATH, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(d, fh, indent=2, ensure_ascii=False)

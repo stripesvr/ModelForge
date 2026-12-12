@@ -1,0 +1,57 @@
+{
+ "grades": {
+  "form": 6,
+  "proportion": 6,
+  "surface_quality": 6,
+  "materials": 6,
+  "lighting": 6,
+  "appeal": 6
+ },
+ "flaws": [
+  "Hinge joints are tiny grey discs",
+  "Spring only on lower arm and thin",
+  "Cable is thin and flat-looking"
+ ],
+ "checklist": [
+  {
+   "id": "10-02",
+   "verdict": "met",
+   "evidence": "Round flat disc base"
+  },
+  {
+   "id": "10-03",
+   "verdict": "met",
+   "evidence": "Lower and upper arm visible"
+  },
+  {
+   "id": "10-04",
+   "verdict": "met",
+   "evidence": "Grey joints at base, elbow and shade"
+  },
+  {
+   "id": "10-05",
+   "verdict": "met",
+   "evidence": "Coil along lower arm"
+  },
+  {
+   "id": "10-06",
+   "verdict": "met",
+   "evidence": "Cone shade tilted down"
+  },
+  {
+   "id": "10-07",
+   "verdict": "met",
+   "evidence": "Bulb glows in shade"
+  },
+  {
+   "id": "10-08",
+   "verdict": "met",
+   "evidence": "Black cable leaves base"
+  },
+  {
+   "id": "10-09",
+   "verdict": "partly",
+   "evidence": "Yellow paint, joints grey but small"
+  }
+ ]
+}

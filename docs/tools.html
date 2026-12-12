@@ -14,8 +14,8 @@
 </div></nav>
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
-<p>Generated from <code>schema/tools.json</code> (schema version 0.7.1) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>147 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>Generated from <code>schema/tools.json</code> (schema version 0.9.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
+<p>166 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -71,7 +71,7 @@
 <p>Tools that render also list the PNG paths in <code>result.images</code>; the MCP bridge attaches those images to the reply.</p>
 <h2 id="contents">Contents</h2>
 <ul>
-<li><strong>One-call good practice (start here)</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#material_preset"><code>material_preset</code></a>, <a href="#create_wheel"><code>create_wheel</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a></li>
+<li><strong>One-call good practice</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#material_preset"><code>material_preset</code></a>, <a href="#create_wheel"><code>create_wheel</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a>, <a href="#shape_along_axis"><code>shape_along_axis</code></a>, <a href="#scatter_on_surface"><code>scatter_on_surface</code></a>, <a href="#apply_wear"><code>apply_wear</code></a></li>
 <li><strong>Inspection</strong>: <a href="#scene_summary"><code>scene_summary</code></a>, <a href="#object_info"><code>object_info</code></a>, <a href="#validate_mesh"><code>validate_mesh</code></a>, <a href="#measure"><code>measure</code></a>, <a href="#asset_check"><code>asset_check</code></a>, <a href="#guide"><code>guide</code></a></li>
 <li><strong>Creating objects</strong>: <a href="#create_primitive"><code>create_primitive</code></a>, <a href="#create_profile_mesh"><code>create_profile_mesh</code></a></li>
 <li><strong>Objects, transforms and hierarchy</strong>: <a href="#delete_object"><code>delete_object</code></a>, <a href="#duplicate_object"><code>duplicate_object</code></a>, <a href="#join_objects"><code>join_objects</code></a>, <a href="#set_transform"><code>set_transform</code></a>, <a href="#apply_transforms"><code>apply_transforms</code></a>, <a href="#set_origin"><code>set_origin</code></a>, <a href="#rename_object"><code>rename_object</code></a>, <a href="#set_parent"><code>set_parent</code></a>, <a href="#collection_manage"><code>collection_manage</code></a>, <a href="#shade"><code>shade</code></a></li>
@@ -96,9 +96,12 @@
 <li><strong>Rigging</strong>: <a href="#armature_create"><code>armature_create</code></a>, <a href="#armature_bind"><code>armature_bind</code></a>, <a href="#pose_bone"><code>pose_bone</code></a>, <a href="#vertex_group"><code>vertex_group</code></a></li>
 <li><strong>Kits</strong>: <a href="#create_housing"><code>create_housing</code></a>, <a href="#create_grille"><code>create_grille</code></a>, <a href="#create_knob"><code>create_knob</code></a>, <a href="#create_handle"><code>create_handle</code></a>, <a href="#surface_panel"><code>surface_panel</code></a>, <a href="#snap_to_surface"><code>snap_to_surface</code></a>, <a href="#create_container"><code>create_container</code></a>, <a href="#create_furniture"><code>create_furniture</code></a>, <a href="#create_vehicle"><code>create_vehicle</code></a>, <a href="#create_character"><code>create_character</code></a>, <a href="#create_creature"><code>create_creature</code></a></li>
 <li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a></li>
+<li><strong>Building in stages (start here)</strong>: <a href="#build_stage"><code>build_stage</code></a></li>
+<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a></li>
+<li><strong>Generators: terrain, rocks, trees, buildings, cables</strong>: <a href="#create_rock"><code>create_rock</code></a>, <a href="#create_terrain"><code>create_terrain</code></a>, <a href="#create_tree"><code>create_tree</code></a>, <a href="#create_building"><code>create_building</code></a>, <a href="#create_cable"><code>create_cable</code></a></li>
 <li><strong>Escape hatch</strong>: <a href="#execute_python"><code>execute_python</code></a></li>
 </ul>
-<h2 id="one-call-good-practice-start-here">One-call good practice (start here)</h2>
+<h2 id="one-call-good-practice">One-call good practice</h2>
 <h3 id="bevel_hard_edges">bevel_hard_edges</h3>
 <p>Bevel every hard edge of the objects and fix the shading, in one call. Use on hard-surface parts (boxes, panels, machined shapes) once their shape is final; razor-sharp edges look fake. Not for organic or already smooth meshes. Width defaults to 2% of each object's smallest side.</p>
 <p><em>changes the scene (checkpointed)</em></p>
@@ -1151,11 +1154,407 @@
 <td><code>1e-05</code></td>
 <td>Vertices closer than this are merged.</td>
 </tr>
+<tr>
+<td><code>audits</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues.</td>
+</tr>
 </tbody>
 </table></div>
-<p><strong>Returns:</strong> {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], blocked_because}</p>
+<p><strong>Returns:</strong> {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], quality_issues:[{audit, severity, problem, fix}], blocked_because}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;finalize_asset&quot;, &quot;args&quot;: {&quot;name_prefix&quot;: &quot;Radio&quot;}}
+</code></pre>
+<h3 id="shape_along_axis">shape_along_axis</h3>
+<p>Reshape a mesh along one axis by numbers, the way artists use loop cuts plus proportional editing: taper, bulge, waist, flare or point the cross-section with a profile, bend it into an arc, twist it, or curve its centre line. Adds loops along the axis first when the mesh has too few to show the shape. Use for horns, tails, legs, bottles, columns, handles, tusks, barrels, tree trunks.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Mesh to reshape. Defaults to the active object.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>one of <code>x</code>, <code>y</code>, <code>z</code></td>
+<td></td>
+<td><code>"z"</code></td>
+<td>The axis it runs along (local).</td>
+</tr>
+<tr>
+<td><code>preset</code></td>
+<td>one of <code>none</code>, <code>taper</code>, <code>bulge</code>, <code>waist</code>, <code>flare</code>, <code>point</code></td>
+<td></td>
+<td><code>"none"</code></td>
+<td>A ready profile scaled by amount: taper (narrows to the far end), bulge (wider in the middle), waist (narrower in the middle), flare (wider at the base), point (closes to a tip).</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.4</code></td>
+<td>Strength of the preset.</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>Points [t, scale] or [t, scale_a, scale_b]: t runs 0 to 1 along the axis (from its low end), scale multiplies the cross-section there (1 = unchanged). Smooth between points.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>Points [t, d_a, d_b] moving the centre line sideways in meters at t (a in the first other axis, b the second: for axis z, x then y).</td>
+</tr>
+<tr>
+<td><code>bend_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Bend the whole length into an arc of this many degrees.</td>
+</tr>
+<tr>
+<td><code>bend_toward</code></td>
+<td>one of <code>+x</code>, <code>-x</code>, <code>+y</code>, <code>-y</code>, <code>+z</code>, <code>-z</code></td>
+<td></td>
+<td><code>"+y"</code></td>
+<td>Which way the far end bends.</td>
+</tr>
+<tr>
+<td><code>twist_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Twist the far end by this many degrees about the axis.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td>one of <code>bbox</code>, <code>origin</code></td>
+<td></td>
+<td><code>"bbox"</code></td>
+<td>Scale and twist about the bounding-box centre line, or the object origin.</td>
+</tr>
+<tr>
+<td><code>reverse</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Run t from the high end of the axis instead.</td>
+</tr>
+<tr>
+<td><code>interpolation</code></td>
+<td>one of <code>smooth</code>, <code>linear</code></td>
+<td></td>
+<td><code>"smooth"</code></td>
+<td>smooth or linear between profile points.</td>
+</tr>
+<tr>
+<td><code>loops</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>Loops to add along the axis first. Default: enough for the shape (none if there are already enough).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, axis, loops_added, vertices, dimensions_before, dimensions, profile_used}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;shape_along_axis&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Horn&quot;, &quot;axis&quot;: &quot;z&quot;, &quot;preset&quot;: &quot;point&quot;, &quot;amount&quot;: 0.6, &quot;bend_deg&quot;: 70, &quot;bend_toward&quot;: &quot;+y&quot;}}
+</code></pre>
+<h3 id="scatter_on_surface">scatter_on_surface</h3>
+<p>Scatter copies of one or more objects over a surface with the variation that hides repetition: random size, turn and tilt, standing up or following the surface, only where it is flat enough or faces a direction (moss on the sun side, snow on top), thinned by a vertex group or by distance from a point, kept apart, and kept out of other objects. Copies share their mesh (linked) and sit on the surface by their base. vary_color gives them 4 colour variants. Use for grass, stones, trees, rooftop clutter, rivets, spots, debris.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>target</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>Surface to scatter on.</td>
+</tr>
+<tr>
+<td><code>sources</code></td>
+<td>list of string</td>
+<td>yes</td>
+<td></td>
+<td>Objects to copy; several are picked at random.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>How many copies. Default from density.</td>
+</tr>
+<tr>
+<td><code>density</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Copies per square meter when count is not given. Default 20.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Random seed.</td>
+</tr>
+<tr>
+<td><code>scale_range</code></td>
+<td>[number, number]</td>
+<td></td>
+<td><code>[0.8, 1.2]</code></td>
+<td>Random size range, times the source's size.</td>
+</tr>
+<tr>
+<td><code>rotation_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>360.0</code></td>
+<td>Random turn about the up axis, total range.</td>
+</tr>
+<tr>
+<td><code>tilt_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Random lean up to this many degrees.</td>
+</tr>
+<tr>
+<td><code>align_to_normal</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>0 stands copies straight up (grass, trees), 1 follows the surface (rivets, moss), between leans partly.</td>
+</tr>
+<tr>
+<td><code>max_slope_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>90.0</code></td>
+<td>Only where the surface is at most this steep (0 = flat ground only).</td>
+</tr>
+<tr>
+<td><code>facing</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Only where the surface faces this direction (with facing_angle_deg), e.g. toward the sun.</td>
+</tr>
+<tr>
+<td><code>facing_angle_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>60.0</code></td>
+<td>How far from facing a face may turn.</td>
+</tr>
+<tr>
+<td><code>vertex_group</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Target vertex group whose weights set the density.</td>
+</tr>
+<tr>
+<td><code>falloff_center</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Density fades with distance from this point (e.g. thinner away from the camera).</td>
+</tr>
+<tr>
+<td><code>falloff_radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Distance at which density reaches zero.</td>
+</tr>
+<tr>
+<td><code>min_distance</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Keep copies at least this far apart, in meters.</td>
+</tr>
+<tr>
+<td><code>avoid</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Keep copies out of these objects.</td>
+</tr>
+<tr>
+<td><code>sink</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.02</code></td>
+<td>Sink each copy into the surface by this share of its height, so no gap shows.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>one of <code>linked</code>, <code>copy</code></td>
+<td></td>
+<td><code>"linked"</code></td>
+<td>linked copies share one mesh (light); copy gives each its own.</td>
+</tr>
+<tr>
+<td><code>vary_color</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Give copies 4 colour variants differing by up to this much in brightness (0.1-0.25 is natural).</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Collection for the copies. Default <target>_Scatter.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Name stem for the copies. Default the source's name.</td>
+</tr>
+<tr>
+<td><code>hide_sources</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Hide the source objects (they are templates).</td>
+</tr>
+<tr>
+<td><code>max_instances</code></td>
+<td>integer</td>
+<td></td>
+<td><code>5000</code></td>
+<td>Upper limit on copies.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {collection, placed, asked, surface_area, objects, rejected:{too_close, falloff, avoid}, colour_variants, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;scatter_on_surface&quot;, &quot;args&quot;: {&quot;target&quot;: &quot;Ground&quot;, &quot;sources&quot;: [&quot;Rock_A&quot;, &quot;Rock_B&quot;], &quot;count&quot;: 40, &quot;scale_range&quot;: [0.5, 1.4], &quot;tilt_deg&quot;: 15, &quot;vary_color&quot;: 0.15, &quot;min_distance&quot;: 0.3}}
+</code></pre>
+<h3 id="apply_wear">apply_wear</h3>
+<p>Make a clean model look used and real by putting wear where it naturally happens. Masks come from the geometry: convex edges and corners (edge), cavities (cavity), upward-facing surfaces (up) and low ground (low), written as colour attributes mf_edge, mf_cavity, mf_up, mf_low. Each material then gets a labelled MF Wear node frame: paint lifts on edges (to bare metal under painted-metal names or presets), dirt collects in creases and near the bottom, dust sits on upward faces, rust grows in cavities and streaks down metal materials, scratches are thin lines that polish the surface. All wear is broken up by noise into patches, never an even outline. A second call replaces the wear; an amount of 0 removes that layer. Shared materials are copied per object first. Masks come from the base mesh; coarse objects (large faces) need subdivide_for_masks or a bevel first.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to wear. Defaults to the selected meshes, or every visible mesh if none are selected.</td>
+</tr>
+<tr>
+<td><code>edge_wear</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.4</code></td>
+<td>Paint or polish loss on protruding edges and corners, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>dirt</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.3</code></td>
+<td>Grime in creases and near the ground, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>dust</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Dust on upward-facing surfaces, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>rust</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Rust in cavities and on lower edges of metal materials (ignored on non-metal materials), 0 to 1.</td>
+</tr>
+<tr>
+<td><code>scratches</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>Thin scuff lines that polish the surface, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Pattern seed for the noise breakup.</td>
+</tr>
+<tr>
+<td><code>edge_color</code></td>
+<td>list of number</td>
+<td></td>
+<td></td>
+<td>Colour where the edges wear. Default: a lighter, desaturated version of the base colour; bare metal under painted-metal names.</td>
+</tr>
+<tr>
+<td><code>dirt_color</code></td>
+<td>list of number</td>
+<td></td>
+<td></td>
+<td>Colour of the dirt. Default warm dark brown-grey, sRGB [0.27, 0.24, 0.20].</td>
+</tr>
+<tr>
+<td><code>subdivide_for_masks</code></td>
+<td>one of <code>auto</code>, <code>always</code>, <code>never</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>auto: when the the 75th-percentile edge is over 3% of the object's size, add edge cuts (surface unchanged) until it is about 1%, so wear runs along every edge. always: do it regardless. never: keep the base vertices (masks smear across big faces).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, vertices, vertices_before, subdivided, coarse, edge_ratio, masks, materials_changed, mask_means, materials:[{material, changed, layers, reveal_metal, rust_on, skipped}]}], layers, subdivide_for_masks, seed, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;apply_wear&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Crate&quot;], &quot;edge_wear&quot;: 0.5, &quot;dirt&quot;: 0.35, &quot;dust&quot;: 0.2, &quot;rust&quot;: 0.0, &quot;scratches&quot;: 0.2, &quot;seed&quot;: 3}}
 </code></pre>
 <h2 id="inspection">Inspection</h2>
 <h3 id="scene_summary">scene_summary</h3>
@@ -1353,7 +1752,7 @@
 <tbody>
 <tr>
 <td><code>topic</code></td>
-<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code></td>
+<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>workflow</code>, <code>scenes</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>, <code>topology</code>, <code>pbr_values</code>, <code>proportions</code>, <code>presentation</code>, <code>nature_and_cities</code></td>
 <td></td>
 <td><code>"start"</code></td>
 <td>Which guide.</td>
@@ -9873,6 +10272,1141 @@
 <p><strong>Returns:</strong> {score 0-100, issues: [{severity, problem, objects, why, fix: {tool, args}}], passed, dimensions, triangles, objects, framing, next}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;critique&quot;, &quot;args&quot;: {}}
+</code></pre>
+<h2 id="building-in-stages-start-here">Building in stages (start here)</h2>
+<h3 id="build_stage">build_stage</h3>
+<p>Build a model in stages, from simple to full quality, and verify each stage before going on: plan (requirements, size, reference), blockout (primary forms at real size), forms (how parts meet, tapers, symmetry), details (bevels, panels, small parts on every side), surface (materials and colours), finish (critique, requirements, picture). action=check runs that stage's measured checks and renders a contact sheet you must open; action=advance moves on only when the check passed, nothing changed since, and you looked (looked=true, notes=what you saw). Silhouettes are kept when blockout, forms and details pass, and later checks fail if the approved form changed. Tools from a later stage add a stage_note to their result.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>action</code></td>
+<td>one of <code>start</code>, <code>status</code>, <code>check</code>, <code>advance</code>, <code>back</code>, <code>reset</code></td>
+<td></td>
+<td><code>"status"</code></td>
+<td>start: begin (gives the whole plan). check: run the current stage's gate and render it. advance: go to the next stage. back: return to an earlier stage. status: where you are. reset: forget the staged build.</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>start: what you are making, in the user's words.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>hard_surface</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>organic</code>, <code>scene</code>, <code>other</code></td>
+<td></td>
+<td><code>"other"</code></td>
+<td>start: kind of subject; hard_surface, vehicle, character, creature and furniture are checked for symmetry.</td>
+</tr>
+<tr>
+<td><code>destination</code></td>
+<td>one of <code>render</code>, <code>game</code>, <code>print</code>, <code>animation</code></td>
+<td></td>
+<td><code>"render"</code></td>
+<td>start: where it will be used. game sets a triangle budget; print checks for closed solids.</td>
+</tr>
+<tr>
+<td><code>symmetric</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+<td>Whether the subject should mirror left to right. Default from kind.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>check at blockout: reference image name to compare the silhouette with.</td>
+</tr>
+<tr>
+<td><code>looked</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>advance: true once you have opened the check's picture and judged it.</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>advance: what you saw in the picture (or with force, why the gate is skipped). Recorded in the history.</td>
+</tr>
+<tr>
+<td><code>force</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>advance despite a failed gate; the reason in notes is recorded.</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td>one of <code>plan</code>, <code>blockout</code>, <code>forms</code>, <code>details</code>, <code>surface</code>, <code>finish</code></td>
+<td></td>
+<td><code>"blockout"</code></td>
+<td>back: the stage to return to.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {stage, now:{goal, do, avoid, look_for}, checks:[{check, status, detail, fix}], passed, image, look_for, history, next}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;build_stage&quot;, &quot;args&quot;: {&quot;action&quot;: &quot;start&quot;, &quot;subject&quot;: &quot;a red retro radio, 30 cm wide&quot;, &quot;kind&quot;: &quot;hard_surface&quot;, &quot;destination&quot;: &quot;render&quot;}}
+</code></pre>
+<h2 id="checks-blender-does-not-have">Checks Blender does not have</h2>
+<h3 id="symmetry_check">symmetry_check</h3>
+<p>Measure how far a model is from mirror symmetry: every surface point's mirror image must land on the surface. Reports the share of the surface with no match, the worst places and which side they are on, per object. fix=snap pulls small drift back into symmetry (pairs averaged, centre-line vertices put on the plane). One-sided parts on purpose (a knob, a handle) show up as worst places; that is expected.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>axis</code></td>
+<td>one of <code>x</code>, <code>y</code>, <code>z</code></td>
+<td></td>
+<td><code>"x"</code></td>
+<td>Mirror across this axis (x = left/right).</td>
+</tr>
+<tr>
+<td><code>plane</code></td>
+<td>one of <code>auto</code>, <code>world</code>, <code>bbox</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>auto: world 0 if the model is centred there, else its bounding-box centre. world or bbox to force one.</td>
+</tr>
+<tr>
+<td><code>plane_offset</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Exact plane position along the axis, in meters.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Distance in meters that still counts as matching. Default 0.5% of the model's diagonal.</td>
+</tr>
+<tr>
+<td><code>max_fraction_off</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.02</code></td>
+<td>Share of unmatched surface still called symmetric.</td>
+</tr>
+<tr>
+<td><code>max_locations</code></td>
+<td>integer</td>
+<td></td>
+<td><code>8</code></td>
+<td>Worst places to report.</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>one of <code>none</code>, <code>snap</code></td>
+<td></td>
+<td><code>"none"</code></td>
+<td>snap: move each vertex with a mirror partner to the average of the pair.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {symmetric, fraction_off, max_deviation, mean_deviation, plane, objects:[{object, max_deviation, fraction_off}], worst:[{at, object, deviation, meaning}], fixed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;symmetry_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Car_Body&quot;], &quot;axis&quot;: &quot;x&quot;}}
+</code></pre>
+<h3 id="surface_scan">surface_scan</h3>
+<p>Find the shading and surface artifacts artists look for by eye, on what actually renders (modifiers included): z-fighting (coplanar faces of two objects overlapping), a surface passing through itself, smooth shading stretched over hard edges (dark smears), warped n-gons on curved areas, 6+ edge poles that pinch under subdivision, spikes, and needle-thin triangles. Each issue gives a count, world locations and the fix.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>hard_angle_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>60.0</code></td>
+<td>Edges sharper than this that are smooth shaded count as smears.</td>
+</tr>
+<tr>
+<td><code>coplanar_tolerance</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0001</code></td>
+<td>Distance between two faces, as a share of the model size, that counts as the same plane.</td>
+</tr>
+<tr>
+<td><code>max_faces_for_intersections</code></td>
+<td>integer</td>
+<td></td>
+<td><code>150000</code></td>
+<td>Objects with more faces skip the intersection checks (they are slow).</td>
+</tr>
+<tr>
+<td><code>max_locations</code></td>
+<td>integer</td>
+<td></td>
+<td><code>6</code></td>
+<td>Locations reported per issue.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {clean, score, issues:[{severity, problem, objects, where, fix, why}], passed, faces_scanned, skipped}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;surface_scan&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Radio&quot;]}}
+</code></pre>
+<h3 id="edge_analysis">edge_analysis</h3>
+<p>Read a mesh's edges the way a hard-surface artist does: a histogram of the angle between faces (by edge length), what kind of surface it is (flat panels, curved, mixed), and the angle that best separates the hard corners from the curves. mark=crease, bevel_weight, sharp or seam marks every edge above that angle; add_modifiers=true then adds the matching stack (crease: subdivision that keeps those edges crisp; bevel_weight: a bevel limited to them plus weighted normals; sharp: smooth shading with hard corners).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Mesh to analyse. Defaults to the active object.</td>
+</tr>
+<tr>
+<td><code>angle_deg</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Hard-edge angle. Default: the suggested one.</td>
+</tr>
+<tr>
+<td><code>mark</code></td>
+<td>one of <code>none</code>, <code>crease</code>, <code>bevel_weight</code>, <code>sharp</code>, <code>seam</code></td>
+<td></td>
+<td><code>"none"</code></td>
+<td>What to mark the hard edges as.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Crease or bevel weight to give the marked edges.</td>
+</tr>
+<tr>
+<td><code>clear_others</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Unmark the edges below the angle.</td>
+</tr>
+<tr>
+<td><code>add_modifiers</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Add the modifier stack that uses the marks.</td>
+</tr>
+<tr>
+<td><code>bevel_width</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Bevel width in meters for mark=bevel_weight. Default 2% of the smallest dimension.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, kind, suggested_angle_deg, hard_edges, hard_edge_length, share_by_length, histogram_deg, boundary_edges, marked, modifiers_added}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;edge_analysis&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Hull&quot;, &quot;mark&quot;: &quot;bevel_weight&quot;, &quot;add_modifiers&quot;: true}}
+</code></pre>
+<h3 id="repetition_check">repetition_check</h3>
+<p>Find copies that read as a repeated stamp: groups of identical objects that all face the same way at the same size with the same material (rocks, plants, crates, buildings). fix=vary turns and resizes them a little so the pattern hides.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>min_copies</code></td>
+<td>integer</td>
+<td></td>
+<td><code>3</code></td>
+<td>Smallest group to report.</td>
+</tr>
+<tr>
+<td><code>min_turn_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>8.0</code></td>
+<td>Turn spread (about the vertical) below which a group is stamped.</td>
+</tr>
+<tr>
+<td><code>min_scale_variation</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.03</code></td>
+<td>Relative size spread below which a group is stamped.</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>one of <code>none</code>, <code>vary</code></td>
+<td></td>
+<td><code>"none"</code></td>
+<td>vary: turn and resize the stamped groups.</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>fix=vary: turn each copy about the vertical.</td>
+</tr>
+<tr>
+<td><code>scale_jitter</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.12</code></td>
+<td>fix=vary: size change up to this fraction.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Random seed.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {groups:[{copies, objects, turn_spread_deg, scale_variation, material_sets, stamped, varied}], stamped_groups}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;repetition_check&quot;, &quot;args&quot;: {&quot;fix&quot;: &quot;vary&quot;}}
+</code></pre>
+<h3 id="topology_report">topology_report</h3>
+<p>Judge a mesh's edge flow for what it is for, the way a topology reviewer does: share of quads, triangles and n-gons, poles (vertices with 3, 5, or 6+ edges) and how many sit on curved areas where they pinch under subdivision, warped n-gons, long thin quads, abrupt changes of face size, open and non-manifold edges, and the triangles it renders with. purpose=auto treats a mesh with a Subdivision modifier as a subdivision cage.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>purpose</code></td>
+<td>one of <code>auto</code>, <code>subdivision</code>, <code>animation</code>, <code>game</code>, <code>print</code>, <code>render</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>What the mesh is for: subdivision (smooth cage), animation (deforms), game (triangle budget), print (closed solid), render.</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>purpose=game: the triangle budget.</td>
+</tr>
+<tr>
+<td><code>curve_radius</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>A vertex counts as on a curve when the surface there bends with a radius smaller than this share of the object's size.</td>
+</tr>
+<tr>
+<td><code>max_report</code></td>
+<td>integer</td>
+<td></td>
+<td><code>5</code></td>
+<td>Locations listed per problem.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, purpose, faces, quads, triangles, ngons, quad_share, poles:{3,5,6_plus}, poles_on_curves, stretched_quad_share, density_jump_share, warped_ngons, non_manifold_edges, open_edges, render_triangles}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;topology_report&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Body&quot;], &quot;purpose&quot;: &quot;subdivision&quot;}}
+</code></pre>
+<h3 id="material_audit">material_audit</h3>
+<p>Check materials against measured real-world values (the PBR rules texture artists work to): non-metal colours between sRGB 30 and 240 (nothing real is blacker than charcoal or whiter than snow), metals bright (180-255) because their colour is their reflectance, metallic 0 or 1 and never a uniform half, roughness not left at the default 0.5, not one flat value, and in the usual range for the material its name suggests (chrome, rubber, wood, fabric, skin ...), fully saturated colours, metal-named materials that are not metallic. Image textures and colour ramps are sampled. fix=safe repairs what can be repaired without changing the look: clamps colours into range, snaps half-metals, and replaces constant roughness by a gentle noise around a sensible value.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>one of <code>none</code>, <code>safe</code></td>
+<td></td>
+<td><code>"none"</code></td>
+<td>none: report only. safe: repair the plain-value problems.</td>
+</tr>
+<tr>
+<td><code>strict</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Use the strict dark limit (sRGB 50) instead of the tolerant one (30).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {materials:[{material, objects, base_color_srgb | base_color_range, metallic, roughness, issues}], fixed, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;material_audit&quot;, &quot;args&quot;: {&quot;fix&quot;: &quot;safe&quot;}}
+</code></pre>
+<h3 id="bevel_audit">bevel_audit</h3>
+<p>Check edge treatment: razor-sharp corners on hard-surface parts (nothing real has a perfectly sharp edge), bevels too small to catch light or so big the object reads as a toy (about 0.2-1.5% of the longest side is right for a real object), bevels eating a thin part, one-segment bevels without hardened or weighted normals, unapplied scale under a bevel, subdivision without creases or support loops that melts corners, and bevel sizes that vary a lot across one assembly.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>auto</code>, <code>hard_surface</code>, <code>organic</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>hard_surface or organic; auto decides from the mesh (flat panels and sharp corners = hard surface).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, kind, size, sharp_edge_share, bevel_modifiers:[{name, width, share_of_size, segments, harden_normals}], subdivision}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;bevel_audit&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Housing&quot;, &quot;Knob&quot;]}}
+</code></pre>
+<h3 id="render_audit">render_audit</h3>
+<p>Judge the final picture the way a portfolio reviewer does, with the model's exact outline from the camera as a mask: subject cut off by the frame, too small or cramped in the frame, highlights blown to white, shadows crushed to black, under- or over-exposure (with the exposure change in stops), the subject blending into the background at its edges, and lighting that is flat (no shape) or harsh (bright-to-dark ratio; 2:1 to 8:1 is the usual range). Leave image empty to render a small picture through the scene camera, or pass the path of a picture rendered from that camera.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>A picture rendered from the scene camera (render_final). Default: render one now.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Camera the picture was rendered from. Default: the scene camera.</td>
+</tr>
+<tr>
+<td><code>max_size</code></td>
+<td>integer</td>
+<td></td>
+<td><code>480</code></td>
+<td>Longest side the picture is analysed at.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {image, rendered, size, subject_fill:[x,y], subject_area, touches_frame, subject_median, background_mean, clipped_share, crushed_share, light_ratio, edge_contrast, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;render_audit&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Toaster&quot;]}}
+</code></pre>
+<h3 id="detail_hierarchy">detail_hierarchy</h3>
+<p>Sort the parts of a model into big, medium and small forms (35% of the overall size and up, 10-35%, under 10%) and check the hierarchy artists design to: only primary shapes (still a blockout), no medium forms between big and small, every part the same size, and details covering the main surfaces with no calm areas left. A single object is split into its separate pieces.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {assembly_size, counts:{big, medium, small}, tiers:{big|medium|small:[{part, size}]}, detail_coverage, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;detail_hierarchy&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Radio_Body&quot;, &quot;Radio_Knob&quot;, &quot;Radio_Grille&quot;]}}
+</code></pre>
+<h3 id="proportion_check">proportion_check</h3>
+<p>Measure a figure's proportions: height in heads (realistic 7-8, heroic 8-9, stylized 4-6.5, chibi 2-3.5), and with two eye objects where the eyes sit on the head (about halfway between the top of the skull and the chin) and how far apart they are (about one eye width). The head is the object named head, or found as the part above the narrowest slice (the neck) near the top.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>realistic</code>, <code>heroic</code>, <code>stylized</code>, <code>chibi</code></td>
+<td></td>
+<td><code>"realistic"</code></td>
+<td>The intended proportions.</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>The head object, if separate.</td>
+</tr>
+<tr>
+<td><code>eyes</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>The two eye objects. Default: objects named eye.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {height, head_height, heads_tall, expected_heads, head_measured_by, eye_line_from_top, eye_gap_in_eye_widths, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;proportion_check&quot;, &quot;args&quot;: {&quot;style&quot;: &quot;stylized&quot;}}
+</code></pre>
+<h2 id="generators-terrain-rocks-trees-buildings-cables">Generators: terrain, rocks, trees, buildings, cables</h2>
+<h3 id="create_rock">create_rock</h3>
+<p>Make a boulder, stone, or cliff chunk in one call: an irregular lumpy mass with flat cut faces (1 to 3 plane cuts, more for chunks), small corner chips, and fine detail at two or three scales, with a stone material whose colour and roughness vary. It is set on the ground on its flattest face, lowest point at z=0, longest side equal to size. Use count&gt;1 for a set of different rocks in a row (in a collection).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Rock"</code></td>
+<td>Object name (the collection name when count &gt; 1).</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Longest side in metres.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>How many different rocks to make, in a row spaced 1.6 sizes apart, each with its own seed offset. Above 1 they go in a collection.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Random seed. Same arguments give the same rock.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>one of <code>boulder</code>, <code>flat</code>, <code>tall</code>, <code>chunk</code></td>
+<td></td>
+<td><code>"boulder"</code></td>
+<td>boulder: round-ish block. flat: slab with top and bottom faces (1 : 0.8 : 0.45). tall: column-like (0.7 : 0.7 : 1.3). chunk: a broken block with more and deeper cuts.</td>
+</tr>
+<tr>
+<td><code>roughness</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.5</code></td>
+<td>Strength of the surface noise: 0 is a smooth lump, 1 is very lumpy.</td>
+</tr>
+<tr>
+<td><code>cuts</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>Number of main planar cuts (flat faces). Default by shape: boulder 3, flat 2, tall 2, chunk 4. Small corner chips are always added.</td>
+</tr>
+<tr>
+<td><code>detail</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Icosphere subdivisions, 2 to 5. 4 is about 5000 triangles per rock.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Centre of the rock on the ground (x, y) and the ground level z.</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Give it a stone material.</td>
+</tr>
+<tr>
+<td><code>base_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0.42, 0.4, 0.37]</code></td>
+<td>Base colour of the stone, sRGB 0 to 1. The colour is varied about +-12% over the surface.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object or objects, collection, dimensions, lowest_z, shape, seed, faces, triangles, location, material}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_rock&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Boulder&quot;, &quot;size&quot;: 1.2, &quot;shape&quot;: &quot;boulder&quot;, &quot;roughness&quot;: 0.55, &quot;seed&quot;: 4}}
+</code></pre>
+<h3 id="create_terrain">create_terrain</h3>
+<p>Make a landscape tile in one call: a grid mesh of noise terrain in the style chosen (hills, mountains with sharp crests, a plateau with a terraced top, or dunes), eroded by talus (steep faces shed material into scree aprons) and a drainage pass (valleys that connect), with a grass / rock / snow material that follows slope and height. The lowest point is at z=0 and the highest at height. Optional water_level adds a flat water plane. Use for ground, hills, mountain backdrops, desert dunes.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Terrain"</code></td>
+<td>Object name. The water plane is named <name>_Water.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td><code>100.0</code></td>
+<td>Tile width and depth in metres.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td><code>18.0</code></td>
+<td>Maximum relief in metres (from the lowest to the highest point).</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>200</code></td>
+<td>Grid cells per side. 200 gives about 80k triangles; higher is slower and heavier.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Random seed. Same arguments give the same terrain.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>hills</code>, <code>mountains</code>, <code>plateau</code>, <code>dunes</code></td>
+<td></td>
+<td><code>"hills"</code></td>
+<td>hills: rolling. mountains: sharp ridges and deep valleys, snow high up. plateau: flat top with a steep edge. dunes: directional sine ridges.</td>
+</tr>
+<tr>
+<td><code>erosion</code></td>
+<td>integer</td>
+<td></td>
+<td><code>40</code></td>
+<td>Thermal (talus) iterations. 0 turns off all erosion. The drainage pass runs with any value above 0.</td>
+</tr>
+<tr>
+<td><code>talus_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>33.0</code></td>
+<td>Steepest slope the loose material keeps, in degrees; steeper faces shed material.</td>
+</tr>
+<tr>
+<td><code>water_level</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Add a flat water plane at this many metres above the lowest point. Leave out for no water.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Centre of the tile on the ground (x, y) and ground level z.</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Give it a grass, rock and snow material.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, dimensions, lowest_z, relief, style, seed, vertices, triangles, location, water}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_terrain&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Peaks&quot;, &quot;size&quot;: 120, &quot;height&quot;: 30, &quot;style&quot;: &quot;mountains&quot;, &quot;seed&quot;: 7}}
+</code></pre>
+<h3 id="create_tree">create_tree</h3>
+<p>Grow a tree or bush that looks grown, not assembled: a curved trunk with root flare and taper, branches that leave the trunk at species-specific heights and angles (whorls for pine and spruce, spiral spacing elsewhere), pipe-model radii so children are thinner than their parent, gravity and curvature so tips bend, and a crown shape (round oak, narrow birch, conical pine and spruce, dome bush). Leaves are clumps of cards at twig ends. Species: oak, birch, pine, spruce, palm (ringed trunk with arching fronds), bush, dead (bare, broken branches). Makes two objects in a collection named after the tree: <name>_Trunk (all branches as one mesh) and <name>_Leaves (one mesh). Same seed, same tree.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Tree"</code></td>
+<td>Base name of the objects and collection.</td>
+</tr>
+<tr>
+<td><code>species</code></td>
+<td>one of <code>oak</code>, <code>birch</code>, <code>pine</code>, <code>spruce</code>, <code>palm</code>, <code>bush</code>, <code>dead</code></td>
+<td></td>
+<td><code>"oak"</code></td>
+<td>Tree type.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Height in metres. Default by species: oak 9, birch 12, pine 16, spruce 14, palm 8, bush 1.6, dead 7.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Random seed. Same arguments give the same tree.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>one of <code>full</code>, <code>sparse</code>, <code>none</code></td>
+<td></td>
+<td><code>"full"</code></td>
+<td>full: dense clumps. sparse: about 40% of the clumps. none: bare (dead is always bare).</td>
+</tr>
+<tr>
+<td><code>lod</code></td>
+<td>one of <code>low</code>, <code>medium</code>, <code>high</code></td>
+<td></td>
+<td><code>"medium"</code></td>
+<td>Detail: ring sides, segments per branch and leaf cards. low is about half the triangles of medium, high about one and a half times.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Where the base of the trunk sits (it stands on the ground at z = 0 plus this).</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Give the bark and leaves Principled materials (bark noise, leaf colour variation per card).</td>
+</tr>
+<tr>
+<td><code>bark_color</code></td>
+<td>list of number</td>
+<td></td>
+<td></td>
+<td>Bark colour as sRGB 0 to 1. Default by species.</td>
+</tr>
+<tr>
+<td><code>leaf_color</code></td>
+<td>list of number</td>
+<td></td>
+<td></td>
+<td>Leaf colour as sRGB 0 to 1 (variation is made around it). Default green by species.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[trunk, leaves], collection, dimensions:[x,y,z], triangles, branch_count, leaf_count, species, height, seed, lod, leaves, location}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_tree&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Oak&quot;, &quot;species&quot;: &quot;oak&quot;, &quot;height&quot;: 9, &quot;seed&quot;: 4, &quot;leaves&quot;: &quot;full&quot;, &quot;lod&quot;: &quot;medium&quot;}}
+</code></pre>
+<h3 id="create_building">create_building</h3>
+<p>Make a building that reads as architecture, built from a facade grammar in one call: a plinth band, a ground floor taller than the rest (doors, and for shops large display windows under an awning and sign band), upper floors split into bays with real recessed windows (reveals 0.13 to 0.2 m deep, glass set at the back, frames and mullions, sills that stick out), floor bands, a cornice, and a parapet with a cap on flat roofs (with AC boxes, stair housing and a water tank on towers). Gable or hip roofs have an overhang and fascia. Window units vary with the seed and variation: shutters open or closed, AC units, balconies on apartments and towers, and some lit or dark windows. Corners keep piers so windows never reach them. Returns separate meshes (walls, trim, roof, details) in a collection named after the building. Sits on the ground at location (bottom centre of the footprint).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Building"</code></td>
+<td>Name of the building; the parts get suffixes (_Trim, _Roof, _Details) and the collection takes this name.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>house</code>, <code>apartment</code>, <code>shop</code>, <code>tower</code>, <code>warehouse</code></td>
+<td></td>
+<td><code>"apartment"</code></td>
+<td>house: two floors with a gable roof and a centre door. apartment: five floors of brick with a flat parapet roof, balconies and rooftop clutter. shop: two floors with a display front, awning and sign band. tower: fourteen floors of plaster with a water tank on the roof. warehouse: one tall storey of concrete with a roller door and a strip of high windows.</td>
+</tr>
+<tr>
+<td><code>floors</code></td>
+<td>integer</td>
+<td></td>
+<td></td>
+<td>Number of storeys, the ground floor included. Default by style: house 2, apartment 5, shop 2, tower 14, warehouse 1.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Front width in metres (X). Default by style: house 9, apartment 14, shop 10, tower 18, warehouse 24.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Depth in metres (Y). Default by style: house 8, apartment 12, shop 9, tower 18, warehouse 30.</td>
+</tr>
+<tr>
+<td><code>floor_height</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Height of an upper floor in metres. Default 3.2 (warehouse 6). The ground floor is 1.25 times this.</td>
+</tr>
+<tr>
+<td><code>roof</code></td>
+<td>one of <code>flat</code>, <code>gable</code>, <code>hip</code></td>
+<td></td>
+<td></td>
+<td>Roof form. Default by style: house gable, the others flat with a parapet.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Seed for window variation, roof overhang and clutter. Same seed, same building.</td>
+</tr>
+<tr>
+<td><code>variation</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.3</code></td>
+<td>Share of window units altered (shutters, AC units, balconies, lit or dark glass). 0 gives a plain repeat; 1 alters them all.</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Bottom centre of the footprint on the ground.</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Give the parts finished materials: brick or render or concrete walls, trim, glass, frames, roof.</td>
+</tr>
+<tr>
+<td><code>wall_color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Wall colour as seen on screen (sRGB 0-1). Default by style: brick red-brown, render cream or grey, concrete grey.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, objects, collection, style, floors, roof, dimensions, height, windows, altered_windows, faces, triangles, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_building&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;Flats&quot;, &quot;style&quot;: &quot;apartment&quot;, &quot;seed&quot;: 3, &quot;location&quot;: [0, 0, 0]}}
+</code></pre>
+<h3 id="create_cable">create_cable</h3>
+<p>Make a cable, rope or chain of lights hanging between two points in one call: a true catenary through both ends (given the length, or the sag you want), swept as a round tube with tapered clamps and a slight sway. Give start and end points, or the names of two objects to hang between (their top centre is used). kind rope twists three strands; chain_lights adds emissive bulbs along the curve. count makes parallel runs spaced sideways, each with its own sag (0.9 to 1.1 times). Returns the real sag and length so you can check them.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>"Cable"</code></td>
+<td>Name of the cable; parallel runs are named _01, _02 ... in a collection with this name.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>One end, as a world point (metres).</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>The other end, as a world point (metres).</td>
+</tr>
+<tr>
+<td><code>start_object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Hang from this object's top centre instead of the start point.</td>
+</tr>
+<tr>
+<td><code>end_object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Hang to this object's top centre instead of the end point.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Cable length in metres. Default: 1.03 times the distance between the ends. Must be longer than that distance.</td>
+</tr>
+<tr>
+<td><code>sag</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Sag in metres: how far the cable dips below the straight line between the ends. If given, it overrides length.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.01</code></td>
+<td>Radius of the cable in metres.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Number of parallel cables, spaced sideways by spacing.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.25</code></td>
+<td>Distance between parallel cables in metres.</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>integer</td>
+<td></td>
+<td><code>48</code></td>
+<td>Samples along each cable.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>cable</code>, <code>rope</code>, <code>chain_lights</code></td>
+<td></td>
+<td><code>"cable"</code></td>
+<td>cable: plain round cable. rope: three twisted strands. chain_lights: thin wire with small emissive bulbs along it.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>0</code></td>
+<td>Seed for the sag variation and sway. Same seed, same cables.</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Give the cables materials (black cable, hemp rope, emissive bulbs).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, objects, collection, kind, span, length, sag, lengths, sags, dimensions, faces, triangles, start, end}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;create_cable&quot;, &quot;args&quot;: {&quot;name&quot;: &quot;String_Lights&quot;, &quot;start_object&quot;: &quot;Pole_L&quot;, &quot;end_object&quot;: &quot;Pole_R&quot;, &quot;sag&quot;: 1.2, &quot;kind&quot;: &quot;chain_lights&quot;, &quot;count&quot;: 1}}
 </code></pre>
 <h2 id="escape-hatch">Escape hatch</h2>
 <h3 id="execute_python">execute_python</h3>

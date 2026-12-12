@@ -1,0 +1,9 @@
+[
+ ["object_convert", {"object": "Arm_Lower", "target": "MESH"}],
+ ["object_convert", {"object": "Arm_Upper", "target": "MESH"}],
+ ["object_convert", {"object": "Spring_Lower", "target": "MESH"}],
+ ["material_create", {"name": "Paint_Yellow", "base_color": [0.95, 0.78, 0.12], "metallic": 0.6, "roughness": 0.35, "assign_to": ["Base", "Arm_Lower", "Arm_Upper", "Shade"]}],
+ ["material_create", {"name": "Joint_Dark", "base_color": [0.07, 0.07, 0.08], "metallic": 0.9, "roughness": 0.3, "assign_to": ["Joint_Base", "Joint_Elbow", "Joint_Head", "Spring_Lower"]}],
+ ["material_create", {"name": "Bulb_Glow", "base_color": [1, 0.95, 0.8], "emission_color": [1, 0.9, 0.7], "emission_strength": 12, "assign_to": ["Bulb"]}],
+ ["material_create", {"name": "Cable_Black", "base_color": [0.02, 0.02, 0.02], "roughness": 0.6, "assign_to": ["Power_Cable"]}]
+]

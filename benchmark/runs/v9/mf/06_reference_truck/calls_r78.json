@@ -1,0 +1,1 @@
+[["requirements", {"action": "mark", "items": [{"id": "R7", "status": "met", "evidence": "lowest vertex at z about 0 (bbox min -0.0002 m, grounded)"}, {"id": "R8", "status": "met", "evidence": "beauty.png written by render_final in run folder"}]}], ["finalize_asset", {"audits": true}]]

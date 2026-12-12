@@ -1,0 +1,8 @@
+[
+ ["bevel_hard_edges", {"objects": ["Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "width": 0.002}],
+ ["silhouette_compare", {"reference": "Ref_front", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "after bevel", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_front_v3.png"}],
+ ["silhouette_compare", {"reference": "Ref_right", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "after bevel", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_right_v3.png"}],
+ ["silhouette_compare", {"reference": "Ref_top", "objects": ["Chassis", "Bed", "Stack", "Cab", "Wheel_FR", "Wheel_FL", "Wheel_RR", "Wheel_RL"], "label": "after bevel", "filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/iou_top_v3.png"}],
+ ["render_final", {"filepath": "D:/ModelForge-v090/benchmark/runs/v9/mf/06_reference_truck/beauty.png", "camera": "Beauty_Cam"}],
+ ["requirements", {"action": "check"}]
+]
