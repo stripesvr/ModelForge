@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other AI clients · ModelForge</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i></i>ModelForge</a>
+  <span><a href="tutorial.html">Tutorial</a><a href="prompting.html">Prompting</a><a href="tools.html">Tools</a><a href="guide.html">Guide</a><a href="clients.html" class="on">Other AIs</a></span>
+</div></nav>
+<main class="wrap prose">
+<h1 id="using-modelforge-from-other-ai-clients">Using ModelForge from other AI clients</h1>
+<p>Nothing in ModelForge is specific to Claude. The bridge is a standard MCP server over stdio, the tool
+descriptions say what each tool is for, and the <code>guide</code> tool returns the working method as plain text, so
+the model does not need a skill file or a special prompt to work well.</p>
+<p>Only Claude was used to build and test this. The routes below follow the published formats but were not
+run against other clients; see BLOCKERS.md.</p>
+<h2 id="any-mcp-client">Any MCP client</h2>
+<p>Install the bridge (<code>pip install ./bridge</code>), start Blender with the add-on enabled, and register a stdio
+server whose command is <code>modelforge-bridge</code>. Most clients take a JSON entry shaped like this, in whatever
+file that client uses for MCP servers:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;modelforge&quot;: { &quot;command&quot;: &quot;modelforge-bridge&quot;, &quot;env&quot;: { &quot;MODELFORGE_PORT&quot;: &quot;9876&quot; } }
+  }
+}
+</code></pre>
+<p>If the client asks for a command and arguments separately, the command is <code>modelforge-bridge</code> with no
+arguments (or <code>python -m modelforge_bridge</code>). The server sends short instructions on connect that tell the
+model to call <code>guide</code> first.</p>
+<h2 id="models-with-function-calling-but-no-mcp">Models with function calling but no MCP</h2>
+<p>function_tools.json holds all 133 tools as JSON-Schema function definitions, the
+format function-calling chat APIs accept. Pass that list as the tools, and when the model asks for a call,
+run it with the command line client and return the printed JSON as the tool result:</p>
+<pre><code>modelforge call texture_fill &quot;{\&quot;object\&quot;: \&quot;Crate\&quot;, \&quot;color\&quot;: [0.5, 0.3, 0.2]}&quot;
+modelforge call render_view @args.json
+</code></pre>
+<p><code>modelforge list</code> prints every tool. Results that include pictures list their file paths under <code>images</code>;
+send those files to the model as images if it can see them.</p>
+<h2 id="models-with-neither">Models with neither</h2>
+<p>A model that can only write text can still drive Blender through a small loop that parses one JSON object
+per turn (<code>{"tool": ..., "args": ...}</code>) and runs <code>modelforge call</code>. Put <a href="guide.html">guide.md</a> (at least the
+<code>start</code> section and the section for the job) and the tool list in the prompt.</p>
+<h2 id="what-makes-a-weaker-model-do-well">What makes a weaker model do well</h2>
+<ul>
+<li>Tell it to call <code>guide</code> with topic <code>start</code>, then the topic for the job. The guides give an order of
+  work and the numbers that mean done.</li>
+<li>Tell it to look after every few changes (<code>render_view</code>) and to finish with <code>asset_check</code>.</li>
+<li>Models that cannot see images can still work from numbers: <code>validate_mesh</code>, <code>measure</code>,
+  <code>silhouette_compare</code>, <code>color_compare</code>, <code>texture_inspect</code> and <code>asset_check</code> all return measurements and
+  the next fix as text.</li>
+</ul>
+</main>
+<footer><div class="wrap"><span>ModelForge · Free, GPL-3.0</span><span><a href="index.html">Home</a></span></div></footer>
+</body>
+</html>

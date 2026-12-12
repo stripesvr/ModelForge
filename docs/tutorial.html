@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial · ModelForge</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i></i>ModelForge</a>
+  <span><a href="tutorial.html" class="on">Tutorial</a><a href="prompting.html">Prompting</a><a href="tools.html">Tools</a><a href="guide.html">Guide</a><a href="clients.html">Other AIs</a></span>
+</div></nav>
+<main class="wrap prose">
+<h1 id="tutorial-from-nothing-to-your-first-model">Tutorial: from nothing to your first model</h1>
+<p>This takes about 15 minutes. At the end, an AI will have built a model in your Blender while you watch.</p>
+<p>You need:</p>
+<ul>
+<li><strong>Blender 4.2 or newer</strong> (<a href="https://www.blender.org/download/">blender.org</a>). Tested on 5.1.1, Windows 11.</li>
+<li><strong>Python 3.10 or newer</strong> (<a href="https://www.python.org/downloads/">python.org</a>). On Windows, tick "Add python.exe to PATH" in the installer.</li>
+<li><strong>An AI client that speaks MCP.</strong> This tutorial uses Claude Code. Others are covered in <a href="clients.html">other-ai-clients.md</a>.</li>
+</ul>
+<p>There are two halves, and both must be running:</p>
+<pre><code>your AI client  &lt;--&gt;  modelforge-bridge (a small program)  &lt;--&gt;  the ModelForge add-on inside Blender
+</code></pre>
+<h2 id="step-1-get-the-files">Step 1. Get the files</h2>
+<p>Download this repository (green <strong>Code</strong> button &gt; <strong>Download ZIP</strong>, then unzip), or:</p>
+<pre><code>git clone https://github.com/stripesvr/ModelForge.git
+cd ModelForge
+</code></pre>
+<p>Every command below is run from inside that folder.</p>
+<h2 id="step-2-install-the-bridge-and-build-the-add-on">Step 2. Install the bridge and build the add-on</h2>
+<p>Windows (PowerShell):</p>
+<pre><code>python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install ./bridge
+python scripts/build.py
+</code></pre>
+<p>macOS or Linux:</p>
+<pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install ./bridge
+python scripts/build.py
+</code></pre>
+<p>When it finishes there is a file <code>dist/modelforge-0.4.0.zip</code>. That is the Blender add-on.</p>
+<p>The same zip is on the <a href="https://github.com/stripesvr/ModelForge/releases/latest">Releases page</a> if you only want the add-on file. You still need the
+steps above for the bridge, which is what your AI client talks to.</p>
+<h2 id="step-3-put-the-add-on-in-blender">Step 3. Put the add-on in Blender</h2>
+<ol>
+<li>Open Blender.</li>
+<li><strong>Edit &gt; Preferences &gt; Add-ons</strong>.</li>
+<li>Click the small arrow at the top right, then <strong>Install from Disk</strong>.</li>
+<li>Pick <code>dist/modelforge-0.4.0.zip</code>.</li>
+<li>Tick the box next to <strong>ModelForge MCP</strong>.</li>
+</ol>
+<p>Now hover over the 3D view and press <code>N</code>. A sidebar opens. Click the <strong>ModelForge</strong> tab. It should say:</p>
+<pre><code>Listening on 127.0.0.1:9876
+</code></pre>
+<p>If it says the address is in use, another program has that port. See <a href="#changing-the-port">Changing the port</a>.</p>
+<h2 id="step-4-check-the-connection">Step 4. Check the connection</h2>
+<p>In the terminal from step 2 (with the virtual environment still active):</p>
+<pre><code>modelforge ping
+</code></pre>
+<p>You should get <code>"ok": true</code>. Then make something:</p>
+<pre><code>modelforge call create_primitive &quot;{\&quot;type\&quot;: \&quot;cube\&quot;, \&quot;name\&quot;: \&quot;Crate\&quot;, \&quot;dimensions\&quot;: [1, 1, 0.5]}&quot;
+</code></pre>
+<p>A box appears in Blender. If <code>ping</code> fails, go to <a href="#when-it-does-not-work">When it does not work</a>.</p>
+<h2 id="step-5-connect-your-ai">Step 5. Connect your AI</h2>
+<h3 id="claude-code">Claude Code</h3>
+<p>Find the full path of the bridge program. It is inside the virtual environment:</p>
+<ul>
+<li>Windows: <code>&lt;this folder&gt;\.venv\Scripts\modelforge-bridge.exe</code></li>
+<li>macOS/Linux: <code>&lt;this folder&gt;/.venv/bin/modelforge-bridge</code></li>
+</ul>
+<p>Register it once, for every project:</p>
+<pre><code>claude mcp add modelforge --scope user -- &quot;C:\path\to\ModelForge\.venv\Scripts\modelforge-bridge.exe&quot;
+</code></pre>
+<p>Start a new Claude Code session and type <code>/mcp</code>. <code>modelforge</code> should be listed as connected.</p>
+<p>To also give Claude the written method for working from reference pictures, copy the folder
+<code>skills/reference-modeling</code> into <code>~/.claude/skills/</code>. This is optional: the <code>guide</code> tool returns the same
+method on request.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p><strong>Settings &gt; Developer &gt; Edit Config</strong>, and add:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;modelforge&quot;: {
+      &quot;command&quot;: &quot;C:\\path\\to\\ModelForge\\.venv\\Scripts\\modelforge-bridge.exe&quot;
+    }
+  }
+}
+</code></pre>
+<p>Restart Claude Desktop.</p>
+<h3 id="anything-else">Anything else</h3>
+<p>See <a href="clients.html">other-ai-clients.md</a>. Only Claude has been tested.</p>
+<h2 id="step-6-your-first-model">Step 6. Your first model</h2>
+<p>Keep Blender open and visible. In your AI client, type:</p>
+<blockquote>
+<p>Using ModelForge, make a coffee mug 9.5 cm tall with a handle. Follow the modeling guide, check the mesh,
+and show me a render when it is done.</p>
+</blockquote>
+<p>What you should see, in order:</p>
+<ol>
+<li>The AI calls <code>guide</code> and <code>requirements</code>. This is it reading the method and writing itself a checklist.</li>
+<li>Shapes appear in Blender. Each call shows up in the ModelForge sidebar tab.</li>
+<li>It checks its own work (<code>validate_mesh</code>, <code>render_view</code>) and fixes what it finds.</li>
+<li>It ends with <code>finalize_asset</code> and <code>studio_shot</code>, and shows you the picture.</li>
+</ol>
+<p>If you do not like a step, say so in plain words ("the handle is too thin"), or say <strong>"restore the last
+checkpoint"</strong> to undo it. Every change the AI makes can be undone this way.</p>
+<h2 id="step-7-a-model-from-a-picture">Step 7. A model from a picture</h2>
+<p>This is the part that needs the most care, so here is what works.</p>
+<ol>
+<li><strong>Pick a good picture.</strong> Straight-on side, front or top view. Plain background. The whole object in
+   frame, not touching the edge. Several views are much better than one.</li>
+<li><strong>Tell the AI exactly what the object is</strong>, and its real size if you know it. If you do not, ask the AI to
+   look it up.</li>
+<li><strong>Say which view each picture is.</strong></li>
+</ol>
+<p>Example:</p>
+<blockquote>
+<p>Model this with ModelForge. side.png is the left side, muzzle to the left. It is an HK USP Compact; look up
+the real dimensions first. Follow the reference guide, show me the block-out before adding detail, and tell
+me which measurements you had to guess.</p>
+</blockquote>
+<p>The AI then works in the order a 3D artist does:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it does</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facts</td>
+<td>Records the real size and where it came from</td>
+<td><code>subject_facts</code></td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>Loads the picture, finds the object in it, sets the scale</td>
+<td><code>reference_load</code>, <code>reference_calibrate</code></td>
+</tr>
+<tr>
+<td>Block-out</td>
+<td>One simple shape per real part</td>
+<td><code>create_profile_mesh</code>, <code>create_primitive</code></td>
+</tr>
+<tr>
+<td>Sections</td>
+<td>Rounds, chamfers and tapers each part</td>
+<td><code>shape_section</code></td>
+</tr>
+<tr>
+<td>Check</td>
+<td>Scores the outline against the picture (0 to 1)</td>
+<td><code>silhouette_compare</code></td>
+</tr>
+<tr>
+<td>Details</td>
+<td>Cuts ports, slots and grooves. Locked until the score reaches 0.85</td>
+<td><code>cut_details</code></td>
+</tr>
+<tr>
+<td>Fine texture</td>
+<td>Checkering, ribs and stippling go in the normal map</td>
+<td><code>surface_pattern</code></td>
+</tr>
+<tr>
+<td>Finish</td>
+<td>Cleans up, lights, renders</td>
+<td><code>finalize_asset</code>, <code>studio_shot</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is that exact request, done with one side picture. The full script and result are in
+examples/pistol.</p>
+<p><strong>Be realistic about one picture.</strong> A side view shows length and height. It does not show thickness or the
+other side, so those are looked up or guessed, and the AI should tell you which.</p>
+<h2 id="step-8-colour-and-texture">Step 8. Colour and texture</h2>
+<blockquote>
+<p>Paint it: matte black polymer frame, dark steel slide, and add wear on the edges. Show me the maps.</p>
+</blockquote>
+<p>Or, for a tiling material:</p>
+<blockquote>
+<p>Give the floor a brick material with pbr_generate and render it.</p>
+</blockquote>
+<p>More request ideas are in <a href="prompting.html">PROMPTING.md</a>.</p>
+<h2 id="step-9-save-and-export">Step 9. Save and export</h2>
+<blockquote>
+<p>Save the scene to Desktop/mug.blend and export a .glb for Unity.</p>
+</blockquote>
+<p>Before any file is overwritten, the old one is copied to a <code>backups</code> folder next to it.</p>
+<h2 id="changing-the-port">Changing the port</h2>
+<p>If port 9876 is taken (for example by another Blender add-on):</p>
+<ol>
+<li>In Blender: <strong>Edit &gt; Preferences &gt; Add-ons &gt; ModelForge MCP</strong>, change the port (say 9877), then press
+   <strong>Stop Server</strong> and <strong>Start Server</strong> in the sidebar tab.</li>
+<li>Tell the bridge the same number. In Claude Code:</li>
+</ol>
+<p><code>claude mcp remove modelforge
+   claude mcp add modelforge --scope user --env MODELFORGE_PORT=9877 -- "C:\path\to\ModelForge\.venv\Scripts\modelforge-bridge.exe"</code></p>
+<p>On the command line, set <code>MODELFORGE_PORT=9877</code> before <code>modelforge ping</code>.</p>
+<h2 id="when-it-does-not-work">When it does not work</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLENDER_UNAVAILABLE</code> or "connection refused"</td>
+<td>Blender is closed, or the server is stopped. Open the ModelForge tab and press <strong>Start Server</strong>. Check the port matches.</td>
+</tr>
+<tr>
+<td><code>UNAUTHORIZED</code></td>
+<td>The two halves have different tokens. Delete the file <code>~/.modelforge/token</code> and restart Blender.</td>
+</tr>
+<tr>
+<td>The AI does not list any ModelForge tools</td>
+<td>The bridge path is wrong. Run the <code>modelforge-bridge</code> program in a terminal: it should start and wait silently. Start a new AI session after fixing it.</td>
+</tr>
+<tr>
+<td>No ModelForge tab in Blender</td>
+<td>Press <code>N</code> in the 3D view. Check the add-on's box is ticked in Preferences.</td>
+</tr>
+<tr>
+<td>A call never comes back</td>
+<td>Blender is showing a dialog or is busy. Click on Blender and close the dialog.</td>
+</tr>
+<tr>
+<td>After updating, Blender shows an error about <code>tools.json</code></td>
+<td>Restart Blender. It was still running the old version in memory.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The longer list is in the <a href="index.html">README</a>.</p>
+<h2 id="updating">Updating</h2>
+<pre><code>git pull
+pip install ./bridge
+python scripts/build.py
+</code></pre>
+<p>Then install the new zip in Blender the same way as in step 3, and restart Blender.</p>
+<h2 id="is-it-safe">Is it safe?</h2>
+<ul>
+<li>Nothing leaves your computer. The add-on listens on <code>127.0.0.1</code> only and needs a secret token that is
+  created on first run.</li>
+<li>The AI works through 133 fixed tools, not free-form code. A tool that can run Python exists
+  (<code>execute_python</code>) but it is switched off unless you turn it on yourself, and every use is logged.</li>
+<li>Every change is checkpointed and can be undone with <code>restore</code>.</li>
+</ul>
+<p>Details are in the <a href="index.html#what">README</a>.</p>
+</main>
+<footer><div class="wrap"><span>ModelForge · Free, GPL-3.0</span><span><a href="index.html">Home</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to prompt · ModelForge</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i></i>ModelForge</a>
+  <span><a href="tutorial.html">Tutorial</a><a href="prompting.html" class="on">Prompting</a><a href="tools.html">Tools</a><a href="guide.html">Guide</a><a href="clients.html">Other AIs</a></span>
+</div></nav>
+<main class="wrap prose">
+<h1 id="how-to-prompt">How to prompt</h1>
+<p>ModelForge gives the AI tools that measure its own work. Your request decides whether it uses them well. This
+page shows what to put in a request, with ones you can copy.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>A good request has five things:</p>
+<ol>
+<li><strong>What it is, exactly.</strong> "An HK USP Compact", not "a gun". "A 1960s transistor radio", not "a radio".</li>
+<li><strong>How big.</strong> A real measurement, or "look up the real size".</li>
+<li><strong>What it is for.</strong> Game asset, 3D print, a still render. This sets how much detail and how many polygons.</li>
+<li><strong>When to show you.</strong> "Show me the block-out before adding detail."</li>
+<li><strong>What to tell you at the end.</strong> "List what you guessed."</li>
+</ol>
+<p>Template:</p>
+<blockquote>
+<p>Using ModelForge, make <strong>[exact thing]</strong>, <strong>[size]</strong>, for <strong>[purpose]</strong>. Follow the guide. Show me a render
+after the block-out and again when finished. At the end, list anything you guessed and anything still wrong.</p>
+</blockquote>
+<h2 id="why-follow-the-guide-helps">Why "follow the guide" helps</h2>
+<p>ModelForge has a tool called <code>guide</code> that returns a step-by-step method for each kind of work, with the
+numbers that mean "done". Claude calls it on its own. Weaker models sometimes skip it and improvise, so say
+it. The topics are:</p>
+<p><code>start</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>,
+<code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>.</p>
+<p>You can read them yourself in <a href="guide.html">guide.md</a>.</p>
+<h2 id="requests-you-can-copy">Requests you can copy</h2>
+<h3 id="a-simple-object">A simple object</h3>
+<blockquote>
+<p>Using ModelForge, make a wooden stool 45 cm tall with three legs, as a low-poly game prop under 2,000
+triangles. Follow the modeling guide and show me a studio render.</p>
+</blockquote>
+<h3 id="from-reference-pictures">From reference pictures</h3>
+<blockquote>
+<p>Model this with ModelForge. front.png is the front, side.png is the right side. It is a Fender Stratocaster;
+look up the real dimensions and record them with subject_facts. Follow the reference guide. Show me the
+block-out and its silhouette score before any detail. Tell me which measurements were guesses.</p>
+</blockquote>
+<p>What makes a picture usable:</p>
+<ul>
+<li>Straight-on views (front, side, top), not three-quarter photos.</li>
+<li>A plain background, with the object not touching the edge of the picture.</li>
+<li>More than one view if you can. One picture cannot show thickness or the far side.</li>
+<li>If the outline is found in the wrong place (glow, shadow, a caption), say so:
+  "the object is between pixels 46,8 and 262,168".</li>
+</ul>
+<h3 id="fine-surface-detail">Fine surface detail</h3>
+<blockquote>
+<p>Add diamond checkering to both sides of the grip and ribs on the front strap. Put them in the normal map
+with surface_pattern, not as geometry.</p>
+</blockquote>
+<h3 id="paint-and-materials">Paint and materials</h3>
+<blockquote>
+<p>Texture the crate: green painted steel, rust along the bottom edge, bare metal on worn corners, raised
+rivets. Use a PBR set and show me the maps and a lit render.</p>
+<p>Give the wall a brick material with pbr_generate and show me its maps.</p>
+</blockquote>
+<h3 id="match-the-colours-of-a-picture">Match the colours of a picture</h3>
+<blockquote>
+<p>Project front.png onto the model and compare colours until the score is 0.9 or more.</p>
+</blockquote>
+<h3 id="sculpting">Sculpting</h3>
+<blockquote>
+<p>Sculpt a stylised frog about 12 cm long. Block it out with blob_blockout first, then sculpt. Keep it
+symmetric. Show me a clay render from two angles every few passes.</p>
+</blockquote>
+<h3 id="a-lighter-mesh-from-a-sculpt">A lighter mesh from a sculpt</h3>
+<blockquote>
+<p>Retopologize the frog to about 3,000 faces and bake the detail to a normal map.</p>
+</blockquote>
+<h3 id="rig-and-animate">Rig and animate</h3>
+<blockquote>
+<p>Rig the character with a simple armature and make a 24-frame walk cycle. Show me a contact sheet of the
+motion.</p>
+</blockquote>
+<h3 id="physics">Physics</h3>
+<blockquote>
+<p>Drop the crate from 2 m onto the floor with rigid-body physics and show six frames of the fall.</p>
+</blockquote>
+<h3 id="light-and-render">Light and render</h3>
+<blockquote>
+<p>Set up a three-point studio light and render a 1920x1080 picture from a three-quarter angle to
+Desktop/shot.png.</p>
+</blockquote>
+<h3 id="fix-a-model-that-already-exists">Fix a model that already exists</h3>
+<blockquote>
+<p>Look at the object called Chair. Run asset_check, tell me what is wrong, then fix it and run it again.</p>
+</blockquote>
+<h3 id="export">Export</h3>
+<blockquote>
+<p>Export everything as chair.glb for Unity, with textures, at real-world scale.</p>
+</blockquote>
+<h3 id="something-there-is-no-dedicated-tool-for">Something there is no dedicated tool for</h3>
+<blockquote>
+<p>Use blender_search to find how to add a lattice deformer, then do it with operator_call.</p>
+</blockquote>
+<h2 id="giving-feedback">Giving feedback</h2>
+<p>Say <strong>where</strong> and <strong>what</strong>, the way you would to a person:</p>
+<ul>
+<li>"The trigger guard is too angular. Make it a smooth curve."</li>
+<li>"The slide is too tall compared with the picture."</li>
+<li>"Undo that. Restore the last checkpoint."</li>
+<li>"Stop adding detail and go back to the proportions."</li>
+</ul>
+<p>Ask to see it from the side you care about: "show me a three-quarter render from the back".</p>
+<h2 id="what-makes-results-worse">What makes results worse</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Problem</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Make a car"</td>
+<td>No type, size or purpose, so every choice is a guess</td>
+<td>"A 1970s VW Beetle, 4.1 m long, low-poly game asset"</td>
+</tr>
+<tr>
+<td>"Make it perfect" / "ultra detailed"</td>
+<td>Nothing to measure</td>
+<td>"Silhouette score 0.9 or more in both views"</td>
+</tr>
+<tr>
+<td>A three-quarter photo as the only reference</td>
+<td>Cannot be scored against a straight-on view</td>
+<td>Front and side views</td>
+</tr>
+<tr>
+<td>Ten jobs in one message</td>
+<td>Mistakes early on are built on</td>
+<td>Model first, then texture, then animate</td>
+</tr>
+<tr>
+<td>"Just use Python"</td>
+<td>Skips the checks</td>
+<td>Leave <code>execute_python</code> off; the general tools reach everything</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="asking-the-ai-to-be-honest">Asking the AI to be honest</h2>
+<p>These lines cost nothing and help:</p>
+<ul>
+<li>"Look at each render before you say it is done."</li>
+<li>"Tell me which numbers were measured and which were guessed."</li>
+<li>"If a tool fails twice, stop and tell me instead of working around it."</li>
+<li>"Finish with finalize_asset and show me its result."</li>
+</ul>
+<h2 id="using-a-weaker-or-non-claude-model">Using a weaker or non-Claude model</h2>
+<ul>
+<li>Start with: "Call the guide tool with topic start before anything else."</li>
+<li>Give one stage per message (block-out, then sections, then detail).</li>
+<li>Ask it to quote the numbers from tool results back to you.</li>
+</ul>
+<p>Setup for other clients is in <a href="clients.html">other-ai-clients.md</a>.</p>
+<h2 id="what-to-expect">What to expect</h2>
+<ul>
+<li>Hard-surface props, furniture, vehicles and simple characters come out usable, usually after one or two
+  rounds of feedback.</li>
+<li>From one picture, the outline can match well (0.9 or more) while thickness and the unseen side are
+  estimates.</li>
+<li>Curved outlines are built from short straight segments and can look angular up close.</li>
+<li>It is slower than a person at fine sculpting, and it is not a substitute for an artist on a hero asset.</li>
+</ul>
+<p>Known limits are listed in BLOCKERS.md and QUALITY.md.</p>
+</main>
+<footer><div class="wrap"><span>ModelForge · Free, GPL-3.0</span><span><a href="index.html">Home</a></span></div></footer>
+</body>
+</html>
