@@ -36,7 +36,11 @@ header>.wrap{width:100%}
 .hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:56px;align-items:center;max-width:1560px}
 .tag{display:inline-block;font-size:13.5px;color:var(--accent);border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.08);padding:5px 12px;border-radius:999px;margin-bottom:22px}
 h1{font-size:clamp(40px,5.2vw,66px);line-height:1.03;letter-spacing:-.04em;margin:0 0 20px;font-weight:700}
-h1 span{color:var(--accent)}
+h1 .acc{color:var(--accent)}
+.sw{display:inline-block;position:relative;white-space:nowrap;vertical-align:baseline;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.sw .w{display:inline-block;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1),filter .45s ease}
+.sw .w.out{position:absolute;left:0;top:0;opacity:0;transform:translateY(-.38em);filter:blur(6px)}
+.sw .w.pre{opacity:0;transform:translateY(.38em);filter:blur(6px)}
 .lede{font-size:19px;color:var(--mute);margin:0 0 32px;max-width:460px}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 
@@ -150,7 +154,7 @@ footer a:hover{color:var(--text)} footer span:last-child{display:flex;gap:22px}
 <header id="top"><div class="wrap hero">
   <div>
     <div class="tag">Free and open source</div>
-    <h1>Let AI Model Well In <span>Blender.</span></h1>
+    <h1 aria-label="Let AI model, animate, rig, texture, sculpt and render well in Blender.">Let AI <span class="sw" id="sw" aria-hidden="true"><span class="w">Model</span></span><br>Well In <span class="acc">Blender.</span></h1>
     <p class="lede">An add-on that lets Claude and other AIs build 3D models in your Blender, and check their own work.</p>
     <div class="cta"><a class="btn" href="#setup">Set it up</a><a class="btn line" href="#does">See what it does</a></div>
   </div>
@@ -272,6 +276,23 @@ copy.onclick = () => navigator.clipboard.writeText(document.getElementById('prom
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// headline: the verb changes every few seconds
+(function(){
+  const sw = document.getElementById('sw'), WORDS = ['Model', 'Animate', 'Rig', 'Texture', 'Sculpt', 'Render'];
+  if (!sw || calm) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    const old = sw.querySelector('.w:not(.out)'), nw = document.createElement('span');
+    i = (i + 1) % WORDS.length;
+    nw.className = 'w pre'; nw.textContent = WORDS[i];
+    sw.style.width = sw.offsetWidth + 'px';
+    old.classList.add('out'); sw.appendChild(nw);
+    requestAnimationFrame(() => requestAnimationFrame(() => { sw.style.width = nw.offsetWidth + 'px'; nw.classList.remove('pre'); }));
+    setTimeout(() => old.remove(), 600);
+  }, 2600);
+})();
 
 // benchmark chart: name, BlenderMCP, ModelForge (both Fable 5.2)
 const DATA = [
