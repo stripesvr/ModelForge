@@ -81,4 +81,12 @@ TOOLS = [
         "returns": "{height, head_height, heads_tall, expected_heads, head_measured_by, eye_line_from_top, eye_gap_in_eye_widths, %s}" % ISSUES,
         "example": {"style": "stylized"},
     },
+    {
+        "name": "part_read_check", "group": "analysis", "mutates": False,
+        "description": "Check that each part reads as what it is, the flaws reviewers name part by part: parts hidden from every side (wheels buried in the body), exhaust stacks and chimneys that are plain poles with no cap, flare or bend, levers, handles and knobs that are plain blocks, joints and hinges thinner than the parts they join, wheels too small for the body, stray thin sticks and untreated flat slabs. Uses each part's name (lever, handle, knob, dial, hinge, joint, wheel, tyre, stack, exhaust, chimney ...), its own axes and seven views. Name parts for what they are so the check knows what to expect.",
+        "args": {"objects": NAMES},
+        "required": [],
+        "returns": "{assembly_size, parts:[{part, kinds, extents, box_share, visible_share}], %s}" % ISSUES,
+        "example": {"objects": ["Toaster_Body", "Toaster_Lever", "Toaster_Knob"]},
+    },
 ]

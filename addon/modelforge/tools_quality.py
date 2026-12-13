@@ -9,8 +9,9 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    subject="..." gives the plan; each stage ends with build_stage action=check (measured checks plus a contact sheet you
    open and judge), then action=advance looked=true notes="what you saw". Simple first, full quality last:
    plan -> blockout -> forms -> details -> surface -> finish. guide topic=workflow explains each stage.
-   The gates run the audits a senior artist would: topology_report, bevel_audit, detail_hierarchy, material_audit,
-   render_audit, proportion_check. Call them yourself any time (guide topics topology, pbr_values, proportions, presentation).
+   The gates run the audits a senior artist would: topology_report, bevel_audit, detail_hierarchy, part_read_check,
+   material_audit, render_audit, proportion_check. Name parts for what they are (Lever, Hinge, Wheel_FL, Exhaust_Stack):
+   part_read_check uses the names to judge whether each part looks like its job. Call them yourself any time (guide topics topology, pbr_values, proportions, presentation).
    Landscapes, trees, rocks, buildings and cables come from generators: guide topic=nature_and_cities.
 0. KITS FIRST. If the subject is (or contains) a device or appliance, vehicle, character, creature, furniture, barrel or
    crate, build it with a kit: one call makes a finished, correctly proportioned assembly with real materials, and

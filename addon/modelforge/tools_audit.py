@@ -867,3 +867,225 @@ def proportion_check(a):
             add("low", "the gap between the eyes is %.1f eye widths (expected %.1f-%.1f)" % (gap / ew, gw[0], gw[1]), names,
                 "Space the eyes about one eye width apart.", "Eye spacing sets the face: too close looks mean, too wide looks odd.")
     return _finish(issues, **out)
+
+
+# ----------------------------------------------------------------------------------------------- part read
+# words that name a part whose shape a viewer expects; a part can match several
+THIN_OK = ("cable", "wire", "cord", "rope", "string", "rod", "antenna", "aerial", "spring", "coil", "hair", "whisker",
+           "needle", "straw", "stem", "twig", "branch", "spoke", "line", "strap", "lace", "thread", "pin", "axle", "pole", "rail",
+           "lip", "edge", "rim", "bar", "slat", "leg", "arm", "spindle", "baluster", "post", "tube", "bead", "moulding", "molding", "crown", "trim", "seam", "groove", "handle")
+FLAT_OK = ("panel", "plate", "board", "shelf", "sheet", "glass", "window", "screen", "door", "lid", "page", "leaf", "label",
+           "paper", "card", "top", "base", "floor", "wall", "roof", "tray", "decal", "sticker", "badge", "display", "mirror",
+           "blade", "fin", "wing", "sole", "trim", "strip", "plinth", "mat", "rug", "book", "cover", "back", "side", "seat")
+HIDDEN_OK = ("foot", "feet", "pad", "socket", "bulb", "inner", "inside", "interior", "core", "under", "bottom", "chassis",
+             "frame", "axle", "hub", "mount", "bracket", "spring", "filament", "hidden", "liner", "lining", "detail", "shelf", "shelves", "drawer")
+KINDS = {
+    "lever": ("lever", "handle", "grip", "trigger", "crank"),
+    "knob": ("knob", "dial"),
+    "hinge": ("hinge", "joint", "pivot", "elbow", "knuckle"),
+    "wheel": ("wheel", "tyre", "tire"),
+    "stack": ("stack", "exhaust", "chimney", "smokestack", "funnel", "muffler"),
+}
+
+
+def _kind(name):
+    low = name.lower()
+    return [k for k, words in KINDS.items() if any(w in low for w in words)]
+
+
+def _obb(co):
+    """Principal axes (rows, longest first) and extents along them."""
+    c = co.mean(axis=0)
+    X = co - c
+    if len(X) > 6000:
+        X = X[np.random.default_rng(0).choice(len(X), 6000, replace=False)]
+    w, V = np.linalg.eigh(X.T @ X / max(1, len(X)))
+    axes = V.T[::-1]
+    proj = (co - c) @ axes.T
+    ext = proj.max(axis=0) - proj.min(axis=0)
+    order = np.argsort(-ext)
+    return c, axes[order], ext[order], proj[:, order]
+
+
+def _face_vectors(co, faces):
+    """Doubled-area normals and centres per face (quads exact, triangles exact, n-gons from their first four corners)."""
+    f = np.array([(t[0], t[1], t[2], t[3] if len(t) > 3 else t[0]) for t in faces if len(t) >= 3], dtype=np.int64)
+    if not len(f):
+        return np.zeros((0, 3)), np.zeros(0), np.zeros((0, 3))
+    n = np.cross(co[f[:, 2]] - co[f[:, 0]], co[f[:, 3]] - co[f[:, 1]])
+    a = np.linalg.norm(n, axis=1)
+    ctr = co[f].mean(axis=1)
+    return n / np.maximum(1e-20, a)[:, None], a * 0.5, ctr
+
+
+def _box_share(nrm, areas, axes):
+    """Share of the surface whose normal lies along one of the part's own axes: 1.0 for a plain box."""
+    tot = areas.sum()
+    if tot <= 0:
+        return 0.0
+    al = np.max(np.abs(nrm @ axes.T), axis=1) > 0.996
+    return float(areas[al].sum() / tot)
+
+
+def _profile_variation(proj):
+    """How much a long part's thickness changes along its length (0 = a uniform pole) and how far it bends."""
+    t = proj[:, 0]
+    lo, hi = t.min(), t.max()
+    if hi - lo <= 0:
+        return 0.0, 0.0
+    edges = np.linspace(lo, hi, 9)
+    rad, cen = [], []
+    for i in range(8):
+        m = (t >= edges[i]) & (t <= edges[i + 1])
+        if m.sum() < 3:
+            continue
+        yz = proj[m][:, 1:]
+        cc = (yz.max(axis=0) + yz.min(axis=0)) / 2
+        rad.append(float(np.max(np.linalg.norm(yz - cc, axis=1))))
+        cen.append(cc)
+    if len(rad) < 3:
+        return 0.0, 0.0
+    rad = np.array(rad)
+    cen = np.array(cen)
+    var = float((rad.max() - rad.min()) / max(1e-9, rad.max()))
+    bend = float(np.max(np.linalg.norm(cen - cen.mean(axis=0), axis=1)) / max(1e-9, hi - lo))
+    return var, bend
+
+
+@tool("part_read_check")
+def part_read_check(a):
+    """Does each part read as what it is? Measured per part, from its own axes and from seven views."""
+    from mathutils.bvhtree import BVHTree
+    from .tools_analysis import world_mesh, _islands
+    objs = _meshes(a.get("objects"))
+    if not objs:
+        raise ToolError("NO_OBJECTS", "No visible mesh to check")
+    dg = bpy.context.evaluated_depsgraph_get()
+    parts = []
+    allv, allf, off = [], [], 0
+    for o in objs[:80]:
+        co, faces = world_mesh(o, dg)
+        if not faces or len(co) < 4:
+            continue
+        parts.append({"name": o.name, "co": co, "faces": faces, "start": off})
+        allv.append(co)
+        allf.extend(tuple(i + off for i in f) for f in faces)
+        off += len(co)
+    if not parts:
+        raise ToolError("NO_FACES", "Nothing with faces to check")
+    V = np.concatenate(allv)
+    lo, hi = V.min(axis=0), V.max(axis=0)
+    D = float(np.linalg.norm(hi - lo))
+    length = float(max(hi[0] - lo[0], hi[1] - lo[1]))
+    bvh = BVHTree.FromPolygons([tuple(v) for v in V.tolist()], allf, epsilon=0.0)
+    views = [Vector(v).normalized() for v in ((1, 0, 0.15), (-1, 0, 0.15), (0, 1, 0.15), (0, -1, 0.15),
+                                              (1, -1, 0.8), (-1, 1, 0.8), (0.2, -0.3, 1))]
+    rng = np.random.default_rng(1)
+    issues, add = _issues()
+    rows = []
+    for p in parts:
+        co, faces = p["co"], p["faces"]
+        c, axes, ext, proj = _obb(co)
+        kinds = _kind(p["name"])
+        low = p["name"].lower()
+        size = float(ext[0])
+        rel = size / max(1e-9, D)
+        nrm, areas, ctrs = _face_vectors(co, faces)
+        box = _box_share(nrm, areas, axes)
+        seen = None
+        if areas.sum() > 0 and rel >= 0.02:
+            # per view: how much of what this part shows towards the camera is not covered by something else
+            best = 0.0
+            for v in views:
+                vv = np.array(v)
+                w = areas * np.clip(nrm @ vv, 0, None)
+                if w.sum() <= 0:
+                    continue
+                pick = rng.choice(len(areas), size=60, replace=True, p=w / w.sum())
+                vis = sum(1 for i in pick if bvh.ray_cast(Vector(ctrs[i]) + v * (1e-4 * D), v, 4 * D)[0] is None)
+                best = max(best, vis / 60)
+                if best >= 0.9:
+                    break
+            seen = best
+        row = {"part": p["name"], "kinds": kinds, "extents": [rnd(x, 4) for x in ext], "box_share": round(float(box), 2),
+               "visible_share": None if seen is None else round(seen, 2)}
+        rows.append(row)
+        nm = [p["name"]]
+        thin_ok = any(w in low for w in THIN_OK)
+        flat_ok = any(w in low for w in FLAT_OK)
+        if seen is not None and seen < 0.3 and (kinds or rel >= 0.15) and not any(w in low for w in HIDDEN_OK):
+            add("medium" if kinds else "low", "%s is mostly hidden: at best %d%% of it shows from any side" % (p["name"], round(100 * seen)), nm,
+                "Move it out or make the part covering it smaller (wheels sit in arches cut into the body: cut_details).",
+                "A part nobody can see adds nothing; a part half-buried reads as a mistake.", visible_share=round(seen, 2))
+        stick = ext[0] / max(1e-9, ext[1]) > 12 and ext[1] < 0.03 * D
+        if "stack" in kinds and box > 0.6:
+            add("medium", "%s is a square block: an exhaust stack or chimney is a pipe" % p["name"], nm,
+                "A round pipe (create_primitive cylinder, or curve_create with a bevel) with a cap or flare at the top, a bend near the base and a bracket to the body.",
+                "A block on the roof reads as a mistake; a pipe with a cap reads as an exhaust.", box_share=round(float(box), 2))
+        elif "stack" in kinds and ext[0] / max(1e-9, ext[1]) > 4:
+            var, bend = _profile_variation(proj)
+            row["profile_variation"], row["bend"] = round(var, 2), round(bend, 3)
+            if var < 0.12 and bend < 0.02:
+                add("medium", "%s is a plain pole: an exhaust stack or chimney needs a cap, a flare or a bend and a mount" % p["name"], nm,
+                    "shape_along_axis profile=flare at the top (or a separate cap), a bend near the base, and a bracket where it meets the body.",
+                    "A uniform cylinder reads as a stick someone left there, not as a pipe that does a job.")
+        elif stick and not thin_ok and not kinds and rel >= 0.1:
+            add("low", "%s reads as a thin stick (%.0f to 1)" % (p["name"], ext[0] / max(1e-9, ext[1])), nm,
+                "Thicken it, or give it ends (caps, joints, a mount) so it reads as a made part.", "Very thin parts vanish or look like stray lines at picture size.")
+        if "lever" in kinds and box > 0.85:
+            add("medium", "%s is a plain block: a lever or handle needs a shaped grip" % p["name"], nm,
+                "create_handle, or create_profile_mesh with a rounded outline and shape_section round, then a stem joining it to the body.",
+                "A box reads as a slab glued on; the hand-shaped outline is what says 'lever'.", box_share=round(box, 2))
+        if "knob" in kinds and box > 0.85:
+            add("medium", "%s is a block: knobs and dials are round" % p["name"], nm,
+                "create_knob kind=knob or dial on the surface.", "A square knob reads as a button or a stray cube.")
+        if not kinds and not flat_ok and rel >= 0.12 and box > 0.92 and ext[2] / max(1e-9, ext[1]) < 0.08:
+            add("low", "%s is a flat slab" % p["name"], nm, "Give it thickness, a bevel and a shaped outline (create_profile_mesh), or name it for what it is if a flat panel is right.",
+                "Flat untreated boxes read as placeholders.")
+        p.update(c=c, axes=axes, ext=ext, kinds=kinds, seen=seen)
+    # relations: hinges against what they join, wheels against the body
+    pts = {p["name"]: p["co"][::max(1, len(p["co"]) // 400)] for p in parts}
+    for p in parts:
+        if "hinge" in p["kinds"]:
+            near = []
+            for q in parts:
+                if q is p or "hinge" in q["kinds"] or q["ext"][0] / max(1e-9, q["ext"][1]) < 3:
+                    continue        # only arms and rods: the thickness of a shade or a base says nothing about a joint
+                d = np.min(np.linalg.norm(pts[q["name"]][:, None, :] - pts[p["name"]][None, :, :], axis=2))
+                if d < 0.02 * D:
+                    near.append(q)
+            if near:
+                arm = max(float(q["ext"][1]) for q in near)
+                if p["ext"][0] < 1.4 * arm:
+                    add("medium", "%s is too small for what it joins (%.3f m across against %.3f m thick parts)" % (p["name"], p["ext"][0], arm),
+                        [p["name"]] + [q["name"] for q in near][:3],
+                        "Make the joint about 1.5-2x the thickness of the parts it joins, with a visible pin or bolt head on each side.",
+                        "Joints carry the load; when they are thinner than the arms the mechanism stops reading as one.")
+        if "wheel" in p["kinds"] and length > 0:
+            isl = np.array(_islands(len(p["co"]), p["faces"]))
+            groups = {}
+            for f, r in zip(p["faces"], isl):
+                groups.setdefault(r, set()).update(f)
+            dias = []
+            for vs in groups.values():
+                g = p["co"][np.fromiter(vs, dtype=np.int64)]
+                e = np.sort(g.max(axis=0) - g.min(axis=0))
+                dias.append(float(e[-1]))
+            dias = [x for x in dias if x >= 0.6 * max(dias)] if dias else []      # tyres, not the bolts and spokes
+            if dias:
+                dia = float(np.median(dias))
+                p["wheel_ratio"] = dia / length
+    small = [p for p in parts if p.get("wheel_ratio") is not None and p["wheel_ratio"] < 0.095]
+    if small:
+        ratio = float(np.median([p["wheel_ratio"] for p in small]))
+        add("medium", "the wheels are small for the body: %.0f%% of its length (cars 12-20%%, trucks and toys larger)" % (100 * ratio),
+            [p["name"] for p in small], "Scale the wheels up (or the body down) and cut arches so they sit half inside.",
+            "Small wheels make a vehicle read as a box on castors.", ratio=round(ratio, 3))
+    wheels = [p for p in parts if "wheel" in p["kinds"] and p.get("seen") is not None]
+    if wheels:
+        ws = float(np.mean([p["seen"] for p in wheels]))
+        if ws < 0.6 and not any("mostly hidden" in i["problem"] and i["objects"][0] in [p["name"] for p in wheels] for i in issues):
+            add("medium", "the wheels are half buried: on average %d%% of each wheel shows from its best side (real vehicles 65-80%%)" % round(100 * ws),
+                [p["name"] for p in wheels], "Cut wheel arches into the body (cut_details) and lower the body less over the wheels, or move the wheels outward.",
+                "Wheels tucked under the body make a vehicle read as a box sliding on the ground.", visible_share=round(ws, 2))
+    return _finish(issues, parts=rows[:40], assembly_size=rnd(D, 4))

@@ -301,6 +301,11 @@ def _gate(stage, d, objs, a):
         add("big, medium and small forms", "warn" if dh["issues"] else "pass",
             "; ".join(i["problem"] for i in dh["issues"][:2]) if dh["issues"] else "parts in three sizes: %s" % dh["counts"],
             {"tool": "detail_hierarchy", "note": dh["issues"][0]["fix"]} if dh["issues"] else None)
+        pr = core.run("part_read_check", objects=names)
+        bad = [i for i in pr["issues"] if i["severity"] in ("high", "medium")]
+        add("each part reads as what it is", "warn" if bad else "pass",
+            "; ".join(i["problem"] for i in bad[:3]) if bad else "no hidden, block-shaped or undersized functional parts",
+            {"tool": "part_read_check", "note": bad[0]["fix"]} if bad else None)
         smooth = [o.name for o in objs if any(m.type == "SUBSURF" for m in o.modifiers)]
         if smooth:
             tp = core.run("topology_report", objects=smooth, purpose="subdivision")

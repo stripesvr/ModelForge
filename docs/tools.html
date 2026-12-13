@@ -15,7 +15,7 @@
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
 <p>Generated from <code>schema/tools.json</code> (schema version 0.9.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>166 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>167 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -97,7 +97,7 @@
 <li><strong>Kits</strong>: <a href="#create_housing"><code>create_housing</code></a>, <a href="#create_grille"><code>create_grille</code></a>, <a href="#create_knob"><code>create_knob</code></a>, <a href="#create_handle"><code>create_handle</code></a>, <a href="#surface_panel"><code>surface_panel</code></a>, <a href="#snap_to_surface"><code>snap_to_surface</code></a>, <a href="#create_container"><code>create_container</code></a>, <a href="#create_furniture"><code>create_furniture</code></a>, <a href="#create_vehicle"><code>create_vehicle</code></a>, <a href="#create_character"><code>create_character</code></a>, <a href="#create_creature"><code>create_creature</code></a></li>
 <li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a></li>
 <li><strong>Building in stages (start here)</strong>: <a href="#build_stage"><code>build_stage</code></a></li>
-<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a></li>
+<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a>, <a href="#part_read_check"><code>part_read_check</code></a></li>
 <li><strong>Generators: terrain, rocks, trees, buildings, cables</strong>: <a href="#create_rock"><code>create_rock</code></a>, <a href="#create_terrain"><code>create_terrain</code></a>, <a href="#create_tree"><code>create_tree</code></a>, <a href="#create_building"><code>create_building</code></a>, <a href="#create_cable"><code>create_cable</code></a></li>
 <li><strong>Escape hatch</strong>: <a href="#execute_python"><code>execute_python</code></a></li>
 </ul>
@@ -1159,7 +1159,7 @@
 <td>boolean</td>
 <td></td>
 <td><code>true</code></td>
-<td>Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues.</td>
+<td>Also run bevel_audit, material_audit, detail_hierarchy, part_read_check and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues.</td>
 </tr>
 </tbody>
 </table></div>
@@ -10900,6 +10900,33 @@
 <p><strong>Returns:</strong> {height, head_height, heads_tall, expected_heads, head_measured_by, eye_line_from_top, eye_gap_in_eye_widths, issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;proportion_check&quot;, &quot;args&quot;: {&quot;style&quot;: &quot;stylized&quot;}}
+</code></pre>
+<h3 id="part_read_check">part_read_check</h3>
+<p>Check that each part reads as what it is, the flaws reviewers name part by part: parts hidden from every side (wheels buried in the body), exhaust stacks and chimneys that are plain poles with no cap, flare or bend, levers, handles and knobs that are plain blocks, joints and hinges thinner than the parts they join, wheels too small for the body, stray thin sticks and untreated flat slabs. Uses each part's name (lever, handle, knob, dial, hinge, joint, wheel, tyre, stack, exhaust, chimney ...), its own axes and seven views. Name parts for what they are so the check knows what to expect.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {assembly_size, parts:[{part, kinds, extents, box_share, visible_share}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;part_read_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Toaster_Body&quot;, &quot;Toaster_Lever&quot;, &quot;Toaster_Knob&quot;]}}
 </code></pre>
 <h2 id="generators-terrain-rocks-trees-buildings-cables">Generators: terrain, rocks, trees, buildings, cables</h2>
 <h3 id="create_rock">create_rock</h3>

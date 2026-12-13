@@ -12,6 +12,7 @@ NEXT = {
     "apply_wear": "Render with studio_shot and judge it at the final picture size; amount 0 removes a layer, calling again replaces it.",
     "material_audit": "Fix what it lists (fix=safe repairs the numbers), then render_view mode=shaded.",
     "render_audit": "Fix the frame or the light it names, render again and open the picture.",
+    "part_read_check": "Fix each part it names (a round pipe for a stack, a shaped grip for a lever, joints thicker than the arms), then look with render_view view=three_quarter.",
     "create_primitive": "Shape it (edit_* tools, modifier_add), or add the next part. A box is rarely the real shape: create_profile_mesh gives a true outline, cut_details adds windows, panels and lines. Then bevel_hard_edges.",
     "create_profile_mesh": "This is a flat slab: shape_section gives it its real cross-section (round, chamfer, taper). Then silhouette_compare; cut_details and surface_pattern come after the block-out matches.",
     "shape_section": "Look with render_view view=three_quarter. Then silhouette_compare against the reference; details after that.",

@@ -241,7 +241,7 @@ def main(extra=()):
                         "'kits' and the recipe for your subject (hard_surface_prop, vehicle, character, creature, furniture, container).")
     fa = next(t for t in tools if t["name"] == "finalize_asset")
     fa["args"]["audits"] = {"type": "boolean", "default": True,
-                            "description": "Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. "
+                            "description": "Also run bevel_audit, material_audit, detail_hierarchy, part_read_check and (with a camera) render_audit. "
                                            "High-severity findings and a subject that fills too little of the frame block finished; "
                                            "medium ones come back as quality_issues."}
     if "quality_issues" not in fa["returns"]:

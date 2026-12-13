@@ -2,7 +2,7 @@
 
 Generated from `schema/tools.json` (schema version 0.9.0) by `python scripts/build.py`. Do not edit by hand.
 
-166 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+167 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -51,7 +51,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
 - **Quality**: [`critique`](#critique)
 - **Building in stages (start here)**: [`build_stage`](#build_stage)
-- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check)
+- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check), [`part_read_check`](#part_read_check)
 - **Generators: terrain, rocks, trees, buildings, cables**: [`create_rock`](#create_rock), [`create_terrain`](#create_terrain), [`create_tree`](#create_tree), [`create_building`](#create_building), [`create_cable`](#create_cable)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
@@ -383,7 +383,7 @@ Finish a model: apply rotation and scale, remove loose and duplicate vertices, t
 | `name_prefix` | string |  |  | Rename parts still called Cube, Sphere.001 and so on to <prefix>_Part01. |
 | `ground` | boolean |  | `true` | Move the model so its lowest point is at z = 0. |
 | `merge_distance` | number |  | `1e-05` | Vertices closer than this are merged. |
-| `audits` | boolean |  | `true` | Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues. |
+| `audits` | boolean |  | `true` | Also run bevel_audit, material_audit, detail_hierarchy, part_read_check and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues. |
 
 **Returns:** {finished, objects:[{object, changes}], critical_issues:[{object, issue, fix}], warnings:[{object, problems, score}], requirements_not_met:[{id, text, status, evidence}], quality_issues:[{audit, severity, problem, fix}], blocked_because}
 
@@ -3911,6 +3911,24 @@ Measure a figure's proportions: height in heads (realistic 7-8, heroic 8-9, styl
 
 ```json
 {"tool": "proportion_check", "args": {"style": "stylized"}}
+```
+
+### part_read_check
+
+Check that each part reads as what it is, the flaws reviewers name part by part: parts hidden from every side (wheels buried in the body), exhaust stacks and chimneys that are plain poles with no cap, flare or bend, levers, handles and knobs that are plain blocks, joints and hinges thinner than the parts they join, wheels too small for the body, stray thin sticks and untreated flat slabs. Uses each part's name (lever, handle, knob, dial, hinge, joint, wheel, tyre, stack, exhaust, chimney ...), its own axes and seven views. Name parts for what they are so the check knows what to expect.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+
+**Returns:** {assembly_size, parts:[{part, kinds, extents, box_share, visible_share}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}
+
+**Example:**
+
+```json
+{"tool": "part_read_check", "args": {"objects": ["Toaster_Body", "Toaster_Lever", "Toaster_Knob"]}}
 ```
 
 ## Generators: terrain, rocks, trees, buildings, cables

@@ -1027,7 +1027,7 @@
      "audits": {
       "type": "boolean",
       "default": true,
-      "description": "Also run bevel_audit, material_audit, detail_hierarchy and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues."
+      "description": "Also run bevel_audit, material_audit, detail_hierarchy, part_read_check and (with a camera) render_audit. High-severity findings and a subject that fills too little of the frame block finished; medium ones come back as quality_issues."
      }
     },
     "required": [],
@@ -10465,6 +10465,27 @@
        "type": "string"
       },
       "description": "The two eye objects. Default: objects named eye."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "part_read_check",
+   "description": "Check that each part reads as what it is, the flaws reviewers name part by part: parts hidden from every side (wheels buried in the body), exhaust stacks and chimneys that are plain poles with no cap, flare or bend, levers, handles and knobs that are plain blocks, joints and hinges thinner than the parts they join, wheels too small for the body, stray thin sticks and untreated flat slabs. Uses each part's name (lever, handle, knob, dial, hinge, joint, wheel, tyre, stack, exhaust, chimney ...), its own axes and seven views. Name parts for what they are so the check knows what to expect. Returns: {assembly_size, parts:[{part, kinds, extents, box_share, visible_share}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to include. Defaults to every visible mesh."
      }
     },
     "required": [],

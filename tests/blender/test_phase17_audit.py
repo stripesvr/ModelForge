@@ -167,3 +167,52 @@ class FinalizeRunsAudits(ToolCase):
         r = self.ok("finalize_asset", audits=False)
         self.assertNotIn("quality_issues", r)
         self.assertFalse(any("fills only" in i["issue"] for i in r["critical_issues"]))
+
+
+class PartRead(ToolCase):
+    def test_block_lever_square_stack_and_thin_hinge(self):
+        self.ok("create_primitive", type="cube", name="Body", dimensions=[0.3, 0.16, 0.18])
+        self.ok("create_primitive", type="cube", name="Lever", dimensions=[0.02, 0.05, 0.015], location=[0.16, 0, 0.12])
+        self.ok("create_primitive", type="cube", name="Exhaust_Stack", dimensions=[0.02, 0.02, 0.08], location=[-0.1, 0.05, 0.18])
+        r = self.ok("part_read_check")
+        probs = " ".join(i["problem"] for i in r["issues"])
+        self.assertIn("Lever is a plain block", probs)
+        self.assertIn("Exhaust_Stack is a square block", probs)
+        self.assertFalse(r["passed"])
+
+    def test_round_stack_without_cap_is_a_plain_pole_and_a_flared_one_passes(self):
+        self.ok("create_primitive", type="cube", name="Cab", dimensions=[0.2, 0.15, 0.12])
+        self.ok("create_primitive", type="cylinder", name="Exhaust", dimensions=[0.015, 0.015, 0.12], location=[0, 0.09, 0.0])
+        r = self.ok("part_read_check")
+        self.assertIn("plain pole", " ".join(i["problem"] for i in r["issues"]))
+        self.ok("shape_along_axis", object="Exhaust", axis="z", preset="flare", amount=0.6)
+        r = self.ok("part_read_check")
+        self.assertNotIn("plain pole", " ".join(i["problem"] for i in r["issues"]))
+
+    def test_joint_thinner_than_its_arms(self):
+        self.ok("create_primitive", type="cylinder", name="Arm_Lower", dimensions=[0.02, 0.02, 0.25])
+        self.ok("create_primitive", type="cylinder", name="Arm_Upper", dimensions=[0.02, 0.02, 0.25], location=[0, 0, 0.26])
+        self.ok("create_primitive", type="cylinder", name="Hinge", dimensions=[0.022, 0.022, 0.012], location=[0, 0, 0.25])
+        r = self.ok("part_read_check")
+        self.assertIn("Hinge is too small", " ".join(i["problem"] for i in r["issues"]))
+        bpy.data.objects["Hinge"].scale = (2.0, 2.0, 1.0)
+        r = self.ok("part_read_check")
+        self.assertNotIn("too small", " ".join(i["problem"] for i in r["issues"]))
+
+    def test_buried_wheels(self):
+        self.ok("create_primitive", type="cube", name="Body", dimensions=[0.3, 0.15, 0.12], location=[0, 0, 0.0])
+        for i, (x, y) in enumerate(((0.1, 0.06), (0.1, -0.06), (-0.1, 0.06), (-0.1, -0.06))):
+            self.ok("create_primitive", type="cylinder", name="Wheel_%d" % i, dimensions=[0.06, 0.06, 0.025],
+                    location=[x, y, 0.0], rotation_deg=[90, 0, 0])
+        r = self.ok("part_read_check")
+        self.assertIn("half buried", " ".join(i["problem"] for i in r["issues"]))
+        for i, y in enumerate((0.09, -0.09, 0.09, -0.09)):
+            bpy.data.objects["Wheel_%d" % i].location.y = y
+            bpy.data.objects["Wheel_%d" % i].location.z = -0.02
+        r = self.ok("part_read_check")
+        self.assertNotIn("half buried", " ".join(i["problem"] for i in r["issues"]))
+
+    def test_kit_vehicle_reads_clean(self):
+        self.ok("create_vehicle", kind="pickup", name="Truck")
+        r = self.ok("part_read_check")
+        self.assertTrue(r["passed"], r["issues"])
