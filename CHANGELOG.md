@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.11.0 (2026-12-12)
+
+Anatomy, reflections and car feature lines, aimed at the three weaknesses reviewers named most in 0.10.0. Measured the
+same way as 0.10.0 (Haiku builds the eight realistic briefs, all re-shot with the same photo look, four reviewers judge
+blind against 0.10.0): **no measurable realism gain**, photoreal 4.00 against 4.00 (mean of four grades 4.27 against
+4.28). The changes are no worse and look better up close, but they do not yet show at photo size. QUALITY.md has the
+table and the reasons.
+
+- **A real adult body.** `create_character` with realistic proportions builds the body from anatomy: ribcage, shoulder
+  girdle and deltoids, chest, arm and leg muscle masses, a relaxed bent elbow, hands with fingers and thumb, a shirt
+  that hangs from the chest, straight trouser legs and shaped shoes. The parts are joined by a new smooth union
+  (signed distances meshed with surface nets) so they meet like flesh; the mesh is mirror-symmetric. Characters under
+  8,000 triangles keep the voxel union, which decimates cleanly.
+- **Reflection cards.** `studio_shot`'s photo look adds strip softboxes and black flags that only reflections see, so
+  chrome and glass show crisp light and dark bands instead of a featureless grey (`reflection_cards=false` to leave
+  them out).
+- **Car bodywork.** `create_vehicle` sections are sampled evenly by arc length at 128 points (was 48), the glass sits
+  inboard of a shoulder line, the sides tuck under to the sill, the crease is sharper, and both headlight reflectors
+  match.
+- Tests for the smooth union, the body's shoulders and elbow, the car's shoulder and the cards (376 headless tests).
+
 ## 0.10.0 (2026-12-12)
 
 Realism. The aim is that any AI using ModelForge gets a model that reads as a photograph rather than a toy, without
