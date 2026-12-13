@@ -1,0 +1,26 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.03}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "subject_facts", "ok": true, "seconds": 0.01}
+{"tool": "create_vehicle", "ok": true, "seconds": 0.64}
+{"tool": "scene_summary", "ok": true, "seconds": 0.01}
+{"tool": "critique", "ok": true, "seconds": 2.84}
+{"tool": "render_view", "ok": false, "seconds": 0.01, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.03, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.01, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": true, "seconds": 1.52}
+{"tool": "render_view", "ok": true, "seconds": 0.15}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.51}
+{"tool": "studio_shot", "ok": true, "seconds": 1.87}
+{"tool": "render_final", "ok": true, "seconds": 0.83}
+{"tool": "critique", "ok": true, "seconds": 3.04}
+{"tool": "render_view", "ok": true, "seconds": 0.42}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.02}
+{"tool": "object_info", "ok": true, "seconds": 0.02}
+{"tool": "measure", "ok": false, "seconds": 0.0, "error": "MISSING_ARGUMENT"}
+{"tool": "requirements", "ok": true, "seconds": 0.17}
+{"tool": "finalize_asset", "ok": true, "seconds": 1.35}
+{"tool": "save_blend", "ok": true, "seconds": 0}

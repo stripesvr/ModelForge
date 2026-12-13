@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Chrome is a clean reflection with no fingerprints, scratches or wear",
+   "Slots and lever are flat black shapes with little depth, and the toaster lacks real details like bread slots' inner structure",
+   "Smooth simplified body and a plain gradient backdrop"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Chrome reflects only a plain gradient studio so it reads as CG",
+   "Body is too perfect with no fingerprints, wear or micro scratches",
+   "Slots are flat black strips and the lever and knob are simplistic"
+  ]
+ }
+]

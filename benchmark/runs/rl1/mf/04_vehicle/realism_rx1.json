@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Body is blobby and soft with wobbly panel lines and no crisp creases, like an inflated shape",
+   "Headlights and grille are flat grey cutouts, windows are flat dark panels with no pillars or rubber seals",
+   "Paint has no clearcoat depth or reflections of surroundings, wheels have no arches and the tyres are plain"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Body is a blobby inflated shape with smeared, soft panel forms and no sharp creases, shut lines or proper wheel arches",
+   "Glass is flat black panels with no reflections or frames; lights are flat grey or red patches; plate-like details",
+   "Paint is uniform glossy red with no clearcoat depth, and wheels look pasted onto a smooth body"
+  ]
+ }
+]

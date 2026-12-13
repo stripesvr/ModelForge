@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Fur is a blurry painted texture with a fuzzy shell, not individual hairs; stripes are soft blobs",
+   "Anatomy is wrong: boxy head, dark stained legs, elongated stiff body, tube tail",
+   "Flat-lit gradient backdrop, weak contact shadow, cartoon eyes"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Cartoonish proportions: blobby head, stubby tube legs, flat sculpted body",
+   "Fur is a soft airbrushed colour map in the neutral views and only a fuzzy shell in the beauty shot; stripes are blurry blotches",
+   "Oversized glossy cartoon eyes, thin spiky ears, no whiskers or real face detail"
+  ]
+ }
+]

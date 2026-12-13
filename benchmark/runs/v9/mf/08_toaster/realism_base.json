@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Chrome rendered as flat grey with no reflections",
+   "Flat black rectangle details and no real lever",
+   "Slots barely recessed and lighting plain"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Slots and lever are flat black rectangles",
+   "Chrome does not reflect a real environment, reads grey",
+   "Plain gradient backdrop and no real reflections"
+  ]
+ }
+]

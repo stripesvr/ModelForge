@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Cartoon yellow eyes and stylised proportions",
+   "Blotchy painted texture, no skin wetness or pores",
+   "Pale flat legs and soft CG lighting"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Cartoon yellow eyes and blotchy painted skin",
+   "Skin lacks believable wet or warty micro detail",
+   "Studio gradient backdrop, soft shadow"
+  ]
+ }
+]

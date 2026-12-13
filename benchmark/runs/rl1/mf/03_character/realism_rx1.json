@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Mannequin-like body with stick limbs and flat tube trousers",
+   "Head is crude with no realistic face, and the hair is a plain cap",
+   "No cloth wrinkles or fabric detail, and the skin is a flat colour"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Mannequin-like body with tube limbs and unnatural proportions",
+   "Plain shaded skin, cloth and hair with no detail, folds or fine texture",
+   "Blurry face, flat colours, and poor lighting"
+  ]
+ }
+]

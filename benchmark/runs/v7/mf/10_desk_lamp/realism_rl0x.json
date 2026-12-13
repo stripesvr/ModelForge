@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Spring is made of uniform rings and the joints are plain black blocks",
+   "Paint is a clean uniform orange with no wear and the cable is a flat black tube",
+   "Bulb is a blown-out white disc and the shade is a plain cone"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Springs are plain uniform coils",
+   "Paint is uniform plastic-looking orange with no wear or micro detail",
+   "Bulb is a blown out white disc and the cable is a flat black strip"
+  ]
+ }
+]

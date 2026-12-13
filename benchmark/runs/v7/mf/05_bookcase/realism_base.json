@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Repeating wood grain smeared on panels",
+   "Books are flat uniform blocks with no titles or variation",
+   "Soft studio lighting and no clutter or dust"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Books are uniform thin slabs with no detail",
+   "Wood grain is a stretched repeated texture",
+   "Soft gradient backdrop, flat lighting"
+  ]
+ }
+]

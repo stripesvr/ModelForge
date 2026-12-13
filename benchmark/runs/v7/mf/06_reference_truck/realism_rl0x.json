@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 2,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Raw box primitives with no detail",
+   "Flat uniform red colour",
+   "Toy truck blockout with a stick for an exhaust and simple wheels"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 2,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Raw box primitives with flat red colour",
+   "No real detail, bevels or materials",
+   "Wheels are tiny and misproportioned, toy blockout look"
+  ]
+ }
+]

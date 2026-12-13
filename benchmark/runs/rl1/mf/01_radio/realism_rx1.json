@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Flat, uniform teal paint with no micro-variation, wear or orange peel",
+   "Grille slats and dial are simple regular geometry; dial face is a flat disc in neutral views",
+   "Soft studio lighting with weak contact shadows on a seamless grey backdrop"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Flat blank dial disc and smooth paint with no micro texture or wear",
+   "Grille is a uniform slat block and chrome trim is thin with no real reflections",
+   "Soft studio-grey backdrop and generic lighting read as a render"
+  ]
+ }
+]

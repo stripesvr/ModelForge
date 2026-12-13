@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Spring is a stack of rings, visibly a CG helix",
+   "Uniform flat green paint with no wear, and the cable is a plain tube",
+   "Plain gradient backdrop with weak contact shadow"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Spring is an oversized chunky coil that looks like a toy",
+   "Flat paint with no wear, and a plain cartoon-like bulb and cable",
+   "Simple cylindrical arms and joints, soft generic lighting"
+  ]
+ }
+]

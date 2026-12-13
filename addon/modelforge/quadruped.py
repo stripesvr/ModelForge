@@ -314,7 +314,89 @@ def build(a, L, rng):
         return (y > L * 0.42) | ((y > -L * 0.36) & (y < -L * 0.1) & (z > Hb - dz * 0.6))
 
     return dict(P=P, shells=shells, fur_region=fur_region, eyes_at=eyes_at, mouth=lip, colour=colour, fur=fur, Hb=Hb, iris=sp["iris"],
-                pupil=sp["pupil"], rough=sp["rough"], spine=spine, feet=feet, ear_spans=ear_spans, hc=hc, hs=hs)
+                pupil=sp["pupil"], rough=sp["rough"], spine=spine, radii=radii, feet=feet, ear_spans=ear_spans, hc=hc, hs=hs,
+                muzzle=(s0, s1, r0, r1), nose=nose_tip, dz=dz, tail_style=tail_style, marks=marks,
+                species=a.get("species") or "dog")
+
+
+FUR_LENGTH = {"fox": 0.045, "wolf": 0.05, "dog": 0.028, "cat": 0.03, "bear": 0.06}     # body fur length per metre of body
+
+
+def _smooth_np(e0, e1, x):
+    import numpy as np
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def _seg_np(p, a, b):
+    """Distance from points p (n,3) to segment a-b, and the position t along it."""
+    import numpy as np
+    ab = np.array(b - a)
+    t = np.clip(((p - np.array(a)) @ ab) / max(1e-12, float(ab @ ab)), 0.0, 1.0)
+    return np.linalg.norm(p - (np.array(a) + t[:, None] * ab), axis=1), t
+
+
+def fur_fields(Q, L, base):
+    """Length factor and comb direction over the body, for fur.grow (points are world space, base is the animal's
+    origin). Short on the face, paws and ears, none on the nose and round the eyes, long on a bushy tail and ruff."""
+    import numpy as np
+    base = np.array(base)
+    Hb, hs, dz = Q["Hb"], Q["hs"], Q["dz"]
+    hc = np.array(Q["hc"])
+    s0, s1, r0, r1 = Q["muzzle"]
+    spine, radii = Q["spine"], Q["radii"]
+    tail_k = {"bushy": 2.4, "thin": 0.55, "plain": 0.8, "stub": 1.4}[Q["tail_style"]]
+    ruff = 1.45 if Q["species"] in ("fox", "wolf") else 1.0
+
+    def tail_dist(q):
+        best = np.full(len(q), 1e9)
+        dirs = np.zeros((len(q), 3))
+        for i in range(len(spine) - 1):
+            d, _ = _seg_np(q, spine[i], spine[i + 1])
+            d = d - radii[i]
+            m = d < best
+            best[m] = d[m]
+            seg = np.array(spine[i + 1] - spine[i])
+            dirs[m] = seg / max(1e-9, np.linalg.norm(seg))
+        return best, dirs
+
+    def length_fn(p, n):
+        q = p - base
+        z = q[:, 2]
+        f = np.ones(len(q))
+        legs = 1 - _smooth_np(Hb * 0.35, Hb * 0.85, z)
+        f *= 1 - 0.62 * legs
+        f *= 0.25 + 0.75 * _smooth_np(0.0, Hb * 0.12, z)                     # short round the paws, nothing drags
+        head = 1 - _smooth_np(hs * 0.45, hs * 0.85, np.linalg.norm(q - hc, axis=1))
+        f *= 1 - 0.55 * head
+        dm, _ = _seg_np(q, s0, s1)
+        f *= 1 - 0.78 * (1 - _smooth_np(r0 * 0.9, r0 * 1.6, dm))
+        f *= _smooth_np(r1 * 1.3, r1 * 2.4, np.linalg.norm(q - np.array(Q["nose"]), axis=1))
+        for c, r, _look in Q["eyes_at"]:
+            f *= _smooth_np(r * 1.15, r * 2.2, np.linalg.norm(q - np.array(c), axis=1))
+        for eb, et, ew in Q["ear_spans"]:
+            de, te = _seg_np(q, eb, et)
+            f *= 1 - 0.7 * (1 - _smooth_np(ew * 0.6, ew * 1.1, de)) * _smooth_np(0.05, 0.25, te)
+        if ruff > 1:
+            chest = (1 - _smooth_np(L * 0.06, L * 0.16, np.abs(q[:, 1] + L * 0.2))) * _smooth_np(Hb - dz * 0.6, Hb, z)
+            f *= 1 + (ruff - 1) * chest * (1 - head)
+        td, _ = tail_dist(q)
+        on_tail = (1 - _smooth_np(L * 0.005, L * 0.04, td)) * _smooth_np(L * 0.36, L * 0.46, q[:, 1])
+        f = f * (1 - on_tail) + tail_k * on_tail
+        return f
+
+    def comb_fn(p, n):
+        q = p - base
+        z = q[:, 2]
+        d = np.tile(np.array([0.0, 1.0, -0.35]), (len(q), 1))
+        legs = (1 - _smooth_np(Hb * 0.35, Hb * 0.85, z))[:, None]
+        d = d * (1 - legs) + np.array([0.0, 0.15, -1.0]) * legs
+        td, tdir = tail_dist(q)
+        on_tail = ((1 - _smooth_np(L * 0.005, L * 0.05, td)) * _smooth_np(L * 0.36, L * 0.46, q[:, 1]))[:, None]
+        d = d * (1 - on_tail) + tdir * on_tail
+        return d
+
+    return length_fn, comb_fn
 
 
 def _gather(acc, bm):

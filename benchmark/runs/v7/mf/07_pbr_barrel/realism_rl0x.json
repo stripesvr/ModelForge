@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Repetitive tiled wood texture with stretched grain and a decal-like lid pattern",
+   "Uniform hoops without rust or dents, with fake bumps",
+   "Plain gradient backdrop and soft generic lighting"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Warped repeating texture on the lid and stretched wood grain",
+   "Hoops look like flat grey bands with weak metal detail",
+   "Simple low-poly silhouette and plain studio lighting"
+  ]
+ }
+]

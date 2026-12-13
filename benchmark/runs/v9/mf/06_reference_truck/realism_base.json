@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 2,
+   "lighting": 2,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Raw box primitives with flat colour",
+   "No surface detail or material response",
+   "Toy proportions and floating chimney stick"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 1,
+   "lighting": 2,
+   "photoreal": 1
+  },
+  "breaks_realism": [
+   "Raw box primitives with flat colour",
+   "No material detail, no wear or reflectance variation",
+   "Simple lighting, no real contact shadow"
+  ]
+ }
+]

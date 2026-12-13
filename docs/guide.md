@@ -31,6 +31,8 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    operator_call, node_edit or data_set (guide topic anything_else).
 7. Finish with finalize_asset (it fixes what it can and lists what blocks a finished model), then studio_shot for
    the picture, then save_blend and export_model.
+8. REALISM. When the model should look real (a photograph, not a toy or a cartoon), read guide topic=realism first:
+   the kits and presets already default to the realistic choices, and it lists what still gives a model away.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -49,7 +51,7 @@ Every result ends with "next": the sensible following step.
 Checks Blender has no button for: symmetry_check, surface_scan (pinches, smears, z-fighting, folds), edge_analysis
 (finds and marks the hard edges), repetition_check. Shaping by numbers: shape_along_axis (taper, bulge, bend, twist),
 scatter_on_surface (grass, rocks, clutter with variation).
-Topics: workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
+Topics: realism, workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
 texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.
 ```
 

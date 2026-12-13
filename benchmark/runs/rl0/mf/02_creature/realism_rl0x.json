@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Cartoon flat yellow eyes with bar pupils",
+   "Smooth plastic-like skin with noise speckles instead of real amphibian moisture",
+   "Sculpt reads as a toy frog with uniform bumps and simple feet"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Cartoon flat yellow eyes with bar pupils",
+   "Skin is uniform bumpy noise without wet sheen or pores",
+   "Soft plasticky blob forms and toy-like feet"
+  ]
+ }
+]

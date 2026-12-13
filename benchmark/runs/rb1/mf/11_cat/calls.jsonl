@@ -1,0 +1,12 @@
+{"tool": "guide", "ok": true, "seconds": 0.07}
+{"tool": "guide", "ok": true, "seconds": 0.19}
+{"tool": "scene_summary", "ok": true, "seconds": 0.03}
+{"tool": "create_creature", "ok": true, "seconds": 10.55}
+{"tool": "render_view", "ok": false, "seconds": 0.04, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.03, "error": "BAD_ARGUMENT"}
+{"tool": "critique", "ok": true, "seconds": 0.79}
+{"tool": "render_view", "ok": true, "seconds": 6.19}
+{"tool": "render_view", "ok": true, "seconds": 0.46}
+{"tool": "studio_shot", "ok": true, "seconds": 67.62}
+{"tool": "finalize_asset", "ok": true, "seconds": 55.39}
+{"tool": "save_blend", "ok": true, "seconds": 0}

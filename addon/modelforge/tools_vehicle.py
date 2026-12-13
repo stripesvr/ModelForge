@@ -96,10 +96,13 @@ def create_vehicle(a):
         cz, hh = (zt + zb) / 2, (zt - zb) / 2
         pts = _section(cz, hw, hh, a["boxiness"], ring)
         loop = []
+        crease_z = belt - H * 0.075
         for x, z in pts:
             if z > belt and zt > belt + 0.02:
                 k = (z - belt) / max(1e-6, zt - belt)
                 x *= 1.0 - tumble * k ** 1.3
+            # a shoulder crease along the side: a sharp highlight line every real car body has
+            x += math.copysign(H * 0.007 * math.exp(-((z - crease_z) / (H * 0.018)) ** 2) * min(1.0, min(t, 1 - t) / 0.1), x)
             loop.append((x, y, z))
         loops.append(loop)
     bm = bmesh.new()
@@ -150,7 +153,7 @@ def create_vehicle(a):
 
     # materials and windows on the body itself
     paint = geo.material(name + "_Paint", a["paint_preset"], a.get("color") or (0.72, 0.06, 0.05), L)
-    glass = geo.flat_material(name + "_Glass", a.get("glass_color") or (0.04, 0.05, 0.06), 0.05, metallic=0.2)
+    glass = geo.material(name + "_Glass", "glass", a.get("glass_color") or (0.04, 0.05, 0.06), L)
     trim = geo.flat_material(name + "_Trim", (0.035, 0.035, 0.04), 0.55)
     body.data.materials.append(paint)
     for p in body.data.polygons:
@@ -289,6 +292,18 @@ def create_vehicle(a):
     panel("front", 0.0, hl_z - H * 0.08, W * 0.42, H * 0.08, 3, r=H * 0.02, off=0.003)
     panel("back", 0.0, sill + H * 0.13, W * 0.24, H * 0.06, 4, r=0.005)
     panel("front", 0.0, sill + H * 0.07, W * 0.24, H * 0.06, 4, r=0.005)
+    # shut lines: the dark gaps round each door, which make a body read as pressed steel panels, not one moulding
+    door_edges = [P["ws"][0] + 0.06, (P["ws"][1] + P["rear"][0]) / 2 + (0.02 if P["doors"] == 2 else -0.04)]
+    if P["doors"] == 4:
+        door_edges.append(P["rear"][0] - 0.02)
+    for side in ("left", "right"):
+        for te in door_edges:
+            yy = -L / 2 + L * te
+            if any(abs(yy - ax) < R * a["arch_ratio"] * 1.05 for ax in axles):
+                continue
+            zt_d = belt + H * 0.01
+            zb_d = sill + H * 0.07
+            panel(side, yy, (zt_d + zb_d) / 2, max(0.004, L * 0.0012), zt_d - zb_d, 3, r=0.001, off=0.0015, thick=0.0)
     # handles on each door
     door_ts = [(P["ws"][1] + P["rear"][0]) / 2 - 0.03] if P["doors"] == 2 else [P["ws"][1] + 0.12, (P["ws"][1] + P["rear"][0]) / 2 + 0.1]
     for side in ("left", "right"):
@@ -312,8 +327,16 @@ def create_vehicle(a):
         for sx in (-1, 1):
             geo.tube(details, [base + Vector((sx * (tw - R * 0.25), y, R)), base + Vector((sx * (tw - R * 0.9), y, clear + R * 0.25))],
                      R * 0.07, 8, mat=3)
-    dmats = [geo.flat_material(name + "_Headlight", (1.0, 0.96, 0.85), 0.1, emission=a["light_glow"]),
-             geo.flat_material(name + "_Taillight", (0.75, 0.02, 0.02), 0.15, emission=a["light_glow"] * 0.6),
+    # lamps as real ones look in daylight: a clear lens over a chrome reflector, and deep red tail lenses; they only
+    # glow when light_glow is above 0
+    head = geo.flat_material(name + "_Headlight", (0.9, 0.9, 0.9), 0.06, metallic=1.0, emission=a["light_glow"])
+    tail = geo.flat_material(name + "_Taillight", (0.55, 0.02, 0.02), 0.05, emission=a["light_glow"] * 0.6)
+    for m in (head, tail):
+        bb = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        for key, val in (("Coat Weight", 1.0), ("Coat Roughness", 0.02)):
+            if key in bb.inputs:
+                bb.inputs[key].default_value = val
+    dmats = [head, tail,
              geo.material(name + "_Chrome", "chrome", None, 0.5),
              trim, geo.flat_material(name + "_Plate", (0.92, 0.92, 0.88), 0.4), paint]
     det = geo.make_object(name + "_Details", details, dmats, (0, 0, 0), smooth_angle=45, collection=coll)

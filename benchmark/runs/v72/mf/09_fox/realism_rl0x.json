@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Lumpy sculpted tail and chest with smeared blobby forms",
+   "Fur is a painted gradient with noisy clumps and no strands",
+   "Blobby legs and simplified face with uniform shading"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Blobby sculpted anatomy with lumpy chest and tail",
+   "Colour gradients instead of fur strands",
+   "Tail tip is a noisy white blob mass"
+  ]
+ }
+]

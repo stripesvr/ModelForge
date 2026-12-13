@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Simplified tube arms and cartoon proportions",
+   "Plain glossy yellow paint, no wear",
+   "Glowing flat bulb and clean studio backdrop"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Plain tube arms and simplified joints",
+   "Uniform plastic-like yellow paint",
+   "Emissive bulb blown out and generic backdrop"
+  ]
+ }
+]

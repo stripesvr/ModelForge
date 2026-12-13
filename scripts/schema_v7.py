@@ -217,7 +217,7 @@ TOOLS = [
 ]
 
 
-def main(extra=()):
+def main(extra=(), patches=()):
     with open(PATH, "r", encoding="utf-8") as fh:
         d = json.load(fh)
     names = {t["name"] for t in TOOLS + list(extra)}
@@ -246,6 +246,8 @@ def main(extra=()):
                                            "medium ones come back as quality_issues."}
     if "quality_issues" not in fa["returns"]:
         fa["returns"] = fa["returns"].replace(", blocked_because}", ", quality_issues:[{audit, severity, problem, fix}], blocked_because}")
+    for patch in patches:            # later modules that change tools defined elsewhere
+        patch(tools)
     d["tools"] = tools
     with open(PATH, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(d, fh, indent=2, ensure_ascii=False)
@@ -255,12 +257,15 @@ def main(extra=()):
 
 if __name__ == "__main__":
     import importlib.util
-    extra = []
-    for mod in ("schema_v7_more", "schema_v8", "schema_v9_nature", "schema_v9_trees", "schema_v9_built", "schema_v9_wear", "schema_v9_audit"):
+    extra, patches = [], []
+    for mod in ("schema_v7_more", "schema_v8", "schema_v9_nature", "schema_v9_trees", "schema_v9_built", "schema_v9_wear", "schema_v9_audit",
+                "schema_real"):
         p = os.path.join(os.path.dirname(__file__), mod + ".py")
         if os.path.isfile(p):
             spec = importlib.util.spec_from_file_location(mod, p)
             m = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(m)
-            extra += m.TOOLS
-    main(extra)
+            extra += getattr(m, "TOOLS", [])
+            if hasattr(m, "patch"):
+                patches.append(m.patch)
+    main(extra, patches)

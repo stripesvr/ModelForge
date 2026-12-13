@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby smoothed body with no panel gaps, shut lines or trim",
+   "Flat glossy red plastic paint with painted-on dark glass and glowing blob headlights",
+   "Simplified wheels, wavy sides and missing grille, door and bumper detail"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Soft blobby stylised body with smeared edges and no panel gaps",
+   "Plastic uniform red paint, glowing flat headlights and tail lights",
+   "Flat black glass and simple wheels, no door cuts or grille detail"
+  ]
+ }
+]

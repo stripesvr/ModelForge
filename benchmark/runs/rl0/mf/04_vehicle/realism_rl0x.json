@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby, melted body shell with soft undefined panel lines and no door cut lines",
+   "Flat glossy red paint, black glass patches with no reflections, and flat white headlights",
+   "Wheel arches and bumpers missing, so the car reads as a stylised toy"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body is a soft blobby shell with imprecise panels and no shut lines",
+   "Glass is flat black and lights are blown-out white blobs",
+   "Paint is simple glossy red with no reflections of environment"
+  ]
+ }
+]

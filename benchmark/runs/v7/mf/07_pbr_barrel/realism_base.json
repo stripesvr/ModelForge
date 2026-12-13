@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Stretched, smeared wood texture with repeating pattern",
+   "Uniform clean metal hoops lacking wear",
+   "Flat lid with odd circuit-like pattern and soft studio lighting"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Barrel proportions and hoops are too uniform and clean",
+   "Wood texture is blurry and repetitive, lid pattern is odd",
+   "Studio gradient backdrop with soft generic shadow"
+  ]
+ }
+]

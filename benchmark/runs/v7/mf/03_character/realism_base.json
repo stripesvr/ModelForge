@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 2,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Faceted low-poly body with torn shirt edges",
+   "Flat colours and no cloth or skin detail",
+   "Cartoon eyes and stylised proportions"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Faceted low-poly forms with torn shirt edges",
+   "Flat vertex colours, no cloth or skin detail",
+   "Gradient backdrop with basic shading"
+  ]
+ }
+]

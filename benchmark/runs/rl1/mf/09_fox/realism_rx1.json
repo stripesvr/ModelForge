@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Fur is a smooth painted texture with a fuzzy fringe, not believable fox pelt; tail is segmented and spiky",
+   "Anatomy is stiff: tube legs with black socks, lumpy haunches, fan-like chest ruff and odd head",
+   "Eyes are cartoon discs, backdrop is plain gradient with faint shadow"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body and legs are smooth blobs with tubular black legs; neck, shoulders and haunches are not fox anatomy",
+   "Fur is a smooth colour map in neutral views; in the beauty shot the strands are uniform and clumpy, with a spiky white chest and tail tip",
+   "Tiny cartoon eyes, thin card-like ears and a stiff pose; the tail is a rigid sausage"
+  ]
+ }
+]

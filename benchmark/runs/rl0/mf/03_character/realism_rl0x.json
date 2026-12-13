@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Faceted low-poly forms with flat colour patches",
+   "Torn-looking shirt sleeves and no fabric detail or skin shading",
+   "Cartoon eyes and a stiff, unnatural pose"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Faceted low-poly forms with flat colours",
+   "Torn jagged sleeve edges and rigid trousers",
+   "Cartoon bulging eyes and plastic look"
+  ]
+ }
+]

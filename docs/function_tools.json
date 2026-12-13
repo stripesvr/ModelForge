@@ -356,6 +356,11 @@
       "minimum": -0.5,
       "maximum": 0.5,
       "description": "Make the whole surface glossier (negative) or more matte (positive)."
+     },
+     "pristine": {
+      "type": "boolean",
+      "default": false,
+      "description": "false (default): the surface has the imperfections a real object has (gloss smudged in patches, fine scratches on metal and glossy paint, a little grime where surfaces meet). true: perfectly clean, for a brand-new showroom object."
      }
     },
     "required": [
@@ -842,7 +847,7 @@
   "type": "function",
   "function": {
    "name": "studio_shot",
-   "description": "Take a presentable picture of the model in one call: a seamless backdrop, key, fill and rim lights sized to the subject, a camera that frames it with a margin in a picture shape that suits it, exposure set automatically, then a render. Use for every beauty shot and to show the user the result. Not for checking shape (use render_view or render_contact_sheet, which are neutral). Returns: {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, warning}",
+   "description": "Take a presentable picture of the model in one call: a seamless backdrop, key, fill and rim lights sized to the subject, a camera that frames it with a margin in a picture shape that suits it, exposure set automatically, then a render. The default look=photo renders like a product photograph: Cycles (on the graphics card when there is one), a real studio environment that metal, glass and paint reflect, film-like AgX colour and a lens aperture that keeps the subject sharp while the backdrop softens. Use for every beauty shot and to show the user the result. Not for checking shape (use render_view or render_contact_sheet, which are neutral). Returns: {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, look, engine, warning}",
    "parameters": {
     "type": "object",
     "properties": {
@@ -906,8 +911,7 @@
        "eevee",
        "cycles"
       ],
-      "default": "eevee",
-      "description": "eevee is fast; cycles is slower and more accurate."
+      "description": "Default: cycles for look=photo, eevee for look=clean. eevee is fast; cycles is slower and more accurate."
      },
      "strength": {
       "type": "number",
@@ -929,6 +933,35 @@
      "frame": {
       "type": "integer",
       "description": "Frame to render (for animated models)."
+     },
+     "look": {
+      "type": "string",
+      "enum": [
+       "photo",
+       "clean"
+      ],
+      "default": "photo",
+      "description": "photo: photographic (Cycles, environment reflections, AgX, depth of field). clean: the older flat studio look (EEVEE, grey world, Standard colour), faster."
+     },
+     "environment": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "courtyard",
+       "forest",
+       "city",
+       "interior",
+       "sunrise",
+       "sunset",
+       "night"
+      ],
+      "default": "studio",
+      "description": "With look=photo: the surroundings that light the model and show in its reflections (images that ship with Blender). With backdrop=false they are also the background."
+     },
+     "depth_of_field": {
+      "type": "boolean",
+      "default": true,
+      "description": "With look=photo: focus on the subject with an aperture that keeps all of it sharp."
      }
     },
     "required": [],
@@ -8583,8 +8616,8 @@
      },
      "light_glow": {
       "type": "number",
-      "description": "Glow strength of head and tail lights; 0 for unlit.",
-      "default": 3.0,
+      "description": "How strongly the head and tail lights glow. 0 (default): off, as in a daylight photograph, clear lenses over chrome reflectors. 2 to 4: switched on, for night scenes.",
+      "default": 0.0,
       "minimum": 0
      },
      "detail": {
@@ -8609,7 +8642,7 @@
   "type": "function",
   "function": {
    "name": "create_character",
-   "description": "Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0. Returns: {objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}",
+   "description": "Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0. With realistic proportions (heads_tall 6.5 or more) the head is built from its anatomy (jaw, chin, cheekbones, brow ridge, nose), the eyes are life-size with a clear cornea under eyelids, the lips are shaped, hair is real strands over the scalp, and the clothes end in clean hems and sit just off the skin. Returns: {objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}",
    "parameters": {
     "type": "object",
     "properties": {
@@ -8749,8 +8782,8 @@
      },
      "max_tris": {
       "type": "integer",
-      "default": 6000,
-      "description": "Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character.",
+      "default": 40000,
+      "description": "Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character. Default 40000, enough to keep the face (jaw, cheekbones, nose, lips, eyelids); 3000 to 8000 for game characters.",
       "minimum": 300,
       "maximum": 500000
      },
@@ -8780,6 +8813,11 @@
       "description": "Frames for one walk cycle (two steps).",
       "minimum": 8,
       "maximum": 240
+     },
+     "strand_hair": {
+      "type": "boolean",
+      "default": true,
+      "description": "With realistic proportions: grow real hair strands over the hair cap. false: the solid cap alone."
      }
     },
     "required": [],
@@ -8791,7 +8829,7 @@
   "type": "function",
   "function": {
    "name": "create_creature",
-   "description": "Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0. Returns: {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, note}",
+   "description": "Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0. Quadrupeds come with real fur (fur=true, the default): several hundred thousand hair strands grown over the skin, coloured from the coat and its markings, short on the face, legs and paws, longer on the body, a ruff on foxes and wolves and a full brush on a bushy tail, combed back along the body and down the legs, rendered with a hair shader. Eyes have a clear cornea over a flecked iris, so they catch real reflections. Look at fur with studio_shot (look=photo); the neutral render_view modes show the skin under it. Returns: {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, fur: {object, strands, length} when fur is grown, note}",
    "parameters": {
     "type": "object",
     "properties": {
@@ -8949,6 +8987,23 @@
       "default": 7,
       "description": "Variation seed for warts.",
       "minimum": 0
+     },
+     "fur": {
+      "type": "boolean",
+      "default": true,
+      "description": "Quadruped only: grow strand fur over the body (the realistic default). false: a bare sculpted skin with painted coat, faster and lighter, for stylised or low-poly work."
+     },
+     "fur_length": {
+      "type": "number",
+      "minimum": 0.001,
+      "description": "Body fur length in meters. Default from the species (fox 4.5%, wolf 5%, dog 2.8%, cat 3%, bear 6% of the body length). Face, legs and paws are shorter in proportion."
+     },
+     "fur_density": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 4.0,
+      "default": 1.0,
+      "description": "Strand density relative to the default (1). 2 doubles the strand count; 0.5 halves it."
      }
     },
     "required": [],
@@ -10572,7 +10627,8 @@
        "pbr_values",
        "proportions",
        "presentation",
-       "nature_and_cities"
+       "nature_and_cities",
+       "realism"
       ],
       "description": "Which guide.",
       "default": "start"

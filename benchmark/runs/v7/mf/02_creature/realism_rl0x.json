@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Cartoon proportions with flat yellow eyes with slit pupils",
+   "Skin has a speckle texture but no wetness, subsurface scattering or real warts",
+   "Sculpt is soft and smooth, with simplified toes and a clean gradient backdrop"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Skin is a smooth green with random dark blotches instead of real amphibian skin",
+   "Eyes are flat yellow discs with stripe pupils",
+   "Shape reads as a frog and the lighting looks like a flat studio render"
+  ]
+ }
+]

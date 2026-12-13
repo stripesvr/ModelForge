@@ -1,0 +1,46 @@
+{"tool": "guide", "ok": true, "seconds": 0.4}
+{"tool": "guide", "ok": true, "seconds": 0.07}
+{"tool": "guide", "ok": true, "seconds": 0.01}
+{"tool": "subject_facts", "ok": false, "seconds": 0.01, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.03}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "create_profile_mesh", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "curve_create", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.02}
+{"tool": "curve_create", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.01}
+{"tool": "create_profile_mesh", "ok": true, "seconds": 0.02}
+{"tool": "set_transform", "ok": true, "seconds": 0.01}
+{"tool": "create_primitive", "ok": true, "seconds": 0.02}
+{"tool": "curve_create", "ok": true, "seconds": 0.01}
+{"tool": "material_preset", "ok": true, "seconds": 0.03}
+{"tool": "material_preset", "ok": true, "seconds": 0.03}
+{"tool": "material_preset", "ok": false, "seconds": 0.01, "error": "NOT_A_MESH"}
+{"tool": "object_convert", "ok": true, "seconds": 0.07}
+{"tool": "object_convert", "ok": true, "seconds": 0.02}
+{"tool": "object_convert", "ok": true, "seconds": 0.01}
+{"tool": "material_preset", "ok": true, "seconds": 0.03}
+{"tool": "material_preset", "ok": true, "seconds": 0.04}
+{"tool": "material_preset", "ok": true, "seconds": 0.02}
+{"tool": "scene_summary", "ok": true, "seconds": 0.01}
+{"tool": "render_contact_sheet", "ok": true, "seconds": 12.18}
+{"tool": "critique", "ok": true, "seconds": 0.51}
+{"tool": "create_primitive", "ok": true, "seconds": 0.15}
+{"tool": "material_preset", "ok": true, "seconds": 0.02}
+{"tool": "bevel_hard_edges", "ok": true, "seconds": 0.04}
+{"tool": "shade", "ok": true, "seconds": 0.01}
+{"tool": "shade", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "critique", "ok": true, "seconds": 1.2}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.35}
+{"tool": "studio_shot", "ok": true, "seconds": 151.08}
+{"tool": "render_final", "ok": false, "seconds": 0.0, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_final", "ok": true, "seconds": 154.46}
+{"tool": "requirements", "ok": true, "seconds": 0.21}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.42}
+{"tool": "save_blend", "ok": true, "seconds": 0}

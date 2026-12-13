@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a stretched texture with no pores, bevels or varnish variation",
+   "Books are uniform thin slabs with flat colours and no titles or page edges",
+   "Soft generic studio light and simplified moulding profile"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Books are uniform flat slabs with stripe-like spines and no real variation or wear",
+   "Wood grain is a stretched streaky texture with no pores or real finish",
+   "Shelves and moulding too simple, with soft CG lighting and no true contact shadows"
+  ]
+ }
+]

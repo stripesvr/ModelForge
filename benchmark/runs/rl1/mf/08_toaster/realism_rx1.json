@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Chrome reflects only a featureless grey gradient, so it reads as CG rather than a real mirrored surface",
+   "Slots and lever are plain flat dark shapes with no mechanical detail",
+   "No fingerprints, smudges or wear; flat uniform surfaces"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Large featureless chrome faces with no reflections of an environment or fingerprints",
+   "Lever is a flat black rectangle and slots lack visible depth or elements",
+   "Perfectly uniform geometry, no seams, screws or vents"
+  ]
+ }
+]

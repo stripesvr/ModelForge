@@ -1,0 +1,81 @@
+{
+ "id": "03_character",
+ "title": "Realistic adult character, rigged, with a walk cycle",
+ "needs_uv": false,
+ "needs_rig": true,
+ "references": [],
+ "checklist": [
+  {
+   "text": "1.75 m tall",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 1.65,
+    "max": 1.85
+   },
+   "id": "03-01"
+  },
+  {
+   "text": "Reads as a real adult: natural proportions, head, torso, two arms, two legs",
+   "id": "03-03"
+  },
+  {
+   "text": "Blue shirt and brown trousers",
+   "check": {
+    "type": "colour",
+    "families": [
+     "blue",
+     "brown"
+    ]
+   },
+   "id": "03-04"
+  },
+  {
+   "text": "Armature with at least nine bones",
+   "check": {
+    "type": "armature",
+    "min_bones": 9
+   },
+   "id": "03-05"
+  },
+  {
+   "text": "Every part of the mesh is skinned to the armature",
+   "check": {
+    "type": "skinned"
+   },
+   "id": "03-06"
+  },
+  {
+   "text": "The mesh moves over the frame range",
+   "check": {
+    "type": "animated",
+    "min_motion": 0.05
+   },
+   "id": "03-07"
+  },
+  {
+   "text": "Scene range is the 24-frame cycle",
+   "check": {
+    "type": "frame_range",
+    "min": 24,
+    "max": 24
+   },
+   "id": "03-08"
+  },
+  {
+   "text": "The cycle loops: the pose after the last frame matches the first",
+   "check": {
+    "type": "loops"
+   },
+   "id": "03-09"
+  },
+  {
+   "text": "Legs alternate and the arms swing opposite to the legs",
+   "id": "03-10"
+  },
+  {
+   "text": "Limbs bend without the mesh tearing or collapsing",
+   "id": "03-11"
+  }
+ ]
+}

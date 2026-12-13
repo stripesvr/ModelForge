@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Clean plastic-looking paint with uniform shade and tubular springs",
+   "Glowing flat white bulb with no filament and no wear",
+   "Over-simplified hinges and cable, with no screws or seams"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Perfectly smooth uniform orange paint with no wear",
+   "Simplified geometric shade, joints and springs",
+   "Pure white blown-out bulb and tiny cable"
+  ]
+ }
+]

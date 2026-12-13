@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.10.0 (2026-12-12)
+
+Realism. The aim is that any AI using ModelForge gets a model that reads as a photograph rather than a toy, without
+having to know the tricks. Measured on eight briefs rewritten to ask for realism, built by a small model (Haiku) on
+0.9.0 and on 0.10.0 and judged blind for photorealism: 3.50 before, 3.75 after (mean of four grades 3.97 to 4.28), with
+seven of eight briefs level or better. That is a step, not the finish line: the details are in QUALITY.md.
+
+- **Photographic beauty shots.** `studio_shot` has a new default `look=photo`: Cycles on the graphics card (OptiX or
+  CUDA when present), one of Blender's own studio, outdoor or interior environments lighting the model and showing in
+  glass, paint and chrome (`environment=`), AgX colour with a film-like contrast, and a depth of field worked out from
+  the lens and the subject's depth so all of it stays sharp. Sampling stops after 75 seconds and the denoiser
+  finishes the picture, so a busy or small graphics card cannot stall the call. `look=clean` is the old fast EEVEE look.
+- **Real fur on animals.** `create_creature` quadrupeds grow strand fur (`fur=true`, the default): a few hundred
+  thousand hair curves over the skin, coloured from the coat and its markings, short on the face, legs and paws,
+  longer on the body, a ruff on foxes and wolves and a full brush on a bushy tail, combed back and down the legs, with
+  a Principled Hair shader. `fur_length` and `fur_density` adjust it; `fur=false` keeps the bare sculpted skin.
+- **Living eyes.** Creature and realistic character eyes have a clear wet cornea over a flecked iris with a dark
+  limbal ring, so they reflect the surroundings instead of showing a painted highlight.
+- **Realistic people.** With realistic proportions (`heads_tall` 6.5 or more) `create_character` builds the head from
+  its anatomy (cranium, jaw and its angles, chin, cheekbones, brow ridge, a nose with bridge and nostril wings),
+  life-size eyes under eyelids, shaped lips, and strand hair over the scalp (`strand_hair`). Clothes end in clean hems
+  cut into the mesh at the neckline, sleeves, waist and shoe tops and sit a few millimetres off the skin. Skin
+  scatters light more. The default triangle budget is now 40,000 so the face survives (low-poly budgets under 8,000
+  keep the old painted zones and stay within budget).
+- **Imperfect materials.** Every `material_preset` (and every kit material) now carries what real surfaces have:
+  gloss smudged in patches, fine scratches on metal and glossy paint, and a little grime where surfaces meet.
+  `pristine=true` turns this off.
+- **Cars.** `create_vehicle` adds door shut lines and a shoulder crease, uses real glass, and its lamps are off in
+  daylight by default (`light_glow=0`): clear lenses over chrome reflectors. Set `light_glow` for night scenes.
+- **`guide topic=realism`**: what separates a photograph from a 3D model, which defaults already handle it, and how
+  to judge a shot for what still gives it away. The start guide points to it.
+- **`part_read_check`**: whether each named part looks like its job (wheels buried in the body, a block for a lever or
+  knob, a square block or plain pole for an exhaust stack, joints thinner than the arms they join, wheels too small for
+  the body); run by `finalize_asset` (medium findings come back as `quality_issues`) and the details gate.
+- Benchmark: `benchmark/briefs_real/` holds realistic versions of eight briefs, `benchmark/REALISM_PROMPT.md` and
+  `benchmark/realism.py` run a blind realism review where each reviewer sees every brief once and the versions
+  alternate across reviewers (reviewers shown two versions of the same model side by side grade them the same).
+
 ## 0.9.0 (2026-12-12)
 
 Built from a research pass over published modelling, topology, PBR, lighting, proportion and procedural-generation

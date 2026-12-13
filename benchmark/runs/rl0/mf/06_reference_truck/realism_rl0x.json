@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 2,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Raw block primitives with no cab detail, windows or lights",
+   "Flat uniform red paint with no material variation",
+   "Toy truck is a blockout with wheels barely visible"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 2,
+   "surface": 2,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Raw blocky primitives with flat red colour",
+   "Cab and bed are boxes with no detail",
+   "Wheels are tiny and the truck is not toy-like"
+  ]
+ }
+]

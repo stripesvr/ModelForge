@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Wood texture is a flat repeated plank print with no real grain or bevelled plank gaps",
+   "Hoops are uniform bright grey bands with no rust, dents or rivets, and the lid shows a odd circuit-like pattern",
+   "Plain studio gradient with weak contact shadow; silhouette is a smooth low-poly cylinder"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood texture is smeared and repetitive with fake plank lines painted on, no real plank gaps",
+   "Hoops are flat bright bands with no raised profile or rivet detail",
+   "Top lid has an odd sci-fi pattern and the barrel is too clean and uniformly cylindrical"
+  ]
+ }
+]

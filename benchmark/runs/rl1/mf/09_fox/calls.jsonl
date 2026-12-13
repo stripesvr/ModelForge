@@ -1,0 +1,18 @@
+{"tool": "guide", "ok": true, "seconds": 0.12}
+{"tool": "guide", "ok": true, "seconds": 0.03}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.15}
+{"tool": "subject_facts", "ok": true, "seconds": 0.01}
+{"tool": "create_creature", "ok": true, "seconds": 17.92}
+{"tool": "object_info", "ok": true, "seconds": 0.1}
+{"tool": "render_view", "ok": false, "seconds": 0.0, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": true, "seconds": 6.98}
+{"tool": "render_view", "ok": true, "seconds": 0.83}
+{"tool": "critique", "ok": true, "seconds": 2.07}
+{"tool": "render_view", "ok": true, "seconds": 2.15}
+{"tool": "measure", "ok": false, "seconds": 0.0, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "studio_shot", "ok": true, "seconds": 47.57}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "measure", "ok": true, "seconds": 0.04}
+{"tool": "save_blend", "ok": true, "seconds": 0}

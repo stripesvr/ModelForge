@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a stretched repeating texture with no pores, lacking real varnish reflections",
+   "Books are uniform boxes with flat colour covers, perfectly lined up with no titles or page edges",
+   "Moulding and plinth are simple and sharp, shelves are too thin with clean unworn edges"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a stretched repeating texture with no board seams, joinery or variation between parts",
+   "Books are uniform boxes with flat coloured covers, no titles, page edges or irregular lean",
+   "Lighting is flat and soft with little shadow depth inside shelves; mouldings are simple"
+  ]
+ }
+]

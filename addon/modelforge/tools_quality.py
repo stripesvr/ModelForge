@@ -28,6 +28,8 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    operator_call, node_edit or data_set (guide topic anything_else).
 7. Finish with finalize_asset (it fixes what it can and lists what blocks a finished model), then studio_shot for
    the picture, then save_blend and export_model.
+8. REALISM. When the model should look real (a photograph, not a toy or a cartoon), read guide topic=realism first:
+   the kits and presets already default to the realistic choices, and it lists what still gives a model away.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -46,7 +48,7 @@ Every result ends with "next": the sensible following step.
 Checks Blender has no button for: symmetry_check, surface_scan (pinches, smears, z-fighting, folds), edge_analysis
 (finds and marks the hard edges), repetition_check. Shaping by numbers: shape_along_axis (taper, bulge, bend, twist),
 scatter_on_surface (grass, rocks, clutter with variation).
-Topics: workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
+Topics: realism, workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
 texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.""",
 
     "kits": """KITS: FINISHED PARTS IN ONE CALL (front is -Y, Z up, sizes in meters, colours sRGB 0-1)
@@ -557,6 +559,33 @@ def asset_check(a):
             "summary": "%d failed, %d warnings, %d passed" % (len(fails), len(warns), len(checks) - len(fails) - len(warns)),
             "checks": checks, "totals": {"objects": len(objs), "triangles": tris, "materials": len(mats), "textures": len(images)}}
 
+
+GUIDES["realism"] = """MAKING IT LOOK REAL (what separates a photograph from a 3D model)
+The defaults already do most of it; do not turn them off without a reason.
+- Real size and real proportions. Model in meters at the real size (subject_facts gives typical sizes); for people
+  heads_tall=7.5, for animals the species preset. Oversized eyes, heads, knobs or wheels read as a toy at once.
+- No perfectly sharp edges: real edges are rounded and catch a thin highlight. bevel_hard_edges on every hard part;
+  kits do it themselves.
+- Real materials, not flat colour. material_preset gives physically based surfaces with the imperfections real
+  objects have: smudged gloss, fine scratches on metal and paint, a little grime where parts meet (pristine=true removes
+  them for a showroom-new object). apply_wear adds age: worn edges, dust and rust. Keep colours off pure black and
+  pure white, and metal either metal or not (material_audit checks the numbers).
+- Seams and panel lines. Real products are assembled from parts: cut_details presses panel gaps, door lines, vents and
+  screw holes into the surface; surface_pattern adds fine grain, knurling or fabric weave to the normal map.
+- Lights off in daylight. Lamps, screens and car lights glow only when switched on; an emissive part in a daylight
+  photograph looks fake (create_vehicle light_glow=0 is the default).
+- Animals: create_creature quadruped grows real strand fur (fur=true, the default), coloured from the coat and
+  markings, with clear-cornea eyes. Never paint fur on a bare skin for a realistic animal.
+- People: create_character heads_tall=7.5 builds the head from its anatomy, life-size eyes under eyelids, shaped lips,
+  strand hair, clothes with clean hems that sit off the skin; keep max_tris at 40000 or more so the face survives.
+- Vehicles: create_vehicle has door shut lines, a shoulder crease, glass that reflects, and lamps with chrome
+  reflectors. Add badges and trim with surface_panel.
+- The picture: studio_shot (look=photo, the default) renders like a product photograph: Cycles on the graphics card,
+  a real studio environment that glass, paint and metal reflect, film-like colour and a lens aperture. environment=
+  courtyard, forest, city, interior, sunset and others put the subject outdoors or indoors.
+- Judge it as a photograph: open the studio_shot picture and ask what gives it away (a flat colour, a sharp edge, a
+  missing seam, a glowing lamp, a plastic sheen, a cartoon eye, a floating part). Fix the biggest one and shoot again.
+"""
 
 GUIDES.update({
     "topology": """TOPOLOGY THAT HOLDS UP (topology_report measures all of this)

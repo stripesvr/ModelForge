@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Distorted anatomy with smeared stripes",
+   "No fur, just soft airbrushed colour",
+   "Cartoon green eyes and plastic look"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Distorted body with smeared stripes and stretched geometry",
+   "No fur, painted-on gradients",
+   "Flat studio light with no fur shading"
+  ]
+ }
+]

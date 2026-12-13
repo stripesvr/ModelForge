@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Smooth airbrushed blobs instead of fur",
+   "Stretched and smeared stripe texture with banding on the back",
+   "Anatomy is stiff and cartoonish: thin tube legs, pointed cone ears, flat green eyes"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Smooth blobby airbrushed colour with no fur at all",
+   "Stretched stripe texture on the back and malformed anatomy",
+   "Cartoon flat glowing eyes and spiky ears"
+  ]
+ }
+]

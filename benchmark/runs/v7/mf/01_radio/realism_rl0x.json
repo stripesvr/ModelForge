@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Plain painted teal surface with no orange peel, dust or wear",
+   "Grille slats and trim are clean and perfect with no micro scratches, and the dial face is a flat grey disc",
+   "Soft studio lighting with weak contact shadow and simplified knobs and handle"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Paint has a uniform blotchy cloud texture with no real gloss variation",
+   "Grille slats and dial face are simplistic and the dial is a flat grey disc",
+   "Perfectly clean edges and soft CG lighting"
+  ]
+ }
+]

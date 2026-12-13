@@ -68,6 +68,13 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Realism by default** (0.10.0): `studio_shot` renders like a product photograph (Cycles on the graphics card, a real
+  studio environment that glass, paint and metal reflect, film-like AgX colour, a lens aperture, bounded render time).
+  Animals from `create_creature` grow real strand fur coloured from their coat, with clear-cornea eyes. Realistic
+  people from `create_character` get an anatomical head, life-size eyes under eyelids, shaped lips, strand hair and
+  clothes with clean hems. Material presets carry the smudges, scratches and contact grime real objects have
+  (`pristine=true` for a showroom-new look), and cars have door shut lines and lamps that are off in daylight.
+  `guide topic=realism` lists what still gives a model away.
 - **Staged building with checks** (0.8.0): `build_stage` takes a model from plan through blockout, forms, details,
   surface and finish. Each stage ends with measured checks and a contact sheet, and the next stage opens only when
   they pass. The approved silhouette is kept, so later stages cannot drift from it.
@@ -258,7 +265,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (363 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (373 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

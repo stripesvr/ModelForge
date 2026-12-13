@@ -1,0 +1,61 @@
+{
+ "id": "11_cat",
+ "title": "Organic animal: standing tabby cat",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "About 0.45 m long (tail may add more)",
+   "check": {
+    "type": "dimension",
+    "axis": "max",
+    "min": 0.38,
+    "max": 0.95
+   },
+   "id": "11-01"
+  },
+  {
+   "text": "Orange fur",
+   "check": {
+    "type": "colour",
+    "families": [
+     "orange"
+    ]
+   },
+   "id": "11-02"
+  },
+  {
+   "text": "Darker tabby stripes on the back",
+   "id": "11-03"
+  },
+  {
+   "text": "Cream chest",
+   "id": "11-04"
+  },
+  {
+   "text": "Round head with a short muzzle",
+   "id": "11-05"
+  },
+  {
+   "text": "Triangular ears with pink insides",
+   "id": "11-06"
+  },
+  {
+   "text": "Green eyes with slit pupils",
+   "id": "11-07"
+  },
+  {
+   "text": "Long thin tail held up",
+   "id": "11-08"
+  },
+  {
+   "text": "Four legs standing on the ground",
+   "id": "11-09"
+  },
+  {
+   "text": "Left and right sides match",
+   "id": "11-10"
+  }
+ ]
+}

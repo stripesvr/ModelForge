@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Chrome reflects an empty gradient studio so it reads as smooth grey CG metal with no environment detail",
+   "Lever is a plain black block, knob and slots simplified, no seams or panel gaps",
+   "Neutral views are flat grey with no reflections, no wear, fingerprints or dust"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Chrome reflects an empty featureless grey studio, so it reads as flat grey metal rather than polished chrome",
+   "Slots are flat black strips and the lever is a plain black block; no recessed depth, no seams, screws or logos",
+   "Surfaces are spotless with no fingerprints, smudges or roughness variation; tray is a flat black slab"
+  ]
+ }
+]

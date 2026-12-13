@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "No real fur: smooth blobby surfaces with a few jagged clumps",
+   "Tail tip is a ragged white mess and the body has lumpy sculpt artifacts",
+   "Stiff, stilted pose with uniform painted colours"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Smooth painted surface with no fur, and the tail is blobby clumps",
+   "Dark gradient legs, stiff anatomy and lumpy muscle forms",
+   "Cartoon eyes and plain backdrop lighting"
+  ]
+ }
+]

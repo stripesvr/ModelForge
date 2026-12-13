@@ -127,6 +127,53 @@ def zone_paint(ob, parts, zones, zone_mats):
         poly.material_index = best
 
 
+def cut_hems(ob, parts, raw_names, cuts, classify, zones, lift):
+    """Clothing that ends in a clean line, the way a real garment does. Faces are first tagged with the body part they
+    lie closest to; each cut (a plane, and the parts whose faces it may cut) is then sliced into the mesh, so the hem is a
+    true edge rather than a zigzag along the triangles; classify(part_name, world_point) picks each face's zone; last,
+    every vertex wholly inside a garment is lifted off the skin by lift[zone] (meters), which leaves a small lip at each
+    hem and makes the clothes sit on the body instead of being painted on it."""
+    import numpy as np
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    mw = ob.matrix_world
+    inv = mw.inverted()
+    names = sorted(set(raw_names))
+    lay = bm.faces.layers.int.new("mf_part")
+    for f in bm.faces:
+        c = mw @ f.calc_center_median()
+        best, bd = 0, 1e9
+        for pi, pt in enumerate(parts):
+            d = pt.dist(c)
+            if d < bd:
+                best, bd = pi, d
+        f[lay] = names.index(raw_names[best])
+    for co, no, group in cuts:
+        gi = {names.index(g) for g in group if g in names}
+        faces = [f for f in bm.faces if f[lay] in gi]
+        if not faces:
+            continue
+        geom = set(faces)
+        for f in faces:
+            geom.update(f.edges)
+            geom.update(f.verts)
+        bmesh.ops.bisect_plane(bm, geom=list(geom), dist=1e-6, plane_co=inv @ Vector(co),
+                               plane_no=(inv.to_3x3() @ Vector(no)).normalized())
+    for f in bm.faces:
+        f.material_index = zones.index(classify(names[f[lay]], mw @ f.calc_center_median()))
+    bm.normal_update()
+    moves = []
+    for v in bm.verts:
+        zs = {zones[f.material_index] for f in v.link_faces}
+        if zs and all(lift.get(z, 0.0) > 0 for z in zs):
+            moves.append((v, v.normal.copy() * min(lift[z] for z in zs)))
+    for v, d in moves:
+        v.co += inv.to_3x3() @ d
+    bm.faces.layers.int.remove(lay)
+    bm.to_mesh(ob.data)
+    bm.free()
+
+
 def tidy_zones(ob, passes=2):
     """Smooth ragged colour borders: each face takes the material most of its neighbours have."""
     bm = bmesh.new()
@@ -216,8 +263,54 @@ def belly_attribute(ob, fn):
         attr.data[i].color = (f, f, f, 1.0)
 
 
-def eye(bm, center, radius, look, iris_col_idx, pupil="round", mat_white=0, mat_iris=1, mat_pupil=2, iris=0.62, low=False):
-    """An eyeball facing `look`, with an iris disc and a pupil, written into bm. low: a light version for low-poly budgets."""
+def iris_material(name, colour, eye_radius):
+    """An iris with fine flecks and fibres, lighter round the pupil and darker at its edge, like a real one."""
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = geo.flat_material(name, colour, 0.25)
+    nt = mat.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.0 / max(eye_radius * 0.09, 1e-5)
+    nz.inputs["Detail"].default_value = 6.0
+    nz.inputs["Distortion"].default_value = 0.8
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    lin = core.to_linear(list(colour)[:3])
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.3, [c * 0.45 for c in lin] + [1.0]
+    els[1].position, els[1].color = 0.72, [min(1.0, c * 1.45) for c in lin] + [1.0]
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    return mat
+
+
+def cornea_material(name):
+    """Clear and wet: it reflects the surroundings and lets the iris show through."""
+    mat = bpy.data.materials.get(name)
+    if mat:
+        return mat
+    mat = geo.flat_material(name, (1.0, 1.0, 1.0), 0.0)
+    b = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    for key, val in (("Transmission Weight", 1.0), ("Transmission", 1.0), ("IOR", 1.376), ("Roughness", 0.0)):
+        if key in b.inputs:
+            b.inputs[key].default_value = val
+    try:
+        mat.surface_render_method = "DITHERED"
+        mat.use_transparency_overlap = False
+    except Exception:  # noqa: BLE001
+        pass
+    mat.diffuse_color = (1.0, 1.0, 1.0, 0.1)
+    return mat
+
+
+def eye(bm, center, radius, look, iris_col_idx, pupil="round", mat_white=0, mat_iris=1, mat_pupil=2, iris=0.62, low=False,
+        mat_cornea=None):
+    """An eyeball facing `look`, with an iris disc and a pupil, written into bm. low: a light version for low-poly budgets.
+    mat_cornea: also a clear, wet cornea over the front, which reflects the surroundings the way a living eye does (it
+    replaces the painted catch-light)."""
     fr = Matrix.Translation(center) @ geo.frame_from_normal(look).to_4x4()
     with geo.Track(bm, mat_white, True) as t:
         bmesh.ops.create_uvsphere(bm, u_segments=10 if low else 16, v_segments=6 if low else 10, radius=radius, matrix=fr)
@@ -232,6 +325,14 @@ def eye(bm, center, radius, look, iris_col_idx, pupil="round", mat_white=0, mat_
         geo.lathe(bm, [(0, radius * 1.03), (ir * 0.45, radius * 1.005), (ir * 0.5, radius * 0.97)], 8 if low else 12, m=fr, mat=mat_pupil, cap=False)
         if low:
             return
+    if mat_cornea is not None:
+        # the limbal ring: a dark edge round the iris that real eyes have
+        geo.lathe(bm, [(ir * 0.93, z + radius * 0.016), (ir * 1.04, z + radius * 0.004), (ir * 1.1, z - radius * 0.01)], 24, m=fr,
+                  mat=mat_pupil, cap=False)
+        with geo.Track(bm, mat_cornea, True):
+            bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=14, radius=radius * 1.06, matrix=fr)
+        return
+    if pupil not in ("slit", "vslit"):
         # a catch-light makes an eye read as wet and alive
         geo.lathe(bm, [(0, radius * 1.04), (ir * 0.14, radius * 1.03), (ir * 0.15, radius * 1.0)], 8,
                   m=fr @ Matrix.Translation((ir * 0.35, ir * 0.35, 0)), mat=mat_white, cap=False)
@@ -299,13 +400,31 @@ def create_character(a):
     sleeve = {"none": 0.0, "short": 0.55, "long": 1.0}[a["sleeves"]]
     P = []
     hz = z_top - hh * 0.5
-    P += [S("head", (0, 0, hz), (head_w, hh * 0.86, hh * 0.98)),
+    mouth_z = hz - (hh * 0.2 if stylised else hh * 0.27)
+    if not stylised:
+        # an anatomical head: cranium, jaw with its angles, chin, cheekbones and brow ridge round the eye sockets, and a
+        # nose with a bridge, tip and nostril wings
+        P += [S("head", (0, hh * 0.04, hz + hh * 0.07), (head_w, hh * 0.92, hh * 0.84)),
+              S("head", (0, -hh * 0.1, hz - hh * 0.18), (head_w * 0.8, hh * 0.62, hh * 0.56)),
+              S("head", (head_w * 0.31, hh * 0.04, hz - hh * 0.3), (hh * 0.17, hh * 0.3, hh * 0.2)),
+              S("head", (0, -hh * 0.31, hz - hh * 0.41), (hh * 0.23, hh * 0.17, hh * 0.16)),
+              S("head", (head_w * 0.29, -hh * 0.24, hz - hh * 0.07), (hh * 0.2, hh * 0.16, hh * 0.13)),
+              S("head", (0, -hh * 0.355, hz + hh * 0.1), (head_w * 0.66, hh * 0.12, hh * 0.08)),
+              Cap("head", (0, -hh * 0.41, hz + hh * 0.05), (0, -hh * 0.5, hz - hh * 0.11), hh * 0.04, hh * 0.055),
+              S("head", (0, -hh * 0.5, hz - hh * 0.13), (hh * 0.1, hh * 0.09, hh * 0.08)),
+              S("head", (hh * 0.05, -hh * 0.45, hz - hh * 0.15), (hh * 0.065, hh * 0.075, hh * 0.055)),
+              S("head", (head_w * 0.49, hh * 0.04, hz - hh * 0.02), (hh * 0.07, hh * 0.17, hh * 0.27)),       # ear
+              Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.0, z_sh - hh * 0.05), hh * 0.21 * build ** 0.5)]
+        for i in (2, 4, 8, 9):
+            P.append(mx(P[i]))
+    else:
+        P += [S("head", (0, 0, hz), (head_w, hh * 0.86, hh * 0.98)),
           S("head", (0, -hh * 0.14, hz - hh * 0.22), (head_w * 0.7, hh * 0.55, hh * 0.5)),        # jaw and cheeks
           S("head", (0, -hh * 0.4, hz - hh * 0.04), (hh * 0.13, hh * 0.18, hh * 0.22)),           # nose
           S("head", (head_w * 0.48, hh * 0.02, hz - hh * 0.02), (hh * 0.09, hh * 0.18, hh * 0.24)),  # ear
           S("head", (0, -hh * 0.3, hz + hh * 0.11), (head_w * 0.72, hh * 0.22, hh * 0.12)),       # brow
-          Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.0, z_sh - hh * 0.05), hh * 0.2 * build ** 0.5)]
-    P.append(mx(P[3]))
+              Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.0, z_sh - hh * 0.05), hh * 0.2 * build ** 0.5)]
+        P.append(mx(P[3]))
     chest_c = z_sh - hh * 0.5
     belly = 1 + (build - 1) * 1.2
     waist_z = leg + (chest_c - leg) * 0.42
@@ -347,13 +466,13 @@ def create_character(a):
         else:
             p.k["start"] = p.k["start"] + base
             p.k["end"] = p.k["end"] + base
-    voxel = a.get("voxel_size") or Hc / (95 if stylised else 120)
+    voxel = a.get("voxel_size") or Hc / (95 if stylised else 170)
     ob = fuse(name, P, voxel, 4, base)
     made = [ob]
     low = a["max_tris"] < 8000
     # eyes and mouth, hair
     extras = bmesh.new()
-    er = hh * (0.085 if not stylised else 0.11 if k > 4.5 else 0.14)
+    er = hh * (0.055 if not stylised else 0.11 if k > 4.5 else 0.14)     # realistic: a 24 mm eyeball
     front_y = None
     bvh = geo.bvh_of(ob)
     for sx in (-1, 1):
@@ -362,7 +481,23 @@ def create_character(a):
         hit, _n, _i, _d = bvh.ray_cast(base + Vector((ex, -Hc, ez)), Vector((0, 1, 0)), Hc * 2)
         fy = (hit - base).y if hit is not None else -hh * 0.4
         front_y = fy
-        eye(extras, base + Vector((ex, fy + er * (0.72 if k > 6 else 0.55), ez)), er, (sx * 0.12, -1, 0.03), 1, low=low)
+        ec = base + Vector((ex, fy + er * (0.72 if k > 6 else 0.55), ez))
+        eye(extras, ec, er, (sx * 0.12, -1, 0.03), 1, low=low, mat_cornea=None if (stylised or low) else 5)
+        if not stylised:
+            # eyelids: a skin shell over the eyeball with an almond-shaped opening, so only part of the eye shows
+            Lk = Vector((sx * 0.12, -1, 0.03)).normalized()
+            up = (Vector((0, 0, 1)) - Lk * Lk.z).normalized()
+            side = Lk.cross(up)
+            with geo.Track(extras, 7, True) as lid:
+                bmesh.ops.create_uvsphere(extras, u_segments=32, v_segments=16, radius=er * 1.1, matrix=Matrix.Translation(ec))
+            kill = []
+            for f in lid.faces:
+                d = f.calc_center_median() - ec
+                w = d.dot(side) / er
+                u = d.dot(up) / er
+                if d.dot(Lk) < -er * 0.2 or (-(0.36 + 0.3 * w * w) < u < 0.3 + 0.38 * w * w):
+                    kill.append(f)
+            bmesh.ops.delete(extras, geom=kill, context="FACES")
     # eyebrows: short dark arcs above the eyes, hair-coloured
     for sx in (-1, 1):
         bx = sx * head_w * 0.2 * (1.15 if stylised else 1.0)
@@ -370,45 +505,99 @@ def create_character(a):
         hit, _n, _i, _d = bvh.ray_cast(base + Vector((bx, -Hc, bz)), Vector((0, 1, 0)), Hc * 2)
         by = (hit - base).y if hit is not None else front_y
         geo.tube(extras, [base + Vector((bx - sx * er * 1.0, by + hh * 0.012, bz - er * 0.15)), base + Vector((bx, by + hh * 0.002, bz + er * 0.12)),
-                          base + Vector((bx + sx * er * 1.05, by + hh * 0.02, bz - er * 0.05))], hh * 0.016, 4 if low else 6, mat=4)
+                          base + Vector((bx + sx * er * 1.05, by + hh * 0.02, bz - er * 0.05))], hh * (0.016 if stylised else 0.007), 4 if low else 6, mat=4)
     # mouth: a dark rounded slot just under the nose
-    hit, _n, _i, _d = bvh.ray_cast(base + Vector((0, -Hc, hz - hh * 0.2)), Vector((0, 1, 0)), Hc * 2)
+    hit, _n, _i, _d = bvh.ray_cast(base + Vector((0, -Hc, mouth_z)), Vector((0, 1, 0)), Hc * 2)
     my = (hit - base).y if hit is not None else front_y
-    geo.rounded_box(extras, (head_w * 0.28, hh * 0.03, hh * 0.035), radius=hh * 0.015, edge_radius=hh * 0.01, segments=2,
-                    m=Matrix.Translation(base + Vector((0, my + hh * 0.006, hz - hh * 0.2))), mat=3)
+    if stylised:
+        geo.rounded_box(extras, (head_w * 0.28, hh * 0.03, hh * 0.035), radius=hh * 0.015, edge_radius=hh * 0.01, segments=2,
+                        m=Matrix.Translation(base + Vector((0, my + hh * 0.006, mouth_z))), mat=3)
+    else:
+        # lips: a fuller lower lip and a thinner upper one, rosier than the skin, parted by a fine dark line
+        mz = mouth_z
+        for dz, hgt, dep in ((hh * 0.018, hh * 0.017, hh * 0.012), (-hh * 0.02, hh * 0.022, hh * 0.014)):
+            with geo.Track(extras, 6, True):
+                bmesh.ops.create_uvsphere(extras, u_segments=16, v_segments=8, radius=1.0,
+                                          matrix=Matrix.Translation(base + Vector((0, my + dep * 0.85, mz + dz))) @ Matrix.Diagonal((head_w * 0.15, dep, hgt, 1)))
+        geo.rounded_box(extras, (head_w * 0.3, hh * 0.006, hh * 0.006), radius=hh * 0.002, edge_radius=hh * 0.002, segments=1,
+                        m=Matrix.Translation(base + Vector((0, my - hh * 0.004, mz - hh * 0.002))), mat=3)
     emats = [geo.flat_material(name + "_EyeWhite", (0.95, 0.94, 0.9), 0.15),
              geo.flat_material(name + "_Iris", a.get("eye_color") or (0.25, 0.45, 0.7), 0.2),
              geo.flat_material(name + "_Pupil", (0.01, 0.01, 0.01), 0.1),
              geo.flat_material(name + "_Mouth", (0.35, 0.08, 0.08), 0.5),
              geo.flat_material(name + "_Brow", [c * 0.8 for c in (a.get("hair_color") or (0.18, 0.11, 0.06))], 0.7)]
+    if not stylised:
+        emats[1] = iris_material(name + "_Iris", a.get("eye_color") or (0.25, 0.45, 0.7), er)
+        sk0 = a.get("skin_color") or (0.86, 0.66, 0.52)
+        emats += [cornea_material(name + "_Cornea"),
+                  geo.material(name + "_Lips", "skin", (sk0[0] * 0.85, sk0[1] * 0.55, sk0[2] * 0.55), Hc * 0.3),
+                  geo.material(name + "_Skin", "skin", sk0, Hc * 0.3)]
     eyes = geo.make_object(name + "_Face", extras, emats, (0, 0, 0), smooth_angle=60)
     made.append(eyes)
     if a["hair"] != "none":
         hb = bmesh.new()
         hs = 1.09 if a["hair"] == "short" else 1.13
-        fr = Matrix.Translation(base + Vector((0, hh * 0.02, hz + hh * 0.04))) @ Matrix.Diagonal((head_w / 2 * hs, hh * 0.86 / 2 * hs, hh * 0.98 / 2 * hs, 1))
+        cap_y, cap_z, cap_d, cap_h = (hh * 0.04, hh * 0.07, hh * 0.92, hh * 0.84) if not stylised else (hh * 0.02, hh * 0.04, hh * 0.86, hh * 0.98)
+        fr = Matrix.Translation(base + Vector((0, cap_y, hz + cap_z))) @ Matrix.Diagonal((head_w / 2 * hs, cap_d / 2 * hs, cap_h / 2 * hs, 1))
         bmesh.ops.create_uvsphere(hb, u_segments=20 if low else 40, v_segments=12 if low else 24, radius=1.0, matrix=fr)
         kill = []
-        cz = hz + hh * 0.04
+        cz = hz + cap_z
         for v in hb.verts:
-            ly = (v.co.y - base.y) / (hh * 0.43 * hs)
-            lz = (v.co.z - base.z - cz) / (hh * 0.49 * hs)
+            ly = (v.co.y - base.y - cap_y) / (cap_d / 2 * hs)
+            lz = (v.co.z - base.z - cz) / (cap_h / 2 * hs)
             back = -0.95 if a["hair"] == "long" else -0.45
             cut = 0.05 + (back - 0.05) * max(0.0, ly) ** 0.8 if ly >= 0 else 0.05 + 0.45 * min(1.0, -ly / 0.55) ** 1.5
             if lz < cut:
                 kill.append(v)
         bmesh.ops.delete(hb, geom=kill, context="VERTS")
         bmesh.ops.solidify(hb, geom=hb.faces[:], thickness=hh * 0.03)
-        hair = geo.make_object(name + "_Hair", hb, [geo.material(name + "_Hair", "fabric", a.get("hair_color") or (0.18, 0.11, 0.06), hh * 0.3)], (0, 0, 0), smooth_angle=70)
+        hcol = a.get("hair_color") or (0.18, 0.11, 0.06)
+        hair = geo.make_object(name + "_Hair", hb, [geo.material(name + "_Hair", "fabric", hcol, hh * 0.3)], (0, 0, 0), smooth_angle=70)
         made.append(hair)
+        if not stylised and not low and a.get("strand_hair", True):
+            # real hair: strands grown over the cap (which stays underneath as the scalp seen between them), combed down
+            # and away from the crown, longer at the back for long hair
+            import numpy as np
+            from . import fur
+            crown = np.array(base + Vector((0, hh * 0.08, hz + hh * 0.45)))
+            hc = np.array(base + Vector((0, hh * 0.02, hz + hh * 0.04)))
+            long_hair = a["hair"] == "long"
+            hlen = Hc * (0.13 if long_hair else 0.028)
+
+            def hair_len(pts, nrm):
+                out = ((nrm * (pts - hc)).sum(1) > 0).astype(float)          # the outer surface only
+                front = np.clip((hc[1] - pts[:, 1]) / (hh * 0.45), 0, 1)       # shorter towards the front hairline
+                out *= 1.0 - 0.45 * front ** 2
+                if long_hair:
+                    back = np.clip((pts[:, 1] - hc[1]) / (hh * 0.4), -1, 1)
+                    out *= 0.55 + 0.45 * (back + 1) / 2
+                return out
+
+            def hair_comb(pts, nrm):
+                # swept back from the hairline and down at the sides and back, the way short and long hair is worn
+                d = pts - crown
+                front = pts[:, 1] < crown[1] - hh * 0.1
+                d[:, 1] = np.abs(d[:, 1]) + hh * 0.35
+                d[:, 2] = np.where(front, hh * 0.12, np.minimum(d[:, 2], 0) - hh * 0.15)
+                return d / np.maximum(np.linalg.norm(d, axis=1)[:, None], 1e-9)
+
+            hair_obj, nstr = fur.grow(hair, name + "_HairStrands", hlen, spacing=Hc * 0.0007, colour=hcol, length_fn=hair_len,
+                                      comb_fn=hair_comb, lift=0.08 if long_hair else 0.2, gravity=0.8 if long_hair else 0.12,
+                                      clump=0.55, curl=0.06, radius=Hc * 0.00009, points=10 if long_hair else 5, roughness=0.3,
+                                      seed=a.get("seed", 0) if isinstance(a.get("seed"), int) else 0)
+            made.append(hair_obj)
     # the triangle budget covers every part: the body gets what the face and hair leave
-    extra_tris = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made[1:])
-    tris = decimate_to(ob, max(600, a["max_tris"] - extra_tris) if a["max_tris"] else 0)
+    extra_tris = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made[1:] if m.type == "MESH")
+    body_budget = max(600, a["max_tris"] - extra_tris) if a["max_tris"] else 0
+    hems = not low
+    # the hem cuts below add a few triangles along each cut line: leave room for them
+    tris = decimate_to(ob, int(body_budget - 4 * body_budget ** 0.5) if (hems and body_budget) else body_budget)
     # colours
     sk = a.get("skin_color") or (0.86, 0.66, 0.52)
     zones = ["skin", "shirt", "trousers", "shoes"]
     zone_of = {"head": "skin", "neck": "skin", "hand": "skin", "skin_arm": "skin", "torso": "shirt", "sleeve": "shirt",
                "hips": "trousers", "legs": "trousers", "feet": "shoes"}
+    raw_zone = [p.zone for p in P]
     for p in P:
         p.zone = zone_of[p.zone]
     mats = [geo.material(name + "_Skin", "skin", sk, Hc * 0.3),
@@ -416,7 +605,42 @@ def create_character(a):
             geo.material(name + "_Trousers", "fabric", a.get("trousers_color") or (0.36, 0.24, 0.14), Hc * 0.2),
             geo.material(name + "_Shoes", "leather", a.get("shoes_color") or (0.12, 0.08, 0.06), Hc * 0.2)]
     zone_paint(ob, P, zones, mats)
-    tidy_zones(ob, 3)
+    # hems: clean garment edges at the neckline, sleeves, shirt hem and shoe tops, and clothes that sit on the skin
+    hem_z = leg + hh * 0.42
+    neck_z = z_sh + hh * 0.02
+    neck_n = Vector((0, -0.35, 1)).normalized()
+    shoe_z = ankle * 1.6
+    sleeve_len = (ua + fa) * 0.97 if sleeve >= 1 else (ua * min(1.0, sleeve / 0.55 * 0.6) if sleeve > 0 else 0.0)
+    cuts = [(base + Vector((0, 0, hem_z)), (0, 0, 1), {"torso", "hips"}),
+            (base + Vector((0, 0, neck_z)), neck_n, {"torso", "neck"}),
+            (base + Vector((0, 0, shoe_z)), (0, 0, 1), {"legs", "feet"})]
+    if sleeve_len > 0:
+        for sx in (-1, 1):
+            q = sh + down * sleeve_len
+            cuts.append((base + Vector((sx * q.x, q.y, q.z)), (sx * down.x, down.y, down.z), {"sleeve", "skin_arm"}))
+
+    def classify(part, c):
+        q = c - base
+        if part in ("head", "hand"):
+            return "skin"
+        if part in ("torso", "neck") and (q - Vector((0, 0, neck_z))).dot(neck_n) > 0 and math.hypot(q.x, q.y) < hh * 0.34:
+            return "skin"
+        if part == "neck":
+            return "shirt"
+        if part in ("sleeve", "skin_arm"):
+            t = (Vector((abs(q.x), q.y, q.z)) - sh).dot(down)
+            return "shirt" if t < sleeve_len else "skin"
+        if part in ("torso", "hips"):
+            return "shirt" if q.z > hem_z else "trousers"
+        return "shoes" if q.z < shoe_z else "trousers"
+
+    if hems:
+        cut_hems(ob, P, raw_zone, cuts, classify, zones, {"shirt": Hc * 0.0028, "trousers": Hc * 0.0018, "shoes": Hc * 0.0012})
+        tris = sum(len(p.vertices) - 2 for p in ob.data.polygons)
+        if body_budget and tris > body_budget:
+            tris = decimate_to(ob, body_budget)
+    else:                      # low-poly: flat colour zones, every triangle kept for the shape
+        tidy_zones(ob, 3)
     for poly in ob.data.polygons:
         poly.use_smooth = not a["flat_shading"]
     # rig
@@ -450,7 +674,15 @@ def create_character(a):
         arm = bpy.data.objects[rr["object"]]
         bind = run_tool("armature_bind", {"object": ob.name, "armature": arm.name, "method": "smooth"})
         for x in made[1:]:
-            rigid_skin(x, arm, "head")
+            if x.type == "MESH":
+                rigid_skin(x, arm, "head")
+            else:                                   # hair strands ride on the head bone
+                mw_x = x.matrix_world.copy()
+                x.parent = arm
+                x.parent_type = "BONE"
+                x.parent_bone = "head"
+                core.view_layer().update()
+                x.matrix_world = mw_x
         out["armature"] = arm.name
         out["bones"] = len(B)
         out["bind"] = bind.get("method")
@@ -553,7 +785,8 @@ def create_creature(a):
     if plan == "quadruped":
         voxel = a.get("voxel_size") or size_ref / 190
         ob = quadruped.fuse_with_shells(name, P, Q["shells"], voxel, 2)
-        quadruped.tuft(ob, base, Q["fur"], size_ref, Q["fur_region"])
+        if not a.get("fur", True):          # with real strands the skin stays smooth under them
+            quadruped.tuft(ob, base, Q["fur"], size_ref, Q["fur_region"])
     else:
         voxel = a.get("voxel_size") or size_ref / 150
         ob = fuse(name, P, voxel, 2, base)
@@ -602,16 +835,27 @@ def create_creature(a):
     bvh = geo.bvh_of(ob)
     for c, r, look in eyes_at:
         cc = place_on(bvh, base + c, look, r, 0.45 if plan == "toad" else 0.6, size_ref * 0.5)
-        eye(extras, cc, r, look, 1, pupil=pupil, iris=0.86 if plan == "toad" else 0.78)
+        eye(extras, cc, r, look, 1, pupil=pupil, iris=0.86 if plan == "toad" else 0.78, mat_cornea=3)
     iris = a.get("eye_color") or ((0.85, 0.6, 0.12) if plan == "toad" else Q["iris"])
     # animals show almost no white: a dark rim round the iris reads as the eye line
     emats = [geo.flat_material(name + "_EyeWhite", (0.2, 0.15, 0.05) if plan == "toad" else (0.06, 0.04, 0.03), 0.1),
-             geo.flat_material(name + "_Iris", iris, 0.1),
-             geo.flat_material(name + "_Pupil", (0.01, 0.01, 0.01), 0.05)]
+             iris_material(name + "_Iris", iris, eyes_at[0][1] if eyes_at else size_ref * 0.03),
+             geo.flat_material(name + "_Pupil", (0.01, 0.01, 0.01), 0.05),
+             cornea_material(name + "_Cornea")]
     eyes = geo.make_object(name + "_Eyes", extras, emats, (0, 0, 0), smooth_angle=60)
     eyes.parent = ob
     eyes.matrix_parent_inverse = ob.matrix_world.inverted()
     made.append(eyes)
+    fur_obj, strands = None, 0
+    if plan == "quadruped" and a.get("fur", True):
+        from . import fur
+        Q["eyes_at"] = [(c, r, look) for c, r, look in eyes_at]
+        length_fn, comb_fn = quadruped.fur_fields(Q, size_ref, base)
+        flen = a.get("fur_length") or size_ref * quadruped.FUR_LENGTH[Q["species"]]
+        fur_obj, strands = fur.grow(ob, name + "_Fur", flen, spacing=size_ref * 0.0024 * (a.get("fur_density") or 1.0) ** -0.5,
+                                    colour_attribute="coat", length_fn=length_fn, comb_fn=comb_fn, skip_materials=(1,),
+                                    seed=int(a.get("seed") or 0), lift=0.28, gravity=0.25, clump=0.4, curl=0.08,
+                                    radius=size_ref * 0.00042, roughness=0.34 if Q["species"] != "bear" else 0.45)
     lo, hi = core.world_bbox(made)
     for o in (ob,):
         o.location.z += base.z - lo.z
@@ -622,6 +866,9 @@ def create_creature(a):
     out = {"objects": [m.name for m in made], "body": ob.name, "body_plan": plan, "body_tris": tris, "total_tris": total,
            "dimensions": rnd(hi - lo), "lowest_z": round(lo.z, 4),
            "note": "One fused skin, symmetric, with a smooth belly colour and mottled top. Front is -Y."}
+    if fur_obj is not None:
+        out["objects"].append(fur_obj.name)
+        out["fur"] = {"object": fur_obj.name, "strands": strands, "length": round(flen, 4)}
     if plan == "quadruped":
         out["species"] = a.get("species") or "dog"
         out["note"] = ("One fused skin, symmetric, front is -Y, paws on the ground. Coat colours and markings are painted in the "

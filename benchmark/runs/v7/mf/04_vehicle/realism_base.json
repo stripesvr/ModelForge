@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby smeared body shape with melted panels",
+   "Blank glossy paint, no panel gaps, glowing white headlights",
+   "Missing grille detail and unrealistic lighting"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby soft body shapes and smeared panel edges",
+   "Flat glossy paint with no panel gaps or reflections of environment",
+   "Black glass blocks and emissive-white headlights"
+  ]
+ }
+]

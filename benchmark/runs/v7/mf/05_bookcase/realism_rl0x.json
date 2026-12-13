@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Books are uniform sticks with repeating colours and no spine detail",
+   "Stretched repeating wood grain that looks like a texture print",
+   "Soft generic lighting and flat shelves with no depth"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 6
+  },
+  "breaks_realism": [
+   "Repeating streaky wood texture looks procedural",
+   "Books are simple coloured boxes with uniform spines",
+   "Soft ambient lighting with little contact shadow"
+  ]
+ }
+]

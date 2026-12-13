@@ -1,0 +1,75 @@
+{
+ "id": "01_radio",
+ "title": "Hard-surface prop: retro tabletop radio",
+ "needs_uv": false,
+ "needs_rig": false,
+ "references": [],
+ "checklist": [
+  {
+   "text": "Body about 0.30 m wide",
+   "check": {
+    "type": "dimension",
+    "axis": "x",
+    "min": 0.27,
+    "max": 0.34
+   },
+   "id": "01-01"
+  },
+  {
+   "text": "About 0.12 m deep",
+   "check": {
+    "type": "dimension",
+    "axis": "y",
+    "min": 0.1,
+    "max": 0.16
+   },
+   "id": "01-02"
+  },
+  {
+   "text": "About 0.18 m tall (handle and feet may add a little)",
+   "check": {
+    "type": "dimension",
+    "axis": "z",
+    "min": 0.16,
+    "max": 0.26
+   },
+   "id": "01-03"
+  },
+  {
+   "text": "Speaker grille with visible slats on the front",
+   "id": "01-04"
+  },
+  {
+   "text": "Round tuning dial on the front",
+   "id": "01-05"
+  },
+  {
+   "text": "Two knobs",
+   "id": "01-06"
+  },
+  {
+   "text": "Carry handle on top",
+   "id": "01-07"
+  },
+  {
+   "text": "Four small feet",
+   "id": "01-08"
+  },
+  {
+   "text": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+   "id": "01-09"
+  },
+  {
+   "text": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+   "id": "01-10"
+  },
+  {
+   "text": "Clean mesh with applied transforms",
+   "check": {
+    "type": "clean_mesh",
+    "min": 90
+   },
+   "id": "01-11"
+  }
+ ]
+}

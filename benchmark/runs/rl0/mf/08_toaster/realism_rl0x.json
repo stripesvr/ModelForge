@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 6
+  },
+  "breaks_realism": [
+   "Perfectly clean chrome with no fingerprints, smudges or reflected environment detail",
+   "Slot interiors and lever are flat black blocks with no mechanism detail",
+   "Plain grey studio backdrop with soft generic lighting"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 6
+  },
+  "breaks_realism": [
+   "Smooth CG chrome reflecting a featureless studio, no real environment detail",
+   "Perfect uniform rounded form with no seams, screws or manufacturing detail",
+   "Lever and crumb tray are simple flat black slabs"
+  ]
+ }
+]

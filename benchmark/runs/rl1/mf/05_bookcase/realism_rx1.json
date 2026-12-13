@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a repeated texture with little depth, no pores or edge wear",
+   "Books are simple boxes with no titles, spine detail or page edges",
+   "Lighting is flat and the shadows inside the shelves are weak"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Books are uniform blocks with repeated textures and no page edges or titles",
+   "Wood grain is a stretched texture with little reflectance variation",
+   "Flat grey-backdrop lighting with weak shadows and no ambient context"
+  ]
+ }
+]

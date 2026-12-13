@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Fur is smooth airbrushed colour, with only a clumpy tail suggesting hair",
+   "White tail tip is a messy blobby mass, and legs are stiff black tubes",
+   "Smooth gradient colouring with no fur strands, and the eyes are tiny flat discs"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Fur is airbrushed smooth colour with no strands",
+   "Tail tip is a lumpy white mess with melted-looking geometry",
+   "Anatomy is bloated and legs are stiff black tubes"
+  ]
+ }
+]

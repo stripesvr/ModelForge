@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Stylised cartoon cat anatomy with a cone-eared blobby head and tube legs",
+   "Painted gradient stripes with no fur strands or hair detail",
+   "Flat cartoon green eyes and smeared stripe texture"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Stylised cartoon proportions and smooth blobby anatomy",
+   "Painted gradient colour instead of fur, no strands",
+   "Cartoon flat green eyes and stretched stripe textures"
+  ]
+ }
+]

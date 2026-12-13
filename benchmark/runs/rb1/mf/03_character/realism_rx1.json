@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Mannequin-like body with tube limbs, stiff proportions and stretched torso",
+   "Face is a bare cartoon with painted dots; hair is a flat cap; shirt sleeve edges are ragged",
+   "Skin and cloth are flat shaded with no pores, folds or fabric weave; trouser legs merge into columns"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Stick-thin limbs, tube torso and lumpy legs with unnatural proportions; looks like a toy mannequin",
+   "Shirt sleeves have torn jagged edges, hair is a flat cap, face is a blank doll face with no skin detail",
+   "Flat unshaded cloth and skin colours, no fabric folds or skin shading; floating-looking lighting with weak contact shadows"
+  ]
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Smeared sculpt with blobby anatomy and clumpy tail tip",
+   "No individual fur strands, painted gradients",
+   "Clean studio lighting, no real-world environment"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "No fur, smooth blobby body with ragged tail tip",
+   "Painted gradients instead of fur",
+   "Generic backdrop with soft shadow"
+  ]
+ }
+]

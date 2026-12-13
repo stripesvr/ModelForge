@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Springs are overly regular and dense, and a flat green paint has no wear or metal micro detail",
+   "Joints are simple black cylinders; cable is a flat curve and the base has no weight detail",
+   "Bulb glows like a plain sphere and the studio lighting has weak contact shadows"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Springs are uniform regular coils and the arms are plain tubes with no real hardware, bolts, screws or brackets",
+   "Paint is flat uniform green with no wear, no variation or micro detail; shade interior is plain",
+   "Cable is a flat thin line and the base is a simple disc; lighting is soft but gives weak contact shadows"
+  ]
+ }
+]

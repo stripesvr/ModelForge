@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby, melted body shapes with soft undefined panel lines and no shut gaps",
+   "Headlights are flat white blobs and glass is a flat black slab, with no interior or trim detail",
+   "Plastic-looking uniform red paint and simplistic wheels"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Blobby proportions, smeared body with no panel gaps, door cuts or shut lines",
+   "Flat unlit white headlights and tail lights, plastic-like paint, no glass reflections",
+   "Simple flat black glass and stylised wheels with halo artifacts around the silhouette"
+  ]
+ }
+]

@@ -27,7 +27,7 @@ model to call `guide` first.
 
 ## Models with function calling but no MCP
 
-[function_tools.json](function_tools.json) holds all 135 tools as JSON-Schema function definitions, the
+[function_tools.json](function_tools.json) holds all 166 tools (everything but the escape hatch) as JSON-Schema function definitions, the
 format function-calling chat APIs accept. Pass that list as the tools, and when the model asks for a call,
 run it with the command line client and return the printed JSON as the tool result:
 

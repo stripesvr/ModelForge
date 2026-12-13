@@ -390,6 +390,53 @@ _STYLES = {
 }
 
 
+def bundled_hdri(name):
+    """Path of one of the environment images that ship with Blender (studio, courtyard, forest, city, interior,
+    sunrise, sunset, night), or None."""
+    try:
+        base = bpy.utils.system_resource("DATAFILES", path=os.path.join("studiolights", "world"))
+    except Exception:  # noqa: BLE001
+        return None
+    p = os.path.join(base or "", name + ".exr")
+    return p if base and os.path.isfile(p) else None
+
+
+def photo_colour(sc):
+    """AgX with a little more contrast: highlights roll off like film instead of clipping like the Standard view."""
+    vs = sc.view_settings
+    try:
+        vs.view_transform = "AgX"
+    except TypeError:
+        try:
+            vs.view_transform = "Filmic"
+        except TypeError:
+            return
+    looks = [i.identifier for i in vs.bl_rna.properties["look"].enum_items]
+    for want in ("AgX - Medium High Contrast", "Medium High Contrast", "AgX - Base Contrast", "None"):
+        if want in looks:
+            vs.look = want
+            break
+
+
+def use_gpu_cycles(sc):
+    """Cycles on the graphics card when there is one; the CPU otherwise. Returns the device in use."""
+    from .tools_editors import set_cycles_device
+    try:
+        return set_cycles_device("gpu")["device"]
+    except Exception:  # noqa: BLE001
+        sc.cycles.device = "CPU"
+        return "CPU"
+
+
+def lens_fstop(lens_mm, distance, depth):
+    """The aperture that keeps a subject `depth` metres deep sharp at `distance` (total depth of field about 1.4 times
+    the subject) while what lies well behind it softens, as in a product photograph."""
+    f = lens_mm / 1000.0
+    c = 0.00003                                     # circle of confusion for a 36 mm frame
+    n = (1.4 * depth) * f * f / (2.0 * c * distance * distance)
+    return max(2.8, min(22.0, n))
+
+
 @tool("studio_shot")
 def studio_shot(a):
     from . import tools_scene as ts
@@ -406,6 +453,7 @@ def studio_shot(a):
     center = (lo + hi) / 2
     radius = max(0.02, (hi - lo).length / 2)
     grey, world_strength, key_power, target = _STYLES[a["style"]]
+    photo = a.get("look", "photo") == "photo"
     az = math.radians(a["azimuth_deg"])
     el = math.radians(a["elevation_deg"])
     # azimuth 0 looks at the front (the -Y side); positive turns the camera toward the subject's left (+X)
@@ -427,6 +475,10 @@ def studio_shot(a):
     sc.collection.objects.link(cam)
     cam.matrix_world = eye.basis_matrix(right, up, d, center + d * dist)
     sc.camera = cam
+    if photo and a.get("depth_of_field", True):
+        cd.dof.use_dof = True
+        cd.dof.focus_distance = dist
+        cd.dof.aperture_fstop = lens_fstop(a["lens"], dist, (hi - lo).length)
     stage = [cam.name]
     if a["backdrop"]:
         stage.append(_backdrop(center, lo.z, radius, math.atan2(d.x, -d.y), grey).name)
@@ -440,12 +492,22 @@ def studio_shot(a):
         return o
 
     k = key_power * a["strength"]
-    light("Key", -40, 42, k, radius * 2.2)                       # 40 degrees to one side, above: shape and a soft shadow
-    light("Fill", 55, 12, k / 3.5, radius * 4.0)                 # opposite side, near camera height, about a third of the key
-    light("Rim", 150, 45, k * 1.3, radius * 1.6)                 # behind, to separate the outline from the backdrop
-    ts.set_world((grey * 1.1 + 0.25, grey * 1.1 + 0.25, grey * 1.1 + 0.27), world_strength)
+    hdri = bundled_hdri(a.get("environment") or "studio") if photo else None
+    if hdri:
+        # a real studio all round: metal, glass and paint reflect softboxes and walls instead of an empty grey, and the
+        # shadows fill from every side. The lights stay for shape: a large soft key, less fill, a rim.
+        light("Key", -40, 42, k * 0.8, radius * 3.0)
+        light("Fill", 55, 12, k / 6.0, radius * 4.0)
+        light("Rim", 150, 45, k * 1.0, radius * 1.6)
+        ts.set_world(None, world_strength * 1.6, hdri, math.degrees(az) + 20.0)
+    else:
+        light("Key", -40, 42, k, radius * 2.2)                   # 40 degrees to one side, above: shape and a soft shadow
+        light("Fill", 55, 12, k / 3.5, radius * 4.0)             # opposite side, near camera height, about a third of the key
+        light("Rim", 150, 45, k * 1.3, radius * 1.6)             # behind, to separate the outline from the backdrop
+        ts.set_world((grey * 1.1 + 0.25, grey * 1.1 + 0.25, grey * 1.1 + 0.27), world_strength)
     r = sc.render
-    eng = {"eevee": None, "cycles": "CYCLES"}[a["engine"]]
+    engine = a.get("engine") or ("cycles" if photo else "eevee")
+    eng = {"eevee": None, "cycles": "CYCLES"}[engine]
     if eng is None:
         eng = next(e for e in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE") if e in [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] or True)
         try:
@@ -460,18 +522,27 @@ def studio_shot(a):
                     pass
     else:
         r.engine = "CYCLES"
-        sc.cycles.samples = 96
-        try:
-            sc.cycles.use_denoising = True
-        except Exception:  # noqa: BLE001
-            pass
+        device = use_gpu_cycles(sc)
+        sc.cycles.samples = 160 if device == "GPU" else 96
+        for attr, val in (("use_adaptive_sampling", True), ("adaptive_threshold", 0.015), ("use_denoising", True),
+                          ("max_bounces", 8), ("glossy_bounces", 6), ("transmission_bounces", 8),
+                          # a bound on the render: on a busy or small graphics card sampling stops after this many
+                          # seconds and the denoiser finishes the picture, instead of the call running on for minutes
+                          ("time_limit", 75.0)):
+            try:
+                setattr(sc.cycles, attr, val)
+            except Exception:  # noqa: BLE001
+                pass
     r.resolution_x, r.resolution_y, r.resolution_percentage = int(res[0]), int(res[1]), 100
     r.film_transparent = False
-    try:
-        sc.view_settings.view_transform = "Standard"
-        sc.view_settings.look = "None"
-    except Exception:  # noqa: BLE001
-        pass
+    if photo:
+        photo_colour(sc)
+    else:
+        try:
+            sc.view_settings.view_transform = "Standard"
+            sc.view_settings.look = "None"
+        except Exception:  # noqa: BLE001
+            pass
     sc.view_settings.exposure = 0.0
     sc.view_settings.gamma = 1.0
     if hasattr(r.image_settings, "media_type"):
@@ -481,8 +552,12 @@ def studio_shot(a):
     r.use_file_extension = False
     path = core.out_path(a.get("filepath"), "studio_shot")
 
+    full_samples = sc.cycles.samples if r.engine == "CYCLES" else None
+
     def render(pct):
         r.resolution_percentage = pct
+        if full_samples:
+            sc.cycles.samples = full_samples if pct == 100 else 24
         tgt = core.render_target(path)
         r.filepath = tgt
         bpy.ops.render.render(write_still=True)
@@ -517,7 +592,8 @@ def studio_shot(a):
     ty = tx / aspect
     out = {"filepath": path, "images": [path], "resolution": [int(res[0]), int(res[1])], "camera": cam.name, "stage_objects": stage,
            "exposure": round(exposure, 2), "clipped_fraction": round(clipped, 4), "subject_fill": [round(ex / tx, 3), round(ey / ty, 3)],
-           "mean_color": rnd(img.reshape(-1, 3).mean(axis=0), 3), "style": a["style"]}
+           "mean_color": rnd(img.reshape(-1, 3).mean(axis=0), 3), "style": a["style"], "look": "photo" if photo else "clean",
+           "engine": engine}
     if clipped > 0.03:
         out["warning"] = "parts of the picture are blown out to white; lower strength or use a darker style"
     return out

@@ -359,3 +359,51 @@ What the numbers show:
 - **What reviewers still mark down is the read of a part:** the truck's exhaust stack as a thin pole, the toaster's
   lever as a flat slab, the lamp's tiny hinge discs. No audit measures whether a part looks like what it is.
 - The terrain, rock, tree, building, cable and wear generators are not covered by any benchmark brief yet.
+
+### 0.10.0: realism (eight realistic briefs, 0.9.0 against 0.10.0)
+
+**How.** A new blind review asks one question: how close is this to a photograph? A lookdev reviewer
+(`benchmark/REALISM_PROMPT.md`) grades shape, surface, lighting and photorealism from 1 (toy or blockout) through 5 to 6
+(game asset) and 7 to 8 (film) to 10 (indistinguishable from a photo). Eight briefs were rewritten to ask for realism
+(`benchmark/briefs_real/`): radio, character, car, bookcase, toaster, fox, desk lamp, cat. The four that said
+"stylized" (character, car, fox, cat) now ask for the real thing; the character drops its 3,000-triangle limit.
+Claude Haiku built each brief twice from the same prompt: once on 0.9.0 (a clean worktree at that commit) and once on
+0.10.0. Every result was then re-shot with the same `studio_shot` photo look, so the lighting is identical and only the
+models differ. Four Sonnet reviewers each saw all eight briefs once, with the versions alternating across reviewers.
+(Shown two versions of one model side by side, reviewers gave them identical grades, so a reviewer never sees both.)
+Each packet therefore has two reviews.
+
+| Brief | Photoreal 0.9.0 | Photoreal 0.10.0 | Mean of four grades 0.9.0 | 0.10.0 |
+|---|---|---|---|---|
+| radio | 4.0 | 4.5 | 4.50 | 4.88 |
+| character | 2.0 | 2.0 | 2.75 | 2.75 |
+| car | 3.0 | 3.0 | 3.38 | 3.88 |
+| bookcase | 5.0 | 5.0 | 5.38 | 5.62 |
+| toaster | 4.0 | 5.0 | 4.62 | 5.25 |
+| fox | 3.0 | 3.5 | 3.50 | 4.00 |
+| desk lamp | 4.0 | 4.0 | 4.50 | 4.38 |
+| cat | 3.0 | 3.0 | 3.12 | 3.50 |
+| **mean** | **3.50** | **3.75** | **3.97** | **4.28** |
+
+**Reading it honestly.** A real but modest step: seven of eight briefs level or better, the lamp 0.12 lower. With two
+reviews per packet, a single brief moves by up to a point on reviewer disagreement alone, so only the mean is worth
+quoting. The scale also shows how far there is to go. Nothing here reaches "film" (7): the best are the bookcase and
+toaster at 5, the level of a good game asset.
+
+**Lighting alone does not do it.** Before the model changes, the old 0.7 builds were re-shot with the new photo look and
+reviewed blind against their original renders (pool `rl0x`, four reviewers, eleven briefs): photoreal 3.91 before, 4.00
+after, within noise. Only the toaster's chrome clearly gained (4.5 to 6.0). The gains above therefore come from the
+models and materials, not the camera.
+
+**What reviewers still name**, by how often:
+- The character still reads as a mannequin: tube limbs, a stiff torso, no musculature. The new head, eyes, lips and
+  hair do not show at full-body framing. This is the weakest subject by far.
+- Chrome and glass reflect a featureless grey studio, so they read as CG.
+- The car body is soft and inflated, with no crisp feature lines. The shut lines help, but the loft is too round.
+- Paint is clean and uniform: no orange peel, micro texture or wear (the imperfections are subtle at this size).
+- Fur reads better than paint but still "painted with a fuzzy fringe" at thumbnail size. Up close it reads as fur.
+
+**Found on the way.** With about ten Blenders rendering Cycles on one 8 GB card, the photo look's renders ran for
+15 minutes and more: graphics memory was full, and two builds failed and were rebuilt. With the card free, a photo
+`studio_shot` takes 13 s, `render_final` 9 s and `finalize_asset` 5 s. The photo look now caps sampling at 75 seconds,
+so a busy card slows the picture down but cannot stall the call.

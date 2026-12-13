@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Blurry cloudy paint texture and uniform plastic sheen",
+   "Simplified CG grille, dial and knobs",
+   "Generic soft lighting with weak contact shadows"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Smooth painted surface looks like uniform plastic",
+   "Grille and dial are clean CG with no wear or dirt",
+   "Gradient backdrop, no real environment reflections"
+  ]
+ }
+]

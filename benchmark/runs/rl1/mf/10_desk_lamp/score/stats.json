@@ -1,0 +1,290 @@
+{
+ "objects": [
+  "Lamp_Base",
+  "Lamp_BaseKnuckle",
+  "Lamp_LowerArm",
+  "Lamp_ElbowKnuckle",
+  "Lamp_UpperArm",
+  "Lamp_HeadKnuckle",
+  "Lamp_Shade",
+  "Lamp_Bulb",
+  "Lamp_Spring_01",
+  "Lamp_Spring_02",
+  "Lamp_Spring_03",
+  "Lamp_Spring_04",
+  "Lamp_Spring_05",
+  "Lamp_Spring_06",
+  "Lamp_Spring_07",
+  "Lamp_Spring_08",
+  "Lamp_Spring_09",
+  "Lamp_Spring_10",
+  "Lamp_Spring_11",
+  "Lamp_Spring_12",
+  "Lamp_Spring_13",
+  "Power_Cable"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.2433,
+  0.4732,
+  0.444
+ ],
+ "bbox": {
+  "min": [
+   -0.09,
+   -0.171,
+   0.0
+  ],
+  "max": [
+   0.1533,
+   0.3023,
+   0.444
+  ]
+ },
+ "triangles": 17624,
+ "validate": {
+  "Lamp_Base": {
+   "score": 96.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_BaseKnuckle": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Lamp_LowerArm": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Lamp_ElbowKnuckle": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Lamp_UpperArm": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Lamp_HeadKnuckle": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Lamp_Shade": {
+   "score": 100.0,
+   "problems": {
+    "boundary_edges": 96
+   },
+   "ngons": 0
+  },
+  "Lamp_Bulb": {
+   "score": 98.8,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_01": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_02": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_03": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_04": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_05": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_06": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_07": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_08": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_09": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_10": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_11": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_12": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lamp_Spring_13": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Power_Cable": {
+   "score": 99.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "22 failed, 29 warnings, 89 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9971,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8429
+ },
+ "rubric_score": 96.8,
+ "colour_families": [
+  "black",
+  "blue",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "10-01",
+   "requirement": "About 0.45 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.444 m (wanted 0.35-0.6)"
+  },
+  {
+   "id": "10-02",
+   "requirement": "Round weighted base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-03",
+   "requirement": "Two arm segments",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-04",
+   "requirement": "Visible hinge joints between base, arms and shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-05",
+   "requirement": "A spring along an arm",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-06",
+   "requirement": "Conical shade angled down",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-07",
+   "requirement": "Bulb visible inside the shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-08",
+   "requirement": "Power cable leaving the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-09",
+   "requirement": "Painted metal with darker joints",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 96.0; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": false
+}

@@ -1,0 +1,180 @@
+{
+ "objects": [
+  "Man",
+  "Man_Face",
+  "Man_Hair"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.6491,
+  1.1315,
+  1.7507
+ ],
+ "bbox": {
+  "min": [
+   -0.3246,
+   -0.5729,
+   0.0
+  ],
+  "max": [
+   0.3246,
+   0.5586,
+   1.7507
+  ]
+ },
+ "triangles": 39440,
+ "validate": {
+  "Man": {
+   "score": 97.8,
+   "problems": {
+    "ngons": 172
+   },
+   "ngons": 172
+  },
+  "Man_Face": {
+   "score": 97.9,
+   "problems": {
+    "boundary_edges": 320,
+    "ngons": 6
+   },
+   "ngons": 6
+  },
+  "Man_Hair": {
+   "score": 99.1,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [
+  {
+   "name": "Man_Rig",
+   "bones": 19
+  }
+ ],
+ "weights": {
+  "skinned_objects": [
+   "Man",
+   "Man_Face",
+   "Man_Hair"
+  ],
+  "vertices": 19910,
+  "unweighted": 0,
+  "not_normalized": 0
+ },
+ "animated": [
+  "Man_Rig"
+ ],
+ "asset_check": {
+  "summary": "3 failed, 6 warnings, 13 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9827,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "weights": 1.0,
+  "asset_check": 0.8636
+ },
+ "rubric_score": 97.4,
+ "colour_families": [
+  "black",
+  "blue",
+  "brown",
+  "orange",
+  "red",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.9659,
+ "checklist": [
+  {
+   "id": "03-01",
+   "requirement": "1.75 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 1.751 m (wanted 1.65-1.85)"
+  },
+  {
+   "id": "03-03",
+   "requirement": "Reads as a real adult: natural proportions, head, torso, two arms, two legs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "03-04",
+   "requirement": "Blue shirt and brown trousers",
+   "type": "colour",
+   "verdict": "met",
+   "evidence": "colour families in materials and textures: ['black', 'blue', 'brown', 'orange', 'red', 'white']"
+  },
+  {
+   "id": "03-05",
+   "requirement": "Armature with at least nine bones",
+   "type": "armature",
+   "verdict": "met",
+   "evidence": "armature bones: 19 (at least 9)"
+  },
+  {
+   "id": "03-06",
+   "requirement": "Every part of the mesh is skinned to the armature",
+   "type": "skinned",
+   "verdict": "met",
+   "evidence": "skinned objects ['Man', 'Man_Face', 'Man_Hair'], 0 of 19910 vertices unweighted"
+  },
+  {
+   "id": "03-07",
+   "requirement": "The mesh moves over the frame range",
+   "type": "animated",
+   "verdict": "met",
+   "evidence": "animated: ['Man_Rig']; largest vertex movement over the range 0.966 m; frames 1-24"
+  },
+  {
+   "id": "03-08",
+   "requirement": "Scene range is the 24-frame cycle",
+   "type": "frame_range",
+   "verdict": "met",
+   "evidence": "scene range is 24 frames (wanted 24-24)"
+  },
+  {
+   "id": "03-09",
+   "requirement": "The cycle loops: the pose after the last frame matches the first",
+   "type": "loops",
+   "verdict": "met",
+   "evidence": "pose difference between the first frame and one cycle later: 0.0000 m (movement 0.966 m)"
+  },
+  {
+   "id": "03-10",
+   "requirement": "Legs alternate and the arms swing opposite to the legs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "03-11",
+   "requirement": "Limbs bend without the mesh tearing or collapsing",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "animation_sheet": true,
+ "beauty": true
+}

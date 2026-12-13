@@ -246,6 +246,7 @@ class Scene(Case):
             if os.path.isfile(os.path.join(out, f)):
                 os.remove(os.path.join(out, f))
         self.fails("render_final", "NO_CAMERA", filepath=os.path.join(out, "shot.png"))
+        self.ok("render_settings", resolution=[160, 120])          # the camera frames for the picture's shape
         r = self.ok("camera_create", name="Shot", view="three_quarter", objects=["Cube"], orthographic=False)
         self.assertTrue(r["active"])
         self.ok("lighting_preset", preset="three_point", objects=["Cube"])

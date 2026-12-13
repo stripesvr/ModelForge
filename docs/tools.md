@@ -158,6 +158,7 @@ Give a part a realistic material in one call, instead of a flat single colour (f
 | `grain_axis` | one of `auto`, `x`, `y`, `z` |  | `"auto"` | Direction of wood grain or metal brushing, in the object's own axes. auto follows each object's longest side. |
 | `bump` | number |  | `1.0` | Strength of the fine surface relief; 0 is perfectly smooth. |
 | `roughness_offset` | number |  | `0.0` | Make the whole surface glossier (negative) or more matte (positive). |
+| `pristine` | boolean |  | `false` | false (default): the surface has the imperfections a real object has (gloss smudged in patches, fine scratches on metal and glossy paint, a little grime where surfaces meet). true: perfectly clean, for a brand-new showroom object. |
 
 **Returns:** {materials:[names], preset, look, color, pattern_size_m, assigned:{object: material}, note}
 
@@ -319,7 +320,7 @@ Animate a looping walk in place on a biped armature: contact, down, passing and 
 
 ### studio_shot
 
-Take a presentable picture of the model in one call: a seamless backdrop, key, fill and rim lights sized to the subject, a camera that frames it with a margin in a picture shape that suits it, exposure set automatically, then a render. Use for every beauty shot and to show the user the result. Not for checking shape (use render_view or render_contact_sheet, which are neutral).
+Take a presentable picture of the model in one call: a seamless backdrop, key, fill and rim lights sized to the subject, a camera that frames it with a margin in a picture shape that suits it, exposure set automatically, then a render. The default look=photo renders like a product photograph: Cycles (on the graphics card when there is one), a real studio environment that metal, glass and paint reflect, film-like AgX colour and a lens aperture that keeps the subject sharp while the backdrop softens. Use for every beauty shot and to show the user the result. Not for checking shape (use render_view or render_contact_sheet, which are neutral).
 
 *changes the scene (checkpointed)*
 
@@ -333,13 +334,16 @@ Take a presentable picture of the model in one call: a seamless backdrop, key, f
 | `lens` | number |  | `70` | Focal length in mm. 50 to 85 keeps proportions natural. |
 | `margin` | number |  | `0.1` | Empty border around the subject as a fraction of the frame. |
 | `resolution` | [integer, integer] |  |  | [width, height]. Default: 1280x960, or 960x1280 for a tall subject. |
-| `engine` | one of `eevee`, `cycles` |  | `"eevee"` | eevee is fast; cycles is slower and more accurate. |
+| `engine` | one of `eevee`, `cycles` |  |  | Default: cycles for look=photo, eevee for look=clean. eevee is fast; cycles is slower and more accurate. |
 | `strength` | number |  | `1.0` | Light strength multiplier. |
 | `backdrop` | boolean |  | `true` | Add the curved backdrop. |
 | `auto_exposure` | boolean |  | `true` | Set exposure from a quick test render. |
 | `frame` | integer |  |  | Frame to render (for animated models). |
+| `look` | one of `photo`, `clean` |  | `"photo"` | photo: photographic (Cycles, environment reflections, AgX, depth of field). clean: the older flat studio look (EEVEE, grey world, Standard colour), faster. |
+| `environment` | one of `studio`, `courtyard`, `forest`, `city`, `interior`, `sunrise`, `sunset`, `night` |  | `"studio"` | With look=photo: the surroundings that light the model and show in its reflections (images that ship with Blender). With backdrop=false they are also the background. |
+| `depth_of_field` | boolean |  | `true` | With look=photo: focus on the subject with an aperture that keeps all of it sharp. |
 
-**Returns:** {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, warning}
+**Returns:** {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, look, engine, warning}
 
 **Example:**
 
@@ -598,7 +602,7 @@ How to do good work with these tools, written for any AI model: step-by-step wor
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities`, `realism` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -3551,7 +3555,7 @@ Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or p
 | `arch_ratio` | number |  | `1.14` | Wheel arch radius as a multiple of the tyre radius. |
 | `tumblehome` | number |  | `0.2` | How much the cab leans in above the belt line, 0 to 0.4. |
 | `boxiness` | number |  | `5.0` | Cross-section squareness: 2.5 rounded, 5 a modern car, 8 very boxy. |
-| `light_glow` | number |  | `3.0` | Glow strength of head and tail lights; 0 for unlit. |
+| `light_glow` | number |  | `0.0` | How strongly the head and tail lights glow. 0 (default): off, as in a daylight photograph, clear lenses over chrome reflectors. 2 to 4: switched on, for night scenes. |
 | `detail` | integer |  | `36` | Body smoothness (stations along the length = 2 x detail). |
 | `collection` | boolean |  | `true` | Put the parts in a collection. |
 
@@ -3565,7 +3569,7 @@ Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or p
 
 ### create_character
 
-Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0.
+Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0. With realistic proportions (heads_tall 6.5 or more) the head is built from its anatomy (jaw, chin, cheekbones, brow ridge, nose), the eyes are life-size with a clear cornea under eyelids, the lips are shaped, hair is real strands over the scalp, and the clothes end in clean hems and sit just off the skin.
 
 *changes the scene (checkpointed)*
 
@@ -3586,12 +3590,13 @@ Make a whole humanoid character in one call, with correct proportions from the h
 | `hair` | one of `none`, `short`, `long` |  | `"short"` | Hair style. |
 | `hair_color` | [number, number, number] |  |  | Hair colour (sRGB). |
 | `eye_color` | [number, number, number] |  |  | Iris colour (sRGB). |
-| `max_tris` | integer |  | `6000` | Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character. |
+| `max_tris` | integer |  | `40000` | Triangle budget for the whole character: face and hair come out of it, and under 8,000 they are built lighter. Use 2500 for a game-ready low-poly character. Default 40000, enough to keep the face (jaw, cheekbones, nose, lips, eyelids); 3000 to 8000 for game characters. |
 | `flat_shading` | boolean |  | `false` | Flat shading for a faceted low-poly look. |
 | `voxel_size` | number |  |  | Detail size of the fused skin in meters. Default height / 120 (stylised / 95). |
 | `rig` | boolean |  | `true` | Add an armature (hips, spine, chest, neck, head, shoulder/upper_arm/forearm/hand and thigh/shin/foot .L/.R) and skin the body to it. |
 | `walk` | boolean |  | `false` | Also key a looping walk cycle (needs rig). |
 | `walk_frames` | integer |  | `24` | Frames for one walk cycle (two steps). |
+| `strand_hair` | boolean |  | `true` | With realistic proportions: grow real hair strands over the hair cap. false: the solid cap alone. |
 
 **Returns:** {objects, body, body_tris, total_tris, dimensions, lowest_z, heads_tall, armature, bones, bind, walk_frames, note}
 
@@ -3603,7 +3608,7 @@ Make a whole humanoid character in one call, with correct proportions from the h
 
 ### create_creature
 
-Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0.
+Make a whole creature in one call as one fused, symmetric skin with real eyes set under a brow. toad: a sitting amphibian with a wide head, bulging eyes, a pressed-in mouth line, glands, folded back legs with webbed toes, front legs, warts, a lighter belly and mottling. quadruped: a four-legged animal from a species preset (fox, wolf, dog, cat, bear) that sets the head and snout, the ears (tall cupped pointed ears, floppy or round), the tail (big tufted bushy tail, thin, plain or stub), leg length, bulk and the coat markings: a fox gets a narrow snout with a black nose, tall pointed ears with dark backs, a bushy tail with a white tip, a white chest, muzzle and cheeks and dark socks; a wolf a grey coat with a darker saddle; a cat tabby stripes and slit pupils. Front is -Y, feet on z = 0. Quadrupeds come with real fur (fur=true, the default): several hundred thousand hair strands grown over the skin, coloured from the coat and its markings, short on the face, legs and paws, longer on the body, a ruff on foxes and wolves and a full brush on a bushy tail, combed back along the body and down the legs, rendered with a hair shader. Eyes have a clear cornea over a flecked iris, so they catch real reflections. Look at fur with studio_shot (look=photo); the neutral render_view modes show the skin under it.
 
 *changes the scene (checkpointed)*
 
@@ -3629,8 +3634,11 @@ Make a whole creature in one call as one fused, symmetric skin with real eyes se
 | `max_tris` | integer |  | `30000` | Triangle budget. |
 | `voxel_size` | number |  |  | Detail size in meters. Default size / 150. |
 | `seed` | integer |  | `7` | Variation seed for warts. |
+| `fur` | boolean |  | `true` | Quadruped only: grow strand fur over the body (the realistic default). false: a bare sculpted skin with painted coat, faster and lighter, for stylised or low-poly work. |
+| `fur_length` | number |  |  | Body fur length in meters. Default from the species (fox 4.5%, wolf 5%, dog 2.8%, cat 3%, bear 6% of the body length). Face, legs and paws are shorter in proportion. |
+| `fur_density` | number |  | `1.0` | Strand density relative to the default (1). 2 doubles the strand count; 0.5 halves it. |
 
-**Returns:** {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, note}
+**Returns:** {objects, body, body_plan, species, body_tris, total_tris, dimensions, lowest_z, fur: {object, strands, length} when fur is grown, note}
 
 **Example:**
 

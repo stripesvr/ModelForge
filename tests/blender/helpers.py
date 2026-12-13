@@ -31,6 +31,12 @@ def reset():
         vs.look = "None"
     except TypeError:
         pass
+    sc = bpy.context.scene                         # nor its engine or frame shape (cameras frame for the current aspect)
+    r = sc.render
+    r.engine = "BLENDER_EEVEE"
+    r.resolution_x, r.resolution_y, r.resolution_percentage = 1920, 1080, 100
+    sc.eevee.use_raytracing = False
+    r.image_settings.color_mode = "RGBA"
     core.STATE["log"].clear()
     core.STATE.pop("compare_log", None)
     if "mf_facts" in bpy.context.scene:

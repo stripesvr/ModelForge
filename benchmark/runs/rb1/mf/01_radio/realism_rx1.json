@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Paint is a uniformly smooth teal with cloudy noise, no real lacquer micro detail or wear",
+   "Dial and knobs are simplified; grille and trim are clean CG, handle is thin and floats above the body",
+   "Back panel and sides are blank, no seams, screws or cloth texture"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Painted body shows blotchy cloudy noise instead of real paint or enamel; plastic look",
+   "Dial is a flat grey disc in neutral views and handle is thin and floats; chrome trim has little reflection",
+   "Perfectly clean uniform edges, no wear, gaps or parts detail; grille and back panel look pasted on"
+  ]
+ }
+]

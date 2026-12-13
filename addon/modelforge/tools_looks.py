@@ -135,7 +135,70 @@ class _Graph:
             self.link(prev, self.bsdf.inputs["Normal"])
 
 
-def _build(mat, preset, col, f, axis, bump, rough_add):
+def _imperfect(g, preset, f, amount):
+    """What makes a clean CG surface read as a real one: gloss that is smudged in patches (handling, wiping), fine
+    scratches on metal and gloss, and a little grime where surfaces meet (ambient occlusion in the shader, so it
+    follows the geometry with no masks to bake). amount 0 leaves the material as it was."""
+    if amount <= 0 or preset in ("emissive", "clear_glass"):
+        return
+    b = g.bsdf
+    nt = g.nt
+    glossy = preset in ("car_paint", "chrome", "plastic", "ceramic", "bakelite", "glass", "painted_metal", "brass", "brushed_metal")
+    # roughness: smudged patches about a fifth of the object across, plus fine scratches on glossy and metal parts
+    smudge = g.noise(g.coords((f * 4.0,) * 3), detail=3, rough=0.6, distortion=0.4)
+    sm = g.remap(smudge, 0.0, 1.0, 0.45, 0.75)
+    r_in = b.inputs["Roughness"]
+    src = r_in.links[0].from_socket if r_in.links else None
+    add = g.node("ShaderNodeMath", operation="MULTIPLY_ADD")
+    add.use_clamp = True
+    if src is not None:
+        g.link(src, add.inputs[0])
+    else:
+        add.inputs[0].default_value = r_in.default_value
+    add.inputs[1].default_value = 1.0
+    k = g.node("ShaderNodeMath", operation="MULTIPLY")
+    g.link(sm, k.inputs[0])
+    k.inputs[1].default_value = (0.16 if glossy else 0.08) * amount
+    g.link(k.outputs[0], add.inputs[2])
+    rough_out = add.outputs[0]
+    if glossy or preset in ("worn_metal",):
+        sc = g.node("ShaderNodeTexWave", wave_type="BANDS")
+        sc.inputs["Scale"].default_value = 1.0
+        sc.inputs["Distortion"].default_value = 14.0
+        sc.inputs["Detail"].default_value = 2.0
+        g.link(g.coords((f * 120, f * 9, f * 120)), sc.inputs["Vector"])
+        lines = g.remap(sc.outputs[1], 0.0, 0.1 * amount, 0.92, 1.0)        # thin bright lines only
+        mask = g.noise(g.coords((f * 7.0,) * 3), detail=2)
+        mm = g.node("ShaderNodeMath", operation="MULTIPLY")
+        g.link(lines, mm.inputs[0])
+        g.link(g.remap(mask, 0.0, 1.0, 0.45, 0.65), mm.inputs[1])
+        mx = g.node("ShaderNodeMath", operation="ADD")
+        mx.use_clamp = True
+        g.link(rough_out, mx.inputs[0])
+        g.link(mm.outputs[0], mx.inputs[1])
+        rough_out = mx.outputs[0]
+    g.link(rough_out, r_in)
+    # grime where surfaces meet
+    ao = g.node("ShaderNodeAmbientOcclusion")
+    ao.samples = 8
+    ao.inputs["Distance"].default_value = 0.06 / max(f, 1e-6)
+    c_in = b.inputs["Base Color"]
+    csrc = c_in.links[0].from_socket if c_in.links else None
+    mixn = g.node("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY")
+    if csrc is not None:
+        g.link(csrc, mixn.inputs[6])
+    else:
+        mixn.inputs[6].default_value = c_in.default_value
+    dirt = g.remap(ao.outputs["AO"], 1.0, 0.0, 0.0, 1.0)
+    fac = g.node("ShaderNodeMath", operation="MULTIPLY")
+    g.link(dirt, fac.inputs[0])
+    fac.inputs[1].default_value = 0.55 * amount
+    g.link(fac.outputs[0], mixn.inputs["Factor"])
+    mixn.inputs[7].default_value = (0.42, 0.38, 0.33, 1.0)
+    g.link(mixn.outputs[2], c_in)
+
+
+def _build(mat, preset, col, f, axis, bump, rough_add, imperfections=1.0):
     """f: pattern repeats per meter for a feature the size of the whole object (1 / object size)."""
     g = _Graph(mat)
     b = g.bsdf
@@ -247,12 +310,15 @@ def _build(mat, preset, col, f, axis, bump, rough_add):
         g.link(g.remap(broad, rough(r0 - 0.07), rough(r0 + 0.07)), b.inputs["Roughness"])
         g.bump(h, {"leather": 0.5, "stone": 0.6, "paper": 0.08, "skin": 0.1}[preset] * bump, 0.003 / max(f, 1e-6) * 0.3)
         if preset == "skin":
-            _set(b, 0.25, "Subsurface Weight", "Subsurface")
+            _set(b, 0.6, "Subsurface Weight", "Subsurface")
             _set(b, 0.02 / max(f, 1e-6), "Subsurface Scale")
+            if "Subsurface Radius" in b.inputs:                    # red light travels furthest in skin
+                b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
     elif preset == "emissive":
         _set(b, lin, "Emission Color", "Emission")
         _set(b, 1.0, "Emission Strength")
         b.inputs["Roughness"].default_value = rough(0.2)
+    _imperfect(g, preset, f, imperfections)
     g.finish()
     mat.diffuse_color = (lin[0], lin[1], lin[2], 1.0)
     mat["mf_preset"] = preset
@@ -294,7 +360,7 @@ def material_preset(a):
         elif name not in made:
             checkpoints.save_material(mat)
         if name not in made:
-            _build(mat, preset, col, f, axis, a["bump"], a["roughness_offset"])
+            _build(mat, preset, col, f, axis, a["bump"], a["roughness_offset"], 0.0 if a.get("pristine") else 1.0)
             made.append(name)
         return mat
 

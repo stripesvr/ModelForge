@@ -1,0 +1,36 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "scene_summary", "ok": true, "seconds": 0.03}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "create_creature", "ok": true, "seconds": 14.55}
+{"tool": "render_view", "ok": false, "seconds": 0.02, "error": "BAD_ARGUMENT"}
+{"tool": "critique", "ok": true, "seconds": 0.73}
+{"tool": "render_view", "ok": false, "seconds": 0.02, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.02, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.03, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": false, "seconds": 0.01, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": true, "seconds": 6.32}
+{"tool": "render_view", "ok": true, "seconds": 0.31}
+{"tool": "studio_shot", "ok": true, "seconds": 10.6}
+{"tool": "symmetry_check", "ok": true, "seconds": 0.29}
+{"tool": "requirements", "ok": true, "seconds": 0.03}
+{"tool": "requirements", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.02}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "requirements", "ok": true, "seconds": 0.01}
+{"tool": "critique", "ok": true, "seconds": 0.97}
+{"tool": "finalize_asset", "ok": true, "seconds": 1.77}
+{"tool": "material_audit", "ok": true, "seconds": 0.18}
+{"tool": "render_settings", "ok": true, "seconds": 0.13}
+{"tool": "finalize_asset", "ok": true, "seconds": 5.99}
+{"tool": "render_final", "ok": true, "seconds": 1.34}
+{"tool": "save_blend", "ok": true, "seconds": 0}

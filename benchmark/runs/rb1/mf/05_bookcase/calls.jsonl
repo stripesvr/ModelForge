@@ -1,0 +1,12 @@
+{"tool": "guide", "ok": true, "seconds": 0.24}
+{"tool": "scene_summary", "ok": true, "seconds": 0.19}
+{"tool": "create_furniture", "ok": true, "seconds": 0.4}
+{"tool": "critique", "ok": true, "seconds": 0.78}
+{"tool": "render_view", "ok": false, "seconds": 0.02, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "bevel_hard_edges", "ok": true, "seconds": 0.03}
+{"tool": "critique", "ok": true, "seconds": 0.79}
+{"tool": "render_view", "ok": true, "seconds": 41.08}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.59}
+{"tool": "studio_shot", "ok": true, "seconds": 98.87}
+{"tool": "render_final", "ok": true, "seconds": 37.36}
+{"tool": "save_blend", "ok": true, "seconds": 0}

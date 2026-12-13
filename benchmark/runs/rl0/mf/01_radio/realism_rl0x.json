@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Uniform painted surface with a blotchy clean teal tone and a flat dial face",
+   "Grille slats read as a repeating tile and the chrome is too clean",
+   "Plain studio backdrop with no dust or wear"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 6
+  },
+  "breaks_realism": [
+   "Over-smooth paint with no texture or wear",
+   "Grille slats and dial look too clean and simple, blank grey dial in neutral views",
+   "Studio lighting with generic grey backdrop"
+  ]
+ }
+]

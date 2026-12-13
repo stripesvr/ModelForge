@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "No fur: smooth airbrushed texture with blurry painted stripes",
+   "Anatomy and stiff pose are cartoonish, with a distorted muzzle, spindly legs and a smeared back",
+   "Flat-coloured eyes and ears with no depth or wetness"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Anatomy is crude with a stiff pose and smeared stripe texture",
+   "No fur strands, only a painted blurry colour map",
+   "Cartoon-like face with flat green eyes and pasted ears"
+  ]
+ }
+]

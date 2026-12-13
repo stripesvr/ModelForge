@@ -1,0 +1,268 @@
+{
+ "objects": [
+  "Speaker",
+  "TuningDial",
+  "KnobLeft",
+  "KnobRight",
+  "CarryHandle",
+  "BackVent",
+  "Radio",
+  "Radio_Trim",
+  "Radio_Feet"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop"
+ ],
+ "dimensions": [
+  0.3,
+  0.1382,
+  0.2175
+ ],
+ "bbox": {
+  "min": [
+   -0.15,
+   -0.0707,
+   0.0
+  ],
+  "max": [
+   0.15,
+   0.0675,
+   0.2175
+  ]
+ },
+ "triangles": 26976,
+ "validate": {
+  "Speaker": {
+   "score": 99.6,
+   "problems": {
+    "ngons": 17
+   },
+   "ngons": 17
+  },
+  "TuningDial": {
+   "score": 99.4,
+   "problems": {
+    "boundary_edges": 40,
+    "ngons": 1
+   },
+   "ngons": 1
+  },
+  "KnobLeft": {
+   "score": 97.9,
+   "problems": {
+    "boundary_edges": 136,
+    "ngons": 1
+   },
+   "ngons": 1
+  },
+  "KnobRight": {
+   "score": 97.9,
+   "problems": {
+    "boundary_edges": 136,
+    "ngons": 1
+   },
+   "ngons": 1
+  },
+  "CarryHandle": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 6
+   },
+   "ngons": 6
+  },
+  "BackVent": {
+   "score": 99.5,
+   "problems": {
+    "ngons": 100
+   },
+   "ngons": 100
+  },
+  "Radio": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Radio_Trim": {
+   "score": 100.0,
+   "problems": {
+    "boundary_edges": 56
+   },
+   "ngons": 0
+  },
+  "Radio_Feet": {
+   "score": 98.2,
+   "problems": {},
+   "ngons": 0
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {
+  "Speaker": {
+   "overlap": 0.0,
+   "stretch": 1.71,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "TuningDial": {
+   "overlap": 0.0,
+   "stretch": 2.19,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "KnobLeft": {
+   "overlap": 0.0,
+   "stretch": 1.25,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "KnobRight": {
+   "overlap": 0.0,
+   "stretch": 1.25,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "CarryHandle": {
+   "overlap": 0.0,
+   "stretch": 1.27,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "BackVent": {
+   "overlap": 0.0,
+   "stretch": 1.87,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Radio": {
+   "overlap": 0.0,
+   "stretch": 1.2,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Radio_Trim": {
+   "overlap": 0.0,
+   "stretch": 1.53,
+   "out_of_bounds": 0,
+   "image": null
+  },
+  "Radio_Feet": {
+   "overlap": 0.0,
+   "stretch": 1.37,
+   "out_of_bounds": 0,
+   "image": null
+  }
+ },
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "0 failed, 21 warnings, 45 passed",
+  "fails": []
+ },
+ "rubric": {
+  "mesh": 0.9912,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 1.0
+ },
+ "rubric_score": 99.8,
+ "colour_families": [
+  "black",
+  "blue",
+  "red",
+  "white",
+  "yellow"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "01-01",
+   "requirement": "Body about 0.30 m wide",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "x extent 0.300 m (wanted 0.27-0.34)"
+  },
+  {
+   "id": "01-02",
+   "requirement": "About 0.12 m deep",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "y extent 0.138 m (wanted 0.1-0.16)"
+  },
+  {
+   "id": "01-03",
+   "requirement": "About 0.18 m tall (handle and feet may add a little)",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.217 m (wanted 0.16-0.26)"
+  },
+  {
+   "id": "01-04",
+   "requirement": "Speaker grille with visible slats on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-05",
+   "requirement": "Round tuning dial on the front",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-06",
+   "requirement": "Two knobs",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-07",
+   "requirement": "Carry handle on top",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-08",
+   "requirement": "Four small feet",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-09",
+   "requirement": "Edges are bevelled or rounded, not razor sharp, and the shading is clean",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-10",
+   "requirement": "At least three distinct materials: cream or teal body, metal trim, dark grille",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "01-11",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 97.9; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}
