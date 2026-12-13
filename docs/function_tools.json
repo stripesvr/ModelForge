@@ -2930,7 +2930,7 @@
   "type": "function",
   "function": {
    "name": "reference_load",
-   "description": "Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. Returns: {reference, axis, image_size:[w,h], world_size:[w,h], center, silhouette:{extractable, method, coverage, bbox_px, aspect, parts, stray_fraction, bbox_world}, inventory_note, check}",
+   "description": "Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. Returns: {reference, axis, image_size:[w,h], world_size:[w,h], center, silhouette:{extractable, method, coverage, bbox_px, aspect, parts, stray_fraction, bbox_world}, inventory_note, check}",
    "parameters": {
     "type": "object",
     "properties": {
@@ -2993,6 +2993,13 @@
       "minItems": 4,
       "maxItems": 4,
       "description": "Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text."
+     },
+     "outline_px": {
+      "type": "array",
+      "items": {
+       "type": "array"
+      },
+      "description": "The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it."
      }
     },
     "required": [
@@ -3068,6 +3075,13 @@
       "minItems": 4,
       "maxItems": 4,
       "description": "Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text."
+     },
+     "outline_px": {
+      "type": "array",
+      "items": {
+       "type": "array"
+      },
+      "description": "The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it."
      }
     },
     "required": [
@@ -3148,7 +3162,7 @@
   "type": "function",
   "function": {
    "name": "reference_list",
-   "description": "Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing. Returns: {references:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}",
+   "description": "Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing. Returns: {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}",
    "parameters": {
     "type": "object",
     "properties": {},
@@ -3389,7 +3403,7 @@
     "properties": {
      "reference": {
       "type": "string",
-      "description": "Reference name."
+      "description": "Reference name, or a photo name (compares through the photo's solved camera, as photo_compare)."
      },
      "objects": {
       "type": "array",
@@ -4212,7 +4226,7 @@
      },
      "reference": {
       "type": "string",
-      "description": "A loaded, calibrated reference to project."
+      "description": "A loaded reference, or a photo with a solved camera (photo_match_camera): its colours are projected through the camera that took it, onto the surfaces the photo sees."
      },
      "filepath": {
       "type": "string",
@@ -10549,6 +10563,478 @@
      }
     },
     "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_load",
+   "description": "Load an ordinary photograph as a reference: any angle, perspective, a busy or uneven background. It becomes a camera object holding the picture (look through it to see the photo behind the model). The subject is cut out automatically (transparency, a plain background, or colour segmentation inside subject_px) and a preview shows the cut. Use reference_load instead only for drawings or photos taken straight from the front, side or top. Next: block out the model at its real size, then photo_match_camera. Returns: {photo, image_size, subject:{method, extractable, bbox_px, aspect, coverage}, preview, solved, next, warning}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "filepath": {
+      "type": "string",
+      "description": "Path to the photo."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name for the photo. Default Photo_<file name>."
+     },
+     "subject_px": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it."
+     },
+     "outline_px": {
+      "type": "array",
+      "items": {
+       "type": "array"
+      },
+      "description": "The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it."
+     },
+     "lens": {
+      "type": "number",
+      "minimum": 8,
+      "maximum": 600,
+      "description": "Focal length in mm (35 mm equivalent) when known: phones about 26, product shots 70-150. Default: solved by photo_match_camera."
+     }
+    },
+    "required": [
+     "filepath"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_outline",
+   "description": "Correct a photo's subject cut-out, and mark parts in it. subject_px limits the cut to a box; outline_px replaces it with a traced polygon. parts names regions of the photo by what they are ({\"spout\": [[x, y], ...], \"handle\": [...]}): photo_compare then scores each part against the objects named after it, and says how far to move or scale it. Returns a preview with the cut and the parts coloured in. Returns: {photo, changed, subject, parts:[{part, area_px, inside_subject}], preview}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "description": "Photo name (from photo_load). May be left out when only one photo is loaded."
+     },
+     "subject_px": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it."
+     },
+     "outline_px": {
+      "type": "array",
+      "items": {
+       "type": "array"
+      },
+      "description": "The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it."
+     },
+     "parts": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array"
+      },
+      "description": "Part name -> polygon [[x, y], ...] in image pixels. Name parts as the model's objects are named (a part matches every object whose name contains it). An empty polygon removes the part."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_match_camera",
+   "description": "Find where the camera stood when the photo was taken: yaw, pitch, roll, distance, lens and framing, by fitting the model's outline to the subject's outline (and to landmarks, when given). Needs a rough model at the real size first; the better the block-out, the better the camera, so solve again after big changes. Puts the photo's camera there and reports the pose in words. Outlines of near-symmetric objects match from opposite sides: check the result with photo_compare's ghost image, and pass view_hint, yaw or landmarks when it picked the wrong side. Returns: {photo, pose:{yaw, pitch, roll, distance, lens, shift, target, fit_iou}, description, fit_iou, parts_used, ambiguous, landmark_error_px, warning, note}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "description": "Photo name (from photo_load). May be left out when only one photo is loaded."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects that make up the model. Defaults to every visible mesh."
+     },
+     "view_hint": {
+      "type": "string",
+      "enum": [
+       "front",
+       "front_right",
+       "right",
+       "back_right",
+       "back",
+       "back_left",
+       "left",
+       "front_left"
+      ],
+      "description": "Roughly where the camera was, named like the views (right = camera on the +X side; the model's front faces -Y)."
+     },
+     "yaw": {
+      "type": "number",
+      "description": "Known camera yaw in degrees (0 = in front at -Y, 90 = on the +X side); searched +-12."
+     },
+     "pitch": {
+      "type": "number",
+      "description": "Known camera height angle in degrees (0 = level, 90 = straight down); searched +-6."
+     },
+     "lens": {
+      "type": "number",
+      "minimum": 8,
+      "maximum": 600,
+      "description": "Known focal length in mm; held fixed."
+     },
+     "landmarks": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Points you are sure of: [{\"world\": [x, y, z], \"px\": [x, y]}, ...] or {\"object\": name, \"px\": [x, y]} (the object's centre). Four or more pin the camera even when the outline is ambiguous."
+     },
+     "allow_below_floor": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow a camera lower than the model's lowest point (a photo taken from under a table, a hanging object)."
+     },
+     "use_silhouette": {
+      "type": "boolean",
+      "default": true,
+      "description": "Fit the outline. false = landmarks only (needs 4 or more)."
+     },
+     "landmark_weight": {
+      "type": "number",
+      "description": "How much landmarks count against the outline.",
+      "default": 1.0,
+      "minimum": 0,
+      "maximum": 100
+     },
+     "part_weight": {
+      "type": "number",
+      "description": "How much parts marked with photo_outline count against the outline. Marked parts (a spout, a handle, a door) settle which side the photo was taken from.",
+      "default": 0.5,
+      "minimum": 0,
+      "maximum": 10
+     },
+     "part_objects": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array"
+      },
+      "description": "Part name -> object names, when the objects are not named after the parts."
+     },
+     "starts": {
+      "type": "integer",
+      "default": 8,
+      "description": "Different starting angles refined.",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "iterations": {
+      "type": "integer",
+      "default": 140,
+      "description": "Refinement steps per start.",
+      "minimum": 10,
+      "maximum": 1000
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_compare",
+   "description": "Compare the model with a photo through its solved camera: outline overlap (IoU), the largest mismatches with the object responsible, where they are in the world, how many meters are too much or missing, and the pixel box to look at in the photo; per-part placement and scale for parts marked with photo_outline. Writes the photo with the difference tinted on it, and a ghost image (the clay model laid over the photo) that shows wrong proportions, positions and angles inside the outline at a glance. silhouette_compare given a photo name does the same. Returns: {photo, iou, iteration, reached_threshold, flattened, done, regions:[{kind, area_fraction, photo_px, object, world, thickness_m, size_m, fix}], parts:[{part, objects, iou, move_m, move_length_m, scale, fix}], overlay, ghost, note, warning}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "description": "Photo name (from photo_load). May be left out when only one photo is loaded."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects that make up the model. Defaults to every visible mesh."
+     },
+     "resolution": {
+      "type": "integer",
+      "default": 512,
+      "description": "Long side of the comparison in pixels.",
+      "minimum": 64,
+      "maximum": 2048
+     },
+     "max_regions": {
+      "type": "integer",
+      "default": 6,
+      "description": "Mismatch regions to report.",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "threshold": {
+      "type": "number",
+      "description": "IoU at which the photo counts as matched.",
+      "default": 0.92,
+      "minimum": 0,
+      "maximum": 1
+     },
+     "ghost": {
+      "type": "boolean",
+      "default": true,
+      "description": "Also write the clay model over the photo."
+     },
+     "part_objects": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array"
+      },
+      "description": "Part name -> object names, when the objects are not named after the parts."
+     },
+     "label": {
+      "type": "string",
+      "description": "Note stored with this iteration in the log."
+     },
+     "log": {
+      "type": "boolean",
+      "default": true,
+      "description": "Record this call in the iteration log (compare_history)."
+     },
+     "filepath": {
+      "type": "string",
+      "description": "Overlay PNG path."
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_fit",
+   "description": "Fit the block-out to a photo automatically: moves and resizes each part (along X, Y and Z, keeping its shape) and refines the photo's camera, until the model's outline and its marked parts match the photo, while the overall size stays at the real size recorded with subject_facts. Use it once the parts exist and the camera is solved, before shaping details; then look at photo_compare's ghost and reshape what sizes and places cannot fix. Parts centred on the middle plane x = 0 stay centred. Returns: {photo, applied, iou_before, iou_after, changes:[{object, scale, move_m}], camera, overall_size_held_to, size_source, note, warning}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "description": "Photo name (from photo_load). May be left out when only one photo is loaded."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects that make up the model. Defaults to every visible mesh."
+     },
+     "lock": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects to leave where they are (already measured, or exact)."
+     },
+     "sweeps": {
+      "type": "integer",
+      "default": 3,
+      "description": "Passes over all parts.",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "iterations": {
+      "type": "integer",
+      "default": 60,
+      "description": "Refinement steps per part and pass.",
+      "minimum": 10,
+      "maximum": 400
+     },
+     "max_scale_change": {
+      "type": "number",
+      "description": "Largest factor a part may grow or shrink by along an axis.",
+      "default": 1.8,
+      "minimum": 1.05,
+      "maximum": 4
+     },
+     "max_move": {
+      "type": "number",
+      "description": "Largest move of a part, as a share of the model's size.",
+      "default": 0.25,
+      "minimum": 0.01,
+      "maximum": 1
+     },
+     "size_weight": {
+      "type": "number",
+      "description": "How firmly the overall size is held to the real size.",
+      "default": 1.0,
+      "minimum": 0,
+      "maximum": 20
+     },
+     "refine_camera": {
+      "type": "boolean",
+      "default": true,
+      "description": "Refine the camera between passes."
+     },
+     "resolution": {
+      "type": "integer",
+      "default": 192,
+      "description": "Long side of the comparison in pixels.",
+      "minimum": 64,
+      "maximum": 512
+     }
+    },
+    "required": [],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "photo_point",
+   "description": "Turn picture pixels into world points and world points into pixels. For a solved photo, a pixel becomes a ray from the camera that lands on the model's surface (onto=model), the ground, the symmetry plane x=0, or any plane: use it to place a part where the photo shows it (\"the handle starts at pixel 412, 230\"). For an orthographic reference it gives the two world coordinates that view measures. Returns: {photo, points:[{px, world, object, unknown_axis, in_frame, note}]}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "description": "A photo (photo_load) or an orthographic reference (reference_load)."
+     },
+     "px": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "description": "Pixels [x, y] from the top-left."
+     },
+     "world": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "description": "World points to project into the picture."
+     },
+     "onto": {
+      "type": "string",
+      "default": "model",
+      "description": "Where a photo pixel's ray lands.",
+      "enum": [
+       "model",
+       "ground",
+       "symmetry",
+       "plane"
+      ]
+     },
+     "height": {
+      "type": "number",
+      "description": "onto=ground: height of the ground plane.",
+      "default": 0.0
+     },
+     "plane": {
+      "type": "object",
+      "description": "onto=plane: {\"point\": [x, y, z], \"normal\": [x, y, z]}."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects that make up the model. Defaults to every visible mesh."
+     }
+    },
+    "required": [
+     "photo"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "line_compare",
+   "description": "Compare the lines inside the outline between a picture and the model: creases, panel seams, steps, part boundaries, window and door edges. Lines are found in the picture and in a normals render of the model from the same view; the result lists picture lines the model lacks (with the object and world point to add them on) and model edges the picture does not show (a hard edge where the real surface is smooth, a seam in the wrong place). Works with a solved photo or an orthographic reference. Picture lines also come from colour changes, reflections and shadows, so look before cutting. Returns: {reference, recall, precision, picture_lines_px, model_lines_px, tolerance_px, missing:[{picture_px, length_m, runs, object, world, fix}], extra:[...], overlay, note}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "reference": {
+      "type": "string",
+      "description": "A solved photo or an orthographic reference."
+     },
+     "objects": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Objects that make up the model. Defaults to every visible mesh."
+     },
+     "resolution": {
+      "type": "integer",
+      "default": 512,
+      "description": "Long side in pixels.",
+      "minimum": 128,
+      "maximum": 2048
+     },
+     "tolerance": {
+      "type": "number",
+      "description": "How far apart two lines may be and still match, as a share of the picture's long side.",
+      "default": 0.012,
+      "minimum": 0.002,
+      "maximum": 0.1
+     },
+     "percentile": {
+      "type": "number",
+      "description": "Only picture edges stronger than this percentile inside the subject count as lines.",
+      "default": 88.0,
+      "minimum": 50,
+      "maximum": 99.5
+     },
+     "max_regions": {
+      "type": "integer",
+      "default": 8,
+      "description": "Missing lines to list.",
+      "minimum": 1,
+      "maximum": 40
+     },
+     "filepath": {
+      "type": "string",
+      "description": "Overlay PNG path."
+     }
+    },
+    "required": [
+     "reference"
+    ],
     "additionalProperties": false
    }
   }

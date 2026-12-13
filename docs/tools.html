@@ -15,7 +15,7 @@
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
 <p>Generated from <code>schema/tools.json</code> (schema version 0.9.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>167 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>174 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -79,7 +79,7 @@
 <li><strong>Modifiers</strong>: <a href="#modifier_add"><code>modifier_add</code></a>, <a href="#modifier_configure"><code>modifier_configure</code></a>, <a href="#modifier_apply"><code>modifier_apply</code></a>, <a href="#modifier_reorder"><code>modifier_reorder</code></a>, <a href="#modifier_remove"><code>modifier_remove</code></a></li>
 <li><strong>UVs and materials</strong>: <a href="#uv_unwrap"><code>uv_unwrap</code></a>, <a href="#material_create"><code>material_create</code></a>, <a href="#material_assign"><code>material_assign</code></a></li>
 <li><strong>Sculpting</strong>: <a href="#sculpt_mode"><code>sculpt_mode</code></a>, <a href="#sculpt_dyntopo"><code>sculpt_dyntopo</code></a>, <a href="#multires_setup"><code>multires_setup</code></a>, <a href="#voxel_remesh"><code>voxel_remesh</code></a>, <a href="#sculpt_stroke"><code>sculpt_stroke</code></a>, <a href="#sculpt_mask"><code>sculpt_mask</code></a></li>
-<li><strong>Reference images</strong>: <a href="#reference_load"><code>reference_load</code></a>, <a href="#reference_calibrate"><code>reference_calibrate</code></a>, <a href="#subject_facts"><code>subject_facts</code></a>, <a href="#reference_list"><code>reference_list</code></a>, <a href="#reference_remove"><code>reference_remove</code></a>, <a href="#camera_preset"><code>camera_preset</code></a></li>
+<li><strong>Reference images</strong>: <a href="#reference_load"><code>reference_load</code></a>, <a href="#reference_calibrate"><code>reference_calibrate</code></a>, <a href="#subject_facts"><code>subject_facts</code></a>, <a href="#reference_list"><code>reference_list</code></a>, <a href="#reference_remove"><code>reference_remove</code></a>, <a href="#camera_preset"><code>camera_preset</code></a>, <a href="#photo_load"><code>photo_load</code></a>, <a href="#photo_outline"><code>photo_outline</code></a>, <a href="#photo_match_camera"><code>photo_match_camera</code></a>, <a href="#photo_compare"><code>photo_compare</code></a>, <a href="#photo_fit"><code>photo_fit</code></a>, <a href="#photo_point"><code>photo_point</code></a>, <a href="#line_compare"><code>line_compare</code></a></li>
 <li><strong>Rendering and comparison</strong>: <a href="#render_view"><code>render_view</code></a>, <a href="#viewport_capture"><code>viewport_capture</code></a>, <a href="#silhouette_compare"><code>silhouette_compare</code></a>, <a href="#compare_history"><code>compare_history</code></a>, <a href="#render_contact_sheet"><code>render_contact_sheet</code></a>, <a href="#color_compare"><code>color_compare</code></a>, <a href="#animation_contact_sheet"><code>animation_contact_sheet</code></a></li>
 <li><strong>Checkpoints and log</strong>: <a href="#checkpoint"><code>checkpoint</code></a>, <a href="#restore"><code>restore</code></a>, <a href="#checkpoint_list"><code>checkpoint_list</code></a>, <a href="#tool_log"><code>tool_log</code></a></li>
 <li><strong>Files</strong>: <a href="#save_blend"><code>save_blend</code></a>, <a href="#export_model"><code>export_model</code></a>, <a href="#render_final"><code>render_final</code></a>, <a href="#import_model"><code>import_model</code></a></li>
@@ -3810,7 +3810,7 @@
 </code></pre>
 <h2 id="reference-images">Reference images</h2>
 <h3 id="reference_load">reference_load</h3>
-<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view.</p>
+<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -3878,6 +3878,13 @@
 <td></td>
 <td></td>
 <td>Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text.</td>
+</tr>
+<tr>
+<td><code>outline_px</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it.</td>
 </tr>
 </tbody>
 </table></div>
@@ -3961,6 +3968,13 @@
 <td></td>
 <td></td>
 <td>Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text.</td>
+</tr>
+<tr>
+<td><code>outline_px</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it.</td>
 </tr>
 </tbody>
 </table></div>
@@ -4062,7 +4076,7 @@
 <p>Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing.</p>
 <p><em>read-only</em></p>
 <p>No arguments.</p>
-<p><strong>Returns:</strong> {references:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
+<p><strong>Returns:</strong> {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;reference_list&quot;, &quot;args&quot;: {}}
 </code></pre>
@@ -4154,6 +4168,545 @@
 <p><strong>Returns:</strong> {camera, view, location, ortho_scale, framed:{min,max}}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;camera_preset&quot;, &quot;args&quot;: {&quot;view&quot;: &quot;three_quarter&quot;, &quot;objects&quot;: [&quot;Cube&quot;]}}
+</code></pre>
+<h3 id="photo_load">photo_load</h3>
+<p>Load an ordinary photograph as a reference: any angle, perspective, a busy or uneven background. It becomes a camera object holding the picture (look through it to see the photo behind the model). The subject is cut out automatically (transparency, a plain background, or colour segmentation inside subject_px) and a preview shows the cut. Use reference_load instead only for drawings or photos taken straight from the front, side or top. Next: block out the model at its real size, then photo_match_camera.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>Path to the photo.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Name for the photo. Default Photo_<file name>.</td>
+</tr>
+<tr>
+<td><code>subject_px</code></td>
+<td>[number, number, number, number]</td>
+<td></td>
+<td></td>
+<td>Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it.</td>
+</tr>
+<tr>
+<td><code>outline_px</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it.</td>
+</tr>
+<tr>
+<td><code>lens</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Focal length in mm (35 mm equivalent) when known: phones about 26, product shots 70-150. Default: solved by photo_match_camera.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, image_size, subject:{method, extractable, bbox_px, aspect, coverage}, preview, solved, next, warning}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_load&quot;, &quot;args&quot;: {&quot;filepath&quot;: &quot;C:/refs/kettle.jpg&quot;, &quot;subject_px&quot;: [120, 80, 980, 900]}}
+</code></pre>
+<h3 id="photo_outline">photo_outline</h3>
+<p>Correct a photo's subject cut-out, and mark parts in it. subject_px limits the cut to a box; outline_px replaces it with a traced polygon. parts names regions of the photo by what they are ({"spout": [[x, y], ...], "handle": [...]}): photo_compare then scores each part against the objects named after it, and says how far to move or scale it. Returns a preview with the cut and the parts coloured in.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photo</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Photo name (from photo_load). May be left out when only one photo is loaded.</td>
+</tr>
+<tr>
+<td><code>subject_px</code></td>
+<td>[number, number, number, number]</td>
+<td></td>
+<td></td>
+<td>Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it.</td>
+</tr>
+<tr>
+<td><code>outline_px</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it.</td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>object</td>
+<td></td>
+<td></td>
+<td>Part name -&gt; polygon [[x, y], ...] in image pixels. Name parts as the model's objects are named (a part matches every object whose name contains it). An empty polygon removes the part.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, changed, subject, parts:[{part, area_px, inside_subject}], preview}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_outline&quot;, &quot;args&quot;: {&quot;photo&quot;: &quot;Photo_kettle&quot;, &quot;parts&quot;: {&quot;spout&quot;: [[610, 300], [700, 260], [720, 290], [640, 360]]}}}
+</code></pre>
+<h3 id="photo_match_camera">photo_match_camera</h3>
+<p>Find where the camera stood when the photo was taken: yaw, pitch, roll, distance, lens and framing, by fitting the model's outline to the subject's outline (and to landmarks, when given). Needs a rough model at the real size first; the better the block-out, the better the camera, so solve again after big changes. Puts the photo's camera there and reports the pose in words. Outlines of near-symmetric objects match from opposite sides: check the result with photo_compare's ghost image, and pass view_hint, yaw or landmarks when it picked the wrong side.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photo</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Photo name (from photo_load). May be left out when only one photo is loaded.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>view_hint</code></td>
+<td>one of <code>front</code>, <code>front_right</code>, <code>right</code>, <code>back_right</code>, <code>back</code>, <code>back_left</code>, <code>left</code>, <code>front_left</code></td>
+<td></td>
+<td></td>
+<td>Roughly where the camera was, named like the views (right = camera on the +X side; the model's front faces -Y).</td>
+</tr>
+<tr>
+<td><code>yaw</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Known camera yaw in degrees (0 = in front at -Y, 90 = on the +X side); searched +-12.</td>
+</tr>
+<tr>
+<td><code>pitch</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Known camera height angle in degrees (0 = level, 90 = straight down); searched +-6.</td>
+</tr>
+<tr>
+<td><code>lens</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Known focal length in mm; held fixed.</td>
+</tr>
+<tr>
+<td><code>landmarks</code></td>
+<td>list of object</td>
+<td></td>
+<td></td>
+<td>Points you are sure of: [{"world": [x, y, z], "px": [x, y]}, ...] or {"object": name, "px": [x, y]} (the object's centre). Four or more pin the camera even when the outline is ambiguous.</td>
+</tr>
+<tr>
+<td><code>allow_below_floor</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Allow a camera lower than the model's lowest point (a photo taken from under a table, a hanging object).</td>
+</tr>
+<tr>
+<td><code>use_silhouette</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Fit the outline. false = landmarks only (needs 4 or more).</td>
+</tr>
+<tr>
+<td><code>landmark_weight</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>How much landmarks count against the outline.</td>
+</tr>
+<tr>
+<td><code>part_weight</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.5</code></td>
+<td>How much parts marked with photo_outline count against the outline. Marked parts (a spout, a handle, a door) settle which side the photo was taken from.</td>
+</tr>
+<tr>
+<td><code>part_objects</code></td>
+<td>object</td>
+<td></td>
+<td></td>
+<td>Part name -&gt; object names, when the objects are not named after the parts.</td>
+</tr>
+<tr>
+<td><code>starts</code></td>
+<td>integer</td>
+<td></td>
+<td><code>8</code></td>
+<td>Different starting angles refined.</td>
+</tr>
+<tr>
+<td><code>iterations</code></td>
+<td>integer</td>
+<td></td>
+<td><code>140</code></td>
+<td>Refinement steps per start.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, pose:{yaw, pitch, roll, distance, lens, shift, target, fit_iou}, description, fit_iou, parts_used, ambiguous, landmark_error_px, warning, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_match_camera&quot;, &quot;args&quot;: {&quot;photo&quot;: &quot;Photo_kettle&quot;, &quot;view_hint&quot;: &quot;front_right&quot;}}
+</code></pre>
+<h3 id="photo_compare">photo_compare</h3>
+<p>Compare the model with a photo through its solved camera: outline overlap (IoU), the largest mismatches with the object responsible, where they are in the world, how many meters are too much or missing, and the pixel box to look at in the photo; per-part placement and scale for parts marked with photo_outline. Writes the photo with the difference tinted on it, and a ghost image (the clay model laid over the photo) that shows wrong proportions, positions and angles inside the outline at a glance. silhouette_compare given a photo name does the same.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photo</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Photo name (from photo_load). May be left out when only one photo is loaded.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>512</code></td>
+<td>Long side of the comparison in pixels.</td>
+</tr>
+<tr>
+<td><code>max_regions</code></td>
+<td>integer</td>
+<td></td>
+<td><code>6</code></td>
+<td>Mismatch regions to report.</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.92</code></td>
+<td>IoU at which the photo counts as matched.</td>
+</tr>
+<tr>
+<td><code>ghost</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Also write the clay model over the photo.</td>
+</tr>
+<tr>
+<td><code>part_objects</code></td>
+<td>object</td>
+<td></td>
+<td></td>
+<td>Part name -&gt; object names, when the objects are not named after the parts.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Note stored with this iteration in the log.</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Record this call in the iteration log (compare_history).</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Overlay PNG path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, iou, iteration, reached_threshold, flattened, done, regions:[{kind, area_fraction, photo_px, object, world, thickness_m, size_m, fix}], parts:[{part, objects, iou, move_m, move_length_m, scale, fix}], overlay, ghost, note, warning}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_compare&quot;, &quot;args&quot;: {&quot;photo&quot;: &quot;Photo_kettle&quot;}}
+</code></pre>
+<h3 id="photo_fit">photo_fit</h3>
+<p>Fit the block-out to a photo automatically: moves and resizes each part (along X, Y and Z, keeping its shape) and refines the photo's camera, until the model's outline and its marked parts match the photo, while the overall size stays at the real size recorded with subject_facts. Use it once the parts exist and the camera is solved, before shaping details; then look at photo_compare's ghost and reshape what sizes and places cannot fix. Parts centred on the middle plane x = 0 stay centred.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photo</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Photo name (from photo_load). May be left out when only one photo is loaded.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>lock</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to leave where they are (already measured, or exact).</td>
+</tr>
+<tr>
+<td><code>sweeps</code></td>
+<td>integer</td>
+<td></td>
+<td><code>3</code></td>
+<td>Passes over all parts.</td>
+</tr>
+<tr>
+<td><code>iterations</code></td>
+<td>integer</td>
+<td></td>
+<td><code>60</code></td>
+<td>Refinement steps per part and pass.</td>
+</tr>
+<tr>
+<td><code>max_scale_change</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.8</code></td>
+<td>Largest factor a part may grow or shrink by along an axis.</td>
+</tr>
+<tr>
+<td><code>max_move</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.25</code></td>
+<td>Largest move of a part, as a share of the model's size.</td>
+</tr>
+<tr>
+<td><code>size_weight</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>How firmly the overall size is held to the real size.</td>
+</tr>
+<tr>
+<td><code>refine_camera</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Refine the camera between passes.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>192</code></td>
+<td>Long side of the comparison in pixels.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, applied, iou_before, iou_after, changes:[{object, scale, move_m}], camera, overall_size_held_to, size_source, note, warning}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_fit&quot;, &quot;args&quot;: {&quot;photo&quot;: &quot;Photo_kettle&quot;}}
+</code></pre>
+<h3 id="photo_point">photo_point</h3>
+<p>Turn picture pixels into world points and world points into pixels. For a solved photo, a pixel becomes a ray from the camera that lands on the model's surface (onto=model), the ground, the symmetry plane x=0, or any plane: use it to place a part where the photo shows it ("the handle starts at pixel 412, 230"). For an orthographic reference it gives the two world coordinates that view measures.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photo</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>A photo (photo_load) or an orthographic reference (reference_load).</td>
+</tr>
+<tr>
+<td><code>px</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>Pixels [x, y] from the top-left.</td>
+</tr>
+<tr>
+<td><code>world</code></td>
+<td>list of [number, number, number]</td>
+<td></td>
+<td></td>
+<td>World points to project into the picture.</td>
+</tr>
+<tr>
+<td><code>onto</code></td>
+<td>one of <code>model</code>, <code>ground</code>, <code>symmetry</code>, <code>plane</code></td>
+<td></td>
+<td><code>"model"</code></td>
+<td>Where a photo pixel's ray lands.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.0</code></td>
+<td>onto=ground: height of the ground plane.</td>
+</tr>
+<tr>
+<td><code>plane</code></td>
+<td>object</td>
+<td></td>
+<td></td>
+<td>onto=plane: {"point": [x, y, z], "normal": [x, y, z]}.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {photo, points:[{px, world, object, unknown_axis, in_frame, note}]}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;photo_point&quot;, &quot;args&quot;: {&quot;photo&quot;: &quot;Photo_kettle&quot;, &quot;px&quot;: [[412, 230]], &quot;onto&quot;: &quot;symmetry&quot;}}
+</code></pre>
+<h3 id="line_compare">line_compare</h3>
+<p>Compare the lines inside the outline between a picture and the model: creases, panel seams, steps, part boundaries, window and door edges. Lines are found in the picture and in a normals render of the model from the same view; the result lists picture lines the model lacks (with the object and world point to add them on) and model edges the picture does not show (a hard edge where the real surface is smooth, a seam in the wrong place). Works with a solved photo or an orthographic reference. Picture lines also come from colour changes, reflections and shadows, so look before cutting.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reference</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>A solved photo or an orthographic reference.</td>
+</tr>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>512</code></td>
+<td>Long side in pixels.</td>
+</tr>
+<tr>
+<td><code>tolerance</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.012</code></td>
+<td>How far apart two lines may be and still match, as a share of the picture's long side.</td>
+</tr>
+<tr>
+<td><code>percentile</code></td>
+<td>number</td>
+<td></td>
+<td><code>88.0</code></td>
+<td>Only picture edges stronger than this percentile inside the subject count as lines.</td>
+</tr>
+<tr>
+<td><code>max_regions</code></td>
+<td>integer</td>
+<td></td>
+<td><code>8</code></td>
+<td>Missing lines to list.</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Overlay PNG path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {reference, recall, precision, picture_lines_px, model_lines_px, tolerance_px, missing:[{picture_px, length_m, runs, object, world, fix}], extra:[...], overlay, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;line_compare&quot;, &quot;args&quot;: {&quot;reference&quot;: &quot;Photo_kettle&quot;}}
 </code></pre>
 <h2 id="rendering-and-comparison">Rendering and comparison</h2>
 <h3 id="render_view">render_view</h3>
@@ -4320,7 +4873,7 @@
 <td>string</td>
 <td>yes</td>
 <td></td>
-<td>Reference name.</td>
+<td>Reference name, or a photo name (compares through the photo's solved camera, as photo_compare).</td>
 </tr>
 <tr>
 <td><code>objects</code></td>
@@ -5476,7 +6029,7 @@
 <td>string</td>
 <td></td>
 <td></td>
-<td>A loaded, calibrated reference to project.</td>
+<td>A loaded reference, or a photo with a solved camera (photo_match_camera): its colours are projected through the camera that took it, onto the surfaces the photo sees.</td>
 </tr>
 <tr>
 <td><code>filepath</code></td>

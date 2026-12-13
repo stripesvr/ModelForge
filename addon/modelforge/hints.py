@@ -58,6 +58,13 @@ NEXT = {
     "symmetry_check": None,
     "edge_analysis": None,
     "repetition_check": None,
+    "photo_load": "LOOK at the preview. Fix the cut with photo_outline if needed, block out the parts at real size, mark distinctive parts (photo_outline parts=...), then photo_match_camera.",
+    "photo_outline": "LOOK at the preview, then photo_match_camera (marked parts help it pick the right side).",
+    "photo_match_camera": "photo_compare, and LOOK at the ghost image: wrong side or mirrored means solve again with view_hint, yaw or landmarks.",
+    "photo_compare": "Fix the largest region or part first, then compare again. Solve the camera again after big proportion changes.",
+    "photo_fit": "photo_compare and LOOK at the ghost; then render_contact_sheet to check the depth the photo cannot see.",
+    "photo_point": "Use the world point to place or size the part (set_transform, edit_transform).",
+    "line_compare": "Look at each missing line in the picture before adding it: creases, seams and part boundaries are geometry; colour edges and reflections are not.",
 }
 
 BY_GROUP = {

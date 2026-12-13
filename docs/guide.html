@@ -124,7 +124,7 @@ level of form, is checked, and is then locked: later checks compare the silhouet
 Start: build_stage action=start subject=&quot;&lt;the request&gt;&quot; kind=&lt;hard_surface|vehicle|character|creature|furniture|organic|scene&gt;
   destination=&lt;render|game|print|animation&gt; (game sets a triangle budget, print demands closed solids).
 1 PLAN. requirements action=set with every size (with a dimension check), part, colour and style word. Reference images:
-  reference_load + subject_facts. Write the parts as primary (big masses), secondary (supporting shapes), tertiary
+  reference_load (straight views) or photo_load (photos from an angle; guide topic reference) + subject_facts. Write the parts as primary (big masses), secondary (supporting shapes), tertiary
   (details). Decide what the subject's three views look like before touching geometry.
 2 BLOCKOUT (primary forms). Real size from the first object. One object per part, named now. A kit when one fits.
   Otherwise create_primitive / create_profile_mesh / blob_blockout, tapers and bends with shape_along_axis. No bevels,
@@ -304,6 +304,36 @@ Techniques from working modellers:
    three-quarter render: studio_shot. A head-on view hides relief.
 10. Stop when IoU &gt;= 0.92 in every view, or three iterations improve it by less than 0.005 (compare_history).
 Then colour: texture_project from each reference and color_compare until score &gt;= 0.9 (guide topic texturing).
+
+PHOTOS TAKEN FROM AN ANGLE (most real references: three-quarter views, perspective, a table or room behind)
+reference_load is only for drawings or photos shot straight from the front, side or top. For any other photo:
+P1. photo_load the photo. LOOK at the preview: the subject must be tinted green with a yellow edge and nothing else.
+    If not, photo_outline subject_px=[x0, y0, x1, y1] (a box) or outline_px=[[x, y], ...] (trace it, 12-40 points).
+P2. subject_facts with the real size. One photo measures only two directions; the third comes from facts or a second photo.
+P3. Block out the big masses at the real size, one object per part, named for the part (Body, Spout, Handle, Lid).
+    Include every part that breaks the symmetry (a spout, a handle, a door): the camera is found from the outline, and
+    a symmetric blob fits several camera angles equally well.
+P4. photo_outline parts={&quot;spout&quot;: [[x, y], ...], &quot;handle&quot;: [...]} for two to four distinctive parts, named like the
+    objects. They tell photo_match_camera which side it is looking at, and photo_compare then scores each part.
+P5. photo_match_camera. Read description (&quot;camera on the front-right side, 20 degrees above, 50 mm lens&quot;). Then
+    photo_compare and LOOK at the ghost image (photo | model from that camera | model over photo). If the model is seen
+    from the wrong side or mirrored, solve again with view_hint, yaw, or landmarks ({world, px} pairs you are sure of).
+P6. photo_fit moves and resizes the parts (keeping their shapes) and refines the camera until the outline and the
+    marked parts match, holding the real size from subject_facts. LOOK at photo_compare's ghost afterwards and at
+    render_contact_sheet: one photo cannot see depth, so restore if a part went somewhere the photo does not show.
+    Then loop: fix what photo_compare reports, largest first. regions give the object responsible, the world point and how
+    many meters are too much or missing; parts give a move in meters and a scale factor. Compare again.
+    After big proportion changes solve the camera again: the camera is only as good as the model it was fitted to.
+P7. Place parts where the photo shows them: photo_point px=[[x, y]] onto=model (on the surface), onto=symmetry (the
+    middle plane x = 0) or onto=ground gives the world point under a pixel.
+P8. Once the outline matches (IoU &gt;= 0.85), line_compare finds creases, seams, steps and part boundaries the photo has
+    and the model lacks (and hard edges the photo does not show). Check each in the photo: colour changes and
+    reflections are lines too.
+P9. Several photos of the same object: load and solve each one; the model must match all of them.
+P10. Colour: texture_project reference=&lt;photo&gt; projects the photo through its camera (labels, prints, patterns).
+    It also bakes the photo's lighting in, so for plain surfaces prefer material_preset with the photo's colour.
+Stop when photo_compare IoU &gt;= 0.9 for every photo and the parts report no move or scale, or three rounds improve
+by less than 0.005 (compare_history). Turn the model (render_contact_sheet) before calling it done.
 Common mistakes: scaling from a wrong subject box; one extruded outline for the whole object; constant thickness;
 detail before the block-out matches; judging cuts in a head-on view; checkering cut as geometry.
 </code></pre>

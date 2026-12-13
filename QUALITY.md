@@ -89,6 +89,38 @@ Full lists with evidence are in `benchmark/scores.json` under each run's `checkl
 5. A quad retopology helper (remesh to a target face count with a silhouette check).
 6. Per-loop benchmark rounds, which this pass did not do.
 
+## 0.12.0: modelling from photos taken at an angle
+
+**Briefs.** Four new briefs in `benchmark/briefs_photo/` (kettle, watering can, spray bottle, bar stool), each one
+photo of a hidden object shot at an angle on a wall-and-table background with a shadow, with its real size in the
+brief. The hidden objects, cameras and the scorer stay out of the repository so builders cannot see them.
+
+**Score.** Each result is aligned to the hidden object (centre, floor, best of four turns) and its outline compared
+(IoU) through the photo's true camera, and from front, side, top and the opposite three-quarter view, which the
+photo never shows.
+
+| Brief | 0.11.0 photo | 0.11.0 hidden views | new photo | new hidden views |
+|---|---|---|---|---|
+| Kettle | 0.80 | 0.85 | 0.76 | 0.80 |
+| Watering can | 0.63 | 0.76 | 0.65 | 0.69 |
+
+One Haiku run per brief and version, same prompt as every other benchmark, no mention of the new tools. **The new
+tools did not help these runs.** Why: the automatic cut-out failed on the photos (IoU 0.28 against the true outline
+for the watering can), so the camera was fitted to the wrong outline, and the kettle builder traced the outline by
+hand. The other two briefs were not run.
+
+**Fixed after the runs, measured without builders.**
+
+| Photo | Cut-out IoU before | after |
+|---|---|---|
+| Kettle | 0.91 | 0.99 |
+| Watering can | 0.28 | 0.97 |
+| Spray bottle | 0.20 | 0.97 |
+| Bar stool | 0.11 | 0.94 |
+
+`photo_fit` (fits the parts' sizes and places to the photo) also came after the runs. Neither has been measured with
+builders yet, so whether a builder now ends up closer to the object is open.
+
 ## 0.3.0: fixes for the weak spots above
 
 Each of the six tool-level items in "What still looks weak" was worked on. What was done, and what the evidence shows:

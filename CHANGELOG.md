@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.12.0 (2026-12-13)
+
+Modelling from ordinary photos. Until now a reference had to be a drawing or a photo shot straight from the front,
+side or top; most real references are three-quarter shots with perspective and a room behind. Seven new tools and
+changes to five existing ones handle them.
+
+- **`photo_load`** cuts the subject out of the photo. A new cut estimates the background behind every pixel from the
+  image's edges (a wall that darkens downward, a table below a horizon) and treats a darker copy of the ground as
+  shadow. On four test product shots it matches the true outline at IoU 0.99, 0.97, 0.97 and 0.94, where the cut
+  available before scored 0.91, 0.28, 0.20 and 0.11. `photo_outline` takes a box, a traced outline, or named parts.
+- **`photo_match_camera`** finds where the camera stood (yaw, pitch, roll, distance, lens, shift) by fitting the
+  block-out to the photo's outline from many starting angles. Mirror-image views are told apart by the floor, by
+  marked parts and by `view_hint`; `landmarks` pins points you are sure of. On a test kettle shot at yaw 35 and pitch
+  22 it finds yaw 33 and pitch 22.
+- **`photo_compare`** renders the model through the solved camera: overlap score, the regions that are missing or
+  extra with the object responsible, the world point and the thickness in meters, a move and scale for every marked
+  part, and a three-panel ghost image (photo, model from that camera, model over photo). `silhouette_compare` uses it
+  for photos.
+- **`photo_fit`** moves and resizes each part (keeping its shape) and refines the camera until the outline and the
+  marked parts match, holding the real size from `subject_facts`.
+- **`photo_point`** turns a pixel into a point on the model, the ground or the middle plane, and a 3D point into a
+  pixel. **`line_compare`** finds creases, seams and steps that the photo or drawing has and the model lacks.
+- `texture_project` projects a photo through its solved camera, with occlusion. `reference_load` takes a traced
+  `outline_px`. The block-out and forms gates check photos too, and the reference guide has a photo method.
+- 14 new tests.
+
+**Measured with builders: no gain yet.** Haiku built two of the four new photo briefs on 0.11.0 and on the new tools
+(one run each), and every result was scored against the hidden true object, through the photo's camera and from
+four views the builder never saw. The new tools did not do better: kettle 0.80 / 0.85 (photo / hidden views) on
+0.11.0 against 0.76 / 0.80, watering can 0.63 / 0.76 against 0.65 / 0.69. Reading the runs showed why: the automatic
+cut had failed on those photos, so the camera was solved against a wrong outline (one builder stopped at 0.69) and
+another had to trace the outline by hand. The new cut and `photo_fit` above came after those runs and have not been
+measured with builders. QUALITY.md has the details.
+
 ## 0.11.0 (2026-12-12)
 
 Anatomy, reflections and car feature lines, aimed at the three weaknesses reviewers named most in 0.10.0. Measured the

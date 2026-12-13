@@ -214,7 +214,7 @@ def _gate(stage, d, objs, a):
         dims = [x for x in reqs["items"] if (x.get("check") or {}).get("type") == "dimension"]
         add("real size known", "pass" if dims else "warn", "%d requirements carry a dimension check" % len(dims),
             None if dims else {"note": "give the overall size a check: {\"type\": \"dimension\", \"axis\": \"z\", \"value\": 0.3}"})
-        refs = [o for o in core.scene_objects() if o.get("mf_ref")]
+        refs = [o for o in core.scene_objects() if o.get("mf_ref") or (o.type == "CAMERA" and o.get("mf_photo"))]
         add("reference", "pass" if refs else "warn", "%d reference images loaded" % len(refs) if refs else "no reference image: fine without one, but picture the front, side and top")
         return out
     if not objs:
@@ -252,14 +252,8 @@ def _gate(stage, d, objs, a):
         early = [o.name for o in objs if any(m.type == "BEVEL" for m in o.modifiers)]
         add("no detail yet", "warn" if early else "pass",
             "bevels already on %s: fine for a kit, otherwise settle proportions first" % early[:6] if early else "primary forms only")
-        if a.get("reference"):
-            try:
-                sc = core.run("silhouette_compare", reference=a["reference"], objects=[o.name for o in objs], log=False)
-                iou = sc.get("iou")
-                add("matches the reference", "pass" if iou is not None and iou >= 0.8 else "fail", "silhouette IoU %s (want 0.8 at blockout)" % iou,
-                    None if iou is not None and iou >= 0.8 else {"tool": "silhouette_compare", "args": {"reference": a["reference"]}})
-            except ToolError as e:
-                add("matches the reference", "warn", "could not compare: %s" % e.message)
+    if stage in ("blockout", "forms"):
+        _reference_gate(a, stage, objs, add)
     drift_from = {"forms": ("blockout", 0.75, 0.6), "details": ("forms", 0.9, 0.85), "surface": ("details", 0.95, 0.9), "finish": ("details", 0.95, 0.9)}
     if stage in drift_from:
         src, good, bad = drift_from[stage]
@@ -460,3 +454,27 @@ def build_stage(a):
             del core.scene()[KEY]
         return {"stage": None, "next": "build_stage action=start to begin again."}
     raise ToolError("BAD_ARGUMENT", "Unknown action %r" % act)
+
+
+def _reference_gate(a, stage, objs, add):
+    """Every loaded reference drawing and photo must match the model's outline: 0.8 at block-out, 0.85 for forms
+    (photos 0.05 lower: a perspective outline from a solved camera is never pixel-exact)."""
+    names = [a["reference"]] if a.get("reference") else \
+        [o.name for o in core.scene_objects() if o.get("mf_ref") or (o.type == "CAMERA" and o.get("mf_photo"))]
+    want = {"blockout": 0.8, "forms": 0.85}[stage]
+    for name in names[:6]:
+        o = core.scene().objects.get(name)
+        photo = o is not None and o.type == "CAMERA" and o.get("mf_photo")
+        need = want - (0.05 if photo else 0.0)
+        if photo and not o.get("mf_solved"):
+            add("matches %s" % name, "fail", "the photo's camera is not solved yet",
+                {"tool": "photo_match_camera", "args": {"photo": name}})
+            continue
+        try:
+            sc = core.run("silhouette_compare", reference=name, objects=[x.name for x in objs], log=False)
+            iou = sc.get("iou")
+            ok = iou is not None and iou >= need
+            add("matches %s" % name, "pass" if ok else "fail", "outline IoU %s (want %.2f at %s)" % (iou, need, stage),
+                None if ok else {"tool": "photo_compare" if photo else "silhouette_compare", "args": {"photo" if photo else "reference": name}})
+        except ToolError as e:
+            add("matches %s" % name, "warn", "could not compare: %s" % e.message)

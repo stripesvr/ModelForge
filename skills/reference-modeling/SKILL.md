@@ -1,6 +1,6 @@
 ---
 name: reference-modeling
-description: Build a 3D model in Blender from reference images with the ModelForge MCP tools. Use when the user supplies front, side, top or other reference images (or a description plus images) and wants a model that matches them, or asks to model, sculpt or fix a model "from reference". Covers inventory, scale calibration, block-out, the compare-and-fix loop, sculpting, and the finish checks.
+description: Build a 3D model in Blender from reference images with the ModelForge MCP tools. Use when the user supplies front, side, top or other reference images, or ordinary photos taken from any angle (or a description plus images) and wants a model that matches them, or asks to model, sculpt or fix a model "from reference". Covers inventory, scale calibration, block-out, the compare-and-fix loop, sculpting, and the finish checks.
 ---
 
 # Modeling from reference images
@@ -104,6 +104,25 @@ remaining regions instead of grinding. `compare_history` gives the whole log for
 Also look from where the references do not: `render_view` with `view: "three_quarter"` and
 `mode: "clay"` (form), `"normals"` (shading errors, flipped faces), or `render_contact_sheet`. Silhouettes
 say nothing about surfaces facing the camera.
+
+## 4b. Photos taken from an angle
+
+`reference_load` is for drawings and photos shot straight from the front, side or top. A three-quarter photo, a
+product shot on a table or a phone picture goes through the photo tools instead:
+
+1. `photo_load`, then look at the preview: only the subject should be tinted. If not, `photo_outline` with
+   `subject_px` (a box) or `outline_px` (a traced outline).
+2. `subject_facts` with the real size, then block out every part at that size, including the parts that break the
+   symmetry (spout, handle, door): the camera is found from the outline.
+3. `photo_outline parts={...}` for two to four distinctive parts, named like the objects.
+4. `photo_match_camera`, then `photo_compare` and look at the ghost image. Wrong side or mirrored: solve again with
+   `view_hint`, `yaw` or `landmarks`.
+5. `photo_fit` to fit the parts' sizes and places, then the loop of section 4 with `photo_compare` in place of
+   `silhouette_compare`. Check the depth with `render_contact_sheet`: one photo cannot see it.
+6. `photo_point` turns a pixel into a 3D point, `line_compare` finds missing creases and seams, and
+   `texture_project reference=<photo>` projects the photo's colours.
+
+Stop when `photo_compare` scores 0.9 or more for every photo and the parts report no move or scale.
 
 ## 5. Choosing tools
 

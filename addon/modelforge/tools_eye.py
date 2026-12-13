@@ -287,7 +287,7 @@ def _engine_chain(mode, engine):
         if named[engine] is None:
             raise ToolError("ENGINE_UNAVAILABLE", "Engine %r is not available in this Blender" % engine)
         return [named[engine]]
-    if mode == "albedo":
+    if mode in ("albedo", "ids"):
         return ["BLENDER_WORKBENCH"]
     if mode == "shaded":
         chain = [ee, "BLENDER_WORKBENCH", "CYCLES"]
@@ -320,7 +320,7 @@ def _override_material(mode):
 
 
 def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs=None, isolate=False,
-                   perspective_lens=None, clip_end=1000.0, poses=None):
+                   perspective_lens=None, clip_end=1000.0, poses=None, shift=None):
     """Render through a throwaway scene so the user's scene settings are never touched."""
     core.ensure_object_mode()
     src = core.scene()
@@ -359,6 +359,10 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
         if perspective_lens:
             camd.type = "PERSP"
             camd.lens = perspective_lens
+            camd.sensor_fit = "AUTO"
+            camd.sensor_width = 36.0
+            if shift:
+                camd.shift_x, camd.shift_y = float(shift[0]), float(shift[1])
         else:
             camd.type = "ORTHO"
             camd.ortho_scale = ortho_scale
@@ -373,7 +377,9 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
         temp.world = world
         r = temp.render
         r.resolution_x, r.resolution_y, r.resolution_percentage = int(res[0]), int(res[1]), 100
-        r.film_transparent = mode in ("silhouette", "albedo")
+        r.film_transparent = mode in ("silhouette", "albedo", "ids")
+        if mode in ("ids", "normals", "silhouette", "albedo"):
+            r.dither_intensity = 0.0           # analysis renders: noise would read as edges and colours
         r.use_file_extension = False
         try:
             r.image_settings.file_format = "PNG"
@@ -401,6 +407,11 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
                     if mode == "silhouette":
                         sh.light, sh.color_type = "FLAT", "SINGLE"
                         sh.single_color = (1, 1, 1)
+                        temp.display.render_aa = "OFF"
+                    elif mode == "ids":         # every object in its own flat colour (object.color), set by the caller
+                        sh.light, sh.color_type = "FLAT", "OBJECT"
+                        sh.show_cavity = False
+                        sh.show_object_outline = False
                         temp.display.render_aa = "OFF"
                     elif mode == "albedo":      # textures and material colours exactly as authored, no lighting
                         sh.light, sh.color_type = "FLAT", "TEXTURE"
@@ -662,6 +673,9 @@ _MASK_CACHE = {}
 
 def get_ref(name):
     o = core.get_obj(name, required=True)
+    if o.type == "CAMERA" and o.get("mf_photo"):
+        raise ToolError("PHOTO_NOT_DRAWING", "%r is a photo, not an orthographic reference" % o.name,
+                        hint="Use the photo_ tools for it: photo_match_camera, photo_compare, photo_point, line_compare.")
     if not o.get("mf_ref"):
         refs = [x.name for x in core.scene_objects() if x.get("mf_ref")]
         raise ToolError("NOT_A_REFERENCE", "%r is not a loaded reference" % o.name, hint="References: %s" % refs)
@@ -671,11 +685,13 @@ def get_ref(name):
 def ref_mask(ref):
     img = ref.data
     crop = list(ref["mf_subject_px"]) if ref.get("mf_subject_px") is not None else None
-    key = (img.filepath, tuple(img.size), tuple(crop) if crop else None)
+    outline = ref.get("mf_outline")
+    key = (img.filepath, tuple(img.size), tuple(crop) if crop else None, outline)
     hit = _MASK_CACHE.get(ref.name)
     if hit and hit[0] == key:
         return hit[1], hit[2]
-    mask, info = extract_silhouette(image_to_array(img), crop)
+    from . import tools_photo
+    mask, info = tools_photo.subject_mask(image_to_array(img), json.loads(outline) if outline else None, crop)
     _MASK_CACHE[ref.name] = (key, mask, info)
     return mask, info
 
@@ -751,6 +767,8 @@ def reference_load(a):
     ref.hide_select = True
     if a.get("subject_px") is not None:
         ref["mf_subject_px"] = _subject_px(a["subject_px"], iw, ih)
+    if a.get("outline_px"):
+        ref["mf_outline"] = json.dumps(a["outline_px"])
     h = a["height"]
     _apply_ref_size(ref, h * iw / ih, h)
     cam_name = None
@@ -785,6 +803,12 @@ def reference_calibrate(a):
     if a.get("subject_px") is not None:
         ref["mf_subject_px"] = _subject_px(a["subject_px"], iw, ih)
         core.STATE.get("compare_log", {}).pop(ref.name, None)          # earlier comparisons used another outline
+    if a.get("outline_px") is not None:
+        if a["outline_px"]:
+            ref["mf_outline"] = json.dumps(a["outline_px"])
+        elif "mf_outline" in ref:
+            del ref["mf_outline"]
+        core.STATE.get("compare_log", {}).pop(ref.name, None)
     mask, info = ref_mask(ref)
     assumption = None
     if a.get("pixel_a") is not None and a.get("pixel_b") is not None:
@@ -863,9 +887,21 @@ def reference_list(a):
             have = p if p in axes else q
             other = q if have == p else p
             notes.append("No %s view: assuming it mirrors the %s view (symmetry)." % (other, have))
-    if not refs:
+    photos = []
+    for o in core.scene_objects():
+        if o.type == "CAMERA" and o.get("mf_photo"):
+            try:
+                p = json.loads(o.get("mf_pose") or "{}")
+            except ValueError:
+                p = {}
+            photos.append({"photo": o.name, "filepath": o["mf_path"], "image_size": list(o["mf_size"]), "camera_solved": bool(o.get("mf_solved")),
+                           "pose": p or None, "parts": sorted(json.loads(o.get("mf_parts") or "{}"))})
+    if photos and not refs:
+        notes = ["Photos only: one photo measures two directions; take the third from subject_facts or a second photo."]
+        missing = []
+    elif not refs:
         notes = ["No references loaded."]
-    return {"references": refs, "missing_views": missing, "notes": notes}
+    return {"references": refs, "photos": photos, "missing_views": missing, "notes": notes}
 
 
 @tool("reference_remove")
@@ -896,6 +932,13 @@ def _verdict(entries, threshold):
 
 @tool("silhouette_compare")
 def silhouette_compare(a):
+    o = core.scene().objects.get(a["reference"] or "")
+    if o is not None and o.type == "CAMERA" and o.get("mf_photo"):   # a photo: compare through its solved camera
+        from . import tools_photo
+        return tools_photo.photo_compare({"photo": o.name, "objects": a.get("objects"), "resolution": a["resolution"],
+                                          "max_regions": a["max_regions"], "threshold": a["threshold"], "log": a["log"],
+                                          "label": a.get("label"), "filepath": a.get("filepath"), "ghost": False,
+                                          "part_objects": None})
     ref = get_ref(a["reference"])
     objs = core.get_objs(a.get("objects"))
     right, up, d, center, ww, wh = ref_geometry(ref)

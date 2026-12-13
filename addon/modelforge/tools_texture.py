@@ -708,7 +708,23 @@ def texture_project(a):
     w, h = img.size
     tm = texel_map(o, w, h)
     smask = None
+    photo = None
     if a.get("reference"):
+        from . import tools_photo as ph
+        cand_obj = core.scene().objects.get(a["reference"])
+        if ph.is_photo(cand_obj):
+            photo = cand_obj
+    if photo is not None:
+        if not photo.get("mf_solved"):
+            raise ToolError("CAMERA_NOT_SOLVED", "Solve the photo's camera before projecting it",
+                        hint="photo_match_camera photo=%r, then check photo_compare." % photo.name)
+        pr, pu, pb, ppos, plens, pshift, piw, pih = ph.photo_geometry(photo)
+        pmask, pinfo, src = ph.photo_mask(photo)
+        smask = pmask if (a["use_silhouette"] and pinfo.get("extractable")) else None
+        source = photo.name
+        right = up = d = center = None
+        ww = wh = 1.0
+    elif a.get("reference"):
         ref = eye.get_ref(a["reference"])
         right, up, d, center, ww, wh = eye.ref_geometry(ref)
         src = eye.image_to_array(ref.data)
@@ -731,14 +747,24 @@ def texture_project(a):
         source = os.path.basename(path)
     else:
         raise ToolError("MISSING_ARGUMENT", "Pass reference (a loaded reference), or filepath together with view")
-    dn = np.array(d, dtype=np.float64)
-    rn, un, cn = np.array(right, dtype=np.float64), np.array(up, dtype=np.float64), np.array(center, dtype=np.float64)
     limit = math.cos(math.radians(a["facing_limit_deg"]))
     P = tm["pos"].astype(np.float64)
-    facing = tm["nrm"] @ dn
-    rel = P - cn
-    u = rel @ rn / ww + 0.5
-    v = 0.5 - rel @ un / wh
+    if photo is not None:        # perspective: every texel looks at the camera along its own direction
+        toward = ppos[None, None, :] - P
+        tdist = np.linalg.norm(toward, axis=-1)
+        dirs = toward / np.maximum(tdist, 1e-9)[..., None]
+        facing = (tm["nrm"] * dirs).sum(-1)
+        qx, qy, qok, _ = ph.project(P.reshape(-1, 3), pr, pu, pb, ppos, plens, pshift, piw, pih)
+        u = (qx / piw).reshape(P.shape[:2])
+        v = (qy / pih).reshape(P.shape[:2])
+        facing = np.where(qok.reshape(P.shape[:2]), facing, -1.0)
+    else:
+        dn = np.array(d, dtype=np.float64)
+        rn, un, cn = np.array(right, dtype=np.float64), np.array(up, dtype=np.float64), np.array(center, dtype=np.float64)
+        facing = tm["nrm"] @ dn
+        rel = P - cn
+        u = rel @ rn / ww + 0.5
+        v = 0.5 - rel @ un / wh
     cand = tm["valid"] & (facing > limit) & (u >= 0) & (u <= 1) & (v >= 0) & (v <= 1)
     sh, sw = src.shape[:2]
     fx = np.clip(u * sw - 0.5, 0, sw - 1)
@@ -756,13 +782,18 @@ def texture_project(a):
         eps = max(1e-5, (hi - lo).length * 2e-4)
         stride = max(1, int(math.ceil(math.sqrt(len(ys) / 120000.0))))
         vis = np.ones((h, w), dtype=bool)
-        dv = Vector(d)
+        dv = Vector(d) if photo is None else None
         nrm = tm["nrm"]
         for y, x in zip(ys.tolist(), xs.tolist()):
             if (y % stride) or (x % stride):
                 continue
-            org = Vector(P[y, x]) + Vector(nrm[y, x]) * eps + dv * eps
-            vis[y:y + stride, x:x + stride] = not sc.ray_cast(dg, org, dv)[0]
+            if photo is None:
+                org = Vector(P[y, x]) + Vector(nrm[y, x]) * eps + dv * eps
+                vis[y:y + stride, x:x + stride] = not sc.ray_cast(dg, org, dv)[0]
+            else:
+                dvp = Vector(dirs[y, x])
+                org = Vector(P[y, x]) + Vector(nrm[y, x]) * eps + dvp * eps
+                vis[y:y + stride, x:x + stride] = not sc.ray_cast(dg, org, dvp, distance=float(tdist[y, x]))[0]
         keep = vis[ys, xs]
         ys, xs = ys[keep], xs[keep]
         if not len(ys):

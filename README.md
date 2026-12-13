@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 167 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 174 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 167, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 174, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -108,6 +108,12 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 - **From reference images**: `subject_facts` records the real size and flags guesses; `shape_section` gives
   extruded parts a real cross-section; `silhouette_compare` scores the shape per view and says where it is
   wrong; `surface_pattern` puts checkering, ribs and stippling in the normal map.
+- **From ordinary photos** taken at an angle, with a room or table behind: `photo_load` cuts the subject out,
+  `photo_match_camera` finds where the camera stood (angle, lens, distance) by fitting the block-out to the
+  outline, and `photo_compare` then shows the model through that camera over the photo and says which part is
+  too big, too small or in the wrong place, in meters. `photo_fit` moves and resizes the parts to match,
+  `photo_point` turns a pixel into a 3D point, `line_compare` finds creases and seams the model lacks, and
+  `texture_project` projects the photo's colours through the solved camera.
 - **Texturing**: paint by 3D position (`texture_fill`, `texture_paint`), project reference images onto the
   model (`texture_project`), procedural materials, PBR maps, baking; `color_compare` scores the colours
   against a reference and returns the exact paint call that fixes each wrong area.
@@ -196,6 +202,9 @@ With Blender open and the tab showing "Listening":
    each part its cross-section, and then loops: compare, fix the biggest mismatch, compare again, until each
    view scores 0.92 or the score stops improving. Detail tools stay locked until the outline scores 0.85.
 
+   A photo taken from any angle works too ("Model this kettle from kettle.jpg, it is 24 cm tall"): Claude finds
+   the camera from the photo and compares the model through it.
+
 To undo anything Claude did, ask it to restore a checkpoint, or call `modelforge call restore`.
 
 ### Without opening Blender
@@ -267,7 +276,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (376 tests) | every geometry, scene, modifier, UV, material, render, reference, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (390 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |
@@ -387,7 +396,8 @@ traceback. `modelforge call tool_log` shows the last calls. Start with the code.
 | Black or empty image | The objects are hidden from render, or `objects` names something that is not a mesh. `scene_summary` shows visibility. |
 | `shaded` renders are slow | That mode uses EEVEE with materials. `clay`, `normals` and `silhouette` use Workbench and take a fraction of a second. |
 | `silhouette_compare` gives a low score on a model that looks right | The reference is at the wrong scale or position. Run `reference_calibrate` again and check `extents.delta`, which shows the offset on each side in meters. |
-| Reference loaded but `extractable: false` | The image has no clean outline: busy background, or the subject touches the border. Give it a plain background or an alpha channel. The view can still be judged by eye. |
+| Reference loaded but `extractable: false` | The image has no clean outline: busy background, or the subject touches the border. Draw a box with `subject_px`, or trace it with `outline_px` (on `reference_load` or `photo_outline`). |
+| `photo_match_camera` shows the model from the wrong side | A symmetric block-out fits mirrored views equally well. Block out the parts that break the symmetry (spout, handle), mark them with `photo_outline parts=`, or pass `view_hint`. |
 | Golden render tests fail on another machine | Different Blender versions and GPUs shade slightly differently. Look at the images in `tests/_artifacts`; if they are right, regenerate with `MODELFORGE_UPDATE_GOLDEN=1`. |
 
 ### Installing

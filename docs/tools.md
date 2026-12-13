@@ -2,7 +2,7 @@
 
 Generated from `schema/tools.json` (schema version 0.9.0) by `python scripts/build.py`. Do not edit by hand.
 
-167 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+174 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -33,7 +33,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Modifiers**: [`modifier_add`](#modifier_add), [`modifier_configure`](#modifier_configure), [`modifier_apply`](#modifier_apply), [`modifier_reorder`](#modifier_reorder), [`modifier_remove`](#modifier_remove)
 - **UVs and materials**: [`uv_unwrap`](#uv_unwrap), [`material_create`](#material_create), [`material_assign`](#material_assign)
 - **Sculpting**: [`sculpt_mode`](#sculpt_mode), [`sculpt_dyntopo`](#sculpt_dyntopo), [`multires_setup`](#multires_setup), [`voxel_remesh`](#voxel_remesh), [`sculpt_stroke`](#sculpt_stroke), [`sculpt_mask`](#sculpt_mask)
-- **Reference images**: [`reference_load`](#reference_load), [`reference_calibrate`](#reference_calibrate), [`subject_facts`](#subject_facts), [`reference_list`](#reference_list), [`reference_remove`](#reference_remove), [`camera_preset`](#camera_preset)
+- **Reference images**: [`reference_load`](#reference_load), [`reference_calibrate`](#reference_calibrate), [`subject_facts`](#subject_facts), [`reference_list`](#reference_list), [`reference_remove`](#reference_remove), [`camera_preset`](#camera_preset), [`photo_load`](#photo_load), [`photo_outline`](#photo_outline), [`photo_match_camera`](#photo_match_camera), [`photo_compare`](#photo_compare), [`photo_fit`](#photo_fit), [`photo_point`](#photo_point), [`line_compare`](#line_compare)
 - **Rendering and comparison**: [`render_view`](#render_view), [`viewport_capture`](#viewport_capture), [`silhouette_compare`](#silhouette_compare), [`compare_history`](#compare_history), [`render_contact_sheet`](#render_contact_sheet), [`color_compare`](#color_compare), [`animation_contact_sheet`](#animation_contact_sheet)
 - **Checkpoints and log**: [`checkpoint`](#checkpoint), [`restore`](#restore), [`checkpoint_list`](#checkpoint_list), [`tool_log`](#tool_log)
 - **Files**: [`save_blend`](#save_blend), [`export_model`](#export_model), [`render_final`](#render_final), [`import_model`](#import_model)
@@ -1481,7 +1481,7 @@ Clear, fill or invert the sculpt mask.
 
 ### reference_load
 
-Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view.
+Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.
 
 *changes the scene (checkpointed)*
 
@@ -1495,6 +1495,7 @@ Attach a reference image to an orthographic view as an image empty. The image is
 | `opacity` | number |  | `0.5` | Display opacity. |
 | `camera_background` | boolean |  | `false` | Also add it as the background image of a matching orthographic camera. |
 | `subject_px` | [number, number, number, number] |  |  | Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text. |
+| `outline_px` | list of [number, number] |  |  | The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it. |
 
 **Returns:** {reference, axis, image_size:[w,h], world_size:[w,h], center, silhouette:{extractable, method, coverage, bbox_px, aspect, parts, stray_fraction, bbox_world}, inventory_note, check}
 
@@ -1521,6 +1522,7 @@ Rescale a reference so a known measurement matches. Give two image pixels and th
 | `ground` | boolean |  | `true` | For front, back and side views, move the image so the silhouette's bottom sits on Z=0 and its horizontal center on the axis. |
 | `apply_to_all` | boolean |  | `false` | Apply the same meters-per-pixel scale to every loaded reference. |
 | `subject_px` | [number, number, number, number] |  |  | Where the subject is in the image, [x0, y0, x1, y1] in pixels from the top-left. Give it when the automatic box (silhouette.bbox_px) includes glow, shadow or text. |
+| `outline_px` | list of [number, number] |  |  | The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it. |
 
 **Returns:** {reference, meters_per_pixel, world_size:[w,h], center, measured_px, target_length, assumption, subject_px, subject_aspect, also_scaled:[names]}
 
@@ -1565,7 +1567,7 @@ Inventory of loaded references: view, resolution, world size, whether a clean si
 
 No arguments.
 
-**Returns:** {references:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
+**Returns:** {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
 
 **Example:**
 
@@ -1612,6 +1614,182 @@ Create or update a camera for a standard view, framed to the given objects. Orth
 
 ```json
 {"tool": "camera_preset", "args": {"view": "three_quarter", "objects": ["Cube"]}}
+```
+
+### photo_load
+
+Load an ordinary photograph as a reference: any angle, perspective, a busy or uneven background. It becomes a camera object holding the picture (look through it to see the photo behind the model). The subject is cut out automatically (transparency, a plain background, or colour segmentation inside subject_px) and a preview shows the cut. Use reference_load instead only for drawings or photos taken straight from the front, side or top. Next: block out the model at its real size, then photo_match_camera.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `filepath` | string | yes |  | Path to the photo. |
+| `name` | string |  |  | Name for the photo. Default Photo_<file name>. |
+| `subject_px` | [number, number, number, number] |  |  | Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it. |
+| `outline_px` | list of [number, number] |  |  | The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it. |
+| `lens` | number |  |  | Focal length in mm (35 mm equivalent) when known: phones about 26, product shots 70-150. Default: solved by photo_match_camera. |
+
+**Returns:** {photo, image_size, subject:{method, extractable, bbox_px, aspect, coverage}, preview, solved, next, warning}
+
+**Example:**
+
+```json
+{"tool": "photo_load", "args": {"filepath": "C:/refs/kettle.jpg", "subject_px": [120, 80, 980, 900]}}
+```
+
+### photo_outline
+
+Correct a photo's subject cut-out, and mark parts in it. subject_px limits the cut to a box; outline_px replaces it with a traced polygon. parts names regions of the photo by what they are ({"spout": [[x, y], ...], "handle": [...]}): photo_compare then scores each part against the objects named after it, and says how far to move or scale it. Returns a preview with the cut and the parts coloured in.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `photo` | string |  |  | Photo name (from photo_load). May be left out when only one photo is loaded. |
+| `subject_px` | [number, number, number, number] |  |  | Where the subject is, [x0, y0, x1, y1] in image pixels from the top-left. The cut-out stays inside it. |
+| `outline_px` | list of [number, number] |  |  | The subject traced as a polygon, [[x, y], ...] in image pixels from the top-left (or a list of polygons for a subject in pieces). Overrides the automatic cut-out. 12-40 points is plenty; an empty list removes it. |
+| `parts` | object |  |  | Part name -> polygon [[x, y], ...] in image pixels. Name parts as the model's objects are named (a part matches every object whose name contains it). An empty polygon removes the part. |
+
+**Returns:** {photo, changed, subject, parts:[{part, area_px, inside_subject}], preview}
+
+**Example:**
+
+```json
+{"tool": "photo_outline", "args": {"photo": "Photo_kettle", "parts": {"spout": [[610, 300], [700, 260], [720, 290], [640, 360]]}}}
+```
+
+### photo_match_camera
+
+Find where the camera stood when the photo was taken: yaw, pitch, roll, distance, lens and framing, by fitting the model's outline to the subject's outline (and to landmarks, when given). Needs a rough model at the real size first; the better the block-out, the better the camera, so solve again after big changes. Puts the photo's camera there and reports the pose in words. Outlines of near-symmetric objects match from opposite sides: check the result with photo_compare's ghost image, and pass view_hint, yaw or landmarks when it picked the wrong side.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `photo` | string |  |  | Photo name (from photo_load). May be left out when only one photo is loaded. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `view_hint` | one of `front`, `front_right`, `right`, `back_right`, `back`, `back_left`, `left`, `front_left` |  |  | Roughly where the camera was, named like the views (right = camera on the +X side; the model's front faces -Y). |
+| `yaw` | number |  |  | Known camera yaw in degrees (0 = in front at -Y, 90 = on the +X side); searched +-12. |
+| `pitch` | number |  |  | Known camera height angle in degrees (0 = level, 90 = straight down); searched +-6. |
+| `lens` | number |  |  | Known focal length in mm; held fixed. |
+| `landmarks` | list of object |  |  | Points you are sure of: [{"world": [x, y, z], "px": [x, y]}, ...] or {"object": name, "px": [x, y]} (the object's centre). Four or more pin the camera even when the outline is ambiguous. |
+| `allow_below_floor` | boolean |  | `false` | Allow a camera lower than the model's lowest point (a photo taken from under a table, a hanging object). |
+| `use_silhouette` | boolean |  | `true` | Fit the outline. false = landmarks only (needs 4 or more). |
+| `landmark_weight` | number |  | `1.0` | How much landmarks count against the outline. |
+| `part_weight` | number |  | `0.5` | How much parts marked with photo_outline count against the outline. Marked parts (a spout, a handle, a door) settle which side the photo was taken from. |
+| `part_objects` | object |  |  | Part name -> object names, when the objects are not named after the parts. |
+| `starts` | integer |  | `8` | Different starting angles refined. |
+| `iterations` | integer |  | `140` | Refinement steps per start. |
+
+**Returns:** {photo, pose:{yaw, pitch, roll, distance, lens, shift, target, fit_iou}, description, fit_iou, parts_used, ambiguous, landmark_error_px, warning, note}
+
+**Example:**
+
+```json
+{"tool": "photo_match_camera", "args": {"photo": "Photo_kettle", "view_hint": "front_right"}}
+```
+
+### photo_compare
+
+Compare the model with a photo through its solved camera: outline overlap (IoU), the largest mismatches with the object responsible, where they are in the world, how many meters are too much or missing, and the pixel box to look at in the photo; per-part placement and scale for parts marked with photo_outline. Writes the photo with the difference tinted on it, and a ghost image (the clay model laid over the photo) that shows wrong proportions, positions and angles inside the outline at a glance. silhouette_compare given a photo name does the same.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `photo` | string |  |  | Photo name (from photo_load). May be left out when only one photo is loaded. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `resolution` | integer |  | `512` | Long side of the comparison in pixels. |
+| `max_regions` | integer |  | `6` | Mismatch regions to report. |
+| `threshold` | number |  | `0.92` | IoU at which the photo counts as matched. |
+| `ghost` | boolean |  | `true` | Also write the clay model over the photo. |
+| `part_objects` | object |  |  | Part name -> object names, when the objects are not named after the parts. |
+| `label` | string |  |  | Note stored with this iteration in the log. |
+| `log` | boolean |  | `true` | Record this call in the iteration log (compare_history). |
+| `filepath` | string |  |  | Overlay PNG path. |
+
+**Returns:** {photo, iou, iteration, reached_threshold, flattened, done, regions:[{kind, area_fraction, photo_px, object, world, thickness_m, size_m, fix}], parts:[{part, objects, iou, move_m, move_length_m, scale, fix}], overlay, ghost, note, warning}
+
+**Example:**
+
+```json
+{"tool": "photo_compare", "args": {"photo": "Photo_kettle"}}
+```
+
+### photo_fit
+
+Fit the block-out to a photo automatically: moves and resizes each part (along X, Y and Z, keeping its shape) and refines the photo's camera, until the model's outline and its marked parts match the photo, while the overall size stays at the real size recorded with subject_facts. Use it once the parts exist and the camera is solved, before shaping details; then look at photo_compare's ghost and reshape what sizes and places cannot fix. Parts centred on the middle plane x = 0 stay centred.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `photo` | string |  |  | Photo name (from photo_load). May be left out when only one photo is loaded. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `lock` | list of string |  |  | Objects to leave where they are (already measured, or exact). |
+| `sweeps` | integer |  | `3` | Passes over all parts. |
+| `iterations` | integer |  | `60` | Refinement steps per part and pass. |
+| `max_scale_change` | number |  | `1.8` | Largest factor a part may grow or shrink by along an axis. |
+| `max_move` | number |  | `0.25` | Largest move of a part, as a share of the model's size. |
+| `size_weight` | number |  | `1.0` | How firmly the overall size is held to the real size. |
+| `refine_camera` | boolean |  | `true` | Refine the camera between passes. |
+| `resolution` | integer |  | `192` | Long side of the comparison in pixels. |
+
+**Returns:** {photo, applied, iou_before, iou_after, changes:[{object, scale, move_m}], camera, overall_size_held_to, size_source, note, warning}
+
+**Example:**
+
+```json
+{"tool": "photo_fit", "args": {"photo": "Photo_kettle"}}
+```
+
+### photo_point
+
+Turn picture pixels into world points and world points into pixels. For a solved photo, a pixel becomes a ray from the camera that lands on the model's surface (onto=model), the ground, the symmetry plane x=0, or any plane: use it to place a part where the photo shows it ("the handle starts at pixel 412, 230"). For an orthographic reference it gives the two world coordinates that view measures.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `photo` | string | yes |  | A photo (photo_load) or an orthographic reference (reference_load). |
+| `px` | list of [number, number] |  |  | Pixels [x, y] from the top-left. |
+| `world` | list of [number, number, number] |  |  | World points to project into the picture. |
+| `onto` | one of `model`, `ground`, `symmetry`, `plane` |  | `"model"` | Where a photo pixel's ray lands. |
+| `height` | number |  | `0.0` | onto=ground: height of the ground plane. |
+| `plane` | object |  |  | onto=plane: {"point": [x, y, z], "normal": [x, y, z]}. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+
+**Returns:** {photo, points:[{px, world, object, unknown_axis, in_frame, note}]}
+
+**Example:**
+
+```json
+{"tool": "photo_point", "args": {"photo": "Photo_kettle", "px": [[412, 230]], "onto": "symmetry"}}
+```
+
+### line_compare
+
+Compare the lines inside the outline between a picture and the model: creases, panel seams, steps, part boundaries, window and door edges. Lines are found in the picture and in a normals render of the model from the same view; the result lists picture lines the model lacks (with the object and world point to add them on) and model edges the picture does not show (a hard edge where the real surface is smooth, a seam in the wrong place). Works with a solved photo or an orthographic reference. Picture lines also come from colour changes, reflections and shadows, so look before cutting.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reference` | string | yes |  | A solved photo or an orthographic reference. |
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `resolution` | integer |  | `512` | Long side in pixels. |
+| `tolerance` | number |  | `0.012` | How far apart two lines may be and still match, as a share of the picture's long side. |
+| `percentile` | number |  | `88.0` | Only picture edges stronger than this percentile inside the subject count as lines. |
+| `max_regions` | integer |  | `8` | Missing lines to list. |
+| `filepath` | string |  |  | Overlay PNG path. |
+
+**Returns:** {reference, recall, precision, picture_lines_px, model_lines_px, tolerance_px, missing:[{picture_px, length_m, runs, object, world, fix}], extra:[...], overlay, note}
+
+**Example:**
+
+```json
+{"tool": "line_compare", "args": {"reference": "Photo_kettle"}}
 ```
 
 ## Rendering and comparison
@@ -1673,7 +1851,7 @@ Render the model's silhouette from a reference's view, pixel-aligned with the re
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `reference` | string | yes |  | Reference name. |
+| `reference` | string | yes |  | Reference name, or a photo name (compares through the photo's solved camera, as photo_compare). |
 | `objects` | list of string |  |  | Objects that make up the model. Defaults to all visible meshes. |
 | `resolution` | integer |  | `512` | Long side of the comparison in pixels. |
 | `max_regions` | integer |  | `5` | Mismatch regions to report. |
@@ -2099,7 +2277,7 @@ Project a reference image onto the texture from the direction the reference was 
 |---|---|---|---|---|
 | `object` | string |  |  | Mesh object. Defaults to the active object. |
 | `image` | string |  |  | Texture to change. Defaults to the object's base colour texture. |
-| `reference` | string |  |  | A loaded, calibrated reference to project. |
+| `reference` | string |  |  | A loaded reference, or a photo with a solved camera (photo_match_camera): its colours are projected through the camera that took it, onto the surfaces the photo sees. |
 | `filepath` | string |  |  | Or: an image file, stretched over the object's extent as seen from view. |
 | `view` | one of `front`, `back`, `right`, `left`, `top`, `bottom`, `three_quarter`, `three_quarter_back` |  |  | View the image file is seen from; needed with filepath. |
 | `use_silhouette` | boolean |  | `true` | Only project the subject of the reference, not its background. |
