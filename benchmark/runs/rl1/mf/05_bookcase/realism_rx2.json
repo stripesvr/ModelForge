@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Books are simple boxes with no titles, page edges or cloth texture",
+   "Wood grain texture is stretched and repeats, no real finish variation",
+   "Flat lighting and no depth in the shelf interior"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is stretched and repeated with no visible pores and a plastic sheen",
+   "Books are simple boxes with uniform spines and no titles, page edges or wear",
+   "Soft flat lighting and very clean joinery with no gaps, dust or imperfections"
+  ]
+ }
+]

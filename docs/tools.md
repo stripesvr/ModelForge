@@ -342,6 +342,7 @@ Take a presentable picture of the model in one call: a seamless backdrop, key, f
 | `look` | one of `photo`, `clean` |  | `"photo"` | photo: photographic (Cycles, environment reflections, AgX, depth of field). clean: the older flat studio look (EEVEE, grey world, Standard colour), faster. |
 | `environment` | one of `studio`, `courtyard`, `forest`, `city`, `interior`, `sunrise`, `sunset`, `night` |  | `"studio"` | With look=photo: the surroundings that light the model and show in its reflections (images that ship with Blender). With backdrop=false they are also the background. |
 | `depth_of_field` | boolean |  | `true` | With look=photo: focus on the subject with an aperture that keeps all of it sharp. |
+| `reflection_cards` | boolean |  | `true` | With look=photo: strip softboxes and black flags round the subject that only reflections see, so chrome, glass and gloss paint show crisp light and dark bands as in a product photograph. They do not light the model or appear in the picture. |
 
 **Returns:** {filepath, images:[filepath], resolution, camera, stage_objects, exposure, clipped_fraction, subject_fill:[x, y], mean_color, style, look, engine, warning}
 
@@ -3569,7 +3570,7 @@ Make a finished road vehicle in one call: hatchback, sedan, coupe, suv, van or p
 
 ### create_character
 
-Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0. With realistic proportions (heads_tall 6.5 or more) the head is built from its anatomy (jaw, chin, cheekbones, brow ridge, nose), the eyes are life-size with a clear cornea under eyelids, the lips are shaped, hair is real strands over the scalp, and the clothes end in clean hems and sit just off the skin.
+Make a whole humanoid character in one call, with correct proportions from the head-count canon (realistic 7.5 heads tall, stylised 5.5, chibi 3.5): head on a real neck, shoulders, chest, waist, hips, arms that reach mid-thigh, hands with thumbs, legs and shoes, fused into one smooth skin and reduced to a triangle budget. Coloured by zone (skin, shirt with short or long sleeves, trousers, shoes), with eyes, mouth and hair. Optionally rigged (17 bones with standard names, skinned) and given a looping walk. Front is -Y, feet on z = 0. With realistic proportions (heads_tall 6.5 or more) the body is a real adult's (ribcage, shoulder girdle, chest, arm and leg muscle masses joined smoothly like flesh, a relaxed bent elbow, hands with fingers and thumb, a shirt that hangs from the chest, straight trouser legs, shaped shoes), the head is built from its anatomy (jaw, chin, cheekbones, brow ridge, nose), the eyes are life-size with a clear cornea under eyelids, the lips are shaped, hair is real strands over the scalp, and the clothes end in clean hems and sit just off the skin.
 
 *changes the scene (checkpointed)*
 

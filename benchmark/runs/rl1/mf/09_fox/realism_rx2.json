@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Fur is a smooth gradient shell with spiky artefact clumps on the tail",
+   "Anatomy is blocky with sausage legs and blobby haunches",
+   "Eyes are tiny and look painted on"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body and legs are smooth blobby tubes under a thin fur shell, and the proportions are cartoonish",
+   "Tail ends in jagged spiky white clumps and the chest in mangled blobs",
+   "Fur is clumpy with no fine strands or undercoat, and the eyes are painted circles"
+  ]
+ }
+]

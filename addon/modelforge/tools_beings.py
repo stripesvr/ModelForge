@@ -58,16 +58,157 @@ def mx(p):
         rot = p.k.get("rotation_deg")
         if rot:
             rot = [rot[0], -rot[1], -rot[2]]
-        return Part(p.zone, "sphere", center=c, size=list(p.k["size"]), rotation_deg=rot)
-    a, b = p.k["start"].copy(), p.k["end"].copy()
-    a.x, b.x = -a.x, -b.x
-    return Part(p.zone, "capsule", start=a, end=b, radius=p.k["radius"], end_radius=p.k.get("end_radius", p.k["radius"]))
+        q = Part(p.zone, "sphere", center=c, size=list(p.k["size"]), rotation_deg=rot)
+    else:
+        a, b = p.k["start"].copy(), p.k["end"].copy()
+        a.x, b.x = -a.x, -b.x
+        q = Part(p.zone, "capsule", start=a, end=b, radius=p.k["radius"], end_radius=p.k.get("end_radius", p.k["radius"]))
+    if "blend" in p.k:
+        q.k["blend"] = p.k["blend"]
+    return q
 
 
 def fuse(name, parts, voxel, smooth, base):
     from .tools_kits import run_tool
     r = run_tool("blob_blockout", {"name": name, "parts": [p.spec() for p in parts], "voxel_size": voxel, "smooth": smooth})
     ob = bpy.data.objects[r["object"]]
+    return ob
+
+
+def frame_rot(direction, yref=(0.0, 1.0, 0.0)):
+    """Euler XYZ degrees that turn an ellipsoid's local Z onto direction, its local Y as close to yref as it can be."""
+    z = Vector(direction).normalized()
+    y = Vector(yref)
+    y = (y - z * y.dot(z))
+    y = y.normalized() if y.length > 1e-6 else z.orthogonal().normalized()
+    x = y.cross(z)
+    m = Matrix((x, y, z)).transposed()
+    return [math.degrees(v) for v in m.to_euler("XYZ")]
+
+
+def _part_sdf(p, P):
+    """Signed distance (approximate, never too far) from points P (n, 3) to one part."""
+    import numpy as np
+    if p.kind == "sphere":
+        from mathutils import Euler
+        c = np.array(p.k["center"])
+        r = np.maximum(np.array(p.k["size"], dtype=np.float64) / 2.0, 1e-6)
+        q = P - c
+        if p.k.get("rotation_deg"):
+            R = np.array(Euler([math.radians(v) for v in p.k["rotation_deg"]], "XYZ").to_matrix())
+            q = q @ R                       # into the ellipsoid's own frame
+        k0 = np.linalg.norm(q / r, axis=1)
+        k1 = np.maximum(np.linalg.norm(q / (r * r), axis=1), 1e-9)
+        return k0 * (k0 - 1.0) / k1
+    a, b = np.array(p.k["start"]), np.array(p.k["end"])
+    r0, r1 = p.k["radius"], p.k.get("end_radius", p.k["radius"])
+    ab = b - a
+    t = np.clip(((P - a) @ ab) / max(1e-12, ab @ ab), 0.0, 1.0)
+    return np.linalg.norm(P - (a + t[:, None] * ab), axis=1) - (r0 + (r1 - r0) * t)
+
+
+def _part_box(p, pad):
+    if p.kind == "sphere":
+        h = max(p.k["size"]) / 2.0 + pad
+        c = p.k["center"]
+        return [c.x - h, c.y - h, c.z - h], [c.x + h, c.y + h, c.z + h]
+    a, b = p.k["start"], p.k["end"]
+    r = max(p.k["radius"], p.k.get("end_radius", p.k["radius"])) + pad
+    return [min(a[i], b[i]) - r for i in range(3)], [max(a[i], b[i]) + r for i in range(3)]
+
+
+def sdf_fuse(name, parts, voxel, blend=0.02, smooth=4):
+    """One skin over all the parts, the way flesh lies over muscle: the parts' distance fields are joined with a smooth
+    minimum (each part's own k["blend"], meters, or the default), so they flow into each other with no crease, and the
+    zero surface is meshed with surface nets. blob_blockout's hard union leaves a fold wherever two shapes meet, which
+    reads as a stack of balloons; this reads as one body."""
+    import numpy as np
+    from .quadruped import taubin
+    pad = blend * 2 + voxel * 3
+    los, his = zip(*[_part_box(p, pad) for p in parts])
+    lo = np.min(np.array(los), axis=0)
+    hi = np.max(np.array(his), axis=0)
+    n = np.ceil((hi - lo) / voxel).astype(int) + 1
+    # a grid mirrored about x = 0 gives a mirror-symmetric mesh, which symmetric decimation and posing rely on
+    hx = max(abs(lo[0]), abs(hi[0]))
+    n[0] = int(np.ceil(2 * hx / voxel)) + 1
+    lo[0] = -(n[0] - 1) * voxel / 2.0
+    F = np.full(tuple(n), 1e3, dtype=np.float32)
+    axes = [lo[i] + np.arange(n[i]) * voxel for i in range(3)]
+    for p in parts:
+        k = p.k.get("blend", blend)
+        plo, phi = _part_box(p, k * 1.5 + voxel * 2)
+        i0 = [max(0, int((plo[i] - lo[i]) / voxel)) for i in range(3)]
+        i1 = [min(n[i], int((phi[i] - lo[i]) / voxel) + 2) for i in range(3)]
+        g = np.stack(np.meshgrid(axes[0][i0[0]:i1[0]], axes[1][i0[1]:i1[1]], axes[2][i0[2]:i1[2]], indexing="ij"), -1)
+        sub = F[i0[0]:i1[0], i0[1]:i1[1], i0[2]:i1[2]]
+        d = _part_sdf(p, g.reshape(-1, 3)).reshape(sub.shape).astype(np.float32)
+        if k > 0:
+            h = np.clip(0.5 + 0.5 * (sub - d) / k, 0.0, 1.0)
+            sub[...] = sub * (1 - h) + d * h - k * h * (1 - h)
+        else:
+            np.minimum(sub, d, out=sub)
+    S = F < 0
+    # one vertex per cell the surface passes through, at the mean of its edges' zero crossings
+    cs = tuple(m - 1 for m in n)
+    acc = np.zeros(cs + (3,), dtype=np.float32)
+    cnt = np.zeros(cs, dtype=np.float32)
+    corners = [(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)]
+    edges = [(c0, c1) for c0 in corners for c1 in corners if c0 < c1 and sum(abs(c0[t] - c1[t]) for t in range(3)) == 1]
+
+    def cslice(c):
+        return tuple(slice(c[t], c[t] + cs[t]) for t in range(3))
+    for c0, c1 in edges:
+        f0, f1 = F[cslice(c0)], F[cslice(c1)]
+        m = (f0 < 0) != (f1 < 0)
+        t = np.where(m, f0 / np.where(m, f0 - f1, 1.0), 0.0)
+        for ax in range(3):
+            acc[..., ax] += np.where(m, c0[ax] + t * (c1[ax] - c0[ax]), 0.0)
+        cnt += m
+    active = cnt > 0
+    idx = np.full(cs, -1, dtype=np.int64)
+    idx[active] = np.arange(int(active.sum()))
+    ci = np.argwhere(active)
+    verts = lo + (ci + acc[active] / cnt[active][:, None]) * voxel
+    quads = []
+    for ax in range(3):
+        o = [1 if t == ax else 0 for t in range(3)]
+        e = S[tuple(slice(0, n[t] - o[t]) for t in range(3))] != S[tuple(slice(o[t], n[t]) for t in range(3))]
+        pts = np.argwhere(e)
+        keep = np.ones(len(pts), dtype=bool)
+        for t in range(3):
+            if t != ax:
+                keep &= (pts[:, t] >= 1) & (pts[:, t] <= n[t] - 2)
+        pts = pts[keep]
+        u, v = [t for t in range(3) if t != ax]
+        cells = []
+        for du, dv in ((1, 1), (0, 1), (0, 0), (1, 0)):
+            c = pts.copy()
+            c[:, u] -= du
+            c[:, v] -= dv
+            cells.append(idx[c[:, 0], c[:, 1], c[:, 2]])
+        q = np.stack(cells, 1)
+        inside = S[pts[:, 0], pts[:, 1], pts[:, 2]]
+        q[inside] = q[inside][:, ::-1]
+        if ax == 1:
+            q = q[:, ::-1]
+        quads.append(q[(q >= 0).all(1)])
+    quads = np.concatenate(quads)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts.tolist(), [], quads.tolist())
+    me.update()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    if smooth:
+        taubin(me, smooth)
+    ob = bpy.data.objects.new(name, me)
+    core.scene().collection.objects.link(ob)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    core.set_active(ob)
     return ob
 
 
@@ -414,7 +555,7 @@ def create_character(a):
               S("head", (0, -hh * 0.5, hz - hh * 0.13), (hh * 0.1, hh * 0.09, hh * 0.08)),
               S("head", (hh * 0.05, -hh * 0.45, hz - hh * 0.15), (hh * 0.065, hh * 0.075, hh * 0.055)),
               S("head", (head_w * 0.49, hh * 0.04, hz - hh * 0.02), (hh * 0.07, hh * 0.17, hh * 0.27)),       # ear
-              Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.0, z_sh - hh * 0.05), hh * 0.21 * build ** 0.5)]
+              Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.005 * Hc, z_sh - hh * 0.05), hh * 0.245 * build ** 0.5)]
         for i in (2, 4, 8, 9):
             P.append(mx(P[i]))
     else:
@@ -425,49 +566,145 @@ def create_character(a):
           S("head", (0, -hh * 0.3, hz + hh * 0.11), (head_w * 0.72, hh * 0.22, hh * 0.12)),       # brow
               Cap("neck", (0, hh * 0.04, z_chin + hh * 0.18), (0, 0.0, z_sh - hh * 0.05), hh * 0.2 * build ** 0.5)]
         P.append(mx(P[3]))
-    chest_c = z_sh - hh * 0.5
-    belly = 1 + (build - 1) * 1.2
-    waist_z = leg + (chest_c - leg) * 0.42
-    P += [S("torso", (0, 0, chest_c), (sw * 0.84, hh * 0.68 * build, hh * 1.2)),
-          S("torso", (0, hh * 0.02, (chest_c + waist_z) / 2), (sw * 0.76 * belly, hh * 0.56 * build, (chest_c - waist_z) * 1.3)),
-          S("torso", (0, hh * 0.02, waist_z), (max(sw * 0.66 * belly, hipw * 0.92), hh * 0.5 * build * belly ** 0.5, (chest_c - leg) * 0.6)),
-          S("hips", (0, 0, leg + hh * 0.14), (hipw, hh * 0.64 * build, hh * 0.72))]
-    if a["body_type"] == "feminine":
-        P.append(S("torso", (hh * 0.2, -hh * 0.22, chest_c - hh * 0.05), (hh * 0.36, hh * 0.3, hh * 0.3)))
-        P.append(mx(P[-1]))
-    # shoulders, arms, hands
-    arm = []
-    split = sh + down * (ua * min(1.0, sleeve / 0.55 * 0.6) if sleeve < 1 else ua)
-    arm += [S("torso", sh + Vector((-ar0 * 0.3, 0, hh * 0.02)), (ar0 * 2.3, ar0 * 2.1, ar0 * 2.0))]
-    if sleeve >= 1.0:
-        arm += [Cap("sleeve", sh, elbow, ar0, ar0 * 0.82), Cap("sleeve", elbow, wrist, ar0 * 0.82, ar0 * 0.6)]
-    elif sleeve > 0:
-        arm += [Cap("sleeve", sh, split, ar0, ar0 * 0.92), Cap("skin_arm", split, elbow, ar0 * 0.9, ar0 * 0.78),
-                Cap("skin_arm", elbow, wrist, ar0 * 0.78, ar0 * 0.58)]
+    fdown = down
+    if stylised:
+        chest_c = z_sh - hh * 0.5
+        belly = 1 + (build - 1) * 1.2
+        waist_z = leg + (chest_c - leg) * 0.42
+        P += [S("torso", (0, 0, chest_c), (sw * 0.84, hh * 0.68 * build, hh * 1.2)),
+              S("torso", (0, hh * 0.02, (chest_c + waist_z) / 2), (sw * 0.76 * belly, hh * 0.56 * build, (chest_c - waist_z) * 1.3)),
+              S("torso", (0, hh * 0.02, waist_z), (max(sw * 0.66 * belly, hipw * 0.92), hh * 0.5 * build * belly ** 0.5, (chest_c - leg) * 0.6)),
+              S("hips", (0, 0, leg + hh * 0.14), (hipw, hh * 0.64 * build, hh * 0.72))]
+        if a["body_type"] == "feminine":
+            P.append(S("torso", (hh * 0.2, -hh * 0.22, chest_c - hh * 0.05), (hh * 0.36, hh * 0.3, hh * 0.3)))
+            P.append(mx(P[-1]))
+        # shoulders, arms, hands
+        arm = []
+        split = sh + down * (ua * min(1.0, sleeve / 0.55 * 0.6) if sleeve < 1 else ua)
+        arm += [S("torso", sh + Vector((-ar0 * 0.3, 0, hh * 0.02)), (ar0 * 2.3, ar0 * 2.1, ar0 * 2.0))]
+        if sleeve >= 1.0:
+            arm += [Cap("sleeve", sh, elbow, ar0, ar0 * 0.82), Cap("sleeve", elbow, wrist, ar0 * 0.82, ar0 * 0.6)]
+        elif sleeve > 0:
+            arm += [Cap("sleeve", sh, split, ar0, ar0 * 0.92), Cap("skin_arm", split, elbow, ar0 * 0.9, ar0 * 0.78),
+                    Cap("skin_arm", elbow, wrist, ar0 * 0.78, ar0 * 0.58)]
+        else:
+            arm += [Cap("skin_arm", sh, elbow, ar0 * 0.92, ar0 * 0.78), Cap("skin_arm", elbow, wrist, ar0 * 0.78, ar0 * 0.58)]
+        hc = wrist + down * hand * 0.45
+        arm += [S("hand", hc, (hh * 0.13, hh * 0.24, hand), rot=(0, -math.degrees(spread), 0)),
+                Cap("hand", wrist + down * hand * 0.15 + Vector((0, -hh * 0.07, 0)), wrist + down * hand * 0.55 + Vector((-hh * 0.02, -hh * 0.12, 0)), hh * 0.035)]
+        for p in arm:
+            P += [p, mx(p)]
+        # legs and feet
+        hip = Vector((hip_x, 0, leg))
+        kn = Vector((hip_x * 0.92, -hh * 0.02, knee))
+        an = Vector((hip_x * 0.88, hh * 0.02, ankle + hh * 0.02))
+        legs = [Cap("legs", hip + Vector((0, 0, hh * 0.05)), kn, lr0, lr0 * 0.62), Cap("legs", kn, an, lr0 * 0.62, lr0 * 0.36),
+                S("feet", (an.x, an.y - footL * 0.3, ankle * 0.55 + 0.004), (hh * 0.32, footL, ankle * 1.35)),
+                S("feet", (an.x, an.y + hh * 0.02, ankle * 1.1), (lr0 * 0.9, lr0 * 0.95, ankle * 1.6))]
+        for p in legs:
+            P += [p, mx(p)]
     else:
-        arm += [Cap("skin_arm", sh, elbow, ar0 * 0.92, ar0 * 0.78), Cap("skin_arm", elbow, wrist, ar0 * 0.78, ar0 * 0.58)]
-    hc = wrist + down * hand * 0.45
-    arm += [S("hand", hc, (hh * 0.13, hh * 0.24, hand), rot=(0, -math.degrees(spread), 0)),
-            Cap("hand", wrist + down * hand * 0.15 + Vector((0, -hh * 0.07, 0)), wrist + down * hand * 0.55 + Vector((-hh * 0.02, -hh * 0.12, 0)), hh * 0.035)]
-    for p in arm:
-        P += [p, mx(p)]
-    # legs and feet
-    hip = Vector((hip_x, 0, leg))
-    kn = Vector((hip_x * 0.92, -hh * 0.02, knee))
-    an = Vector((hip_x * 0.88, hh * 0.02, ankle + hh * 0.02))
-    legs = [Cap("legs", hip + Vector((0, 0, hh * 0.05)), kn, lr0, lr0 * 0.62), Cap("legs", kn, an, lr0 * 0.62, lr0 * 0.36),
-            S("feet", (an.x, an.y - footL * 0.3, ankle * 0.55 + 0.004), (hh * 0.32, footL, ankle * 1.35)),
-            S("feet", (an.x, an.y + hh * 0.02, ankle * 1.1), (lr0 * 0.9, lr0 * 0.95, ankle * 1.6))]
-    for p in legs:
-        P += [p, mx(p)]
+        # a real adult body, from anthropometric averages for a 1.75 m adult scaled to the height: ribcage, chest,
+        # shoulder blades, lats, trapezius and deltoids under the shirt; biceps, triceps and forearm mass on the arms;
+        # hands with a palm, fingers and thumb; buttocks and thighs under trousers that hang straight to the shoe
+        s_ = Hc / 1.75
+        fem = a["body_type"] == "feminine"
+        shw = (0.9 if fem else 1.0) * (1.0 + (build - 1) * 0.5)
+        hw = (1.1 if fem else 1.0) * (1.0 + (build - 1) * 0.6)
+        aw = 1.0 + (build - 1) * 0.9
+        lw = 1.0 + (build - 1) * 0.8
+        belly = 1 + (build - 1) * 1.2
+        knee = leg * 0.59
+        ua, fa, hand = 0.325 * s_, 0.255 * s_, 0.19 * s_
+        sh = Vector((0.172 * s_ * shw, 0.005 * s_, z_sh - 0.035 * s_))
+        elbow = sh + down * ua
+        bend = math.radians(12.0)                    # a relaxed arm is never straight: the forearm swings a little forward
+        fdown = (down * math.cos(bend) + Vector((0, -1, 0)) * math.sin(bend)).normalized()
+        wrist = elbow + fdown * fa
+        chest_c = z_sh - 0.17 * s_
+        hem_guess = leg + hh * 0.42
+        waist_z = leg + (chest_c - leg) * 0.5
+        sw, hipw = 0.4 * s_ * shw, 0.34 * s_ * hw
+        ar0, lr0 = 0.047 * s_ * aw, 0.088 * s_ * lw
+        T, L, H = 0.016 * s_, 0.01 * s_, 0.004 * s_                       # blend radii: trunk, limbs, hands and feet
+
+        def B(part, k):
+            part.k["blend"] = k
+            return part
+        trunk = [B(S("torso", (0, -0.005 * s_, chest_c), (0.31 * s_ * shw * build ** 0.5, 0.225 * s_ * build, 0.36 * s_)), T),
+                 B(S("torso", (0.075 * s_, 0.07 * s_, chest_c + 0.03 * s_), (0.14 * s_, 0.09 * s_, 0.2 * s_)), T),     # shoulder blades
+                 B(S("torso", (0.112 * s_ * shw, 0.025 * s_, chest_c - 0.08 * s_), (0.09 * s_, 0.15 * s_, 0.26 * s_), rot=(0, -8, 0)), T),  # lats
+                 B(Cap("torso", (0.035 * s_, 0.03 * s_, z_sh + 0.025 * s_), (0.15 * s_ * shw, 0.02 * s_, z_sh - 0.02 * s_), 0.03 * s_, 0.024 * s_), T),  # trapezius
+                 # collarbone and the top of the shoulder: one slope from the neck out over the deltoid, no dip between
+                 B(Cap("torso", (0.045 * s_, -0.01 * s_, z_sh - 0.005 * s_), (sh.x - 0.005 * s_, 0.005 * s_, z_sh - 0.03 * s_), 0.045 * s_, 0.05 * s_), T),
+                 B(S("skin_arm", sh + Vector((0.012 * s_, 0, -0.05 * s_)), (0.095 * s_ * aw, 0.105 * s_ * aw, 0.14 * s_)), L)]  # deltoid
+        if fem:
+            trunk.append(B(S("torso", (0.085 * s_, -0.1 * s_, chest_c - 0.035 * s_), (0.13 * s_, 0.11 * s_, 0.12 * s_)), L))
+        elif build > 1.05:              # a broad flat chest only on muscular or heavy builds; under a shirt it otherwise reads as a bust
+            trunk.append(B(S("torso", (0.07 * s_, -0.08 * s_, chest_c + 0.02 * s_), (0.17 * s_, 0.045 * s_ * build, 0.13 * s_), rot=(-12, 0, 8)), T))
+        for p in trunk:
+            P += [p, mx(p)] if abs(p.k.get("center", p.k.get("start")).x) > 1e-6 or p.kind == "capsule" else [p]
+        P += [B(S("torso", (0, -0.01 * s_, waist_z), (0.27 * s_ * belly, 0.19 * s_ * build * belly, 0.3 * s_)), T),
+              # the shirt hangs from the chest straight to its hem instead of following the waist in
+              B(S("torso", (0, -0.004 * s_, (chest_c - 0.05 * s_ + hem_guess) / 2), (0.315 * s_ * shw * belly ** 0.5, 0.232 * s_ * build * belly ** 0.5,
+                                                                                     (chest_c - 0.05 * s_ - hem_guess) * 2.1)), T),
+              B(S("hips", (0, 0.005 * s_, leg + 0.1 * s_), (hipw, 0.22 * s_ * hw, 0.24 * s_)), T),
+              # trouser fabric bridges the front of the crotch instead of dipping into a V between the thighs
+              B(S("hips", (0, -0.045 * s_, leg + 0.025 * s_), (0.2 * s_ * hw, 0.11 * s_, 0.13 * s_)), T)]
+        # arms and hands
+        along_u, along_f = frame_rot(down), frame_rot(fdown)
+        arm = [B(S("skin_arm", sh + down * ua * 0.55 + Vector((0, -0.014 * s_, 0)), (0.07 * s_ * aw, 0.075 * s_ * aw, 0.16 * s_), rot=along_u), L),   # biceps
+               B(S("skin_arm", sh + down * ua * 0.42 + Vector((0, 0.016 * s_, 0)), (0.075 * s_ * aw, 0.075 * s_ * aw, 0.19 * s_), rot=along_u), L),  # triceps
+               B(Cap("skin_arm", sh, elbow, ar0, ar0 * 0.85), L),
+               B(Cap("skin_arm", elbow, wrist, ar0 * 0.88, 0.026 * s_), L),
+               B(S("skin_arm", elbow + fdown * fa * 0.28, (0.085 * s_ * aw, 0.075 * s_ * aw, 0.16 * s_), rot=along_f), L)]          # forearm
+        if sleeve >= 1.0:
+            arm += [B(Cap("sleeve", sh + down * 0.06 * s_ + Vector((-0.03 * s_, 0, 0)), elbow, ar0 * 1.18, ar0 * 1.12), L),
+                    B(Cap("sleeve", elbow, wrist + fdown * 0.01 * s_, ar0 * 1.2, ar0 * 0.98), L)]
+        elif sleeve > 0:
+            arm += [B(Cap("sleeve", sh + down * 0.06 * s_ + Vector((-0.03 * s_, 0, 0)), sh + down * ua * 0.66, ar0 * 1.18, ar0 * 1.24), L)]
+        palm_c = wrist + fdown * 0.05 * s_
+        inward = Vector((-1, 0, 0))                     # the palm faces the thigh
+        arm += [B(Cap("hand", wrist - fdown * 0.01 * s_, palm_c, 0.026 * s_, 0.022 * s_), H),
+                B(S("hand", palm_c, (0.032 * s_, 0.085 * s_, 0.1 * s_), rot=along_f), H),
+                B(S("hand", wrist + fdown * 0.125 * s_ + inward * 0.009 * s_, (0.024 * s_, 0.08 * s_, 0.09 * s_), rot=frame_rot(fdown + inward * 0.25)), H),
+                B(Cap("hand", wrist + fdown * 0.03 * s_ + Vector((-0.012 * s_, -0.03 * s_, 0)),
+                      wrist + fdown * 0.1 * s_ + Vector((-0.02 * s_, -0.044 * s_, 0)), 0.012 * s_, 0.0095 * s_), H)]
+        for p in arm:
+            P += [p, mx(p)]
+        # legs, trousers and shoes
+        hip_x = 0.088 * s_ * hw
+        hip = Vector((hip_x, 0, leg))
+        kn = Vector((hip_x * 0.93, -0.012 * s_, knee))
+        an = Vector((hip_x * 0.95, 0.02 * s_, ankle + hh * 0.02))
+        toe_out = math.radians(7.0)
+
+        def foot(dy, dz):
+            return Vector((an.x + math.sin(toe_out) * -dy, an.y + math.cos(toe_out) * dy, dz))
+        legs = [B(S("hips", (0.06 * s_ * hw, 0.07 * s_, leg + 0.045 * s_), (0.15 * s_ * hw, 0.13 * s_, 0.19 * s_)), T),     # buttock
+                B(Cap("legs", hip + Vector((0, 0, 0.06 * s_)), kn, lr0, lr0 * 0.66), L),
+                B(S("legs", (hip_x * 1.02, -0.028 * s_, (leg + knee) / 2 + 0.03 * s_), (0.13 * s_ * lw, 0.12 * s_ * lw, 0.3 * s_)), L),   # thigh mass
+                B(Cap("legs", kn, an + Vector((0, 0, 0.03 * s_)), lr0 * 0.66, lr0 * 0.6), L),      # trouser leg: straight
+                B(S("feet", foot(-0.28 * footL, 0.017 * s_), (0.1 * s_, footL * 1.02, 0.042 * s_), rot=(0, 0, math.degrees(toe_out))), H),  # sole
+                B(S("feet", foot(-0.42 * footL, 0.042 * s_), (0.094 * s_, footL * 0.56, 0.068 * s_), rot=(0, 0, math.degrees(toe_out))), H),  # toe box
+                B(S("feet", foot(0.02 * s_, 0.062 * s_), (0.085 * s_, 0.12 * s_, 0.115 * s_), rot=(0, 0, math.degrees(toe_out))), H),     # heel
+                B(S("feet", foot(0.0, ankle * 1.25), (0.076 * s_, 0.086 * s_, 0.08 * s_)), H)]
+        for p in legs:
+            P += [p, mx(p)]
     for p in P:
         if p.kind == "sphere":
             p.k["center"] = p.k["center"] + base
         else:
             p.k["start"] = p.k["start"] + base
             p.k["end"] = p.k["end"] + base
-    voxel = a.get("voxel_size") or Hc / (95 if stylised else 170)
-    ob = fuse(name, P, voxel, 4, base)
+    if stylised or a["max_tris"] < 8000:      # low budgets: the hard union decimates cleanly and no one sees the joins
+        voxel = a.get("voxel_size") or Hc / (95 if stylised else 170)
+        ob = fuse(name, P, voxel, 4, base)
+    else:
+        voxel = a.get("voxel_size") or Hc / 300
+        for p in P:
+            p.k.setdefault("blend", Hc * 0.006)
+        ob = sdf_fuse(name, P, voxel, Hc * 0.006, smooth=3)
     made = [ob]
     low = a["max_tris"] < 8000
     # eyes and mouth, hair
@@ -495,17 +732,17 @@ def create_character(a):
                 d = f.calc_center_median() - ec
                 w = d.dot(side) / er
                 u = d.dot(up) / er
-                if d.dot(Lk) < -er * 0.2 or (-(0.36 + 0.3 * w * w) < u < 0.3 + 0.38 * w * w):
+                if d.dot(Lk) < -er * 0.2 or (-(0.27 + 0.3 * w * w) < u < 0.3 + 0.38 * w * w):
                     kill.append(f)
             bmesh.ops.delete(extras, geom=kill, context="FACES")
     # eyebrows: short dark arcs above the eyes, hair-coloured
     for sx in (-1, 1):
         bx = sx * head_w * 0.2 * (1.15 if stylised else 1.0)
-        bz = hz + hh * 0.03 + er * 1.55
+        bz = hz + hh * 0.03 + er * (1.55 if stylised else 1.4)
         hit, _n, _i, _d = bvh.ray_cast(base + Vector((bx, -Hc, bz)), Vector((0, 1, 0)), Hc * 2)
         by = (hit - base).y if hit is not None else front_y
         geo.tube(extras, [base + Vector((bx - sx * er * 1.0, by + hh * 0.012, bz - er * 0.15)), base + Vector((bx, by + hh * 0.002, bz + er * 0.12)),
-                          base + Vector((bx + sx * er * 1.05, by + hh * 0.02, bz - er * 0.05))], hh * (0.016 if stylised else 0.007), 4 if low else 6, mat=4)
+                          base + Vector((bx + sx * er * 1.05, by + hh * 0.02, bz - er * 0.05))], hh * (0.016 if stylised else 0.011), 4 if low else 6, mat=4)
     # mouth: a dark rounded slot just under the nose
     hit, _n, _i, _d = bvh.ray_cast(base + Vector((0, -Hc, mouth_z)), Vector((0, 1, 0)), Hc * 2)
     my = (hit - base).y if hit is not None else front_y
@@ -527,16 +764,16 @@ def create_character(a):
              geo.flat_material(name + "_Mouth", (0.35, 0.08, 0.08), 0.5),
              geo.flat_material(name + "_Brow", [c * 0.8 for c in (a.get("hair_color") or (0.18, 0.11, 0.06))], 0.7)]
     if not stylised:
-        emats[1] = iris_material(name + "_Iris", a.get("eye_color") or (0.25, 0.45, 0.7), er)
+        emats[1] = iris_material(name + "_Iris", a.get("eye_color") or (0.3, 0.36, 0.4), er)
         sk0 = a.get("skin_color") or (0.86, 0.66, 0.52)
         emats += [cornea_material(name + "_Cornea"),
-                  geo.material(name + "_Lips", "skin", (sk0[0] * 0.85, sk0[1] * 0.55, sk0[2] * 0.55), Hc * 0.3),
+                  geo.material(name + "_Lips", "skin", (sk0[0] * 0.88, sk0[1] * 0.68, sk0[2] * 0.66), Hc * 0.3),
                   geo.material(name + "_Skin", "skin", sk0, Hc * 0.3)]
     eyes = geo.make_object(name + "_Face", extras, emats, (0, 0, 0), smooth_angle=60)
     made.append(eyes)
     if a["hair"] != "none":
         hb = bmesh.new()
-        hs = 1.09 if a["hair"] == "short" else 1.13
+        hs = (1.09 if a["hair"] == "short" else 1.13) if stylised else (1.035 if a["hair"] == "short" else 1.08)
         cap_y, cap_z, cap_d, cap_h = (hh * 0.04, hh * 0.07, hh * 0.92, hh * 0.84) if not stylised else (hh * 0.02, hh * 0.04, hh * 0.86, hh * 0.98)
         fr = Matrix.Translation(base + Vector((0, cap_y, hz + cap_z))) @ Matrix.Diagonal((head_w / 2 * hs, cap_d / 2 * hs, cap_h / 2 * hs, 1))
         bmesh.ops.create_uvsphere(hb, u_segments=20 if low else 40, v_segments=12 if low else 24, radius=1.0, matrix=fr)
@@ -571,6 +808,8 @@ def create_character(a):
                 if long_hair:
                     back = np.clip((pts[:, 1] - hc[1]) / (hh * 0.4), -1, 1)
                     out *= 0.55 + 0.45 * (back + 1) / 2
+                else:                     # a short cut tapers: fullest on top, cropped close low on the sides and back
+                    out *= np.clip((pts[:, 2] - (hc[2] - hh * 0.05)) / (hh * 0.42), 0.22, 1.0)
                 return out
 
             def hair_comb(pts, nrm):
@@ -607,30 +846,38 @@ def create_character(a):
     zone_paint(ob, P, zones, mats)
     # hems: clean garment edges at the neckline, sleeves, shirt hem and shoe tops, and clothes that sit on the skin
     hem_z = leg + hh * 0.42
-    neck_z = z_sh + hh * 0.02
+    neck_z = z_sh + (hh * 0.02 if stylised else 0.048 * Hc / 1.75)
+    neck_r = hh * (0.34 if stylised else 0.6)      # realistic: the tilted plane alone draws the neckline, a clean cut
     neck_n = Vector((0, -0.35, 1)).normalized()
     shoe_z = ankle * 1.6
     sleeve_len = (ua + fa) * 0.97 if sleeve >= 1 else (ua * min(1.0, sleeve / 0.55 * 0.6) if sleeve > 0 else 0.0)
-    cuts = [(base + Vector((0, 0, hem_z)), (0, 0, 1), {"torso", "hips"}),
+    cuts = [(base + Vector((0, 0, hem_z)), (0, 0, 1), {"torso", "hips", "legs"}),
             (base + Vector((0, 0, neck_z)), neck_n, {"torso", "neck"}),
             (base + Vector((0, 0, shoe_z)), (0, 0, 1), {"legs", "feet"})]
+    def arm_at(t):                     # the point and direction a distance t along the arm, past a bent elbow
+        return (sh + down * t, down) if t <= ua else (elbow + fdown * (t - ua), fdown)
+
+    def arm_t(qa):
+        tu = (qa - sh).dot(down)
+        tf = (qa - elbow).dot(fdown)
+        return ua + tf if (tf > 0 and tu > ua * 0.8) else tu
+
     if sleeve_len > 0:
         for sx in (-1, 1):
-            q = sh + down * sleeve_len
-            cuts.append((base + Vector((sx * q.x, q.y, q.z)), (sx * down.x, down.y, down.z), {"sleeve", "skin_arm"}))
+            q, dv = arm_at(sleeve_len)
+            cuts.append((base + Vector((sx * q.x, q.y, q.z)), (sx * dv.x, dv.y, dv.z), {"sleeve", "skin_arm"}))
 
     def classify(part, c):
         q = c - base
         if part in ("head", "hand"):
             return "skin"
-        if part in ("torso", "neck") and (q - Vector((0, 0, neck_z))).dot(neck_n) > 0 and math.hypot(q.x, q.y) < hh * 0.34:
+        if part in ("torso", "neck") and (q - Vector((0, 0, neck_z))).dot(neck_n) > 0 and math.hypot(q.x, q.y) < neck_r:
             return "skin"
         if part == "neck":
             return "shirt"
         if part in ("sleeve", "skin_arm"):
-            t = (Vector((abs(q.x), q.y, q.z)) - sh).dot(down)
-            return "shirt" if t < sleeve_len else "skin"
-        if part in ("torso", "hips"):
+            return "shirt" if arm_t(Vector((abs(q.x), q.y, q.z))) < sleeve_len else "skin"
+        if part in ("torso", "hips") or (part == "legs" and not stylised and q.z > hem_z):
             return "shirt" if q.z > hem_z else "trousers"
         return "shoes" if q.z < shoe_z else "trousers"
 
@@ -666,7 +913,7 @@ def create_character(a):
             bone("shoulder.%s" % side, (sx * hh * 0.15, 0, z_sh - hh * 0.05), M(sh), "chest")
             bone("upper_arm.%s" % side, M(sh), M(elbow), "shoulder.%s" % side)
             bone("forearm.%s" % side, M(elbow), M(wrist), "upper_arm.%s" % side)
-            bone("hand.%s" % side, M(wrist), M(wrist + down * hand), "forearm.%s" % side)
+            bone("hand.%s" % side, M(wrist), M(wrist + fdown * hand), "forearm.%s" % side)
             bone("thigh.%s" % side, M(hip), M(kn), "hips")
             bone("shin.%s" % side, M(kn), M(an), "thigh.%s" % side)
             bone("foot.%s" % side, M(an), (sx * an.x, an.y - footL * 0.75, ankle * 0.5), "shin.%s" % side)

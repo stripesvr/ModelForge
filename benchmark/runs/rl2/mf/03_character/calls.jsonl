@@ -1,0 +1,29 @@
+{"tool": "guide", "ok": true, "seconds": 0.06}
+{"tool": "create_character", "ok": true, "seconds": 8.19}
+{"tool": "scene_summary", "ok": true, "seconds": 0.01}
+{"tool": "object_info", "ok": true, "seconds": 0.08}
+{"tool": "critique", "ok": true, "seconds": 4.75}
+{"tool": "proportion_check", "ok": true, "seconds": 0.07}
+{"tool": "asset_check", "ok": true, "seconds": 0.31}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.98}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.07}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.06}
+{"tool": "edit_merge_by_distance", "ok": true, "seconds": 0.09}
+{"tool": "object_info", "ok": true, "seconds": 0.02}
+{"tool": "object_info", "ok": true, "seconds": 0.01}
+{"tool": "object_info", "ok": true, "seconds": 0.01}
+{"tool": "animation_info", "ok": true, "seconds": 0.11}
+{"tool": "operator_call", "ok": false, "seconds": 0.05, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "operator_call", "ok": false, "seconds": 0.02, "error": "EXCEPTION"}
+{"tool": "object_info", "ok": true, "seconds": 0.02}
+{"tool": "scene_summary", "ok": true, "seconds": 0.02}
+{"tool": "object_info", "ok": true, "seconds": 0.01}
+{"tool": "tool_log", "ok": true, "seconds": 0.01}
+{"tool": "delete_object", "ok": true, "seconds": 0.02}
+{"tool": "finalize_asset", "ok": true, "seconds": 1.06}
+{"tool": "studio_shot", "ok": false, "seconds": 0.03, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "studio_shot", "ok": true, "seconds": 23.97}
+{"tool": "animation_contact_sheet", "ok": true, "seconds": 1.17}
+{"tool": "render_final", "ok": true, "seconds": 25.0}
+{"tool": "asset_check", "ok": true, "seconds": 3.4}
+{"tool": "save_blend", "ok": true, "seconds": 0}

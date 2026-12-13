@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body is a soft blobby shell with wobbly panels and no crisp shut lines, grille or bumpers",
+   "Headlights, lamps and plate are flat grey or white shapes without lenses or reflectors",
+   "Glass is flat black and the paint has no clearcoat depth or real reflections"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body is a blobby, soft-edged shell with smudged panel shapes and no sharp creases, shut lines or proper door detail",
+   "Headlights, grille and lights are flat grey or black patches and the glass is an opaque dark slab",
+   "Paint is a simple glossy red with no real reflections and wheels float in oversized arches"
+  ]
+ }
+]

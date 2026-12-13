@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body and legs are smooth blobby forms with dark stockings painted as hard gradient tubes",
+   "Tail tip and chest fur show clumpy artefacts and spiky white geometry",
+   "Fur strands are uniform with no undercoat, and the face is simplified with tiny eyes"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Smooth rubbery body with lumpy muscle bulges and tube-like black legs",
+   "Tail tip is a spiky white blob and the fur is a smooth gradient with no real hair structure",
+   "Beauty-shot fur is the best part but the head and eyes are simplified and cartoonish"
+  ]
+ }
+]

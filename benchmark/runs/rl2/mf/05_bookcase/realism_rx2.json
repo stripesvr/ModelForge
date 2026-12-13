@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a repeating procedural streak texture with no pores, figure or sheen variation",
+   "Books are uniform boxes with flat spines and no wear, titles or page edges",
+   "Soft studio lighting with weak contact shadows and no room context"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Wood grain is a stretched streaky texture with uniform scale and no pores, so it reads as a painted decal",
+   "Books are flat coloured slabs with no cover wear, titles or page edges and are too regular",
+   "Lighting is a flat soft grey studio with weak contact shadows and no real depth"
+  ]
+ }
+]

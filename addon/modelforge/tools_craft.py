@@ -356,6 +356,56 @@ def _backdrop(center, floor_z, radius, yaw, grey):
     return ob
 
 
+def _card_material(name, emit):
+    m = bpy.data.materials.get(STAGE + name) or bpy.data.materials.new(STAGE + name)
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    if emit:
+        b.inputs["Base Color"].default_value = (1, 1, 1, 1)
+        b.inputs["Emission Color"].default_value = (1.0, 0.98, 0.95, 1)
+        b.inputs["Emission Strength"].default_value = emit
+    else:
+        b.inputs["Base Color"].default_value = (0.004, 0.004, 0.004, 1)
+        b.inputs["Roughness"].default_value = 0.9
+    return m
+
+
+def _reflection_cards(center, radius, az):
+    """What a product photographer puts round chrome and glass: tall strip softboxes and a large overhead box, which
+    show as crisp bright bands, and black flags between them, which show as dark bands. A mirror-like surface is
+    only as interesting as what it reflects; a soft studio image alone makes chrome look like grey plastic.
+    The cards are seen only in reflections and refractions: the camera does not see them and they light nothing."""
+    cards = []
+    # (name, azimuth from the camera, elevation, width, height, emission or None for a black flag)
+    spec = [("Strip_L", -62, 8, 0.45, 3.4, 6.0), ("Strip_R", 70, 8, 0.45, 3.4, 4.5),
+            ("Top", 0, 78, 2.6, 1.6, 3.5), ("Strip_Back", 175, 18, 0.5, 2.6, 4.0),
+            ("Flag_L", -105, 10, 1.4, 3.4, None), ("Flag_R", 112, 10, 1.4, 3.4, None),
+            ("Flag_Front", 25, 5, 0.9, 1.4, None)]
+    dist = radius * 3.0
+    for name, a_off, elev, w, h, emit in spec:
+        aa = az + math.radians(a_off)
+        e = math.radians(elev)
+        v = Vector((math.sin(aa) * math.cos(e), -math.cos(aa) * math.cos(e), math.sin(e)))
+        pos = center + v * dist
+        fwd = (center - pos).normalized()
+        upv = Vector((0, 0, 1)) if abs(fwd.z) < 0.95 else Vector((0, 1, 0))
+        rt = fwd.cross(upv).normalized()
+        upv = rt.cross(fwd).normalized()
+        hw, hh = w * radius / 2, h * radius / 2
+        verts = [pos - rt * hw - upv * hh, pos + rt * hw - upv * hh, pos + rt * hw + upv * hh, pos - rt * hw + upv * hh]
+        me = bpy.data.meshes.new(STAGE + "Card_" + name)
+        me.from_pydata([tuple(p) for p in verts], [], [(0, 1, 2, 3)])
+        me.materials.append(_card_material("Softbox" if emit else "Flag", emit))
+        ob = bpy.data.objects.new(STAGE + "Card_" + name, me)
+        core.scene().collection.objects.link(ob)
+        for attr, val in (("visible_camera", False), ("visible_diffuse", False), ("visible_shadow", False),
+                          ("visible_volume_scatter", False), ("visible_glossy", True), ("visible_transmission", True)):
+            setattr(ob, attr, val)
+        ob["mf_stage"] = True
+        cards.append(ob.name)
+    return cards
+
+
 def fit_distance(corners, center, d, right, up, lens, aspect, margin):
     """How far back along d a camera must sit for every corner to fall inside the frame with a margin."""
     if aspect >= 1.0:
@@ -500,6 +550,8 @@ def studio_shot(a):
         light("Fill", 55, 12, k / 6.0, radius * 4.0)
         light("Rim", 150, 45, k * 1.0, radius * 1.6)
         ts.set_world(None, world_strength * 1.6, hdri, math.degrees(az) + 20.0)
+        if a.get("reflection_cards", True):
+            stage += _reflection_cards(center, radius, az)
     else:
         light("Key", -40, 42, k, radius * 2.2)                   # 40 degrees to one side, above: shape and a soft shadow
         light("Fill", 55, 12, k / 3.5, radius * 4.0)             # opposite side, near camera height, about a third of the key

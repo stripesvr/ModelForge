@@ -1,0 +1,13 @@
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.12}
+{"tool": "create_creature", "ok": true, "seconds": 19.44}
+{"tool": "critique", "ok": true, "seconds": 1.4}
+{"tool": "render_view", "ok": false, "seconds": 0.01, "error": "BAD_ARGUMENT"}
+{"tool": "render_view", "ok": true, "seconds": 1.98}
+{"tool": "measure", "ok": false, "seconds": 0.03, "error": "MISSING_ARGUMENT"}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.78}
+{"tool": "finalize_asset", "ok": false, "seconds": 0.01, "error": "UNKNOWN_ARGUMENT"}
+{"tool": "lighting_preset", "ok": true, "seconds": 0.02}
+{"tool": "camera_create", "ok": true, "seconds": 0.02}
+{"tool": "render_final", "ok": true, "seconds": 2.0}
+{"tool": "save_blend", "ok": true, "seconds": 0}

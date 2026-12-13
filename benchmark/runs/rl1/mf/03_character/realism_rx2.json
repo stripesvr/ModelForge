@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 2
+  },
+  "breaks_realism": [
+   "Limb proportions are like a mannequin, thin stick arms and tube legs",
+   "Skin and clothing are flat colours without cloth folds or skin detail",
+   "Hair is a helmet shape and the face has no features"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Mannequin-like body with tube limbs, no hands detail and a tiny blocky head",
+   "Flat shaded skin and cloth with no pores, fabric weave or folds",
+   "Hair is a solid helmet shape, the face is nearly blank, and the lighting is flat with no real contact shadows"
+  ]
+ }
+]

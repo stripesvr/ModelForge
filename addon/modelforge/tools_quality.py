@@ -576,12 +576,15 @@ The defaults already do most of it; do not turn them off without a reason.
   photograph looks fake (create_vehicle light_glow=0 is the default).
 - Animals: create_creature quadruped grows real strand fur (fur=true, the default), coloured from the coat and
   markings, with clear-cornea eyes. Never paint fur on a bare skin for a realistic animal.
-- People: create_character heads_tall=7.5 builds the head from its anatomy, life-size eyes under eyelids, shaped lips,
-  strand hair, clothes with clean hems that sit off the skin; keep max_tris at 40000 or more so the face survives.
-- Vehicles: create_vehicle has door shut lines, a shoulder crease, glass that reflects, and lamps with chrome
-  reflectors. Add badges and trim with surface_panel.
+- People: create_character heads_tall=7.5 builds a real adult body (ribcage, shoulders, chest, arm and leg muscle
+  masses joined smoothly, a relaxed bent elbow, hands with fingers and thumb), the head from its anatomy, life-size
+  eyes under eyelids, shaped lips, tapered strand hair, and clothes that hang like cloth with clean hems; keep
+  max_tris at 40000 or more so the body and face survive.
+- Vehicles: create_vehicle has door shut lines, a shoulder line with the glass set inboard of it, sides that tuck
+  under to the sill, glass that reflects, and lamps with chrome reflectors. Add badges and trim with surface_panel.
 - The picture: studio_shot (look=photo, the default) renders like a product photograph: Cycles on the graphics card,
-  a real studio environment that glass, paint and metal reflect, film-like colour and a lens aperture. environment=
+  a real studio environment, strip softboxes and black flags that chrome, glass and paint reflect as crisp light
+  and dark bands (seen only in reflections), film-like colour and a lens aperture. environment=
   courtyard, forest, city, interior, sunset and others put the subject outdoors or indoors.
 - Judge it as a photograph: open the studio_shot picture and ask what gives it away (a flat colour, a sharp edge, a
   missing seam, a glowing lamp, a plastic sheen, a cartoon eye, a floating part). Fix the biggest one and shoot again.

@@ -130,3 +130,42 @@ class Photo(ToolCase):
         self.assertEqual(r["look"], "clean")
         self.assertEqual(r["engine"], "eevee")
         self.assertFalse(bpy.context.scene.camera.data.dof.use_dof)
+
+
+class Anatomy(ToolCase):
+    def test_smooth_union_is_closed_and_mirror_symmetric(self):
+        import bmesh
+        from modelforge import tools_beings as tb
+        parts = [tb.S("a", (0, 0, 0.5), (0.4, 0.3, 0.5)), tb.Cap("a", (0.1, 0, 0.3), (0.3, -0.1, 0.0), 0.06, 0.03)]
+        parts.append(tb.mx(parts[1]))
+        ob = tb.sdf_fuse("Blend", parts, 0.01, 0.04)
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        self.assertEqual(sum(1 for e in bm.edges if not e.is_manifold), 0)
+        self.assertGreater(bm.calc_volume(signed=True), 0.0)          # normals point out
+        xs = [v.co.x for v in ob.data.vertices]
+        self.assertAlmostEqual(min(xs), -max(xs), places=4)
+        bm.free()
+
+    def test_realistic_body_has_adult_shoulders_and_a_relaxed_arm(self):
+        r = self.ok("create_character", name="Man", height=1.75, rig=True)
+        ob = bpy.data.objects["Man"]
+        band = [ob.matrix_world @ v.co for v in ob.data.vertices]
+        z_sh = max(v.z for v in band) - 1.75 / 7.5 * 1.33
+        at = [v for v in band if abs(v.z - (z_sh - 0.08)) < 0.02]
+        width = max(v.x for v in at) - min(v.x for v in at)
+        self.assertTrue(0.40 < width < 0.56, width)                   # shoulders across the deltoids, a real adult's
+        arm = bpy.data.objects[r["armature"]].data.bones
+        up = (arm["upper_arm.L"].tail_local - arm["upper_arm.L"].head_local).normalized()
+        fo = (arm["forearm.L"].tail_local - arm["forearm.L"].head_local).normalized()
+        self.assertLess(up.dot(fo), 0.995)                            # the elbow is a little bent, not locked straight
+
+    def test_car_glass_sits_inboard_of_the_shoulder(self):
+        self.ok("create_vehicle", name="Hatch", kind="hatchback")
+        ob = bpy.data.objects["Hatch"]
+        vs = [ob.matrix_world @ v.co for v in ob.data.vertices if abs((ob.matrix_world @ v.co).y) < 0.15]
+
+        def half(z):
+            return max(v.x for v in vs if abs(v.z - z) < 0.02)
+        belt = 1.48 * 0.64
+        self.assertGreater(half(belt - 0.03) - half(belt + 0.08), 0.04)

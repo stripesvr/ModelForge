@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Spring is a stack of uniform rings and looks like a toy",
+   "Flat uniform paint with no micro detail or wear",
+   "Cable is a plain tube and lamp floats weakly on the ground with soft contact shadow"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Spring is a stack of uniform rings and the arms look like CG tubes",
+   "Paint is uniformly clean with no micro texture, edge wear or imperfections",
+   "Floating soft lighting with weak contact shadow, plus a cable that is a plain tube lying on the floor"
+  ]
+ }
+]

@@ -24,6 +24,10 @@ def patch(tools):
                                        "(images that ship with Blender). With backdrop=false they are also the background."}
     a["depth_of_field"] = {"type": "boolean", "default": True,
                            "description": "With look=photo: focus on the subject with an aperture that keeps all of it sharp."}
+    a["reflection_cards"] = {"type": "boolean", "default": True,
+                             "description": "With look=photo: strip softboxes and black flags round the subject that only "
+                                            "reflections see, so chrome, glass and gloss paint show crisp light and dark bands "
+                                            "as in a product photograph. They do not light the model or appear in the picture."}
     a["engine"] = {"type": "string", "enum": ["eevee", "cycles"],
                    "description": "Default: cycles for look=photo, eevee for look=clean. eevee is fast; cycles is slower and more accurate."}
     t["returns"] = t["returns"].replace(", style, warning}", ", style, look, engine, warning}")
@@ -55,7 +59,10 @@ def patch(tools):
     h["args"]["max_tris"]["default"] = 40000
     h["args"]["max_tris"]["description"] = (h["args"]["max_tris"].get("description", "") + " Default 40000, enough to keep "
                                             "the face (jaw, cheekbones, nose, lips, eyelids); 3000 to 8000 for game characters.").strip()
-    h["description"] += (" With realistic proportions (heads_tall 6.5 or more) the head is built from its anatomy (jaw, chin, "
+    h["description"] += (" With realistic proportions (heads_tall 6.5 or more) the body is a real adult's (ribcage, shoulder "
+                         "girdle, chest, arm and leg muscle masses joined smoothly like flesh, a relaxed bent elbow, hands with "
+                         "fingers and thumb, a shirt that hangs from the chest, straight trouser legs, shaped shoes),"
+                         " the head is built from its anatomy (jaw, chin, "
                          "cheekbones, brow ridge, nose), the eyes are life-size with a clear cornea under eyelids, the lips "
                          "are shaped, hair is real strands over the scalp, and the clothes end in clean hems and sit just "
                          "off the skin.")

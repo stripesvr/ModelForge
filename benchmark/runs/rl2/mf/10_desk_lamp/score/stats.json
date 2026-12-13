@@ -1,0 +1,360 @@
+{
+ "objects": [
+  "Base",
+  "Lower_Arm",
+  "Upper_Arm",
+  "Hinge_Base",
+  "Hinge_Elbow",
+  "Hinge_Head",
+  "Shade",
+  "Spring_Lower_01",
+  "Spring_Lower_02",
+  "Spring_Lower_03",
+  "Spring_Lower_04",
+  "Spring_Lower_05",
+  "Spring_Lower_06",
+  "Spring_Lower_07",
+  "Spring_Lower_08",
+  "Spring_Lower_09",
+  "Spring_Lower_10",
+  "Spring_Lower_11",
+  "Spring_Lower_12",
+  "Spring_Upper_01",
+  "Spring_Upper_02",
+  "Spring_Upper_03",
+  "Spring_Upper_04",
+  "Spring_Upper_05",
+  "Spring_Upper_06",
+  "Spring_Upper_07",
+  "Spring_Upper_08",
+  "Spring_Upper_09",
+  "Spring_Upper_10",
+  "Bulb",
+  "Bulb_Socket",
+  "Power_Cable"
+ ],
+ "stage_objects": [
+  "MF_Stage_Backdrop",
+  "MF_Stage_Card_Strip_L",
+  "MF_Stage_Card_Strip_R",
+  "MF_Stage_Card_Top",
+  "MF_Stage_Card_Strip_Back",
+  "MF_Stage_Card_Flag_L",
+  "MF_Stage_Card_Flag_R",
+  "MF_Stage_Card_Flag_Front"
+ ],
+ "dimensions": [
+  0.3713,
+  0.3329,
+  0.456
+ ],
+ "bbox": {
+  "min": [
+   -0.09,
+   -0.12,
+   0.0
+  ],
+  "max": [
+   0.2813,
+   0.2129,
+   0.456
+  ]
+ },
+ "triangles": 27460,
+ "validate": {
+  "Base": {
+   "score": 98.6,
+   "problems": {},
+   "ngons": 0
+  },
+  "Lower_Arm": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Upper_Arm": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hinge_Base": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hinge_Elbow": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Hinge_Head": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Shade": {
+   "score": 100.0,
+   "problems": {
+    "boundary_edges": 96
+   },
+   "ngons": 0
+  },
+  "Spring_Lower_01": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_02": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_03": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_04": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_05": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_06": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_07": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_08": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_09": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_10": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_11": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Lower_12": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_01": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_02": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_03": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_04": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_05": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_06": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_07": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_08": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_09": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Spring_Upper_10": {
+   "score": 100.0,
+   "problems": {},
+   "ngons": 0
+  },
+  "Bulb": {
+   "score": 98.3,
+   "problems": {},
+   "ngons": 0
+  },
+  "Bulb_Socket": {
+   "score": 99.8,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  },
+  "Power_Cable": {
+   "score": 99.9,
+   "problems": {
+    "ngons": 2
+   },
+   "ngons": 2
+  }
+ },
+ "unapplied_scale": [],
+ "default_names": [],
+ "no_material": [],
+ "uv": {},
+ "armatures": [],
+ "animated": [],
+ "asset_check": {
+  "summary": "32 failed, 40 warnings, 129 passed",
+  "fails": [
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map",
+   "uvs: No UV map"
+  ]
+ },
+ "rubric": {
+  "mesh": 0.9986,
+  "transforms": 1.0,
+  "naming": 1.0,
+  "materials": 1.0,
+  "asset_check": 0.8408
+ },
+ "rubric_score": 96.8,
+ "colour_families": [
+  "black",
+  "grey",
+  "orange",
+  "white"
+ ],
+ "image_channels": [],
+ "deform_motion": 0.0,
+ "checklist": [
+  {
+   "id": "10-01",
+   "requirement": "About 0.45 m tall",
+   "type": "dimension",
+   "verdict": "met",
+   "evidence": "z extent 0.456 m (wanted 0.35-0.6)"
+  },
+  {
+   "id": "10-02",
+   "requirement": "Round weighted base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-03",
+   "requirement": "Two arm segments",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-04",
+   "requirement": "Visible hinge joints between base, arms and shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-05",
+   "requirement": "A spring along an arm",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-06",
+   "requirement": "Conical shade angled down",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-07",
+   "requirement": "Bulb visible inside the shade",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-08",
+   "requirement": "Power cable leaving the base",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-09",
+   "requirement": "Painted metal with darker joints",
+   "type": "visual",
+   "verdict": null,
+   "evidence": ""
+  },
+  {
+   "id": "10-10",
+   "requirement": "Clean mesh with applied transforms",
+   "type": "clean_mesh",
+   "verdict": "met",
+   "evidence": "lowest validate_mesh score 98.3; unapplied scale on []"
+  }
+ ],
+ "views": {
+  "front": true,
+  "right": true,
+  "back": true,
+  "three_quarter": true
+ },
+ "beauty": true
+}

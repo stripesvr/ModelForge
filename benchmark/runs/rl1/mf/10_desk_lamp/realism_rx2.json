@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Smooth uniform green paint with no wear, texture or micro scratches",
+   "Spring and joints are simple primitives and the cable is a plain tube",
+   "Lighting is a flat studio gradient with a weak contact shadow and a floating-looking base"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Smooth uniform green paint with no wear, texture or edge highlights",
+   "Spring is a clean sparse stack of rings and joints are simple black blocks",
+   "Cable is a flat black tube and the lighting has weak contact shadows"
+  ]
+ }
+]

@@ -237,7 +237,10 @@ class Presentation(Case):
         # the stage is not part of the model: checks and a second shot ignore and replace it
         self.assertEqual(self.ok("asset_check")["totals"]["objects"], 1)
         self.shot()
-        self.assertEqual(sum(1 for o in bpy.data.objects if o.name.startswith("MF_Stage_")), 5)
+        # camera, backdrop, three lights and seven reflection cards (softboxes and flags only reflections see)
+        self.assertEqual(sum(1 for o in bpy.data.objects if o.name.startswith("MF_Stage_")), 12)
+        cards = [o for o in bpy.data.objects if o.name.startswith("MF_Stage_Card_")]
+        self.assertTrue(all(not o.visible_camera and not o.visible_diffuse and o.visible_glossy for o in cards))
 
     def test_tall_subject_gets_a_tall_picture_and_is_not_cut_off(self):
         self.ok("create_primitive", type="cube", name="Tower", dimensions=[0.3, 0.3, 2.0])

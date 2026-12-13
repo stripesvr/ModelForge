@@ -44,13 +44,30 @@ def _interp(pts, t):
 
 
 def _section(cz, hw, hh, n, count):
-    """A car cross-section: a squarer lower half (flat floor, near-vertical sides) and a rounder top."""
-    out = []
-    for j in range(count):
-        th = -math.pi / 2 + 2 * math.pi * j / count
+    """A car cross-section: a squarer lower half (flat floor, near-vertical sides) and a rounder top. The points are
+    spaced evenly along the outline (not by angle, which bunches them in the corners and leaves the flat sides
+    nearly bare), so creases and the shoulder line have vertices to live on, and every section's point j sits at the
+    same place round its outline."""
+    dense = []
+    m = count * 12
+    for j in range(m):
+        th = -math.pi / 2 + 2 * math.pi * j / m
         c, s = math.cos(th), math.sin(th)
         e = n * 1.6 if s < 0 else n
-        out.append((hw * math.copysign(abs(c) ** (2.0 / e), c), cz + hh * math.copysign(abs(s) ** (2.0 / e), s)))
+        dense.append((hw * math.copysign(abs(c) ** (2.0 / e), c), cz + hh * math.copysign(abs(s) ** (2.0 / e), s)))
+    dense.append(dense[0])
+    cum = [0.0]
+    for (x0, z0), (x1, z1) in zip(dense, dense[1:]):
+        cum.append(cum[-1] + math.hypot(x1 - x0, z1 - z0))
+    total = cum[-1]
+    out, k = [], 0
+    for j in range(count):
+        target = total * j / count
+        while cum[k + 1] < target:
+            k += 1
+        f = (target - cum[k]) / max(1e-12, cum[k + 1] - cum[k])
+        (x0, z0), (x1, z1) = dense[k], dense[k + 1]
+        out.append((x0 + (x1 - x0) * f, z0 + (z1 - z0) * f))
     return out
 
 
@@ -71,7 +88,7 @@ def create_vehicle(a):
     belt = H * P["belt"]
     coll = geo.kit_collection(name) if a["collection"] else None
     stations = a["detail"] * 2
-    ring = 48
+    ring = 128
     wb = P["wheelbase"]
     axles = [(-L / 2 + L * wb[0]), (-L / 2 + L * wb[1])]
 
@@ -97,12 +114,27 @@ def create_vehicle(a):
         pts = _section(cz, hw, hh, a["boxiness"], ring)
         loop = []
         crease_z = belt - H * 0.075
+        shoulder_z = belt - H * 0.035
+        # how much of a cabin this station has: 0 over the hood and boot, 1 under the roof
+        ends = min(1.0, min(t, 1 - t) / 0.1)
+
+        def sm(v):
+            v = max(0.0, min(1.0, v))
+            return v * v * (3 - 2 * v)
+        # ramped along the length from the windscreen base to the back of the glasshouse, so the ledge grows in smoothly
+        cab = sm((t - P["ws"][0] + 0.01) / 0.12) * sm((P["rear"][1] + 0.005 - t) / 0.08) if zt > belt + H * 0.03 else 0.0
         for x, z in pts:
             if z > belt and zt > belt + 0.02:
                 k = (z - belt) / max(1e-6, zt - belt)
                 x *= 1.0 - tumble * k ** 1.3
+                # the glass sits inboard of the body side: a ledge along the shoulder, as on every real car, so the
+                # cabin reads as a separate glasshouse on the body instead of the whole car being one pillow
+                x *= 1.0 - 0.075 * cab * sm((z - belt) / (H * 0.035))
+            elif z < shoulder_z:
+                # below the shoulder the side tucks in towards the sill, so the widest line catches the light
+                x *= 1.0 - 0.035 * ends * sm((shoulder_z - z) / max(1e-6, shoulder_z - zb)) ** 1.4
             # a shoulder crease along the side: a sharp highlight line every real car body has
-            x += math.copysign(H * 0.007 * math.exp(-((z - crease_z) / (H * 0.018)) ** 2) * min(1.0, min(t, 1 - t) / 0.1), x)
+            x += math.copysign(H * 0.009 * math.exp(-((z - crease_z) / (H * 0.014)) ** 2) * ends, x)
             loop.append((x, y, z))
         loops.append(loop)
     bm = bmesh.new()
@@ -329,7 +361,7 @@ def create_vehicle(a):
                      R * 0.07, 8, mat=3)
     # lamps as real ones look in daylight: a clear lens over a chrome reflector, and deep red tail lenses; they only
     # glow when light_glow is above 0
-    head = geo.flat_material(name + "_Headlight", (0.9, 0.9, 0.9), 0.06, metallic=1.0, emission=a["light_glow"])
+    head = geo.flat_material(name + "_Headlight", (0.85, 0.85, 0.86), 0.22, metallic=1.0, emission=a["light_glow"])
     tail = geo.flat_material(name + "_Taillight", (0.55, 0.02, 0.02), 0.05, emission=a["light_glow"] * 0.6)
     for m in (head, tail):
         bb = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")

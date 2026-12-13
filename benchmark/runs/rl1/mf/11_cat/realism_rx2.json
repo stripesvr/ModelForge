@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Anatomy is wrong: stiff stilted legs, cartoon head and oversized eyes",
+   "Fur is a smooth painted gradient with sparse noisy fuzz",
+   "Stripes are blotchy and the pose is unnatural"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Anatomy is wrong: stretched torso, stiff tubular legs and a cartoonish muzzle and head",
+   "Fur is a blurry painted texture with sparse strands, not real tabby fur",
+   "Eyes are flat green discs with no wet reflection, and the stripes are blotchy smears"
+  ]
+ }
+]

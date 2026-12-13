@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Proportions and anatomy are mannequin-like with tubular limbs, blocky head and stiff feet",
+   "Skin, cloth and hair are flat plastic colours with no pores, folds or weave",
+   "No facial detail or realistic hair, and shirt and trousers have no wrinkles"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Human anatomy is crude with a stiff tube-like body, blocky face and a faceted hairline",
+   "Skin and shirt are plain flat colour with no fabric folds or skin detail",
+   "Shoes and trousers are simplified shapes and the pose is stiff and unnatural"
+  ]
+ }
+]

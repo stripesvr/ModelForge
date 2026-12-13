@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 6,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Chrome reflects only a soft grey studio, so it looks like a clean CG environment map",
+   "Slots and lever opening are plain black cutouts without internal detail",
+   "Surface is too perfect with no fingerprints, smudges or scratches"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 6,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Chrome is a flat grey with fuzzy blotches rather than real sharp environment reflections",
+   "Lever is a dark rectangular hole rather than a mechanical lever and the slots are plain black cuts",
+   "Side and back views are flat matte grey and the form is a plain rounded box with no seams or fixtures"
+  ]
+ }
+]

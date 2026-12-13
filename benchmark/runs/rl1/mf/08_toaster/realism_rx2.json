@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Flat grey uniform reflections on chrome; no convincing environment reflection",
+   "Slot interiors and lever are plain black blocks with no mechanism detail",
+   "Missing fingerprints, scratches and wear; perfectly clean surfaces"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Chrome reflects only a blank grey studio, so it reads as smooth grey plastic rather than mirror metal",
+   "Flat unmarked side panels, no seams, rivets, fingerprints or wear",
+   "Lever is a flat black rectangle and the slots are simple cuts with no heating elements or depth"
+  ]
+ }
+]

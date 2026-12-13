@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Tuning dial and plastic body are smooth and clean with no micro wear",
+   "Cloudy blotchy paint texture and speaker slats look rubbery",
+   "Lighting is soft and flat with weak contact shadow"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Paint is a smooth plastic-looking teal with cloudy blotchy variation and no fine orange peel or wear",
+   "Tuning dial and trim are simplified, and the dial reads as a flat disc in the neutral views",
+   "Soft uniform lighting with weak contact shadows and clean untouched surfaces"
+  ]
+ }
+]

@@ -407,3 +407,49 @@ models and materials, not the camera.
 15 minutes and more: graphics memory was full, and two builds failed and were rebuilt. With the card free, a photo
 `studio_shot` takes 13 s, `render_final` 9 s and `finalize_asset` 5 s. The photo look now caps sampling at 75 seconds,
 so a busy card slows the picture down but cannot stall the call.
+
+### After 0.10.0: anatomy, reflection cards and car feature lines (measured flat)
+
+**What changed.** The three gaps reviewers named most were targeted. (1) A realistic `create_character` body is now
+built from anatomy: ribcage, shoulder girdle, deltoids, chest, arm and leg muscle masses, a relaxed 12-degree elbow,
+hands with fingers and thumb, a shirt that hangs from the chest and straight trouser legs. The parts are joined by a
+new smooth signed-distance union (`sdf_fuse`, surface nets with a polynomial smooth-minimum) instead of a hard voxel
+union, so they meet like flesh rather than as welded tubes. (2) `studio_shot`'s photo look adds seven stage cards that
+only reflections see: strip softboxes and black flags, so chrome and glass show crisp light and dark bands
+(`reflection_cards`, on by default). (3) `create_vehicle` samples its sections by arc length at 128 points (was 48), sets
+the glass inboard of a shoulder line, tucks the sides under to the sill and sharpens the body crease.
+
+**How it was measured.** Exactly as for 0.10.0: Haiku built the same eight realistic briefs from the same prompt on the
+new code (`rl2`), every result was re-shot with the same photo look, and four Sonnet reviewers judged `rl1` (0.10.0)
+against `rl2` blind, versions alternating (pool `rx2`, two reviews per packet).
+
+| Brief | Photoreal 0.10.0 | Photoreal new | Mean of four grades 0.10.0 | new |
+|---|---|---|---|---|
+| radio | 5.0 | 5.0 | 5.12 | 5.25 |
+| character | 2.5 | 3.0 | 2.88 | 3.12 |
+| car | 4.0 | 3.5 | 4.12 | 3.88 |
+| bookcase | 5.0 | 5.0 | 5.25 | 5.25 |
+| toaster | 5.0 | 5.0 | 5.12 | 5.50 |
+| fox | 3.5 | 4.0 | 4.00 | 4.25 |
+| desk lamp | 4.0 | 3.5 | 4.25 | 3.88 |
+| cat | 3.0 | 3.0 | 3.38 | 3.12 |
+| **mean** | **4.00** | **4.00** | **4.27** | **4.28** |
+
+**Reading it honestly: no measurable gain.** The means are level. The cat, lamp and bookcase use code this round did
+not touch, yet two of them moved by a quarter to four tenths of a point, so that is the noise; the character (+0.25)
+and toaster (+0.38) gains sit inside it, and the car's −0.25 does too. Note also that the same 0.10.0 builds scored
+higher here (4.00 photoreal) than in the 0.10.0 review (3.75): reviewers differ by pool, so only same-pool comparisons
+mean anything.
+
+**Why it did not show**, from the reviews and the pictures:
+- The character's body changed, but reviewers judge a full-body shot where the head is a few dozen pixels: they still
+  name "a blocky head" and "a faceted hair cap". This builder deleted the strand hair (it tried to skin the strands to
+  the rig, failed, and removed them; no check asked it to), so the person was graded with only the solid cap.
+- The car's shoulder line and inboard glass are real (half-width 0.875 m at the belt, 0.80 m at the glass base) but
+  do not read at photo size. Reviewers still say "blobby, no crisp shut lines": the soft overall loft and the flat
+  front fascia dominate.
+- Chrome now shows dark flag bands, and one reviewer gave the toaster's lighting a 6, but the other still called the
+  reflections "a soft grey studio".
+
+The work stays in because it is no worse and is better up close (the walk cycle, the reflections, the hems), but it is
+not claimed as a realism gain.

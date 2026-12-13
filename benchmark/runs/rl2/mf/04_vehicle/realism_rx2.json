@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Body panels are blobby and soft with no sharp creases or panel gaps",
+   "Glass is flat dark grey, lamps are simple flat shapes",
+   "Wheels, tyres and grille are simplified and the car is a toy-like proportion"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 4,
+   "surface": 4,
+   "lighting": 4,
+   "photoreal": 4
+  },
+  "breaks_realism": [
+   "Body is a blobby soft form with smeared panels and no crisp shut lines or creases",
+   "Glass is a flat dark slab with no reflections or depth, and the headlights are plain white blobs",
+   "Wheels, bumper and grille are simplified, and the paint has only a generic clear gloss with no detail"
+  ]
+ }
+]

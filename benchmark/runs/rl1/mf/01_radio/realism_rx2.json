@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 6,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Teal paint is too uniform and clean with no micro texture, dust or wear",
+   "Chrome trim and grille slats look like clean CG, with no reflections of a real environment",
+   "Dial and knobs are simplified and the lighting is flat studio gradient"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 5,
+   "surface": 5,
+   "lighting": 5,
+   "photoreal": 5
+  },
+  "breaks_realism": [
+   "Body is uniformly smooth teal with no paint wear, dust or micro variation",
+   "Chrome trim and handle are clean and perfect with no fingerprints or reflections of a real environment",
+   "Dial and grille are simplified and the lighting is a generic grey gradient"
+  ]
+ }
+]

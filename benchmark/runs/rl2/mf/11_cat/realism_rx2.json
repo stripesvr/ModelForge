@@ -1,0 +1,28 @@
+[
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 4,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Anatomy is cartoonish: stick legs, tubular body, oversized head, stripes painted as blurry blobs",
+   "Fur is a smeared airbrushed texture with sparse hair cards, plastic look on the muzzle",
+   "Eyes, ears and paws are simplified and unconvincing"
+  ]
+ },
+ {
+  "grades": {
+   "shape": 3,
+   "surface": 3,
+   "lighting": 3,
+   "photoreal": 3
+  },
+  "breaks_realism": [
+   "Body is a smooth blobby cartoon form with stiff straw-like legs and an unconvincing head and muzzle",
+   "Fur is a painted gradient texture with stretched streaks, only wispy hair strands on the beauty shot",
+   "Stripes are blurry brown smudges and eyes are glossy cartoon discs"
+  ]
+ }
+]

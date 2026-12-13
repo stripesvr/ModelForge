@@ -1,0 +1,16 @@
+{"tool": "guide", "ok": true, "seconds": 0.04}
+{"tool": "guide", "ok": true, "seconds": 0.02}
+{"tool": "guide", "ok": true, "seconds": 0.04}
+{"tool": "requirements", "ok": true, "seconds": 0.04}
+{"tool": "create_creature", "ok": true, "seconds": 11.31}
+{"tool": "scene_summary", "ok": true, "seconds": 0.01}
+{"tool": "critique", "ok": true, "seconds": 1.14}
+{"tool": "render_view", "ok": true, "seconds": 2.28}
+{"tool": "asset_check", "ok": true, "seconds": 0.3}
+{"tool": "uv_unwrap", "ok": false, "seconds": 0.02, "error": "BAD_ARGUMENT"}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.99}
+{"tool": "uv_unwrap", "ok": true, "seconds": 0.04}
+{"tool": "finalize_asset", "ok": true, "seconds": 0.74}
+{"tool": "asset_check", "ok": true, "seconds": 3.1}
+{"tool": "studio_shot", "ok": true, "seconds": 20.67}
+{"tool": "save_blend", "ok": true, "seconds": 0}
