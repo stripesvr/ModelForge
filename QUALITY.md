@@ -623,3 +623,66 @@ What is still weak, honestly:
 - an empty shape;
 - a rig with its root at the hips and only 3 bones;
 - a pose test that leaves the rig exactly as it found it.
+
+## 0.15.0: texturing
+
+No builder benchmark was rerun for this release. What was measured: the new tools run on the kits (crate, barrel,
+person) and on a pistol blocked out from boxes with the new finishes, then judged by `texture_review` and
+`weapon_check` (the tools' own scores, not an outside review), and the renders looked at.
+
+**Before the fixes**, running the tools on real kits found these faults:
+- painting a mark on a `material_preset` material flattened its look to one colour: the pistol grip's roughness map
+  varied by 0.00 afterwards and the wood grain of the crate was gone. The first mark now bakes the procedural colour,
+  roughness, metallic and bump into the new maps;
+- `grime_paint kind=hand_wear` wore 41% of the painted area of a blued slide through to bare steel (a box has no
+  concave faces, so every face counted as an edge). It now measures the distance to sharp convex edges: 2.7%, along
+  the edges near the hand;
+- the finish presets put bare-steel patches in the middle of flat faces, which read as camouflage; they are now an
+  even film and the wear is painted where it belongs;
+- mud was a grey speckle over the lower half; it is now brown, solid below a ragged line with flecks above it;
+- a blood pool's soft edge was 30% of its radius (7.5 cm on a 25 cm pool on stone); edges are now capped at
+  millimetres per surface (0.4 mm on metal, 3 mm on stone, 8 mm wicking on cloth);
+- on a figure with skin and clothes, blood on the shirt went into the skin's maps, and the shirt's new set overwrote
+  the skin's colour map (the skin rendered black). Marks now go to the material under them and `pbr_create` keeps one
+  set per material.
+
+**After:**
+
+| Subject | What was painted | Result |
+|---|---|---|
+| Pistol (boxes, `blued_steel` slide and barrel, `polymer` frame and grip) | hand wear on the slide, carbon at the muzzle, spatter on the grip | `weapon_check` 97 (one low finding: 243 mm long, just over the real 170-230 mm); `texture_review` 5/5/5/5/5, delivery 4 (separate grey maps to pack) |
+| Crate kit | dust, grime, mud | `texture_review` all 5; low findings: 312 px/m at 1024 (under the 512 a third-person camera needs), grey maps to pack |
+| Barrel kit | dust, grime, mud | scale 4: 203 px/m at 1024 on a 0.8 m barrel |
+| Person kit | an 8 mm deep cut on the forearm, a 3-day bruise on the cheek, a drop on the shirt | cut reaches epidermis, dermis and fat, bleeds a 33 mm run; bruise reads dark blue-violet; the shirt stain lands on the shirt |
+
+What is still weak, honestly:
+- Marks are as sharp as the map: one 2048 map over a whole body is about a millimetre per texel, so a blood run a few
+  millimetres wide shows stair steps up close. Use a separate, denser set for a hero area.
+- A mark lands on one material: a stain that crosses from skin onto a shirt is painted on the material under its
+  first point only.
+- Painting works in the UV layout, so mirrored or overlapping UVs receive the mark on both halves.
+- The first mark on a procedural material bakes it with Cycles: a call took 3-7 s at 1024 here and about 20 s at
+  2048 on a full figure.
+- Spatter drops are the real 1-3 mm, so they hardly show from two metres; `size` and `count` make them read at game
+  distances.
+- `texture_review` on materials with no image maps reads node values only (it says so); the scale and story passes
+  need maps to measure.
+
+**What the checks get right in the tests:**
+- a pool that is red, glossy and metallic 0, and a dry one that is dark and matte;
+- a drip that runs down a wall but stays put on a table top;
+- spatter downrange of its source;
+- cloth stains with a halo past the edge and metal stains without one;
+- a deep cut that reaches fat and bleeds while a scratch does not;
+- bruises by age;
+- a scar with no pores;
+- a charred fourth-degree burn;
+- dust on top and not on the sides;
+- rust that is not metal;
+- heat tint that needs a source;
+- hand wear through a blued finish;
+- BC5 normals at 1.33 MB for 1024 px;
+- an inverted green channel caught and named the first thing to fix;
+- a real-size pistol against a double-size one;
+- a polymer rail at metallic 1 and a real brand name;
+- skin at the wrong IOR, gold that is grey, pink blood and metallic rust.

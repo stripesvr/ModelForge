@@ -203,10 +203,15 @@ def topology_report(a):
 
 # ----------------------------------------------------------------------------------------------- materials
 ROUGH_BY_NAME = [
+    # the texturing handbook's ranges; the more specific words come first because the first match wins
+    (("dried_blood", "dry_blood", "blood_dry", "dried blood"), (0.4, 0.7)), (("blood",), (0.04, 0.2)), (("cornea",), (0.0, 0.1)),
+    (("rust",), (0.65, 0.95)), (("blued",), (0.18, 0.4)), (("parker", "phosphate"), (0.3, 0.6)), (("anodi",), (0.4, 0.7)),
+    (("polymer",), (0.65, 0.92)), (("silk", "satin"), (0.15, 0.45)), (("wool", "felt"), (0.75, 0.98)), (("denim",), (0.6, 0.88)),
+    (("cotton", "jersey"), (0.55, 0.95)),
     (("chrome", "mirror"), (0.0, 0.15)), (("glass", "window", "lens"), (0.0, 0.1)), (("water", "liquid"), (0.0, 0.1)),
     (("gold", "brass", "copper", "bronze", "silver"), (0.12, 0.45)), (("steel", "iron", "metal", "alumin"), (0.15, 0.6)),
     (("rubber", "tire", "tyre"), (0.5, 0.9)), (("fabric", "cloth", "cotton", "wool", "felt", "denim", "canvas"), (0.7, 1.0)),
-    (("skin",), (0.4, 0.75)), (("wood", "oak", "pine", "walnut"), (0.35, 0.9)), (("stone", "rock", "concrete", "brick", "plaster"), (0.6, 1.0)),
+    (("skin",), (0.25, 0.7)), (("wood", "oak", "pine", "walnut"), (0.35, 0.9)), (("stone", "rock", "concrete", "brick", "plaster"), (0.6, 1.0)),
     (("plastic", "bakelite", "vinyl"), (0.08, 0.6)), (("paint", "lacquer", "enamel"), (0.15, 0.6)), (("leather",), (0.3, 0.75)),
     (("bark", "soil", "dirt", "mud", "sand"), (0.75, 1.0)), (("leaf", "leaves", "grass"), (0.4, 0.8)),
 ]
@@ -215,6 +220,10 @@ SOFT_WORDS = ("hair", "fur", "leaf", "leaves", "grass", "cloth", "fabric", "feat
 METAL_WORDS = ("chrome", "gold", "brass", "copper", "bronze", "silver", "steel", "iron", "alumin", "metal")
 NOT_METAL_WORDS = ("painted", "paint", "plastic", "rust")
 LUMA = np.array([0.2126, 0.7152, 0.0722])
+# measured linear reflectance of bare metals (physicallybased.info, Epic): their colour is their reflectance
+METAL_COLOURS = [("stainless", (0.669, 0.639, 0.598)), ("steel", (0.669, 0.639, 0.598)), ("iron", (0.530, 0.513, 0.494)),
+                 ("alumin", (0.916, 0.923, 0.924)), ("copper", (0.932, 0.623, 0.522)), ("brass", (0.910, 0.778, 0.423)),
+                 ("gold", (1.0, 0.773, 0.307)), ("chrom", (0.654, 0.685, 0.701)), ("nickel", (0.697, 0.641, 0.563))]
 
 
 def _to_srgb(c):
@@ -433,6 +442,7 @@ def material_audit(a):
             elif share >= 0.12 and not clear and not glowing:
                 flag("low", "roughness is one constant value over %d%% of the surface" % round(100 * share), "material_audit fix=safe adds a gentle variation; apply_wear adds "
                      "wear-driven variation.", "Real surfaces vary in gloss; a uniform value is one of the first things that reads as CG.")
+        _handbook_values(b, name, low, users, is_metal, metallic, flag, objs)
         rec["issues"] = mi
         if fix == "safe":
             done = []
@@ -452,6 +462,13 @@ def material_audit(a):
             if metallic is not None and 0.15 < metallic < 0.85:
                 met.default_value = 1.0 if metallic >= 0.5 else 0.0
                 done.append("metallic")
+            elif metallic is not None and metallic >= 0.5 and any(w in low for w in ("rust", "blood")):
+                met.default_value = 0.0
+                done.append("metallic")
+            ior = _inp(b, "IOR")
+            if "skin" in low and ior is not None and not ior.is_linked and abs(ior.default_value - 1.4) > 0.06:
+                ior.default_value = 1.4
+                done.append("IOR")
             if r is not None:
                 base = r
                 if abs(r - 0.5) < 1e-4 and want:
@@ -468,6 +485,59 @@ def material_audit(a):
     if fix == "safe":
         out["fixed"] = fixed
     return out
+
+
+def _handbook_values(b, name, low, users, is_metal, metallic, flag, objs):
+    """The texturing handbook's measured values for skin, named metals, blood, rust and eyes."""
+    bc = _inp(b, "Base Color")
+    srgb = None if bc.is_linked else _to_srgb(bc.default_value[:3])
+    lin = None if bc.is_linked else np.array(bc.default_value[:3], dtype=np.float64)
+    if "skin" in low:
+        ior = _inp(b, "IOR")
+        if ior is not None and not ior.is_linked and abs(ior.default_value - 1.4) > 0.06:
+            flag("low", "skin at IOR %.2f; skin is 1.4 (F0 0.028, not the 0.04 of IOR 1.5)" % ior.default_value,
+                 "Set IOR 1.4 (fix=safe does).", "Skin reflects less at facing angles than plastic; the default makes it look oiled.")
+        sw, ss, sr = _inp(b, "Subsurface Weight"), _inp(b, "Subsurface Scale"), _inp(b, "Subsurface Radius")
+        big = max((max(o.dimensions) for o in objs if o.name in users), default=0.0)
+        if sw is not None and ss is not None and sr is not None and not sw.is_linked and sw.default_value > 0.05 and big > 0.15:
+            reach = float(ss.default_value) * max(sr.default_value[:3])
+            if reach > 0.01:
+                flag("low", "skin light scatters %.0f mm; real skin scatters about 1 mm (red 1.0, green 0.35, blue 0.2)" % (reach * 1000),
+                     "Set Subsurface Scale near 0.001-0.004 m with radius (1.0, 0.35, 0.2) at life size.",
+                     "A centimetre of scatter on a life-size body reads as wax, not skin.")
+    if is_metal and lin is not None and not any(w in low for w in ("paint", "rust", "blood")):
+        for key, ref in METAL_COLOURS:
+            if key in low:
+                r = np.array(ref)
+                a_n, r_n = lin / max(lin.max(), 1e-6), r / r.max()
+                if np.abs(a_n - r_n).max() > 0.2:
+                    want = [round(float(v), 2) for v in _to_srgb(r)]
+                    flag("low", "named %s but not %s-coloured (measured linear %.2f/%.2f/%.2f)" % (key, key, *ref),
+                         "Use the measured colour: sRGB %s." % want, "A metal's colour is its reflectance; the wrong tint reads as a different metal.")
+                break
+    if "blood" in low:
+        if metallic is not None and metallic >= 0.5:
+            flag("medium", "blood at metallic %.2f" % metallic, "Blood is metallic 0 (fix=safe).", "Blood is a liquid film, a dielectric.")
+        if srgb is not None and not (srgb[0] > 2.2 * srgb[1] and srgb[0] > 2.2 * srgb[2]):
+            flag("medium", "blood colour sRGB %s is not blood red" % [int(round(v * 255)) for v in srgb],
+                 "Fresh #910000, venous #770000, dried toward brown-black #370000 (material_preset blood, dried_blood).",
+                 "Blood is red at every oxygen level; pink or orange reads as paint or juice.")
+        al, tw = _inp(b, "Alpha"), _inp(b, "Transmission Weight")
+        if (al is not None and not al.is_linked and al.default_value < 0.85) or (tw is not None and not tw.is_linked and tw.default_value > 0.2):
+            flag("medium", "blood is see-through", "Blood is opaque: alpha 0.9-1.0, no transmission.", "A transparent red decal reads as juice.")
+    if "rust" in low and metallic is not None and metallic >= 0.5:
+        flag("medium", "rust at metallic %.2f" % metallic, "Rust is metallic 0, roughness 0.65-0.90 (fix=safe).",
+             "Rust is an oxide, a dielectric: metallic rust shines like a polished metal.")
+    if "cornea" in low:
+        ior, tw = _inp(b, "IOR"), _inp(b, "Transmission Weight")
+        if ior is not None and not ior.is_linked and abs(ior.default_value - 1.376) > 0.06:
+            flag("low", "cornea at IOR %.2f; the cornea is 1.376" % ior.default_value, "Set IOR 1.376, roughness about 0.05, transmission 1.",
+                 "The cornea is a clear wet layer over the iris; its highlight is what makes the eye look alive.")
+        if tw is not None and not tw.is_linked and tw.default_value < 0.5:
+            flag("low", "cornea is not transparent", "Transmission 1 (or alpha) so the iris shows through.", "The cornea has no colour of its own.")
+    if "sclera" in low and srgb is not None and srgb.min() > 0.9 and srgb.max() - srgb.min() < 0.03:
+        flag("low", "sclera is pure white", "Warm white (about sRGB 225/215/205) with fine red vessels toward the corners.",
+             "A pure white eyeball looks painted.")
 
 
 # ----------------------------------------------------------------------------------------------- bevels

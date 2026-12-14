@@ -15,7 +15,7 @@
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
 <p>Generated from <code>schema/tools.json</code> (schema version 0.9.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>200 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>206 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -83,7 +83,7 @@
 <li><strong>Rendering and comparison</strong>: <a href="#render_view"><code>render_view</code></a>, <a href="#viewport_capture"><code>viewport_capture</code></a>, <a href="#silhouette_compare"><code>silhouette_compare</code></a>, <a href="#compare_history"><code>compare_history</code></a>, <a href="#render_contact_sheet"><code>render_contact_sheet</code></a>, <a href="#color_compare"><code>color_compare</code></a>, <a href="#animation_contact_sheet"><code>animation_contact_sheet</code></a>, <a href="#turntable"><code>turntable</code></a>, <a href="#breakdown_sheet"><code>breakdown_sheet</code></a>, <a href="#lookdev"><code>lookdev</code></a></li>
 <li><strong>Checkpoints and log</strong>: <a href="#checkpoint"><code>checkpoint</code></a>, <a href="#restore"><code>restore</code></a>, <a href="#checkpoint_list"><code>checkpoint_list</code></a>, <a href="#tool_log"><code>tool_log</code></a></li>
 <li><strong>Files</strong>: <a href="#save_blend"><code>save_blend</code></a>, <a href="#export_model"><code>export_model</code></a>, <a href="#render_final"><code>render_final</code></a>, <a href="#import_model"><code>import_model</code></a>, <a href="#lod_generate"><code>lod_generate</code></a>, <a href="#collision_generate"><code>collision_generate</code></a>, <a href="#asset_card"><code>asset_card</code></a></li>
-<li><strong>Textures</strong>: <a href="#texture_create"><code>texture_create</code></a>, <a href="#material_set_texture"><code>material_set_texture</code></a>, <a href="#material_procedural"><code>material_procedural</code></a>, <a href="#texture_paint"><code>texture_paint</code></a>, <a href="#texture_fill"><code>texture_fill</code></a>, <a href="#texture_project"><code>texture_project</code></a>, <a href="#texture_adjust"><code>texture_adjust</code></a>, <a href="#texture_inspect"><code>texture_inspect</code></a>, <a href="#texture_save"><code>texture_save</code></a>, <a href="#texture_bake"><code>texture_bake</code></a>, <a href="#pbr_generate"><code>pbr_generate</code></a>, <a href="#pbr_create"><code>pbr_create</code></a>, <a href="#texture_height_to_normal"><code>texture_height_to_normal</code></a>, <a href="#pbr_inspect"><code>pbr_inspect</code></a>, <a href="#pbr_export"><code>pbr_export</code></a></li>
+<li><strong>Textures</strong>: <a href="#texture_create"><code>texture_create</code></a>, <a href="#material_set_texture"><code>material_set_texture</code></a>, <a href="#material_procedural"><code>material_procedural</code></a>, <a href="#texture_paint"><code>texture_paint</code></a>, <a href="#texture_fill"><code>texture_fill</code></a>, <a href="#texture_project"><code>texture_project</code></a>, <a href="#texture_adjust"><code>texture_adjust</code></a>, <a href="#texture_inspect"><code>texture_inspect</code></a>, <a href="#texture_save"><code>texture_save</code></a>, <a href="#texture_bake"><code>texture_bake</code></a>, <a href="#pbr_generate"><code>pbr_generate</code></a>, <a href="#pbr_create"><code>pbr_create</code></a>, <a href="#texture_height_to_normal"><code>texture_height_to_normal</code></a>, <a href="#pbr_inspect"><code>pbr_inspect</code></a>, <a href="#pbr_export"><code>pbr_export</code></a>, <a href="#blood_paint"><code>blood_paint</code></a>, <a href="#wound_paint"><code>wound_paint</code></a>, <a href="#grime_paint"><code>grime_paint</code></a></li>
 <li><strong>Video editing</strong>: <a href="#sequence_add"><code>sequence_add</code></a>, <a href="#sequence_edit"><code>sequence_edit</code></a>, <a href="#sequence_info"><code>sequence_info</code></a></li>
 <li><strong>Animation</strong>: <a href="#fcurve_edit"><code>fcurve_edit</code></a>, <a href="#nla_edit"><code>nla_edit</code></a>, <a href="#frame_set"><code>frame_set</code></a>, <a href="#keyframe_insert"><code>keyframe_insert</code></a>, <a href="#keyframe_delete"><code>keyframe_delete</code></a>, <a href="#animation_info"><code>animation_info</code></a>, <a href="#shape_key"><code>shape_key</code></a>, <a href="#constraint_add"><code>constraint_add</code></a>, <a href="#gait_check"><code>gait_check</code></a></li>
 <li><strong>Motion tracking</strong>: <a href="#motion_track"><code>motion_track</code></a></li>
@@ -97,7 +97,7 @@
 <li><strong>Kits</strong>: <a href="#create_housing"><code>create_housing</code></a>, <a href="#create_grille"><code>create_grille</code></a>, <a href="#create_knob"><code>create_knob</code></a>, <a href="#create_handle"><code>create_handle</code></a>, <a href="#surface_panel"><code>surface_panel</code></a>, <a href="#snap_to_surface"><code>snap_to_surface</code></a>, <a href="#create_container"><code>create_container</code></a>, <a href="#create_furniture"><code>create_furniture</code></a>, <a href="#create_vehicle"><code>create_vehicle</code></a>, <a href="#create_character"><code>create_character</code></a>, <a href="#create_creature"><code>create_creature</code></a></li>
 <li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a>, <a href="#craft_review"><code>craft_review</code></a></li>
 <li><strong>Building in stages (start here)</strong>: <a href="#build_stage"><code>build_stage</code></a></li>
-<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a>, <a href="#part_read_check"><code>part_read_check</code></a>, <a href="#scale_check"><code>scale_check</code></a>, <a href="#thickness_check"><code>thickness_check</code></a>, <a href="#stability_check"><code>stability_check</code></a>, <a href="#silhouette_read"><code>silhouette_read</code></a>, <a href="#palette_check"><code>palette_check</code></a>, <a href="#delivery_check"><code>delivery_check</code></a>, <a href="#shot_check"><code>shot_check</code></a>, <a href="#anatomy_check"><code>anatomy_check</code></a>, <a href="#print_check"><code>print_check</code></a>, <a href="#rig_check"><code>rig_check</code></a>, <a href="#uv_check"><code>uv_check</code></a>, <a href="#figure_check"><code>figure_check</code></a>, <a href="#species_check"><code>species_check</code></a></li>
+<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a>, <a href="#part_read_check"><code>part_read_check</code></a>, <a href="#scale_check"><code>scale_check</code></a>, <a href="#thickness_check"><code>thickness_check</code></a>, <a href="#stability_check"><code>stability_check</code></a>, <a href="#silhouette_read"><code>silhouette_read</code></a>, <a href="#palette_check"><code>palette_check</code></a>, <a href="#delivery_check"><code>delivery_check</code></a>, <a href="#shot_check"><code>shot_check</code></a>, <a href="#anatomy_check"><code>anatomy_check</code></a>, <a href="#print_check"><code>print_check</code></a>, <a href="#rig_check"><code>rig_check</code></a>, <a href="#uv_check"><code>uv_check</code></a>, <a href="#figure_check"><code>figure_check</code></a>, <a href="#species_check"><code>species_check</code></a>, <a href="#texture_budget"><code>texture_budget</code></a>, <a href="#texture_review"><code>texture_review</code></a>, <a href="#weapon_check"><code>weapon_check</code></a></li>
 <li><strong>Generators: terrain, rocks, trees, buildings, cables</strong>: <a href="#create_rock"><code>create_rock</code></a>, <a href="#create_terrain"><code>create_terrain</code></a>, <a href="#create_tree"><code>create_tree</code></a>, <a href="#create_building"><code>create_building</code></a>, <a href="#create_cable"><code>create_cable</code></a></li>
 <li><strong>Escape hatch</strong>: <a href="#execute_python"><code>execute_python</code></a></li>
 </ul>
@@ -402,10 +402,10 @@
 </tr>
 <tr>
 <td><code>preset</code></td>
-<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code>, <code>blued_steel</code>, <code>parkerized</code>, <code>anodized</code>, <code>polymer</code>, <code>blade_steel</code>, <code>blood</code>, <code>dried_blood</code></td>
 <td>yes</td>
 <td></td>
-<td>The look. glass is dark tinted and glossy (car and building windows); clear_glass is see-through.</td>
+<td>The look. glass is dark tinted and glossy (car and building windows); clear_glass is see-through. Weapon finishes: blued_steel (blue-black semi-gloss oxide, wears to bright steel), parkerized (matte charcoal phosphate), anodized (even matte black aluminium), polymer (matte stippled moulding), blade_steel (polished steel with grind lines along the blade). blood (wet: glossy, opaque, #8D0000) and dried_blood (brown-black, matte) for blood meshes.</td>
 </tr>
 <tr>
 <td><code>color</code></td>
@@ -843,7 +843,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;auto_uv&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Crate&quot;], &quot;texture_size&quot;: 1024}}
 </code></pre>
 <h3 id="walk_cycle">walk_cycle</h3>
-<p>Animate a looping walk in place on a biped armature: contact, down, passing and up poses for both legs, arms swinging opposite the legs, hips bobbing, curves set to repeat. Finds thigh, shin, upper arm, forearm and hips bones by name (.L/.R). Use instead of posing each frame by hand; check the result with animation_contact_sheet. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet).</p>
+<p>Animate a looping walk in place on a biped armature: contact, down, passing and up poses for both legs, arms swinging opposite the legs, hips bobbing, curves set to repeat. Finds thigh, shin, upper arm, forearm and hips bones by name (.L/.R). Use instead of posing each frame by hand; check the result with animation_contact_sheet. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet).</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -1155,7 +1155,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;requirements&quot;, &quot;args&quot;: {&quot;action&quot;: &quot;set&quot;, &quot;request&quot;: &quot;a red toy car 0.2 m long with four wheels&quot;, &quot;items&quot;: [{&quot;text&quot;: &quot;red body&quot;, &quot;kind&quot;: &quot;color&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;colour&quot;, &quot;families&quot;: [&quot;red&quot;]}}, {&quot;text&quot;: &quot;0.2 m long&quot;, &quot;kind&quot;: &quot;scale&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;dimension&quot;, &quot;axis&quot;: &quot;max&quot;, &quot;value&quot;: 0.2}}, {&quot;text&quot;: &quot;four wheels&quot;, &quot;kind&quot;: &quot;part&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;part&quot;, &quot;name&quot;: &quot;wheel&quot;, &quot;count&quot;: 4}}]}}
 </code></pre>
 <h3 id="finalize_asset">finalize_asset</h3>
-<p>Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.</p>
+<p>Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -1974,7 +1974,7 @@
 <tbody>
 <tr>
 <td><code>topic</code></td>
-<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>workflow</code>, <code>scenes</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>, <code>topology</code>, <code>pbr_values</code>, <code>proportions</code>, <code>presentation</code>, <code>nature_and_cities</code>, <code>craft</code>, <code>game_pipeline</code>, <code>printing</code>, <code>real_world</code>, <code>delivery</code>, <code>human_anatomy</code>, <code>animals</code>, <code>rigging_bodies</code>, <code>realism</code></td>
+<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>workflow</code>, <code>scenes</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>, <code>topology</code>, <code>pbr_values</code>, <code>proportions</code>, <code>presentation</code>, <code>nature_and_cities</code>, <code>craft</code>, <code>game_pipeline</code>, <code>printing</code>, <code>real_world</code>, <code>delivery</code>, <code>human_anatomy</code>, <code>animals</code>, <code>rigging_bodies</code>, <code>texturing_craft</code>, <code>blood_and_gore</code>, <code>weapons</code>, <code>realism</code></td>
 <td></td>
 <td><code>"start"</code></td>
 <td>Which guide.</td>
@@ -3997,7 +3997,7 @@
 </code></pre>
 <h2 id="reference-images">Reference images</h2>
 <h3 id="reference_load">reference_load</h3>
-<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.</p>
+<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -4263,7 +4263,7 @@
 <p>Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing.</p>
 <p><em>read-only</em></p>
 <p>No arguments.</p>
-<p><strong>Returns:</strong> {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
+<p><strong>Returns:</strong> {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;reference_list&quot;, &quot;args&quot;: {}}
 </code></pre>
@@ -7293,6 +7293,325 @@
 <p><strong>Returns:</strong> {material, directory, files:{label: path}, backups, packing, normal_format, note}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;pbr_export&quot;, &quot;args&quot;: {&quot;material&quot;: &quot;Bricks&quot;, &quot;directory&quot;: &quot;out/bricks&quot;, &quot;packing&quot;: &quot;orm&quot;}}
+</code></pre>
+<h3 id="blood_paint">blood_paint</h3>
+<p>Paint blood into an object's PBR set as texture artists build it: one of three states (wet: bright to dark red #910000-#770000, glossy, roughness 0.05-0.15, raised with a meniscus; tacky: dark red-brown, semi-gloss; dry: brown to near-black, matte, cracked, with a darker tide mark where solids collect), on a surface that takes it its own way (skin holds a film, cloth soaks it darker with a soft wicking edge and a lighter halo, polished metal beads it glossy, stone and ground absorb it with a fuzzy edge and throw secondary droplets). Patterns follow a cause: drop (4-6 mm), drip (runs downhill over the surface and beads at the end), pool (lobed, dark rim), spatter (ellipses whose length is 1/sin of the impact angle, tails pointing the way they travelled, fine mist near the source), spray (arterial pulses along an arc), smear and wipe (streaks along the motion; a wipe leaves a thin film with a clean band), trail (drops spaced along a path). Writes colour, roughness, metallic 0 and height together; makes UVs and a PBR set if the object has none.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Mesh object. Defaults to the active object.</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>list of [number, number, number]</td>
+<td>yes</td>
+<td></td>
+<td>World positions on or near the surface (they are snapped to it).</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td>one of <code>drop</code>, <code>drip</code>, <code>pool</code>, <code>spatter</code>, <code>spray</code>, <code>smear</code>, <code>wipe</code>, <code>trail</code></td>
+<td></td>
+<td><code>"drop"</code></td>
+<td>drop: one drop per point. drip: runs from each point down the surface. pool: centred on the first point. spatter: the first point is where it struck (direction: the way it flew). spray, smear, wipe, trail: the points are a path along the motion.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>one of <code>wet</code>, <code>tacky</code>, <code>dry</code></td>
+<td></td>
+<td><code>"wet"</code></td>
+<td>wet: fresh, glossy. tacky: tens of minutes, dark red-brown. dry: hours, brown-black, cracked.</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td>one of <code>auto</code>, <code>skin</code>, <code>cloth</code>, <code>metal</code>, <code>glass</code>, <code>stone</code>, <code>ground</code>, <code>wood</code>, <code>hard</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>How the surface takes blood. auto reads the object and material names (metallic 1 counts as metal).</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>In meters: drop radius (drop, trail, spray; default 2.5 mm), drip width (3 mm), pool radius (0.12), spatter field radius (0.25), smear or wipe width (0.04 / 0.03).</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>spatter and spray: the direction the blood travelled. Default: spatter spreads all round.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.08</code></td>
+<td>drip: how far it runs down, in meters (it stops where the surface levels out).</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td><code>40</code></td>
+<td>spatter: number of drops (mist is added separately).</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>trail: distance between drops. Default: 0.7 m on the ground (stride length), else the path / 12.</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Opacity of the blood, 0-1.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Random seed: the same seed paints the same marks.</td>
+</tr>
+<tr>
+<td><code>texture_size</code></td>
+<td>one of <code>512</code>, <code>1024</code>, <code>2048</code></td>
+<td></td>
+<td><code>2048</code></td>
+<td>Size of the PBR set made when the object has none (UVs are made too). An existing set keeps its size.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, texels, surface_fraction, area_cm2, texture_size, texel_mm, maps:{channel: image}, made_uvs, made_pbr_set, pattern, state, surface, drops, size, roughness, runs, source, spacing, read_it, warning}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;blood_paint&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Blade&quot;, &quot;points&quot;: [[0.02, 0, 0.35]], &quot;pattern&quot;: &quot;drip&quot;, &quot;state&quot;: &quot;tacky&quot;, &quot;length&quot;: 0.12}}
+</code></pre>
+<h3 id="wound_paint">wound_paint</h3>
+<p>Paint a wound, bruise, burn or scar into an object's PBR set with the anatomy that makes it read. Cuts are holes through named layers: a pale epidermis edge (0.05-1.5 mm, does not bleed), pink-red dermis, yellow lobulated fat, a white glistening fascia, dark red striated muscle, ivory bone; the colour at each texel is the layer at that depth, so the wall shows the bands, with a raised red rim, a wet glossy floor, blood pooled at the lowest point and, once the dermis is reached, a run of blood down the skin. Shapes follow the weapon: cut (tapered both ends, deepest where the blade entered), stab (a slit with a bruise at the hilt line), chop (wide, crushed and bruised edges, into bone), tear (ragged, with skin bridges), bite (two arcs of punctures), graze (parallel scratches, epidermis gone). bruise follows the clinical colour sequence by age (red, blue-violet, purple, green, yellow, fading), diffuse with no sharp line. burn by degree (1 red and dry, 2 glossy blisters, 3 blotchy red and white, 4 black char with cracks and soot). scar by age (clot, inflammation, granulation, remodelling, mature): no pores inside (the height is smoothed), lower roughness, a pale centre and a red rim while new.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Mesh object. Defaults to the active object.</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>list of [number, number, number]</td>
+<td>yes</td>
+<td></td>
+<td>The wound's path on the surface, from where the blade entered to where it left (one point: a short wound across it, or the centre of a bite, bruise or burn).</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>cut</code>, <code>stab</code>, <code>chop</code>, <code>tear</code>, <code>bite</code>, <code>graze</code>, <code>bruise</code>, <code>burn</code>, <code>scar</code></td>
+<td></td>
+<td><code>"cut"</code></td>
+<td>What made it.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Width in meters (cut 5 mm, stab 4, chop 12, tear 9, graze 30, scar 5; bite, bruise, burn: diameter 45, 60, 50 mm).</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Depth in meters (cut 6 mm, stab 40, chop 40, tear 8, bite 4, graze 0.6). scar: a depression; negative for a raised ridge.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>With one point: the wound's length (stab default 20 mm).</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>With one point: the direction the wound runs (stab, cut) or the jaw axis (bite). Default: across the slope.</td>
+</tr>
+<tr>
+<td><code>age_days</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>bruise (default 1), scar (default 400: mature) and blood colour; a fresh cut is 0.</td>
+</tr>
+<tr>
+<td><code>burn_degree</code></td>
+<td>integer</td>
+<td></td>
+<td><code>2</code></td>
+<td>burn: 1 superficial, 2 blisters, 3 deep dermal, 4 full thickness (char).</td>
+</tr>
+<tr>
+<td><code>bleed</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Cuts that reach the dermis pool blood at their lowest point and send a run down the skin.</td>
+</tr>
+<tr>
+<td><code>fat_mm</code></td>
+<td>number</td>
+<td></td>
+<td><code>8.0</code></td>
+<td>Thickness of the fat layer under the skin, 1-50 mm by body.</td>
+</tr>
+<tr>
+<td><code>muscle_mm</code></td>
+<td>number</td>
+<td></td>
+<td><code>25.0</code></td>
+<td>Muscle thickness before bone.</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>number</td>
+<td></td>
+<td><code>1.0</code></td>
+<td>Strength of a bruise or bite bruise, 0-1.</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Random seed.</td>
+</tr>
+<tr>
+<td><code>texture_size</code></td>
+<td>one of <code>512</code>, <code>1024</code>, <code>2048</code></td>
+<td></td>
+<td><code>2048</code></td>
+<td>Size of the PBR set made when the object has none (UVs are made too). An existing set keeps its size.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, texels, surface_fraction, area_cm2, texture_size, texel_mm, maps:{channel: image}, made_uvs, made_pbr_set, kind, layers_reached, depth, width, length, blood_run_m, age_days, colour_stage, stage, burn_degree, look}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;wound_paint&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Arm&quot;, &quot;points&quot;: [[0.21, -0.05, 1.22], [0.25, -0.06, 1.13]], &quot;kind&quot;: &quot;cut&quot;, &quot;depth&quot;: 0.008}}
+</code></pre>
+<h3 id="grime_paint">grime_paint</h3>
+<p>Paint dirt and use where they really collect, into colour, roughness, metallic and height together, broken up at two scales so it is never uniform. where=auto places each kind by its cause: dust on surfaces that face up and in corners, mud low down and in crevices (dries light grey-brown, matte, cracked where thick; wet=true for dark glossy mud), grime in creases (browner than a shadow), rust in crevices and low areas running down with water (three zones: a thin orange stain, rust, dark crust; rust is metallic 0, roughness 0.7-0.9), wetness lower down (darker, roughness 0.2). Kinds that need a source take points: carbon (black, greasy fouling at the muzzle, gas block, ejection port), soot (dry, matte), heat_tint (steel's tempering bands from the hot spot out: grey, light blue, blue, purple, brown, straw), sweat (beads 0.3-3 mm with a thin oily film), oil (dark, glossy), hand_wear (polished 0.1-0.2 smoother and darkened by skin oil, uneven like a real hand; on a finish such as bluing or paint the high points wear to bright steel).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Mesh object. Defaults to the active object.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>dust</code>, <code>mud</code>, <code>grime</code>, <code>rust</code>, <code>wet</code>, <code>carbon</code>, <code>soot</code>, <code>heat_tint</code>, <code>sweat</code>, <code>oil</code>, <code>hand_wear</code></td>
+<td></td>
+<td><code>"grime"</code></td>
+<td>What to paint.</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td>one of <code>auto</code>, <code>points</code>, <code>all</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>auto: where this kind collects (points are used when given). points: around points within radius. all: everywhere.</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>list of [number, number, number]</td>
+<td></td>
+<td></td>
+<td>World positions on or near the surface (they are snapped to it).</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Reach around each point in meters. Default: 15% of the object's size (at least 2 cm).</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.6</code></td>
+<td>How much, 0-1.</td>
+</tr>
+<tr>
+<td><code>wet</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>mud: wet (dark, glossy) instead of dry (light, matte, cracked).</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>Random seed.</td>
+</tr>
+<tr>
+<td><code>texture_size</code></td>
+<td>one of <code>512</code>, <code>1024</code>, <code>2048</code></td>
+<td></td>
+<td><code>2048</code></td>
+<td>Size of the PBR set made when the object has none (UVs are made too). An existing set keeps its size.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, texels, surface_fraction, area_cm2, texture_size, texel_mm, maps:{channel: image}, made_uvs, made_pbr_set, kind, where, radius, bands, beads, zones, bare_metal_texels}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;grime_paint&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Rifle_Receiver&quot;, &quot;kind&quot;: &quot;carbon&quot;, &quot;points&quot;: [[0.42, 0, 0.03]], &quot;radius&quot;: 0.04}}
 </code></pre>
 <h2 id="video-editing">Video editing</h2>
 <h3 id="sequence_add">sequence_add</h3>
@@ -12231,7 +12550,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;topology_report&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Body&quot;], &quot;purpose&quot;: &quot;subdivision&quot;}}
 </code></pre>
 <h3 id="material_audit">material_audit</h3>
-<p>Check materials against measured real-world values (the PBR rules texture artists work to): non-metal colours between sRGB 30 and 240 (nothing real is blacker than charcoal or whiter than snow), metals bright (180-255) because their colour is their reflectance, metallic 0 or 1 and never a uniform half, roughness not left at the default 0.5, not one flat value, and in the usual range for the material its name suggests (chrome, rubber, wood, fabric, skin ...), fully saturated colours, metal-named materials that are not metallic. Image textures and colour ramps are sampled. fix=safe repairs what can be repaired without changing the look: clamps colours into range, snaps half-metals, and replaces constant roughness by a gentle noise around a sensible value.</p>
+<p>Check materials against measured real-world values (the PBR rules texture artists work to): non-metal colours between sRGB 30 and 240 (nothing real is blacker than charcoal or whiter than snow), metals bright (180-255) because their colour is their reflectance, metallic 0 or 1 and never a uniform half, roughness not left at the default 0.5, not one flat value, and in the usual range for the material its name suggests (chrome, rubber, wood, fabric, skin ...), fully saturated colours, metal-named materials that are not metallic. Image textures and colour ramps are sampled. fix=safe repairs what can be repaired without changing the look: clamps colours into range, snaps half-metals, and replaces constant roughness by a gentle noise around a sensible value. Also: skin at IOR 1.4 (F0 0.028, not the 1.5 default) with a subsurface radius of millimetres, named metals against their measured colour (iron, steel, aluminium, copper, brass, gold, chrome, nickel), rust and blood as non-metals, blood that is red and opaque, cornea and sclera values, and the handbook's roughness ranges (wet blood 0.05-0.15, silk 0.15-0.45, wool 0.8-0.98...).</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -13071,6 +13390,157 @@
 <p><strong>Returns:</strong> {species, posture_expected, shoulder_height, shoulder_range, belly_height, legs:[{leg, lowest_above_floor, footprint_length}], hock_height_share, trunk_over_shoulder_height, nose_rump_over_shoulder_height, tail_root_share, topline_shape, chest_width_over_depth, bones, spine_bones, tail_bones, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;species_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Wolf&quot;], &quot;species&quot;: &quot;wolf&quot;}}
+</code></pre>
+<h3 id="texture_budget">texture_budget</h3>
+<p>Count texture memory on paper the way a technical artist does at the start, not in a profiler at the end: every map's compressed format by what it is (colour BC1 or BC7, normal BC5, single grey channels BC4, packed masks BC1, HDR emission BC6H; ASTC on mobile), MB = width x height x bytes per pixel x 1.33 for mips, the total against a budget with the maps to halve first, the import settings per map for the engine (sRGB flag, compression, green channel), wrong colour spaces, non-power-of-two and oversize maps (source 4096 at most, cooked 2048), grey maps that should be packed into ORM, materials over the sampler limit (Unreal about 13 usable, mobile 6), texel density against the camera, parts that differ from their neighbours by more than 20%, and the padding each size needs.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>generic</code>, <code>unreal</code>, <code>unity</code>, <code>godot</code>, <code>gltf</code></td>
+<td></td>
+<td><code>"generic"</code></td>
+<td>Target engine: its import settings, sampler limit and normal-map convention.</td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td>one of <code>pc</code>, <code>console</code>, <code>mobile</code></td>
+<td></td>
+<td><code>"pc"</code></td>
+<td>pc and console use BC formats; mobile ASTC, at most 2048 px and 6 textures per material.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>one of <code>first_person</code>, <code>third_person</code>, <code>top_down</code>, <code>hero</code>, <code>background</code></td>
+<td></td>
+<td><code>"third_person"</code></td>
+<td>The camera the asset is seen through: sets the texel density it needs (first person 1024 px/m, third person 512, top down 256, hero close-ups 2048, background 128).</td>
+</tr>
+<tr>
+<td><code>budget_mb</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Memory budget for these textures in MB. Omit to report only.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {engine, platform, camera, maps:[{image, size, map, format, mb, mb_uncompressed, padding_px, objects, import:{srgb, mips, streaming, compression}}], total_mb, uncompressed_mb, budget_mb, samplers:{material: n}, texel_density_px_per_m, target_px_per_m, formula, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;texture_budget&quot;, &quot;args&quot;: {&quot;engine&quot;: &quot;unreal&quot;, &quot;camera&quot;: &quot;first_person&quot;, &quot;budget_mb&quot;: 64}}
+</code></pre>
+<h3 id="texture_review">texture_review</h3>
+<p>Review the texturing in the five passes studios run, in their fixed order, and fill the score sheet (identity, value, scale, story, technical, delivery, each 1-5). 1 technical: colour spaces, normal maps that are really tangent-space and follow the green convention (checked against the height map), UV padding and overlap. 2 material: material_audit's measured values, roughness that varies by at least 0.15, metallic maps that are 0 or 1, AO painted into the albedo. 3 scale: texel density for the camera and detail present at the macro (over 10 cm), meso (1-10 cm) and micro (1-10 mm) scales. 4 story: wear and dirt exist and follow the form (edges and crevices) instead of an even noise. 5 delivery: memory, formats, packing and sampler limits (texture_budget). Returns the pass to fix first: the earliest that fails.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects to include. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>one of <code>first_person</code>, <code>third_person</code>, <code>top_down</code>, <code>hero</code>, <code>background</code></td>
+<td></td>
+<td><code>"third_person"</code></td>
+<td>The camera the asset is seen through: sets the texel density it needs (first person 1024 px/m, third person 512, top down 256, hero close-ups 2048, background 128).</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>generic</code>, <code>unreal</code>, <code>unity</code>, <code>godot</code>, <code>gltf</code></td>
+<td></td>
+<td><code>"generic"</code></td>
+<td>Target engine: its import settings, sampler limit and normal-map convention.</td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td>one of <code>pc</code>, <code>console</code>, <code>mobile</code></td>
+<td></td>
+<td><code>"pc"</code></td>
+<td>pc and console use BC formats; mobile ASTC, at most 2048 px and 6 textures per material.</td>
+</tr>
+<tr>
+<td><code>budget_mb</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Memory budget in MB, judged in the delivery pass.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {score_sheet:{identity, value, scale, story, technical, delivery}, total, passes:{pass: {score, issues}}, fix_first, texture_mb, texel_density_px_per_m, target_px_per_m, detail_scales:{object: {macro, meso, micro}}, story, maps, measured, rule, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;texture_review&quot;, &quot;args&quot;: {&quot;camera&quot;: &quot;third_person&quot;, &quot;engine&quot;: &quot;unity&quot;}}
+</code></pre>
+<h3 id="weapon_check">weapon_check</h3>
+<p>Hold a weapon to reality the way a reviewer who knows weapons does (the scale error in two seconds, the texture error in ten): overall length against published dimensions (Glock 17 204 mm, M1911A1 219, MP5 555-700, AKM 869, SCAR-L 889, AR-15 991, Mosin 1232; swords, daggers, axes, spears 2-3 m, round shields 42-94 cm with 5-12 mm boards), grips sized to a hand, Picatinny rails at 21.2 mm, bare metal at metallic 1 and polymer, wood, paint and rust at 0, finishes separated by roughness instead of one grey, wear that exists, small dim emissive sights, no real manufacturer names, roll marks 2-5 mm tall, no mirrored UVs on sights, and texel density for the view (first person 1200-1700 px/m).</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the weapon. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>auto</code>, <code>pistol</code>, <code>smg</code>, <code>rifle</code>, <code>bolt_action</code>, <code>shotgun</code>, <code>sword</code>, <code>katana</code>, <code>dagger</code>, <code>axe</code>, <code>spear</code>, <code>shield</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>Which weapon. auto reads the names.</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>one of <code>first_person</code>, <code>third_person</code></td>
+<td></td>
+<td><code>"first_person"</code></td>
+<td>first_person: held in front of the camera (1200-1700 px/m). third_person: carried by a character (512-1024).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {kind, length_m, real_length_m, reference, grips, rails, board_mm, roughness_spread, materials:[{material, roughness, metallic, varied, area_share}], texel_density_px_per_m, target_px_per_m, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;weapon_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Pistol_Slide&quot;, &quot;Pistol_Frame&quot;, &quot;Pistol_Barrel&quot;], &quot;kind&quot;: &quot;pistol&quot;}}
 </code></pre>
 <h2 id="generators-terrain-rocks-trees-buildings-cables">Generators: terrain, rocks, trees, buildings, cables</h2>
 <h3 id="create_rock">create_rock</h3>

@@ -540,7 +540,7 @@ def blender_search(a):
     kinds = ["tools", "operators", "nodes", "modifiers", "constraints"] if a["kind"] == "all" else [a["kind"]]
     hits = []
     for k in kinds:
-        for e in cat[k]:
+        for idx, e in enumerate(cat[k]):
             name, label, desc = e["name"].lower(), e["label"].lower(), e["description"].lower()
             score = 0
             for w in words:
@@ -554,7 +554,10 @@ def blender_search(a):
             if score:
                 if k == "tools":
                     score += 2      # a dedicated tool beats a raw operator
-                hits.append((-score, len(e["name"]), e))
+                    # among tools that tie, the older, general one first (texture_paint before blood_paint for "paint")
+                    hits.append((-score, idx, e))
+                else:
+                    hits.append((-score, len(e["name"]), e))
     hits.sort(key=lambda h: h[:2])
     return {"results": [h[2] for h in hits[:a["limit"]]], "total": len(hits)}
 

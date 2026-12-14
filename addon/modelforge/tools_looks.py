@@ -33,7 +33,18 @@ PRESETS = {
     "paper": ((0.88, 0.85, 0.76), "paper or card"),
     "stone": ((0.52, 0.50, 0.47), "rough stone"),
     "emissive": ((1.0, 0.92, 0.70), "a lamp or screen that glows"),
+    # weapon finishes: a dielectric film over metal, worn through to steel in places (texturing handbook, page 76 and 83)
+    "blued_steel": ((0.20, 0.21, 0.25), "blue-black oxide on steel, semi-gloss (wear it through with grime_paint kind=hand_wear)"),
+    "parkerized": ((0.31, 0.31, 0.30), "matte charcoal phosphate on steel"),
+    "anodized": ((0.20, 0.20, 0.21), "even matte black hardcoat on aluminium"),
+    "polymer": ((0.23, 0.22, 0.21), "matte moulded polymer with a 1-2 mm stipple"),
+    "blade_steel": ((0.85, 0.84, 0.82), "polished blade steel with grind lines along its length"),
+    "blood": ((0.467, 0.0, 0.0), "wet blood: opaque, glossy, dark red (#770000)"),
+    "dried_blood": ((0.24, 0.085, 0.045), "dried blood: brown-black, matte, cracked"),
 }
+# finish: (roughness of the film, bare metal colour, share of the surface worn through, roughness of the bare metal)
+FINISHES = {"blued_steel": (0.28, (0.73, 0.73, 0.74), 0.06, 0.22), "parkerized": (0.52, (0.70, 0.70, 0.70), 0.05, 0.3),
+            "anodized": (0.55, (0.91, 0.91, 0.92), 0.03, 0.25)}
 
 
 def _set(bsdf, value, *names):
@@ -139,11 +150,12 @@ def _imperfect(g, preset, f, amount):
     """What makes a clean CG surface read as a real one: gloss that is smudged in patches (handling, wiping), fine
     scratches on metal and gloss, and a little grime where surfaces meet (ambient occlusion in the shader, so it
     follows the geometry with no masks to bake). amount 0 leaves the material as it was."""
-    if amount <= 0 or preset in ("emissive", "clear_glass"):
+    if amount <= 0 or preset in ("emissive", "clear_glass", "blood", "dried_blood"):
         return
     b = g.bsdf
     nt = g.nt
-    glossy = preset in ("car_paint", "chrome", "plastic", "ceramic", "bakelite", "glass", "painted_metal", "brass", "brushed_metal")
+    glossy = preset in ("car_paint", "chrome", "plastic", "ceramic", "bakelite", "glass", "painted_metal", "brass", "brushed_metal",
+                        "blued_steel", "blade_steel")
     # roughness: smudged patches about a fifth of the object across, plus fine scratches on glossy and metal parts
     smudge = g.noise(g.coords((f * 4.0,) * 3), detail=3, rough=0.6, distortion=0.4)
     sm = g.remap(smudge, 0.0, 1.0, 0.45, 0.75)
@@ -318,9 +330,51 @@ def _build(mat, preset, col, f, axis, bump, rough_add, imperfections=1.0):
         g.bump(h, {"leather": 0.5, "stone": 0.6, "paper": 0.08, "skin": 0.1}[preset] * bump, 0.003 / max(f, 1e-6) * 0.3)
         if preset == "skin":
             _set(b, 0.6, "Subsurface Weight", "Subsurface")
-            _set(b, 0.02 / max(f, 1e-6), "Subsurface Scale")
+            # red light travels about a millimetre in skin; a larger radius on a life-size body reads as wax
+            _set(b, min(0.02 / max(f, 1e-6), 0.004), "Subsurface Scale")
+            _set(b, 1.4, "IOR")                                     # skin: F0 0.028, not the 1.5 default
             if "Subsurface Radius" in b.inputs:                    # red light travels furthest in skin
                 b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+    elif preset in FINISHES:
+        # an even film with a soft mottle; random bare patches mid-face read as camouflage, so the wear-through to steel
+        # is painted where hands and edges touch it (grime_paint kind=hand_wear, apply_wear)
+        film_r, _bare, _worn, _bare_r = FINISHES[preset]
+        n = g.noise(g.coords((f * 4,) * 3), detail=3, rough=0.5, distortion=0.2)
+        g.link(g.ramp(n, [(0.3, _shade(col, 0.93)), (0.7, _shade(col, 1.05))]), b.inputs["Base Color"])
+        b.inputs["Metallic"].default_value = 0.0
+        g.link(g.remap(n, rough(film_r - 0.05), rough(film_r + 0.05)), b.inputs["Roughness"])
+        grain = g.noise(g.coords((f * 260,) * 3), detail=2)
+        g.bump(grain, (0.25 if preset == "parkerized" else 0.06) * bump, 0.001 / max(f, 1e-6) * 0.2)
+    elif preset == "polymer":
+        stip = g.node("ShaderNodeTexVoronoi", feature="F1")
+        stip.inputs["Scale"].default_value = 1.0
+        g.link(g.coords((1.0 / 0.0015,) * 3), stip.inputs["Vector"])           # a moulded stipple about 1.5 mm across
+        broad = g.noise(g.coords((f * 5,) * 3), detail=3)
+        g.link(g.ramp(broad, [(0.3, _shade(col, 0.94)), (0.7, _shade(col, 1.06))]), b.inputs["Base Color"])
+        g.link(g.remap(broad, rough(0.74), rough(0.84)), b.inputs["Roughness"])
+        g.bump(stip.outputs["Distance"], 0.35 * bump, 0.0004)
+    elif preset == "blade_steel":
+        b.inputs["Metallic"].default_value = 1.0
+        v = g.coords(stretch(f * 600, f * 4))                                  # fine grind lines along the blade
+        n = g.noise(v, detail=6, rough=0.65)
+        g.link(g.remap(n, rough(0.06), rough(0.16)), b.inputs["Roughness"])
+        cloud = g.noise(g.coords((f * 6,) * 3), detail=4)                      # the soft, cloudy variation of heat-treated steel
+        g.link(g.ramp(cloud, [(0.3, _shade(col, 0.95)), (0.7, _shade(col, 1.03))]), b.inputs["Base Color"])
+        g.bump(n, 0.05 * bump, 0.0005 / max(f, 1e-6) * 0.2)
+    elif preset in ("blood", "dried_blood"):
+        n = g.noise(g.coords((f * 10,) * 3), detail=5)
+        if preset == "blood":
+            g.link(g.ramp(n, [(0.3, _shade((0.467, 0.0, 0.0), 1.0)), (0.7, _shade((0.569, 0.0, 0.0), 1.0))]), b.inputs["Base Color"])
+            g.link(g.remap(n, rough(0.06), rough(0.11)), b.inputs["Roughness"])
+            _set(b, 0.15, "Subsurface Weight", "Subsurface")                  # thin edges glow red
+            _set(b, 0.001, "Subsurface Scale")
+        else:
+            cr = g.node("ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+            cr.inputs["Scale"].default_value = 1.0
+            g.link(g.coords((f * 40,) * 3), cr.inputs["Vector"])
+            g.link(g.ramp(n, [(0.3, _shade((0.155, 0.06, 0.04), 1.0)), (0.7, _shade((0.24, 0.085, 0.045), 1.0))]), b.inputs["Base Color"])
+            g.link(g.remap(n, rough(0.5), rough(0.65)), b.inputs["Roughness"])
+            g.bump(g.remap(cr.outputs[0], 0.0, 1.0, 0.0, 0.08), 0.4 * bump, 0.0005)
     elif preset == "emissive":
         _set(b, lin, "Emission Color", "Emission")
         _set(b, 1.0, "Emission Strength")
@@ -356,7 +410,7 @@ def material_preset(a):
     else:
         size = 1.0
     f = a["scale"] / size
-    directional = preset in ("wood", "brushed_metal")
+    directional = preset in ("wood", "brushed_metal", "blade_steel")
     made, assigned = [], {}
 
     def get(name, axis):

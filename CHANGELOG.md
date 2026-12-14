@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.15.0 (2026-12-14)
+
+Texturing: materials, damage and weapons. This release comes from a 100-page handbook on how good texturing is made:
+physically based values and measured reflectances, detail at four scales, texel density and texture memory per engine,
+packing and import settings, skin, eyes, hair and cloth, blood in its three states on the surfaces that take it
+differently, wounds through their layers, bruises by age, burns and scars, mud, rust, carbon and heat tint, and weapons
+against their real dimensions and finishes. Six new tools, seven new looks, and fixes for faults the new tools found in
+painting on real materials.
+
+- **`blood_paint`** paints blood as a material, not a colour: colour, roughness, metallic 0 and a raised film written
+  together. Eight patterns (drop, drip, pool, spatter, arterial spray, smear, wipe, trail), three states (wet:
+  #910000-#770000, roughness about 0.08; tacky: red-brown, 0.28; dry: brown-black, 0.55, cracked, with a darker tide
+  mark) and eight surfaces read from the material: cloth soaks it, darker, with a soft wicking edge and a lighter halo;
+  metal beads it and stays glossy; stone and ground keep a ragged edge with small droplets around it, and the ground
+  browns it. Drips run downhill along the real surface and stay put on the level; spatter drops lengthen by
+  1/sin(impact angle) with their tails pointing away from the source.
+- **`wound_paint`** cuts through layers: epidermis, dermis, yellow lobulated fat, white fascia, fibrous dark-red muscle
+  and bone, by depth, with a raised red rim, blood welling along the floor of the cut and a run of blood from its
+  lowest point once the dermis is reached (a graze or shallow scratch does not bleed). Also stabs (a slit), chops
+  (crushed, bruised edges), tears (ragged, with skin bridges), bites, bruises by age (red, blue-violet, blue-purple,
+  green, yellow, fading), burns by degree (red; blisters; blotchy red and white; char with cracks) and scars without
+  pores, pale with a red rim while new.
+- **`grime_paint`** puts dirt where it collects: dust on what faces up, mud thrown up from the ground below a ragged
+  line with flecks above it, grime in crevices, rust that is not metal (stain, rust, crust), wet patches, carbon at a
+  muzzle, soot, heat tint in its bands (straw, brown, purple, blue, light blue, grey), sweat, oil, and hand wear that
+  polishes the surface and wears a finish through to bright steel along the sharp edges near the hands.
+- All three paint into the material under the mark (on a figure, the shirt or the skin) and keep a procedural look:
+  the first mark bakes the material's colour, roughness, metallic and bump into the new maps instead of flattening it
+  to one value.
+- **`texture_budget`** counts texture memory per map (BC1/BC4 0.5 bytes a pixel, BC5/BC7 1, ASTC by block size, plus
+  a third for mips), with the import settings per engine (BC5 normals, OpenGL or DirectX green, sRGB off for data),
+  grey maps that should be packed into one ORM texture, sampler limits, sizes over the engine's limit, a halving plan
+  when over budget, and texel density against the camera (first person 1024 px/m, third person 512, top-down 256) with
+  neighbouring parts within 20%.
+- **`texture_review`** runs the five review passes in order and scores the six sheet lines (identity, value, scale,
+  story, technical, delivery): normal maps whose green channel disagrees with the height map, albedo and metallic out
+  of range, roughness that hardly varies, AO painted into colour, missing detail at the macro, meso or micro scale,
+  wear that ignores the form, and memory. `fix_first` names the earliest failing pass.
+- **`weapon_check`** measures a weapon against a published table (Glock 17 204 mm, M1911A1 219, MP5, AKM, AR-15,
+  SCAR-L, Mosin 91/30, swords, axes, spears, shields), and checks grips, Picatinny rails (21.2 mm), metallic on
+  polymer or paint, glowing parts, every part sharing one grey, no wear, real manufacturer names in materials or
+  images, mirrored UVs on sights and texel density for the view (1200-1700 px/m first person).
+- **`material_preset`** gains `blued_steel`, `parkerized`, `anodized`, `polymer` (a 1.5 mm stipple), `blade_steel`
+  (grind lines along the blade), `blood` and `dried_blood`. The skin preset uses IOR 1.4 and a scatter of millimetres
+  at life size (it scattered 2 cm, which reads as wax).
+- **`material_audit`** knows the handbook's values: skin at IOR 1.4 (and `fix=safe` sets it), skin scatter over a
+  centimetre, named metals against their measured reflectance (iron, stainless, aluminium, copper, brass, gold,
+  chromium, nickel), blood that is metallic, not red or see-through, rust that is metallic, a cornea that is not clear
+  or at the wrong IOR, a pure white sclera, and roughness ranges for blood, rust, finishes, polymer, silk, wool, denim
+  and cotton.
+- **`pbr_create`** on an object with several materials named every set after the object, so a second set overwrote
+  the first one's maps, and it borrowed another material's colour map. Each material now gets its own set.
+- Guide topics `texturing_craft`, `blood_and_gore` and `weapons`; the start topic and the asset-quality skill point to
+  them.
+- **`blender_search`** breaks ties between tools by age, so a plain query finds the general tool first (`paint` gives
+  `texture_paint` before `blood_paint`).
+
 ## 0.14.0 (2026-12-14)
 
 Bodies: people and animals, judged the way anatomy teachers, animal sculptors, riggers and animators judge them. This

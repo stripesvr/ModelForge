@@ -55,6 +55,14 @@ compares blend shapes with the 52 ARKit names and catches flipped sides. `create
 a four-legged animal a rig (root, scapulae, spine, tail, jaw, ears) and a planted walk or trot. Guide topics
 `human_anatomy`, `animals` and `rigging_bodies` hold the numbers.
 
+## 3d. Surfaces
+Review textures in five passes, in order: `texture_review` scores technical, material, scale, story and delivery and
+names the pass to fix first; `texture_budget` gives memory, formats and import settings for the engine. Marks are
+materials: `blood_paint`, `wound_paint` and `grime_paint` write colour, roughness, metallic and height together, into
+the material under the mark. A weapon: `weapon_check` before texturing (scale first), then a finish from
+`material_preset` (`blued_steel`, `parkerized`, `anodized`, `polymer`, `blade_steel`) and `grime_paint kind=hand_wear`.
+Guide topics `texturing_craft`, `blood_and_gore` and `weapons` hold the numbers.
+
 ## 4. Finish
 `finalize_asset`. It applies transforms, cleans the mesh, grounds the model and lists what still blocks it.
 Repeat until `finished` is true, or tell the user exactly what is unmet.

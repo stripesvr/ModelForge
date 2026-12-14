@@ -57,6 +57,12 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    image=true draws it). An animal: species_check (stance, joints, feet, size for the species). Rigged: pose_test bends
    it to the extremes and measures the damage, gait_check reads the walk off the animation, face_shapes_check checks
    blend shapes against the 52 ARKit names. guide topics human_anatomy, animals and rigging_bodies have the numbers.
+11. SURFACES THAT TELL A STORY. texture_review runs the five review passes in order (technical, material, scale, story,
+   delivery) and says which to fix first; texture_budget counts the memory and the import settings per engine. Marks
+   are materials, not colours: blood_paint (wet, tacky, dry; skin, cloth, metal, stone), wound_paint (cuts through
+   their layers, bruises by age, burns, scars), grime_paint (dust, mud, rust, carbon, heat tint, hand wear) write
+   colour, roughness, metallic and height together. A weapon: weapon_check against real dimensions and finishes.
+   guide topics texturing_craft, blood_and_gore and weapons have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).

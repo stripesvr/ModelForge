@@ -38,19 +38,27 @@ def _bsdf(mat):
     return _principled(mat)
 
 
+def material_base_image(mat):
+    """The image that drives one material's base colour, if any."""
+    if mat is None or not mat.use_nodes:
+        return None
+    node = mat.node_tree.nodes.get("mf_base_color")
+    if node is not None and node.image is not None:
+        return node.image
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is not None:
+        for link in bsdf.inputs["Base Color"].links:
+            if link.from_node.type == "TEX_IMAGE" and link.from_node.image is not None:
+                return link.from_node.image
+    return None
+
+
 def base_image(obj):
     """The image that drives the base colour of the object's material, if any."""
     for mat in obj.data.materials:
-        if mat is None or not mat.use_nodes:
-            continue
-        node = mat.node_tree.nodes.get("mf_base_color")
-        if node is not None and node.image is not None:
-            return node.image
-        bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
-        if bsdf is not None:
-            for link in bsdf.inputs["Base Color"].links:
-                if link.from_node.type == "TEX_IMAGE" and link.from_node.image is not None:
-                    return link.from_node.image
+        img = material_base_image(mat)
+        if img is not None:
+            return img
     return None
 
 

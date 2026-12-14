@@ -384,12 +384,13 @@ def pbr_generate(a):
 @tool("pbr_create")
 def pbr_create(a):
     o = core.get_obj(a, mesh=True)
-    name = a.get("name") or o.name
     got = tex._material_for(o)
     mat = got[0] if isinstance(got, tuple) else got
+    # one set per material: on an object with several materials, maps named after the object would overwrite each other
+    name = a.get("name") or (o.name if len([m for m in o.data.materials if m is not None]) <= 1 else mat.name)
     checkpoints.save_material(mat)
     have = pbr_set(mat)
-    base = have.get("base_color") or tex.base_image(o)
+    base = have.get("base_color") or tex.material_base_image(mat)     # this material's own, never another slot's
     n = int(base.size[0]) if base is not None else int(a["size"])
     if base is not None and base.size[0] != base.size[1]:
         raise ToolError("BAD_ARGUMENT", "The existing colour texture %r is not square" % base.name, hint="Pass a new name to start a fresh set.")

@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 200 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 206 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 200, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 206, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -68,6 +68,13 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Texturing, damage and weapons** (0.15.0): `blood_paint` paints blood in three states (wet, tacky, dry) as drops,
+  pools, drips that run downhill, spatter that points back to its source, smears and trails, and each surface takes it
+  its own way (cloth soaks and wicks, metal beads, stone keeps a ragged edge); `wound_paint` cuts through skin, fat and
+  muscle, ages bruises, chars burns and smooths scars; `grime_paint` puts dust, mud, rust, carbon, heat tint and hand
+  wear where they collect. `texture_review` runs the five review passes and scores the result, `texture_budget` counts
+  texture memory and import settings per engine, and `weapon_check` measures a weapon against real dimensions and
+  finishes. `guide topic=texturing_craft`, `blood_and_gore` and `weapons` hold the numbers.
 - **People and animals, judged by anatomy** (0.14.0): `figure_check` puts a figure on the head-unit rail (the crotch
   at half the height, the knee at 28%, hand 11%, elbow at the navel, eye size and spacing) and can draw it;
   `species_check` judges a four-legged animal's stance, foot posture, joint directions, belly clearance and size
@@ -308,7 +315,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (446 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (466 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

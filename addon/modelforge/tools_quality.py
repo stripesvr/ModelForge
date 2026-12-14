@@ -43,6 +43,12 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    image=true draws it). An animal: species_check (stance, joints, feet, size for the species). Rigged: pose_test bends
    it to the extremes and measures the damage, gait_check reads the walk off the animation, face_shapes_check checks
    blend shapes against the 52 ARKit names. guide topics human_anatomy, animals and rigging_bodies have the numbers.
+11. SURFACES THAT TELL A STORY. texture_review runs the five review passes in order (technical, material, scale, story,
+   delivery) and says which to fix first; texture_budget counts the memory and the import settings per engine. Marks
+   are materials, not colours: blood_paint (wet, tacky, dry; skin, cloth, metal, stone), wound_paint (cuts through
+   their layers, bruises by age, burns, scars), grime_paint (dust, mud, rust, carbon, heat tint, hand wear) write
+   colour, roughness, metallic and height together. A weapon: weapon_check against real dimensions and finishes.
+   guide topics texturing_craft, blood_and_gore and weapons have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -994,6 +1000,100 @@ GUIDES.update({
 - Faces: the 52 ARKit blend shapes are the shared vocabulary of face capture (brow 5, cheek 3, eye 14, jaw 4, mouth 23,
   nose 2, tongue 1); Left means the face's own left. Pairs should match in strength; test shapes at 50% and 100%.
 - LODs for characters drop bones as well as triangles: fingers and face bones go first.""",
+})
+
+
+GUIDES.update({
+    "texturing_craft": """TEXTURING THAT HOLDS UP (texture_review runs the passes; texture_budget counts the memory)
+VALUES (material_audit checks them)
+- Albedo sRGB 30-240 (strict 50), no baked light, no AO painted in. Bare metal is metallic 1 and sRGB 180-255.
+- Metallic is 0 or 1; in between only where paint or rust meets bare metal. Rust, paint, dirt and blood are 0.
+- Roughness varies by at least 0.15, with a cause. Mirror steel 0.02-0.10, satin 0.20-0.35, brushed 0.35-0.60,
+  cast or rust 0.65-0.90, gloss paint 0.05-0.20, oiled wood 0.30-0.45, dry wood 0.65-0.90, skin 0.25-0.60,
+  cotton 0.55-0.95, wool 0.80-0.98, silk 0.15-0.45, leather 0.40-0.70, rubber 0.70-0.95, wet blood 0.05-0.15.
+- Measured metals (linear): iron .53/.51/.49, stainless .67/.64/.60, aluminium .92/.92/.92, copper .93/.62/.52,
+  brass .91/.78/.42, gold 1.0/.77/.31, chromium .65/.69/.70, nickel .70/.64/.56. F0 = ((n-1)/(n+1))^2: skin IOR 1.4
+  (F0 0.028), water 1.333, glass 1.52, polycarbonate 1.585, diamond 2.417.
+DETAIL AT FOUR SCALES, EACH FROM ITS OWN SOURCE
+- Macro over 10 cm (colour shifts, grime, sun fade), meso 1-10 cm (wear patches, panels, stains), micro 1-10 mm
+  (scratches, grain, pores in a tiled detail normal), nano under 1 mm (roughness alone). One noise everywhere fails.
+- Check at three distances: thumbnail 32-64 px (shape and value), gameplay 200-500 px (materials read), close-up 1000+.
+DENSITY AND MEMORY
+- Texel density TD = R x sqrt(C) / sqrt(A); first person 1024 px/m, third person 512, top down 256; mobile 128-512;
+  first-person weapons 1200-1700. Neighbouring parts within 20%.
+- BC7 or BC5 memory: 512 0.33 MB, 1K 1.3, 2K 5.3, 4K 21 (BC1 and BC4 half that). Source at most 4096, ship 2048.
+  Padding 4 px at 512, 8 at 1K, 16 at 2K, 32 at 4K. Power-of-two sizes, mips, streamable.
+- Pack grey maps: ORM (R AO, G roughness, B metallic) for glTF and Unreal; Unity HDRP mask R metallic, G AO, B detail,
+  A smoothness (smoothness = 1 - roughness). Normal maps BC5, OpenGL green in Blender, Unity, Godot and glTF, DirectX
+  in Unreal (pbr_export normal_format=directx). Bake normals from a sculpt, never from a photo. Height in 16 bit.
+CHARACTERS
+- Skin: paint the zones before detail: red at nose, ears, cheeks, lips, knuckles; blue-green at temples, under the
+  eyes, inner wrists; yellow at fat and callus; darker at knuckles, elbows, knees, beard. Redness before pores.
+  Scatter radius about 1.0 / 0.35 / 0.2 mm (material_preset skin), IOR 1.4, roughness lower on the oily T-zone.
+  Pores 0.25-0.5 mm in a tiled normal, 2-3 repeats over the face, gone at 2 m. 4K face, 2K body, 1K background.
+- Eyes: warm white sclera with vessels toward the corners, a darker limbus ring, pupil about 35% of the iris, a
+  separate cornea (IOR 1.376, roughness 0.05, transparent) and a wet line along the lower lid.
+- Hair cards: a root-to-tip gradient, IOR about 1.55, two highlights, roots on the scalp, mostly opaque alpha.
+- Cloth: unique folds and seams plus a tiled weave (cells 0.2-5 mm); wear at elbows, cuffs, knees; dirt at the hem.
+- Wetness, sweat, grime and blood are masks on top, each changing roughness, not only colour (grime_paint, blood_paint).
+THE ORDER: brief and budget, UVs, bake, base values, wear, micro detail, export, engine, review. Whoever changes the
+mesh re-bakes. Review in five passes (texture_review) and fix the earliest failing pass first.""",
+
+    "blood_and_gore": """BLOOD, WOUNDS AND GORE (blood_paint, wound_paint, grime_paint; material_preset blood and dried_blood)
+- Decide the rating first (ESRB, CERO, ACB, USK, Steam survey). Keep blood colour, amount and dismemberment as
+  swappable assets so a regional version needs no rebuild.
+- Blood is opaque (0.9-1.0): a transparent red reads as juice. Three states, three materials: wet (#910000 to #770000,
+  roughness 0.05-0.15, raised with a meniscus), tacky (dark red-brown, 0.20-0.35), dry (brown to near-black,
+  0.40-0.70, cracked, a darker tide mark at the edge). Palette: three reds, one brown, one near-black.
+- Surfaces: skin holds a film with a dark contact rim; cloth soaks it, darker in the centre, a lighter halo, a soft
+  wicking edge (never a sharp edge or one flat colour); polished metal beads it and stays glossy; stone absorbs it
+  with a fuzzy edge and keeps a tide mark; rough stone throws secondary droplets, glass does not; on the ground it
+  goes browner and matte at once.
+- Drops are large (4-6 mm), mist is separate and fine. A spatter drop's length over width is 1/sin(impact angle);
+  its long axis points back to the source and its tail lies on the far side. Pick the pattern and its source first:
+  pool, spatter, arterial spray, transfer or smear, drip trail (drops spaced by stride, 60-80 cm).
+- Wounds are holes through layers: epidermis 0.05-1.5 mm (pale, no bleeding), dermis 1.5-4 mm (bleeds), yellow
+  lobulated fat, white glistening fascia, dark red striated muscle, ivory bone. A deep cut shows at least four
+  colours. The rim comes first; a scratch with heavy blood is a wrong cue. Shape follows the weapon: slash tapered
+  and deepest at entry, stab a slit with a hilt bruise, chop wide and crushed, tear ragged with skin bridges.
+- Bruises by day: 1 red-pink, 2-3 dark blue-violet, 4-6 blue-purple, 7-10 green, 11-14 yellow, 15-20 fading. No
+  sharp line. Burns by depth: red and dry; blisters; blotchy red and white; char with cracks and soot. Scars have no
+  pores, a smoother surface, a pale centre and a red rim while new.
+- Decals for flat marks (tight boxes; a normal-only blend for a film), meshes for depth (cap, inner wall, wet rim),
+  particles for motion. Every decal is a draw call. Wound atlases: three sizes, two ages, 8-16 px padding.
+- Dismemberment ships pre-cut: a gore mesh with modelled insides and its own weights, a joint broken by script, the
+  weights at the cut swapped to rigid. A cut cap has a rolled skin edge, uneven fat, muscle with fibre direction,
+  bone, and blood at the lowest point.
+- Timing: the burst is 4-10 frames, fastest on frame one; the permanent mark appears at contact; heavy drops fall,
+  mist drifts; cloth and hair follow 2-4 frames late.""",
+
+    "weapons": """WEAPONS (weapon_check; material_preset blued_steel, parkerized, anodized, polymer, blade_steel; grime_paint)
+- Scale first, from a published table: Glock 17 204 mm, M1911A1 219, MP5 555-700, AKM 869, SCAR-L 889, AR-15 (20 in)
+  991, Mosin 91/30 1232. Round shields 42-94 cm with 5-12 mm boards; spears 2-3 m; a broadaxe haft about 1.1 m.
+  Grips to a real hand. Picatinny rails 21.2 mm wide, slots 5.23 mm every 10.01 mm; M-LOK slots 7 mm.
+- Every part a real material and finish, separated by roughness: barrel blued 0.20-0.35, receiver blued or phosphate
+  0.30-0.55, handguard anodised 0.45-0.65, polymer grip 0.70-0.90, painted magazine 0.50-0.70. A finish is a
+  dielectric film over metallic-1 steel; wear removes the film and shows bright steel, not a darker patch.
+- Blades in zones: polished flat 0.05-0.15, grind bevel 0.15-0.30 with lines along the blade, edge 0.05-0.10 and
+  brightest, fuller 0.20-0.35 with dirt (a fuller lightens the blade; it is not a blood groove), ricasso worn by the
+  hand. A hamon is a soft misty change in roughness. Never a black line down the centre.
+- Wood: grain along the stock, end grain only at cuts; oil 0.30-0.45, varnish 0.15-0.35 cracking at edges. Polymer:
+  a 1-2 mm stipple, scuffs lighter not darker, a mould seam where the part splits.
+- Wear in order: sharp edges, then the hands (grip, fore-end, charging handle), contact (sling loops, magazine well),
+  the ground (butt plate). Hands polish 0.1-0.2 smoother and darken with oil, more on one side; the wear mask alone
+  should look like a hand print (grime_paint kind=hand_wear). One or two damage stories, not ten.
+- Heat tint in bands from the hot spot: straw 200-240 C, brown, purple, blue 280-300, light blue 321, grey 332+
+  (grime_paint kind=heat_tint). Carbon at the muzzle, gas block and ejection port; mud in checkering and slots; blood
+  in the fuller and at the ricasso, a wiped blade a thin film with a clean band. Order: mud, carbon, then blood.
+- Markings 2-5 mm, in height: a cut groove, rougher and dirty inside, worn on the raised edge. No real manufacturer
+  names or logos: invented marks, serial numbers, proof and calibre stamps (ask the publisher's lawyers).
+- Sights: worn bright edges; coated lenses reflect a tint (blue, purple, green, gold), never a mirror. Tritium and red
+  dots are tiny and dim.
+- UVs: 1200-1700 px/m first person; split texture sets by importance (receiver and sights, barrel and handguard,
+  stock and grip, magazine); no mirroring on sights or the rear; the barrel's UV straight; seams top and bottom.
+  LODs share one material; LOD1 drops screws, LOD2 merges parts.
+- Show it at the real camera distance and close, one hard light and one soft fill, both sides, top and muzzle, a
+  hand for scale, and in motion.""",
 })
 
 
