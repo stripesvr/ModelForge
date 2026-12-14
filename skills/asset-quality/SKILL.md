@@ -45,6 +45,16 @@ detail, materials, construction, topology and delivery, presentation). Work down
 - no visible construction: seams with `cut_details`, real screws with `add_fasteners`
 Run it again until nothing high or medium is left, or say why a finding is on purpose.
 
+## 3c. People and animals
+Anatomy comes before surface. A person: `figure_check image=true` puts the figure on the head-unit rail (crotch at
+half the height, knee at 28%, hand 11%, elbow at the navel) and draws it. An animal: `species_check` judges stance,
+foot posture (a bear lays the sole down, a dog stands on its toes), joint directions, belly clearance and size for
+the species. Rigged: `pose_test` bends it to the extremes reviewers use and measures pinching, lost volume and skin
+through skin; `gait_check` reads the footfall, duty factor, skating and body bob off a walk; `face_shapes_check`
+compares blend shapes with the 52 ARKit names and catches flipped sides. `create_creature rig=true walk=true` gives
+a four-legged animal a rig (root, scapulae, spine, tail, jaw, ears) and a planted walk or trot. Guide topics
+`human_anatomy`, `animals` and `rigging_bodies` hold the numbers.
+
 ## 4. Finish
 `finalize_asset`. It applies transforms, cleans the mesh, grounds the model and lists what still blocks it.
 Repeat until `finished` is true, or tell the user exactly what is unmet.

@@ -571,3 +571,55 @@ mean anything.
 
 The work stays in because it is no worse and is better up close (the walk cycle, the reflections, the hems), but it is
 not claimed as a realism gain.
+
+## 0.14.0: bodies
+
+No builder benchmark was rerun for this release. What was measured: each kit built with its defaults, rigged and
+walking, then judged by the new checks (the tools' own scores, not an outside review). Findings are counted as
+medium/low.
+
+**Before the kit fixes**, the new checks found real faults in the kits:
+- the realistic person was 8.3 heads tall with the crotch at 43% of the height (short legs) and hands 9.5% of it;
+- `walk_cycle` left the feet off the ground for most of each step: each foot carried weight about 38% of the cycle, and
+  the loop popped 216 mm where it restarted;
+- the bear stood on its toes like a dog, its hind feet touching only at the toes, and its belly 14% of its shoulder
+  height off the ground;
+- every animal defaulted to the same 0.4 m body, so a bear was the size of a cat;
+- the animal walk keyed 32 frames but looped on 31, so the feet jumped 16-83 mm at every repeat, and at a trot the legs
+  could not reach the stride, so the dog's trot read as four irregular beats;
+- `rig_check` judged an animated rig mid-step and reported 8 joints outside the fox;
+- the animal rig's floor root bone took skin weights.
+
+**After:**
+
+| Kit | Anatomy check | pose_test | Weakest pose | gait_check | craft_review |
+|---|---|---|---|---|---|
+| Person (realistic) | figure_check 100 (7.1 heads, crotch 47%, knee 30%, hand 11%) | 82, 0 medium / 6 low | arm raise (3% of faces pinch, 79% volume kept) | 100, biped walk, feet down 54% of the cycle, body bob 4.7 cm | 93 |
+| Fox (walk) | species_check 100 | 85, 0/5 | hind leg lift | 100, lateral walk, 4 beats | 94 |
+| Wolf (walk) | 100 | 88, 0/4 | hind leg lift | 100, lateral walk | 94 |
+| Dog (trot) | 100 | 85, 0/5 | hind leg lift | 100, trot, 2 beats | 92 |
+| Cat (walk) | 100 | 94, 0/2 | hind leg lift | 100, lateral walk | 93 |
+| Bear (walk) | 100 (flat soles, belly 32% of shoulder height) | 88, 0/4 | head turn | 100, lateral walk | 94 |
+
+What is still weak, honestly:
+- `pose_test` still finds low-level faults in every kit: edges stretching 3-7 times at the hip, shoulder and neck in
+  the extreme poses, some skin through skin inside a full crouch or leg lift, and a pinch in the person's armpit at a
+  full arm raise. The kits have no twist bones; the forearm twist test keeps its ring in these bodies, but a thinner
+  limb would need them.
+- The person's walk is forward kinematics with the hips planted by height: the planted foot is grounded, but it still
+  drifts at an uneven speed under the body, which shows if root motion is added.
+- The animal gait is an in-place loop. The trot's stride is shorter than a real dog's because the kit's legs are
+  nearly straight at rest; the walk crouches the body a little (up to 11% of the leg) to reach its stride.
+- The creature skin without fur still shows the seams between its blended shapes in clay renders.
+- Belly clearance, trunk length and the species ranges are approximate checks. The trunk is read from a slice through
+  the lower chest, which a very bushy tail or a very wide pose can confuse.
+
+**What the checks get right in the tests:**
+- a dog judged as a bear (toes only, no sole down);
+- a front foot lifted 6% of the shoulder height;
+- a chibi judged as a realistic adult;
+- a trot labelled as a walk;
+- a misspelt and side-flipped ARKit shape;
+- an empty shape;
+- a rig with its root at the hips and only 3 bones;
+- a pose test that leaves the rig exactly as it found it.

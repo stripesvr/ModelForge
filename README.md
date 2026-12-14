@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 195 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 200 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 195, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 200, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -68,6 +68,15 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **People and animals, judged by anatomy** (0.14.0): `figure_check` puts a figure on the head-unit rail (the crotch
+  at half the height, the knee at 28%, hand 11%, elbow at the navel, eye size and spacing) and can draw it;
+  `species_check` judges a four-legged animal's stance, foot posture, joint directions, belly clearance and size
+  against its species; `pose_test` bends a rigged body to the extreme poses reviewers use and measures pinching, lost
+  volume, twist collapse and skin through skin; `gait_check` reads footfall order, duty factor, skating and body bob
+  off a walk; `face_shapes_check` checks blend shapes against the 52 ARKit names and flipped sides.
+  `create_creature rig=true walk=true` gives an animal a 34-bone rig and a planted walk or trot, `walk_cycle` plants
+  the feet of a biped, and the character and bear kits were corrected where these checks found them wrong.
+  `guide topic=human_anatomy`, `animals` and `rigging_bodies` hold the numbers.
 - **Judged the way artists judge** (0.13.0): `craft_review` grades a model on the rubric experienced 3D artists use
   (silhouette, proportion and real scale, edges, detail, materials, construction, topology and delivery,
   presentation) and lists the fixes that matter most first. Behind it are new checks: `scale_check` knows the
@@ -115,7 +124,7 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
   `create_cable` (cables, ropes, string lights with real sag) and `apply_wear` (edge wear, dirt, dust, rust).
 - **Kits: finished subjects in one call** (0.7.0): `create_vehicle` (hatchback, sedan, coupe, SUV, van, pickup with
   cut arches, recessed glass, lights, mirrors, wheels), `create_character` (proportioned by head count, one fused
-  skin, eyes, hair, a 19-bone rig and a looping walk), `create_creature` (a toad, or a fox, wolf, dog, cat or bear
+  skin, eyes, hair, a 20-bone rig and a looping walk), `create_creature` (a toad, or a fox, wolf, dog, cat or bear
   with its own ears, tail, snout and coat markings), `create_furniture` (bookcase with books, cupboard, chest of drawers, table) and `create_container` (barrel,
   crate). Parts that mount on another object's real surface with no gap: `create_housing`, `create_grille`,
   `create_knob` (knob, dial, button, toggle), `create_handle`, `surface_panel`; `snap_to_surface` closes gaps.
@@ -299,7 +308,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (430 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (446 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

@@ -513,7 +513,10 @@ def create_character(a):
     hh = Hc / k
     body_h = Hc - hh
     stylised = k < 6.5
-    leg = Hc * max(0.32, min(0.48, 0.47 - (7.5 - k) * 0.03))
+    if stylised:
+        leg = Hc * max(0.32, min(0.48, 0.47 - (7.5 - k) * 0.03))
+    else:                      # hip joint (greater trochanter) at about 52% of the height, so the crotch meets the half line
+        leg = Hc * min(0.515, 0.497 - (7.5 - k) * 0.035)
     z_top = Hc
     z_chin = Hc - hh
     z_sh = Hc - hh * (1.33 if k > 4.5 else 1.15)
@@ -667,7 +670,8 @@ def create_character(a):
         inward = Vector((-1, 0, 0))                     # the palm faces the thigh
         arm += [B(Cap("hand", wrist - fdown * 0.01 * s_, palm_c, 0.026 * s_, 0.022 * s_), H),
                 B(S("hand", palm_c, (0.032 * s_, 0.085 * s_, 0.1 * s_), rot=along_f), H),
-                B(S("hand", wrist + fdown * 0.125 * s_ + inward * 0.009 * s_, (0.024 * s_, 0.08 * s_, 0.09 * s_), rot=frame_rot(fdown + inward * 0.25)), H),
+                # fingers: from the knuckles (half the hand) to the tips, so the hand is 11% of the height, as long as the face
+                B(S("hand", wrist + fdown * 0.146 * s_ + inward * 0.01 * s_, (0.024 * s_, 0.08 * s_, 0.1 * s_), rot=frame_rot(fdown + inward * 0.25)), H),
                 B(Cap("hand", wrist + fdown * 0.03 * s_ + Vector((-0.012 * s_, -0.03 * s_, 0)),
                       wrist + fdown * 0.1 * s_ + Vector((-0.02 * s_, -0.044 * s_, 0)), 0.012 * s_, 0.0095 * s_), H)]
         for p in arm:
@@ -825,6 +829,10 @@ def create_character(a):
                                       clump=0.55, curl=0.06, radius=Hc * 0.00009, points=10 if long_hair else 5, roughness=0.3,
                                       seed=a.get("seed", 0) if isinstance(a.get("seed"), int) else 0)
             made.append(hair_obj)
+    if not stylised:
+        # the fused head comes out about 0.92 of a head unit; scale it about the crown to a real head (crown to chin =
+        # one unit), fading out across the neck so the join stays smooth
+        _scale_head(made, base + Vector((0, hh * 0.02, z_top)), base.z + z_chin, hh, 1.08)
     # the triangle budget covers every part: the body gets what the face and hair leave
     extra_tris = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made[1:] if m.type == "MESH")
     body_budget = max(600, a["max_tris"] - extra_tris) if a["max_tris"] else 0
@@ -900,7 +908,8 @@ def create_character(a):
             B.append({"name": nm, "head": list(base + Vector(h)), "tail": list(base + Vector(t)), "parent": parent})
 
         pel = (0, 0, leg + hh * 0.1)
-        bone("hips", pel, (0, 0, leg + hh * 0.55))
+        bone("root", (0, 0, 0), (0, -hh * 0.8, 0))          # on the floor between the feet: root motion, never skin
+        bone("hips", pel, (0, 0, leg + hh * 0.55), "root")
         bone("spine", (0, 0, leg + hh * 0.55), (0, 0, chest_c), "hips")
         bone("chest", (0, 0, chest_c), (0, 0, z_sh), "spine")
         bone("neck", (0, 0, z_sh), (0, 0, z_chin + hh * 0.1), "chest")
@@ -920,6 +929,7 @@ def create_character(a):
         centre_joints(ob, B, ("forearm", "hand", "shin", "foot"))
         rr = run_tool("armature_create", {"name": name + "_Rig", "bones": B})
         arm = bpy.data.objects[rr["object"]]
+        arm.data.bones["root"].use_deform = False
         bind = run_tool("armature_bind", {"object": ob.name, "armature": arm.name, "method": "smooth"})
         from .tools_ready import fix_skin
         fix_skin(ob, arm, 4)                        # 4 influences, no cross-side weights: what glTF and engines keep
@@ -954,9 +964,14 @@ def create_character(a):
 def create_creature(a):
     name = a["name"]
     plan = a["body_plan"]
-    Ls = a["size"]
+    Ls = a.get("size")
     base = Vector(a["location"])
     rng = random.Random(a["seed"])
+    if plan == "quadruped" and a.get("size") is None:
+        from .quadruped import DEFAULT_LENGTH
+        Ls = DEFAULT_LENGTH.get(a.get("species") or "dog", 0.85)        # life size for the species
+    elif Ls is None:
+        Ls = 0.12
     P = []
     eyes_at = []
     mouth = []
@@ -1107,20 +1122,28 @@ def create_creature(a):
                                     seed=int(a.get("seed") or 0), lift=0.28, gravity=0.25, clump=0.4, curl=0.08,
                                     radius=size_ref * 0.00042, roughness=0.34 if Q["species"] != "bear" else 0.45)
     lo, hi = core.world_bbox(made)
+    shift = base.z - lo.z
     for o in (ob,):
-        o.location.z += base.z - lo.z
+        o.location.z += shift
     core.view_layer().update()
     lo, hi = core.world_bbox(made)
+    rig_out = {}
+    if plan == "quadruped" and a.get("rig"):
+        rig_out = _rig_quadruped(ob, Q, base + Vector((0, 0, shift)), made, fur_obj, a)
     core.set_active(ob)
-    total = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made)
+    total = sum(sum(len(p.vertices) - 2 for p in m.data.polygons) for m in made if m.type == "MESH")
     out = {"objects": [m.name for m in made], "body": ob.name, "body_plan": plan, "body_tris": tris, "total_tris": total,
            "dimensions": rnd(hi - lo), "lowest_z": round(lo.z, 4),
            "note": "One fused skin, symmetric, with a smooth belly colour and mottled top. Front is -Y."}
     if fur_obj is not None:
         out["objects"].append(fur_obj.name)
         out["fur"] = {"object": fur_obj.name, "strands": strands, "length": round(flen, 4)}
+    out.update(rig_out)
     if plan == "quadruped":
         out["species"] = a.get("species") or "dog"
+        J = Q["legs"][0]
+        out["shoulder_height"] = round(float(J["shoulder"].z + Q["dz"] * 0.45 + shift), 3)
+        ob["mf_species"] = out["species"]
         out["note"] = ("One fused skin, symmetric, front is -Y, paws on the ground. Coat colours and markings are painted in the "
                        "'coat' colour attribute (texture_bake turns them into an image for export). The tail is part of the "
                        "skin and adds to the length.")
@@ -1192,3 +1215,126 @@ def centre_joints(ob, B, names):
             b["tail"] = list(Vector(b["tail"]) + delta)
         moved += 1
     return moved
+
+
+def _rig_quadruped(ob, Q, off, made, fur_obj, a):
+    """Armature for a four-legged animal, skinned with clean weights, and an optional walk or trot."""
+    from . import quadruped
+    from .tools_kits import run_tool
+    from .tools_ready import fix_skin
+    B = quadruped.rig_bones(Q, off)
+    centre_joints(ob, B, ("forearm", "front_paw", "shin", "hind_paw"))
+    rr = run_tool("armature_create", {"name": ob.name + "_Rig", "bones": B})
+    arm = bpy.data.objects[rr["object"]]
+    arm.data.bones["root"].use_deform = False      # the floor root carries the whole rig (root motion), never skin
+    bind = run_tool("armature_bind", {"object": ob.name, "armature": arm.name, "method": "smooth"})
+    fix_skin(ob, arm, 4)
+    for x in made:
+        if x is ob or x.type != "MESH":
+            continue
+        if x.name.endswith("_Eyes"):
+            rigid_skin(x, arm, "head")
+    out = {"armature": arm.name, "bones": len(B), "bind": bind.get("method")}
+    if fur_obj is not None:
+        out["fur_follows_skin"] = _fur_follow(fur_obj, ob)
+    made.append(arm)
+    if a.get("walk"):
+        out["gait"] = quadruped.animate_gait(arm, a.get("gait") or "walk", int(a.get("walk_frames") or 32))
+    return out
+
+
+def _fur_follow(fur_obj, skin):
+    """Make strand fur ride on the skin as it deforms: Blender's Deform Curves on Surface needs each curve's surface UV
+    and a rest position on the skin. Returns True when it is set up."""
+    try:
+        me = skin.data
+        if not me.uv_layers:
+            core.set_active(skin)
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=0.004)
+            bpy.ops.object.mode_set(mode="OBJECT")
+        skin.add_rest_position_attribute = True
+        hc = fur_obj.data
+        hc.surface = skin
+        hc.surface_uv_map = me.uv_layers.active.name
+        # surface UV of each strand root: closest point on the skin, interpolated from the loop UVs there
+        from mathutils.bvhtree import BVHTree
+        import numpy as np
+        me.calc_loop_triangles()
+        uvl = me.uv_layers.active.data
+        verts = [v.co for v in me.vertices]
+        tris = [tuple(t.vertices) for t in me.loop_triangles]
+        bvh = BVHTree.FromPolygons(verts, tris)
+        inv = skin.matrix_world.inverted() @ fur_obj.matrix_world
+        n = len(hc.curves)
+        first = np.empty(n, dtype=np.int32)
+        hc.curves.foreach_get("first_point_index", first) if hasattr(hc.curves[0], "first_point_index") else None
+        pos = np.empty(len(hc.points) * 3, dtype=np.float32)
+        hc.points.foreach_get("position", pos)
+        pos = pos.reshape(-1, 3)
+        offs = np.empty(n + 1, dtype=np.int32)
+        hc.curve_offset_data.foreach_get("value", offs)
+        uvs = np.zeros((n, 2), dtype=np.float32)
+        lt = me.loop_triangles
+        from mathutils.geometry import barycentric_transform
+        for i in range(n):
+            p = inv @ Vector(pos[offs[i]])
+            loc, _nrm, ti, _d = bvh.find_nearest(p)
+            if loc is None:
+                continue
+            t = lt[ti]
+            a_, b_, c_ = (verts[j] for j in t.vertices)
+            u = [uvl[l].uv for l in t.loops]
+            w = barycentric_transform(loc, a_, b_, c_, Vector((u[0].x, u[0].y, 0)), Vector((u[1].x, u[1].y, 0)), Vector((u[2].x, u[2].y, 0)))
+            uvs[i] = (w.x, w.y)
+        att = hc.attributes.get("surface_uv_coordinate") or hc.attributes.new("surface_uv_coordinate", "FLOAT2", "CURVE")
+        att.data.foreach_set("vector", uvs.ravel())
+        ng = bpy.data.node_groups.new(fur_obj.name + "_FollowSkin", "GeometryNodeTree")
+        ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+        ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+        gi = ng.nodes.new("NodeGroupInput")
+        go = ng.nodes.new("NodeGroupOutput")
+        dn = ng.nodes.new("GeometryNodeDeformCurvesOnSurface")
+        ng.links.new(gi.outputs[0], dn.inputs[0])
+        ng.links.new(dn.outputs[0], go.inputs[0])
+        md = fur_obj.modifiers.new("Follow skin", "NODES")
+        md.node_group = ng
+        return True
+    except Exception as e:                      # noqa: BLE001 - fur still renders, it just does not follow the rig
+        print("ModelForge: fur cannot follow the rig:", e)
+        return False
+
+
+def _scale_head(objs, pivot, z_chin, hh, f):
+    """Scale everything above the neck about `pivot` by f, blending to no change between just under the chin and the
+    neck's middle. Works on meshes and hair curves (world space)."""
+    import numpy as np
+    lo, hi = z_chin - hh * 0.3, z_chin + hh * 0.08
+    pv = np.array(pivot)
+
+    def move(P):
+        w = np.clip((P[:, 2] - lo) / (hi - lo), 0.0, 1.0)
+        w = w * w * (3 - 2 * w)
+        return pv + (P - pv) * (1 + (f - 1) * w)[:, None]
+    for o in objs:
+        M = np.array(o.matrix_world)
+        Mi = np.linalg.inv(M)
+        if o.type == "MESH":
+            n = len(o.data.vertices)
+            co = np.empty(n * 3)
+            o.data.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)
+            W = co @ M[:3, :3].T + M[:3, 3]
+            W = move(W)
+            o.data.vertices.foreach_set("co", (W @ Mi[:3, :3].T + Mi[:3, 3]).ravel())
+            o.data.update()
+        elif o.type == "CURVES":
+            pos = o.data.attributes["position"]
+            n = len(pos.data)
+            co = np.empty(n * 3, dtype=np.float32)
+            pos.data.foreach_get("vector", co)
+            co = co.reshape(-1, 3).astype(np.float64)
+            W = move(co @ M[:3, :3].T + M[:3, 3])
+            pos.data.foreach_set("vector", (W @ Mi[:3, :3].T + Mi[:3, 3]).astype(np.float32).ravel())
+            o.data.update_tag()

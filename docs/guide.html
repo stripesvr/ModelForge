@@ -53,6 +53,10 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    decides what good means. Web and AR: delivery_check target=web. A 3D print: print_check (guide topic=printing).
    Anything skinned: rig_check before animating or exporting. For a game: uv_check before baking, delivery_check
    engine=unreal|unity, socket_add for attachment points and asset_card for the readme (guide topic=game_pipeline).
+10. BODIES. People and animals are judged by anatomy before anything else. A person: figure_check (the head-unit rail,
+   image=true draws it). An animal: species_check (stance, joints, feet, size for the species). Rigged: pose_test bends
+   it to the extremes and measures the damage, gait_check reads the walk off the animation, face_shapes_check checks
+   blend shapes against the 52 ARKit names. guide topics human_anatomy, animals and rigging_bodies have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -72,7 +76,8 @@ Checks Blender has no button for: symmetry_check, surface_scan (pinches, smears,
 (finds and marks the hard edges), repetition_check. Shaping by numbers: shape_along_axis (taper, bulge, bend, twist),
 scatter_on_surface (grass, rocks, clutter with variation).
 Topics: realism, workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
-texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.
+texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality,
+human_anatomy, animals, rigging_bodies.
 </code></pre>
 <h2 id="kits">kits</h2>
 <pre><code class="language-text">KITS: FINISHED PARTS IN ONE CALL (front is -Y, Z up, sizes in meters, colours sRGB 0-1)

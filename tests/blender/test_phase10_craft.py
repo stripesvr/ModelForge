@@ -166,13 +166,17 @@ class Animation(Case):
         # arms swing opposite to the leg on the same side
         self.assertGreater(tip("LowerArm.L", 1).y, 0.02)
         self.assertLess(tip("LowerArm.R", 1).y, -0.02)
-        # hips drop on the down pose
-        self.assertLess(tip("Hips", 4).z, tip("Hips", 1).z - 0.003)
+        # with the feet planted the hips ride lowest while both feet are down (contact) and higher over the standing
+        # leg (passing, up), as a real walk does
+        self.assertLess(tip("Hips", 1).z, min(tip("Hips", 7).z, tip("Hips", 10).z) - 0.003)
         # it loops, and keeps looping past the keyed range
         for b in ("Shin.L", "LowerArm.R", "Hips"):
             self.assertLess((tip(b, 1) - tip(b, 25)).length, 1e-4)
             self.assertLess((tip(b, 7) - tip(b, 55)).length, 1e-4)
         self.assertEqual((sc.frame_start, sc.frame_end), (1, 24))
+        # without planting, the authored bob drops the hips on the down pose
+        self.ok("walk_cycle", armature="Rig", cycle_frames=24, plant_feet=False)
+        self.assertLess(tip("Hips", 4).z, tip("Hips", 1).z - 0.003)
 
     def test_walk_cycle_works_whatever_the_bone_roll_and_names_what_it_needs(self):
         B = [{"name": "Pelvis", "head": [0, 0, 0.3], "tail": [0, 0, 0.45]},

@@ -221,3 +221,51 @@ def material_family(obj):
         if any(" %s" % k in " " + words for k in keys):
             return fam
     return None
+
+
+# ------------------------------------------------------------------------------------------------- bodies (0.14.0)
+# From "How Good Human and Animal Models Are Made" (anatomy references, breed standards, engine docs) and the
+# references it cites. Shoulder height in metres. posture: plantigrade (whole sole down), digitigrade (toes), unguligrade
+# (hoof). digits: toes that carry weight per foot. vertebrae: cervical, thoracic, lumbar, sacral, caudal. trunk: point
+# of shoulder to point of buttock over shoulder height; nose_rump: nose to rump (no tail) over shoulder height.
+SPECIES = {
+    "dog":   dict(shoulder=(0.15, 0.81), typical=0.55, posture="digitigrade", digits=4, vertebrae=(7, 13, 7, 3, 20),
+                  trunk=(1.05, 1.2), gallop="rotary", tail_bones=(4, 6)),
+    "wolf":  dict(shoulder=(0.6, 0.9), typical=0.75, posture="digitigrade", digits=4, vertebrae=(7, 13, 7, 3, 20),
+                  trunk=(1.05, 1.25), gallop="rotary", tail_bones=(4, 6)),
+    "fox":   dict(shoulder=(0.3, 0.5), typical=0.38, posture="digitigrade", digits=4, vertebrae=(7, 13, 7, 3, 20),
+                  gallop="rotary", tail_bones=(4, 6)),
+    "cat":   dict(shoulder=(0.2, 0.28), typical=0.25, posture="digitigrade", digits=4, vertebrae=(7, 13, 7, 3, 22),
+                  nose_rump=(1.7, 2.3), gallop="rotary", tail_bones=(4, 6)),
+    "lion":  dict(shoulder=(1.0, 1.3), typical=1.2, posture="digitigrade", digits=4, vertebrae=(7, 13, 7, 3, 22),
+                  nose_rump=(1.4, 2.0), gallop="rotary", tail_bones=(4, 6)),
+    "bear":  dict(shoulder=(0.7, 1.5), typical=1.0, posture="plantigrade", digits=5, vertebrae=(7, 14, 6, 5, 9),
+                  gallop="rotary", tail_bones=(2, 3)),
+    "horse": dict(shoulder=(0.51, 1.93), typical=1.6, posture="unguligrade", digits=1, vertebrae=(7, 18, 6, 5, 18),
+                  trunk=(0.95, 1.1), gallop="transverse", tail_bones=(4, 6)),
+    "cow":   dict(shoulder=(1.2, 1.5), typical=1.43, posture="unguligrade", digits=2, vertebrae=(7, 13, 6, 5, 19),
+                  trunk=(1.1, 1.35), gallop="transverse", tail_bones=(4, 6)),
+    "deer":  dict(shoulder=(0.8, 1.37), typical=1.0, posture="unguligrade", digits=2, vertebrae=(7, 13, 6, 5, 10),
+                  gallop="transverse", tail_bones=(2, 3)),
+}
+
+# Human head and face at real size (metres), adult averages.
+HUMAN = {"eyeball": 0.024, "ipd": (0.05, 0.075), "ipd_mean": 0.063, "head_height": 0.23, "head_width": 0.15,
+         "nose_length": (0.051, 0.057), "nose_width": (0.031, 0.037), "mouth_width": 0.048, "ear_height": (0.055, 0.065),
+         "height_adult": (1.45, 2.05), "height_mean": {"men": 1.71, "women": 1.59}}
+
+# Apple ARKit's 52 face blend shapes, by group (left and right are the face's own sides).
+ARKIT = {
+    "brow": ["browDownLeft", "browDownRight", "browInnerUp", "browOuterUpLeft", "browOuterUpRight"],
+    "cheek": ["cheekPuff", "cheekSquintLeft", "cheekSquintRight"],
+    "eye": ["eyeBlinkLeft", "eyeBlinkRight", "eyeLookDownLeft", "eyeLookDownRight", "eyeLookInLeft", "eyeLookInRight",
+            "eyeLookOutLeft", "eyeLookOutRight", "eyeLookUpLeft", "eyeLookUpRight", "eyeSquintLeft", "eyeSquintRight",
+            "eyeWideLeft", "eyeWideRight"],
+    "jaw": ["jawForward", "jawLeft", "jawOpen", "jawRight"],
+    "mouth": ["mouthClose", "mouthDimpleLeft", "mouthDimpleRight", "mouthFrownLeft", "mouthFrownRight", "mouthFunnel",
+              "mouthLeft", "mouthLowerDownLeft", "mouthLowerDownRight", "mouthPressLeft", "mouthPressRight", "mouthPucker",
+              "mouthRight", "mouthRollLower", "mouthRollUpper", "mouthShrugLower", "mouthShrugUpper", "mouthSmileLeft",
+              "mouthSmileRight", "mouthStretchLeft", "mouthStretchRight", "mouthUpperUpLeft", "mouthUpperUpRight"],
+    "nose": ["noseSneerLeft", "noseSneerRight"],
+    "tongue": ["tongueOut"],
+}

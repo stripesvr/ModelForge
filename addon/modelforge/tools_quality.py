@@ -39,6 +39,10 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    decides what good means. Web and AR: delivery_check target=web. A 3D print: print_check (guide topic=printing).
    Anything skinned: rig_check before animating or exporting. For a game: uv_check before baking, delivery_check
    engine=unreal|unity, socket_add for attachment points and asset_card for the readme (guide topic=game_pipeline).
+10. BODIES. People and animals are judged by anatomy before anything else. A person: figure_check (the head-unit rail,
+   image=true draws it). An animal: species_check (stance, joints, feet, size for the species). Rigged: pose_test bends
+   it to the extremes and measures the damage, gait_check reads the walk off the animation, face_shapes_check checks
+   blend shapes against the 52 ARKit names. guide topics human_anatomy, animals and rigging_bodies have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -58,7 +62,8 @@ Checks Blender has no button for: symmetry_check, surface_scan (pinches, smears,
 (finds and marks the hard edges), repetition_check. Shaping by numbers: shape_along_axis (taper, bulge, bend, twist),
 scatter_on_surface (grass, rocks, clutter with variation).
 Topics: realism, workflow, scenes, kits, common_flaws, hard_surface_prop, vehicle, character, creature, furniture, container, modeling, reference,
-texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality.""",
+texturing, pbr, sculpting, lighting_rendering, animation, rigging, physics, video, effects, anything_else, quality,
+human_anatomy, animals, rigging_bodies.""",
 
     "kits": """KITS: FINISHED PARTS IN ONE CALL (front is -Y, Z up, sizes in meters, colours sRGB 0-1)
 Whole subjects
@@ -924,6 +929,73 @@ surfaces and 20% for trims, even texel density (512 px/m props, 1024 hero).""",
 - Presentation for a store or portfolio: beauty, clay, wireframe, texture flats, a close-up, a scale reference and a
   turntable (breakdown_sheet, turntable), with the triangle count and texture sizes stated.""",
 })
+
+# 0.14.0: bodies. From the third handbook (how good human and animal models are made), measured where the kits are.
+GUIDES.update({
+    "human_anatomy": """HUMAN ANATOMY BY NUMBERS (figure_check measures every line of this)
+- The rail, in heads from the crown (a realistic adult is about 7.5 heads): chin 1, nipples 2, navel 3, crotch 4,
+  mid-thigh 5, just below the knee 6, mid-calf 7, the floor at 7.5. Heroic figures stretch to 8-8.5 with the extra length
+  in the legs; stylised figures shrink the count but keep the order.
+- The half-height line crosses the pubic bone. Legs that stop short of it are the commonest proportion error; legs are
+  never shorter than the torso and head together on an adult.
+- The knee joint sits at about 28% of the height. The elbow is level with the navel (or the lowest rib) when the arm
+  hangs; the wrist reaches the crotch; the fingertips mid-thigh.
+- The hand is about 11% of the height, as long as the face from chin to hairline. Shoulder to elbow equals elbow to the
+  knuckles. Arm span equals the height (within a few percent).
+- Shoulders about 2 heads wide on men, 1 2/3 on women; hips the other way round.
+- Eyes sit on the half line of the head. An eyeball is 24 mm across; the pupils are 63 mm apart on average (50-75); the
+  space between the eyes is one eye wide. The cornea is a clear dome over the iris (IOR about 1.376).
+- Real heights: men 1.71 m and women 1.59 m on average. Model at real size: centimetres in Unreal, metres in Unity.
+- The skeleton shows at the surface in fixed places (the 'landmarks'): collarbones, the points of the shoulders, the
+  elbow, the wrist bones, the hip crests, the kneecaps, the ankle bones (the inner one higher), the seventh neck
+  vertebra. Place forms against these before muscles.
+- Muscles are grouped masses, not bumps: deltoid, chest, the back's long masses, thigh front and back, the calf. On a
+  clothed or average body they read as planes and soft transitions.
+- Skin: subsurface scattering with a radius about 1.0 / 0.35 / 0.2 (red travels furthest), IOR about 1.4, roughness
+  about 0.4 with variation (oily T-zone, rough elbows), specular about 0.35. Never pure white or a flat single tone.
+- Faces are never perfectly symmetrical; break the mirror by a few millimetres when the sculpt is done.""",
+    "animals": """ANIMALS (species_check reads stance, joints, feet and size)
+- Feet decide the leg. Plantigrade (bears, people) put the whole sole down, heel to toe. Digitigrade (dogs, cats,
+  foxes, wolves, lions) stand on their toes with the heel (the hock) high off the ground. Unguligrade (horses, cattle,
+  deer) stand on the tips of the toes in a hoof, the hock higher still.
+- Joints: the front elbow points back, the hind knee (stifle) forward, the hock (the heel) back. The hind leg's low,
+  backward bend is the heel, not a knee; drawing it as a knee is the classic animal mistake.
+- The front leg drops nearly straight under the shoulder in a standing animal; the shoulder blade (scapula) slides on
+  the ribs, there is no collarbone in dogs, cats or horses.
+- Size by species (shoulder height): cat 0.20-0.28 m; fox 0.3-0.5; wolf 0.6-0.9; dog 0.15-0.81 by breed; lion
+  1.0-1.3; bear 0.7-1.5; deer 0.8-1.37; horse 0.5-1.9 (most riding horses about 1.6); cow 1.2-1.5 (Holstein 1.41-1.46).
+- Body length over height: a horse is about as long as it is tall (2.5 heads each); a cow's trunk about 1.2 times its
+  shoulder height; a cat's nose to rump about twice its shoulder height. Most standing animals clear about half their
+  shoulder height under the belly; heavy, deep-bodied ones a little less.
+- Topline: a living back curves (withers, a dip, the croup); the tail grows out of the spine, thick at the root.
+- Gaits: a walk is four beats, left hind, left fore, right hind, right fore, a quarter cycle apart, with two or three
+  feet always down. A trot is two beats, diagonal pairs together. A pace moves both legs of one side together. In a
+  gallop horses lead transverse, dogs and cats rotary, and the back folds and stretches with every stride.
+- Fur: guard hairs over an undercoat; it follows the body (out from the nose, back along the body, down the legs),
+  lies flatter and shorter on the face and legs. Real-time fur uses 30-50 cards on mobile, 80-120 on console, 150-250
+  on PC; strands for film.""",
+    "rigging_bodies": """RIGGING PEOPLE AND ANIMALS (rig_check, pose_test, gait_check, face_shapes_check)
+- A root bone on the floor between the feet, not deforming, with the hips parented to it: engines move the character
+  by it (root motion). Bones named .L/.R by the character's own sides.
+- People: hips, spine (2-3), chest, neck, head, a clavicle, upper arm, forearm, hand on each side, thigh, shin, foot,
+  toes. Unity's Humanoid needs at least 15; mobile GPUs skin about 75 bones per draw call.
+- Four legs: about 35 bones for a dog or wolf, 49 for a fox with a fuller tail and face, 56 for a horse. A scapula per
+  front leg, 2-4 spine bones, 4-6 tail bones (2-3 for a short tail), 1-2 per ear and a jaw.
+- Twist bones: a forearm or upper arm twisted 90 degrees with one bone collapses like a sweet wrapper; split the twist
+  over two or three bones. pose_test measures it with its forearm twist pose.
+- Weights: 4 influences per vertex for games (some engines 8), normalised, no weight leaking to the other leg. Smooth
+  the weights across each joint over about a third of the limb; 3 or more edge loops at each bend.
+- Test poses before animating: elbow 120 degrees, arm raised 150, a crouch, a 90-degree forearm twist, head turn and a
+  spine bend for people; leg lifts, the gallop curve, head turn, jaw open and tail swing for animals. Look for skin
+  through skin, pinched faces, lost volume and stretched edges.
+- Walk cycles: feet planted while they carry weight (no skating), a walk always has a foot down (people) or 2-3 feet
+  (animals), the body drops as the legs spread and rises over the passing leg (about 4-5 cm for an adult), and the last
+  frame flows into the first. gait_check reads all of this off the keys.
+- Faces: the 52 ARKit blend shapes are the shared vocabulary of face capture (brow 5, cheek 3, eye 14, jaw 4, mouth 23,
+  nose 2, tongue 1); Left means the face's own left. Pairs should match in strength; test shapes at 50% and 100%.
+- LODs for characters drop bones as well as triangles: fingers and face bones go first.""",
+})
+
 
 @tool("guide")
 def guide(a):

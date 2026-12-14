@@ -4,6 +4,7 @@ The numbers come from printing service guides (Protolabs Network, Formlabs, Prus
 engine and glTF rules for skinning (four influences, weights that sum to one), as gathered in the 0.13.0 research.
 """
 import math
+import re
 
 import bmesh
 import bpy
@@ -421,18 +422,25 @@ def rig_check(a):
         bones = arm.data.bones
         # mesh for inside tests: every mesh skinned to this armature
         meshes = [o for o, ar in skinned if ar == arm]
+        was = arm.data.pose_position
+        arm.data.pose_position = "REST"            # joints are judged against the mesh in its rest pose, not mid-animation
+        core.view_layer().update()
         dg = bpy.context.evaluated_depsgraph_get()
         verts, polys, off = [], [], 0
-        for o in meshes:
-            ev = o.evaluated_get(dg)
-            me = ev.to_mesh()
-            try:
-                M = o.matrix_world
-                verts += [(M @ v.co)[:] for v in me.vertices]
-                polys += [tuple(i + off for i in p.vertices) for p in me.polygons]
-                off += len(me.vertices)
-            finally:
-                ev.to_mesh_clear()
+        try:
+            for o in meshes:
+                ev = o.evaluated_get(dg)
+                me = ev.to_mesh()
+                try:
+                    M = o.matrix_world
+                    verts += [(M @ v.co)[:] for v in me.vertices]
+                    polys += [tuple(i + off for i in p.vertices) for p in me.polygons]
+                    off += len(me.vertices)
+                finally:
+                    ev.to_mesh_clear()
+        finally:
+            arm.data.pose_position = was
+            core.view_layer().update()
         bvh = BVHTree.FromPolygons(verts, polys, epsilon=0.0) if polys else None
         Mw = arm.matrix_world
         for b in bones:
@@ -483,6 +491,30 @@ def rig_check(a):
             add("low", "%d left bones do not mirror a right bone (%s)" % (len(unmatched), ", ".join(unmatched[:4])), [arm.name],
                 "Symmetrize the armature in edit mode, or rename to the .L/.R pattern.",
                 "Animation mirroring and retargeting pair bones by name and place; a mismatch makes mirrored poses lopsided.")
+        # what the handbook's rigging chapter asks of a body rig
+        names_l = [b.name.lower() for b in bones]
+        four_legs = any(re.search(r"(front_?paw|front_?foot|fore_?foot|hoof)", n) for n in names_l)
+        two_legs = not four_legs and sum(1 for n in names_l if re.search(r"(thigh|upper_?leg|upleg)", n)) == 2
+        roots = [b for b in bones if b.parent is None]
+        floor = min((v[2] for v in verts), default=None)
+        if target == "game" and floor is not None and (two_legs or four_legs) and len(roots) == 1:
+            height = max(v[2] for v in verts) - floor
+            rz = (Mw @ roots[0].head_local).z
+            if height > 0 and rz - floor > 0.2 * height:
+                add("low", "the root bone (%s) sits %.0f%% up the body, not on the floor" % (roots[0].name, 100 * (rz - floor) / height), [arm.name],
+                    "Add a root bone at the floor under the body (not deforming) and parent the hips to it.",
+                    "Engines move a character by its root bone (root motion); a root at the hips bobs the capsule with every step.")
+        if four_legs and not any("scapula" in n or "shoulder_blade" in n for n in names_l):
+            add("low", "no shoulder-blade bones on a four-legged rig", [arm.name],
+                "Add a scapula bone between the chest and each upper arm.",
+                "A four-legged animal has no collarbone: the blade slides over the ribs, and the front leg looks stiff without it.")
+        deforming = [b for b in bones if b.use_deform]
+        if target == "game" and two_legs and len(deforming) < 15:
+            add("low", "%d deforming bones: Unity's Humanoid avatar needs at least 15 (hips, spine, chest, neck, head, and upper arm, forearm, hand, thigh, shin, foot on each side)" % len(deforming),
+                [arm.name], "Add the missing bones before retargeting.", "Humanoid retargeting refuses a skeleton without them.")
+        if target == "game" and len(deforming) > 75:
+            add("low", "%d deforming bones: mobile GPUs skin about 75 bones per draw call" % len(deforming), [arm.name],
+                "Leave face and finger bones out of mobile exports, or split the mesh by section.", "Over the limit the engine splits the mesh, or drops bones.")
         if target == "web" and len(bones) > 254:
             add("medium", "%s has %d bones; AR viewers take at most 254" % (arm.name, len(bones)), [arm.name],
                 "Remove helper bones from the export or bake them out.", "Scene Viewer rejects skins with more bones.")

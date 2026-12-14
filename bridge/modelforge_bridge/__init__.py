@@ -1,2 +1,2 @@
 """MCP bridge between Claude and the ModelForge Blender add-on."""
-__version__ = "0.11.0"
+__version__ = "0.14.0"

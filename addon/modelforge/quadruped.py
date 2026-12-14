@@ -23,7 +23,7 @@ SPECIES = {
                  coat=(0.44, 0.41, 0.37), light=(0.86, 0.82, 0.74), dark=(0.16, 0.14, 0.13), iris=(0.82, 0.62, 0.18),
                  pupil="round", snout_w=0.9, rough=0.75,
                  marks=("chest", "muzzle", "saddle", "cheeks", "tail_tip_dark")),
-    "dog":  dict(bulk=1.0, leg=0.95, eye=0.11, snout=1.0, head=1.0, ear=("floppy", 0.12, 0.07), tail=("plain", 0.36, 0.042, -0.6),
+    "dog":  dict(bulk=1.0, leg=1.06, eye=0.11, snout=1.0, head=1.0, ear=("floppy", 0.12, 0.07), tail=("plain", 0.36, 0.042, -0.6),
                  coat=(0.66, 0.44, 0.22), light=(0.93, 0.86, 0.72), dark=(0.12, 0.08, 0.06), iris=(0.32, 0.2, 0.08),
                  pupil="round", snout_w=1.0, rough=0.7,
                  marks=("chest", "muzzle")),
@@ -31,7 +31,7 @@ SPECIES = {
                  coat=(0.86, 0.52, 0.22), light=(0.95, 0.88, 0.76), dark=(0.55, 0.26, 0.08), iris=(0.55, 0.72, 0.16),
                  pupil="vslit", snout_w=1.25, rough=0.7,
                  marks=("chest", "muzzle", "stripes")),
-    "bear": dict(bulk=1.5, leg=0.72, eye=0.085, snout=0.85, head=1.18, ear=("round", 0.06, 0.07), tail=("stub", 0.08, 0.05, 0.0),
+    "bear": dict(bulk=1.5, leg=1.08, eye=0.085, snout=0.85, head=1.18, ear=("round", 0.06, 0.07), tail=("stub", 0.08, 0.05, 0.0),
                  coat=(0.3, 0.19, 0.11), light=(0.55, 0.4, 0.27), dark=(0.16, 0.1, 0.06), iris=(0.18, 0.1, 0.05),
                  pupil="round", snout_w=1.1, rough=0.8,
                  marks=("muzzle_light",)),
@@ -160,13 +160,19 @@ def build(a, L, rng):
             ear_spans.append((c, c + Vector((0, 0, L * ear_h * 0.4)), L * ear_w))
     # ---- legs: shoulder, elbow behind, straight forearm, paw; big thigh, knee forward, hock back
     lw = bulk ** 0.8 * 1.28                     # sturdy legs: thin ones read as stilts
+    from . import realworld as _rw
+    plantigrade = _rw.SPECIES.get(a.get("species") or "dog", {}).get("posture") == "plantigrade"
     feet = []
+    legs_j = []
     for sx in (-1, 1):
         x = sx * bw * 0.36
         sh_ = Vector((x, -L * 0.13, Hb + L * 0.03))
         el = Vector((x, -L * 0.08, Hb * 0.56))
         wr = Vector((x * 0.95, -L * 0.12, Hb * 0.16))
         ft = Vector((x * 0.95, -L * 0.135, L * 0.028))
+        if plantigrade:                         # a bear walks on its palms and soles: wrist and heel come down to the ground
+            wr = Vector((x * 0.95, -L * 0.115, L * 0.023 * lw))      # capsule radii: the sole rests flat on the ground
+            ft = Vector((x * 0.95, -L * 0.185, L * 0.025 * lw))
         P += [S("legs", sh_ + Vector((0, 0, -Hb * 0.14)), (L * 0.085 * lw, L * 0.16, Hb * 0.5)),
               Cap("legs", sh_, el, L * 0.06 * lw, L * 0.036 * lw), Cap("legs", el, wr, L * 0.032 * lw, L * 0.023 * lw),
               Cap("legs", wr, ft, L * 0.023 * lw, L * 0.025 * lw),
@@ -175,11 +181,17 @@ def build(a, L, rng):
         kn = Vector((x, L * 0.25, Hb * 0.56))
         hk = Vector((x * 0.95, L * 0.39, Hb * 0.27))
         ft2 = Vector((x * 0.95, L * 0.36, L * 0.028))
+        if plantigrade:
+            kn = Vector((x, L * 0.255, Hb * 0.5))
+            hk = Vector((x * 0.95, L * 0.35, L * 0.022 * lw))
+            ft2 = Vector((x * 0.95, L * 0.24, L * 0.025 * lw))
         P += [S("legs", hp + Vector((0, -L * 0.02, -Hb * 0.15)), (L * 0.115 * lw, L * 0.22, Hb * 0.6)),
               Cap("legs", hp, kn, L * 0.07 * lw, L * 0.038 * lw), Cap("legs", kn, hk, L * 0.033 * lw, L * 0.024 * lw),
               Cap("legs", hk, ft2, L * 0.022 * lw, L * 0.025 * lw),
               S("legs", ft2 + Vector((0, -L * 0.024, -L * 0.006)), (L * 0.055 * lw, L * 0.08, L * 0.042))]
         feet += [ft, ft2]
+        legs_j.append(dict(side="L" if sx > 0 else "R", shoulder=sh_, elbow=el, wrist=wr, front_foot=ft,
+                           hip=hp, stifle=kn, hock=hk, hind_foot=ft2))
     # ---- tail
     t0 = Vector((0, L * 0.47, Hb + dz * 0.22))
     spine = []
@@ -316,7 +328,7 @@ def build(a, L, rng):
     return dict(P=P, shells=shells, fur_region=fur_region, eyes_at=eyes_at, mouth=lip, colour=colour, fur=fur, Hb=Hb, iris=sp["iris"],
                 pupil=sp["pupil"], rough=sp["rough"], spine=spine, radii=radii, feet=feet, ear_spans=ear_spans, hc=hc, hs=hs,
                 muzzle=(s0, s1, r0, r1), nose=nose_tip, dz=dz, tail_style=tail_style, marks=marks,
-                species=a.get("species") or "dog")
+                species=a.get("species") or "dog", legs=legs_j, bw=bw, L=L)
 
 
 FUR_LENGTH = {"fox": 0.045, "wolf": 0.05, "dog": 0.028, "cat": 0.03, "bear": 0.06}     # body fur length per metre of body
@@ -559,3 +571,225 @@ def paint_coat(ob, base, colour):
         out.extend(core.to_linear(list(colour(q, (n3 @ Vector(n)).normalized())) + [1.0]))
     attr.data.foreach_set("color", out)
     me.color_attributes.active_color = attr
+
+
+# ------------------------------------------------------------------------------------------------ rig and gaits
+# Species facts used by the rig and the checks: foot posture, ground digits, shoulder height range (m), body length
+# (point of shoulder to buttock, roughly nose-to-rump minus head and neck) over shoulder height, gallop type.
+DEFAULT_LENGTH = {"fox": 0.65, "wolf": 1.15, "dog": 0.85, "cat": 0.46, "bear": 1.6}   # nose to rump, metres
+
+
+def rig_bones(Q, off):
+    """The 34-bone game rig for a four-legged animal (root on the floor, scapula that slides, 2 spine bones and a chest,
+    2 neck bones, head, jaw hinged under the eye, one bone per ear, a 5-bone tail (2 for a stub), and per leg
+    scapula/upper_arm/forearm/front_paw/front_toe and thigh/shin/hind_paw/hind_toe). Positions are Q's plus `off`."""
+    L, Hb, dz, hc, hs = Q["L"], Q["Hb"], Q["dz"], Q["hc"], Q["hs"]
+    B = []
+
+    def bone(nm, h, t, parent=None):
+        B.append({"name": nm, "head": list(Vector(h) + off), "tail": list(Vector(t) + off), "parent": parent})
+
+    top = Hb + dz * 0.15
+    bone("root", (0, L * 0.05, 0), (0, -L * 0.15, 0))
+    bone("hips", (0, L * 0.30, top), (0, L * 0.19, top + dz * 0.02), "root")
+    bone("spine.001", (0, L * 0.19, top + dz * 0.02), (0, L * 0.07, top + dz * 0.03), "hips")
+    bone("spine.002", (0, L * 0.07, top + dz * 0.03), (0, -L * 0.04, top + dz * 0.04), "spine.001")
+    bone("chest", (0, -L * 0.04, top + dz * 0.04), (0, -L * 0.13, top + dz * 0.05), "spine.002")
+    nb = Vector((0, -L * 0.13, top + dz * 0.05))
+    hb = hc + Vector((0, hs * 0.3, -hs * 0.18))
+    mid = nb.lerp(hb, 0.5) + Vector((0, 0, dz * 0.04))
+    bone("neck.001", nb, mid, "chest")
+    bone("neck.002", mid, hb, "neck.001")
+    bone("head", hb, Q["nose"] + Vector((0, L * 0.02, hs * 0.1)), "neck.002")
+    s0, s1, r0, r1 = Q["muzzle"]
+    hinge = hc + Vector((0, hs * 0.08, -hs * 0.3))            # under and behind the eye, as in dogs and cats
+    chin = s1 + Vector((0, L * 0.03, -r1 * 1.1))
+    bone("jaw", hinge, chin, "head")
+    for (st, en, _w), side in zip(Q["ear_spans"], ("R", "L")):
+        bone("ear." + side, st, en, "head")
+    spine = Q["spine"]
+    nt = 2 if Q["tail_style"] == "stub" else 5
+    pts = [spine[min(len(spine) - 1, round(i * (len(spine) - 1) / nt))] for i in range(nt + 1)]
+    parent = "hips"
+    for i in range(nt):
+        nm = "tail.%03d" % (i + 1)
+        bone(nm, pts[i], pts[i + 1] if (pts[i + 1] - pts[i]).length > 1e-5 else pts[i] + Vector((0, L * 0.03, 0)), parent)
+        parent = nm
+    for J in Q["legs"]:
+        sd = J["side"]
+        sx = 1 if sd == "L" else -1
+        blade = Vector((J["shoulder"].x * 0.6, J["shoulder"].y + L * 0.04, top + dz * 0.22))
+        bone("scapula." + sd, blade, J["shoulder"], "chest")
+        bone("upper_arm." + sd, J["shoulder"], J["elbow"], "scapula." + sd)
+        bone("forearm." + sd, J["elbow"], J["wrist"], "upper_arm." + sd)
+        bone("front_paw." + sd, J["wrist"], J["front_foot"], "forearm." + sd)
+        bone("front_toe." + sd, J["front_foot"], J["front_foot"] + Vector((0, -L * 0.06, -L * 0.018)), "front_paw." + sd)
+        bone("thigh." + sd, J["hip"], J["stifle"], "hips")
+        bone("shin." + sd, J["stifle"], J["hock"], "thigh." + sd)
+        bone("hind_paw." + sd, J["hock"], J["hind_foot"], "shin." + sd)
+        bone("hind_toe." + sd, J["hind_foot"], J["hind_foot"] + Vector((0, -L * 0.06, -L * 0.018)), "hind_paw." + sd)
+        del sx
+    return B
+
+
+# footfall: the phase at which each foot strikes. Walk (lateral sequence, 4 beats): left hind, left fore, right hind,
+# right fore, a quarter cycle apart. Trot (2 beats): diagonal pairs together.
+GAITS = {"walk": ({"hind.L": 0.0, "front.L": 0.25, "hind.R": 0.5, "front.R": 0.75}, 0.68, 0.30, 0.055),
+         "trot": ({"hind.L": 0.0, "front.R": 0.0, "hind.R": 0.5, "front.L": 0.5}, 0.45, 0.42, 0.075)}
+#                                                                                  duty  stride lift (x body length)
+
+
+def _two_bone(A, C, l1, l2, bend):
+    """Middle joint of a 2-bone chain from A reaching for C in the plane of `bend` (a vector the joint bows toward)."""
+    d = C - A
+    dist = d.length
+    if dist < 1e-9:
+        return A + bend.normalized() * l1, C
+    dist_c = min(dist, (l1 + l2) * 0.999)
+    dist_c = max(dist_c, abs(l1 - l2) * 1.001 + 1e-9)
+    u = d / dist
+    C = A + u * dist_c
+    a = (l1 * l1 - l2 * l2 + dist_c * dist_c) / (2 * dist_c)
+    h = math.sqrt(max(0.0, l1 * l1 - a * a))
+    w = bend - u * bend.dot(u)
+    w = w.normalized() if w.length > 1e-9 else Vector((0, 1, 0))
+    return A + u * a + w * h, C
+
+
+def animate_gait(arm, gait="walk", frames=32, start=1):
+    """Key an in-place loop on a rig made by rig_bones: each foot plants and moves back at one steady speed while it
+    is on the ground, then lifts and swings forward; the back rises and falls, the head nods, the tail sways. Every
+    frame is keyed (no IK constraints), so it exports as it plays."""
+    from mathutils import Matrix, Quaternion
+    order, duty, stride_k, lift_k = GAITS[gait]
+    bones = arm.data.bones
+    L = (bones["hips"].head_local - bones["chest"].tail_local).length / 0.43
+    stride, lift = stride_k * L, lift_k * L
+    Rest = {b.name: b.matrix_local.copy() for b in bones}
+    for pb in arm.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    legs = []
+    for sd in ("L", "R"):
+        legs.append(("front." + sd, "upper_arm." + sd, "forearm." + sd, "front_paw." + sd, Vector((0, 1, 0))))   # elbow bows back
+        legs.append(("hind." + sd, "thigh." + sd, "shin." + sd, "hind_paw." + sd, Vector((0, -1, 0))))         # stifle bows forward
+
+    # a stride the legs can reach: a straightened leg would lift the planted paw off the ground (and shorten the stance)
+    # the body carries itself a little lower than standing (legs flexed a few percent) so the legs can reach the stride
+    bob_max = (0.012 if gait == "walk" else 0.02) * L
+    crouch = 0.0
+    for key, upper, lower, paw, bend in legs:
+        A0, C0 = bones[upper].head_local, bones[paw].head_local
+        R = 0.97 * (bones[upper].length + bones[lower].length)
+        reach = stride / 2 + abs(C0.y - A0.y)
+        need = A0.z - C0.z + bob_max - math.sqrt(max(0.0, R * R - reach * reach)) if R > reach else A0.z - C0.z
+        crouch = max(crouch, min(need, 0.11 * (A0.z - C0.z)))
+    for key, upper, lower, paw, bend in legs:
+        A0, C0 = bones[upper].head_local, bones[paw].head_local
+        R = 0.97 * (bones[upper].length + bones[lower].length)
+        dz = A0.z - C0.z + bob_max - crouch
+        if R > dz:
+            stride = min(stride, 2 * max(0.05 * L, math.sqrt(R * R - dz * dz) - abs(C0.y - A0.y)))
+
+    def foot_offset(phase):
+        """(dy, dz) of the foot from its rest place at this phase of its own cycle (0 = strike, forward)."""
+        p = phase % 1.0
+        if p < duty:                                      # stance: from front to back at constant speed
+            return -stride / 2 + stride * p / duty, 0.0
+        s = (p - duty) / (1 - duty)                       # swing: back to front along a smooth arc
+        e = 0.5 - 0.5 * math.cos(math.pi * s)
+        return stride / 2 - stride * e, lift * math.sin(math.pi * s) ** 0.8
+
+    def solve(name, P):
+        """Pose matrix (armature space) -> basis for a bone, given its parent's pose matrix in P."""
+        b = bones[name]
+        Rb = Rest[name]
+        if b.parent is None:
+            return Rb.inverted() @ P[name]
+        Rp = Rest[b.parent.name]
+        return (Rp.inverted() @ Rb).inverted() @ P[b.parent.name].inverted() @ P[name]
+
+    def aim(name, head, tail):
+        Rb = Rest[name]
+        b = bones[name]
+        q = (b.tail_local - b.head_local).rotation_difference(tail - head)
+        return Matrix.Translation(head) @ (q.to_matrix() @ Rb.to_3x3()).to_4x4()
+
+    def follow(name, P):
+        """Pose matrix of a bone that just rides on its (already posed) parent."""
+        b = bones[name]
+        Rp = Rest[b.parent.name]
+        return P[b.parent.name] @ Rp.inverted() @ Rest[name]
+
+    keyed = set()
+    for f in range(frames + 1):          # the last key repeats the first, so the Cycles modifier loops exactly `frames`
+        t = f / frames
+        P = {}
+        bob = (0.012 if gait == "walk" else 0.02) * L * math.cos(4 * math.pi * t) - crouch
+        sway = math.radians(3.0 if gait == "walk" else 1.0) * math.sin(2 * math.pi * t)
+        P["root"] = Rest["root"].copy()
+        hips_rest = Rest["hips"]
+        hd0 = hips_rest.translation.copy()
+        P["hips"] = Matrix.Translation((0, 0, bob)) @ Matrix.Translation(hd0) @ Matrix.Rotation(sway, 4, "Z") @ Matrix.Translation(-hd0) @ hips_rest
+        for nm, rot in (("spine.001", -sway * 0.5), ("spine.002", -sway * 0.5), ("chest", -sway * 0.6)):
+            base = follow(nm, P)
+            hd = base.translation.copy()
+            P[nm] = Matrix.Translation(hd) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Translation(-hd) @ base
+        nod = math.radians(2.5 if gait == "walk" else 1.5) * math.cos(4 * math.pi * t + 0.6)
+        for nm in ("neck.001", "neck.002", "head", "jaw", "ear.L", "ear.R"):
+            if nm not in bones:
+                continue
+            base = follow(nm, P)
+            if nm == "neck.001":
+                hd = base.translation.copy()
+                ax = (base.to_3x3() @ Vector((1, 0, 0))).normalized()
+                base = Matrix.Translation(hd) @ Matrix.Rotation(nod, 4, ax) @ Matrix.Translation(-hd) @ base
+            P[nm] = base
+        tails = sorted(n for n in bones.keys() if n.startswith("tail."))
+        for i, nm in enumerate(tails):
+            base = follow(nm, P)
+            hd = base.translation.copy()
+            ang = math.radians(6.0 + 3.0 * i) * math.sin(2 * math.pi * t - 0.7 * (i + 1))
+            P[nm] = Matrix.Translation(hd) @ Matrix.Rotation(ang, 4, "Z") @ Matrix.Translation(-hd) @ base
+        for key, upper, lower, paw, bend in legs:
+            sd = key[-1]
+            if key.startswith("front"):
+                P["scapula." + sd] = follow("scapula." + sd, P)
+            dy, dzf = foot_offset(t - order[key])
+            pb_paw = bones[paw]
+            foot_rest, joint_rest = pb_paw.tail_local, pb_paw.head_local
+            foot = foot_rest + Vector((0, dy, dzf))
+            # the paw bone tilts back in the swing (the foot folds), and stays at its rest angle on the ground
+            vrest = joint_rest - foot_rest
+            flat = abs(vrest.z) < abs(vrest.y)               # a plantigrade sole: the heel peels up first in the swing
+            fold = 0.0 if dzf == 0.0 else math.radians(35 if key.startswith("front") else 20) * min(1.0, dzf / max(1e-9, lift)) * (1 if key.startswith("front") or flat else -1)
+            v = Matrix.Rotation(fold, 3, "X") @ vrest
+            Cn = foot + v
+            ub = bones[upper]
+            A = (P[ub.parent.name] @ Rest[ub.parent.name].inverted() @ ub.head_local.to_4d()).to_3d()
+            l1, l2 = ub.length, bones[lower].length
+            B_, Cn2 = _two_bone(A, Cn, l1, l2, bend)
+            P[upper] = aim(upper, A, B_)
+            P[lower] = aim(lower, B_, Cn2)
+            P[paw] = aim(paw, Cn2, Cn2 - v)
+            toe = paw.replace("paw", "toe")
+            P[toe] = follow(toe, P)
+        fr = start + f
+        for nm, M in P.items():
+            pb = arm.pose.bones[nm]
+            basis = solve(nm, P)
+            loc, rot, _sc = basis.decompose()
+            pb.rotation_quaternion = rot
+            pb.keyframe_insert("rotation_quaternion", frame=fr)
+            if nm in ("hips",) or loc.length > 1e-6:
+                pb.location = loc
+                pb.keyframe_insert("location", frame=fr)
+            keyed.add(nm)
+    from .tools_anim import fcurve_sets
+    for _bag, curves in fcurve_sets(arm):
+        for fc in curves:
+            if not any(m.type == "CYCLES" for m in fc.modifiers):
+                fc.modifiers.new("CYCLES")
+    sc = core.scene()
+    sc.frame_start, sc.frame_end = start, start + frames - 1
+    sc.frame_set(start)
+    return {"gait": gait, "frames": frames, "duty_factor": duty, "stride": round(stride, 4), "crouch": round(crouch, 4), "footfall": order, "keyed_bones": len(keyed)}

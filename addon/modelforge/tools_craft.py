@@ -189,10 +189,10 @@ def auto_uv(a):
 
 # ------------------------------------------------------------------------------------------- animation
 _ROLES = {
-    "hips": r"(hips?|pelvis|root)",
+    "hips": r"(hips?|pelvis)",
     "thigh": r"(thigh|upper_?leg|upleg|leg_?upper|femur)",
     "shin": r"(shin|calf|lower_?leg|leg_?lower|knee|tibia)",
-    "upper_arm": r"(upper_?arm|arm_?upper|uparm|humerus|shoulder)",
+    "upper_arm": r"(upper_?arm|arm_?upper|uparm|humerus)",
     "forearm": r"(fore_?arm|lower_?arm|arm_?lower|elbow)",
 }
 
@@ -221,6 +221,15 @@ def _find_bones(arm, given):
                 if not key.endswith("?"):
                     found.setdefault(key, b.name)
                 break
+    if "hips" not in found:
+        for b in arm.pose.bones:
+            if "root" in b.name.lower():
+                found["hips"] = b.name
+                break
+    for b in arm.pose.bones:                 # a rig with no upper-arm bone by name: the shoulder bone swings the arm
+        sd = _side(b.name)
+        if sd and "shoulder" in b.name.lower() and "upper_arm_" + sd not in found:
+            found["upper_arm_" + sd] = b.name
     return found
 
 
@@ -258,8 +267,11 @@ def walk_cycle(a):
     side = fwd.cross(Vector((0, 0, 1))).normalized()       # turning about this axis by a positive angle swings a hanging limb forward
     # one leg through a cycle, t=0 is its heel strike in front (contact), 0.125 down, 0.25 passing (it carries the weight),
     # 0.375 up, 0.5 it is the back leg at the other foot's contact, then it lifts and swings through
-    thigh = [(0, S), (0.125, 0.7 * S), (0.25, 0.05 * S), (0.375, -0.6 * S), (0.5, -S), (0.625, -0.45 * S), (0.75, 0.35 * S), (0.875, 0.95 * S), (1, S)]
-    knee = [(0, 4), (0.125, 0.3 * K), (0.25, 5), (0.375, 4), (0.5, 0.4 * K), (0.625, K), (0.75, K), (0.875, 0.35 * K), (1, 4)]
+    # through the stance the thigh angle follows asin(sin S * (1 - 4t)), so the planted foot travels back at an even speed
+    thigh = [(0, S), (0.125, 0.5 * S), (0.25, 0.0), (0.375, -0.5 * S), (0.5, -S), (0.625, -0.45 * S), (0.75, 0.35 * S), (0.875, 0.95 * S), (1, S)]
+    # the knee stays nearly straight until the other foot lands (0.5): the heel peels up with the toe still down, so both
+    # feet share the weight for a moment (a walk is never airborne), then it folds to clear the ground
+    knee = [(0, 4), (0.125, 0.3 * K), (0.25, 5), (0.375, 4), (0.5, 0.16 * K), (0.625, K), (0.75, K), (0.875, 0.35 * K), (1, 4)]
     leg_len = 0.0
     for key in ("thigh_l", "shin_l"):
         if key in bones:
@@ -297,6 +309,7 @@ def walk_cycle(a):
             pb.keyframe_insert("location", frame=frame)
             if bones["hips"] not in used:
                 used.append(bones["hips"])
+    planted = _plant_feet(arm, bones, f0, n) if a.get("plant_feet", True) and "hips" in bones else None
     act = arm.animation_data.action if arm.animation_data else None
     cyc = 0
     if act is not None:
@@ -313,7 +326,62 @@ def walk_cycle(a):
     roles = {"contact": f0, "down": f0 + int(round(n * 0.125)), "passing": f0 + int(round(n * 0.25)), "up": f0 + int(round(n * 0.375)),
              "contact_other_foot": f0 + n // 2}
     return {"armature": arm.name, "bones_used": bones, "not_found": [k for k in ("shin_l", "shin_r", "upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "hips") if k not in bones],
-            "cycle_frames": n, "frame_range": [f0, f0 + n - 1], "poses": roles, "looping_curves": cyc, "keyed_bones": used}
+            "cycle_frames": n, "frame_range": [f0, f0 + n - 1], "poses": roles, "looping_curves": cyc, "keyed_bones": used,
+            "feet_planted": planted}
+
+
+def _foot_ends(arm, shin_name):
+    """The bone ends that meet the ground at the end of a leg, and how high each sits above the ground at rest."""
+    chain = [arm.pose.bones[shin_name]]
+    while chain[-1].children:
+        chain.append(min(chain[-1].children, key=lambda c: (arm.matrix_world @ c.bone.tail_local).z))
+    mw = arm.matrix_world
+    ends = []
+    for pb in chain[1:] or chain:
+        ends += [(pb.name, "head", (mw @ pb.bone.head_local).z), (pb.name, "tail", (mw @ pb.bone.tail_local).z)]
+    return ends
+
+
+def foot_low(arm, ends, ground_rest):
+    """Where the sole is now: each bone end lowered by its rest height above the ground (so an ankle 8 cm up at rest stands
+    for the heel under it); the lowest of them."""
+    mw = arm.matrix_world
+    out = 1e9
+    for name, which, z0 in ends:
+        pb = arm.pose.bones[name]
+        z = (mw @ (pb.head if which == "head" else pb.tail)).z
+        out = min(out, z - (z0 - ground_rest))
+    return out
+
+
+def _plant_feet(arm, bones, f0, n):
+    """Key the hips height on every frame so the lowest foot stands on the ground: the body drops as the legs spread at
+    contact and rises over the passing leg, and no planted foot floats or sinks."""
+    legs = [bones[k] for k in ("shin_l", "shin_r") if k in bones]
+    if len(legs) < 2:
+        return None
+    hips = arm.pose.bones[bones["hips"]]
+    pos_mode = arm.data.pose_position
+    arm.data.pose_position = "REST"
+    core.view_layer().update()
+    ends = [_foot_ends(arm, s) for s in legs]
+    ground = min(z for e in ends for _n, _w, z in e)
+    arm.data.pose_position = pos_mode
+    sc = core.scene()
+    rest = arm.matrix_world.to_3x3() @ hips.bone.matrix_local.to_3x3()
+    inv = rest.inverted()
+    fc_lock = []
+    worst = 0.0
+    for i in range(n + 1):
+        sc.frame_set(f0 + i)
+        low = min(foot_low(arm, e, ground) for e in ends)
+        world = rest @ Vector(hips.location)
+        world.z -= low - ground
+        hips.location = inv @ world
+        hips.keyframe_insert("location", frame=f0 + i)
+        worst = max(worst, abs(low - ground))
+        fc_lock.append(i)
+    return {"frames": len(fc_lock), "largest_correction": round(worst, 4)}
 
 
 # ------------------------------------------------------------------------------------------- presentation

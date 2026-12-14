@@ -1620,7 +1620,7 @@ def anatomy_check(a):
 
 
 # ----------------------------------------------------------------------------------------------- craft_review
-RUBRIC = [("silhouette", 15, ("silhouette_read",)), ("proportion and scale", 15, ("scale_check", "anatomy_check")),
+RUBRIC = [("silhouette", 15, ("silhouette_read",)), ("proportion and scale", 15, ("scale_check", "anatomy_check", "figure_check", "species_check")),
           ("edges", 10, ("bevel_audit",)), ("detail", 15, ("detail_hierarchy", "part_read_check")),
           ("materials", 15, ("material_audit", "palette_check")), ("construction", 10, ("thickness_check", "stability_check", "print_check")),
           ("topology and delivery", 10, ("topology_report", "delivery_check", "uv_check", "rig_check")), ("presentation", 10, ("shot_check", "render_audit"))]
@@ -1640,11 +1640,21 @@ def craft_review(a):
         figure = cat in ("human", "person", "man", "woman", "character")
     cam = core.scene().camera
     rigged = any(m.type == "ARMATURE" and m.object is not None for o in objs for m in o.modifiers)
+    from .tools_bodies import _species_of
+    species = _species_of(objs, None) if not figure else None
+    if species is None and cat:
+        from . import realworld as _rw
+        species = cat if cat in _rw.SPECIES else None
     cats, fixes, ran, skipped = [], [], {}, []
+    seen = set()
     for label, weight, tools in RUBRIC:
         score, cat_issues, used = 100, [], []
         for t in tools:
             if t == "anatomy_check" and not figure:
+                continue
+            if t == "figure_check" and not (figure and a["style"] in ("realistic", "heroic")):
+                continue
+            if t == "species_check" and not species:
                 continue
             if t in ("shot_check", "render_audit") and cam is None:
                 continue
@@ -1669,8 +1679,11 @@ def craft_review(a):
                 extra["target"] = {"marketplace": "game", "print": "render"}.get(a["target"], a["target"])
             if t == "print_check" and a.get("process"):
                 extra["process"] = a["process"]
-            if t == "anatomy_check":
+            if t in ("anatomy_check", "figure_check"):
                 extra["style"] = a["style"]
+            if t == "species_check":
+                extra["species"] = species
+                extra["style"] = "realistic" if a["style"] in ("realistic", "heroic") else "stylized"
             try:
                 r = core.run(t, objects=names, **extra)
             except ToolError as e:
@@ -1679,6 +1692,9 @@ def craft_review(a):
             used.append(t)
             ran[t] = r.get("score")
             for i in r.get("issues", []):
+                if i["problem"] in seen:            # figure_check repeats the head count anatomy_check already gave
+                    continue
+                seen.add(i["problem"])
                 score -= PENALTY[i["severity"]]
                 cat_issues.append(dict(i, check=t))
         if not used:

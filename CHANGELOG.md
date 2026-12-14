@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.14.0 (2026-12-14)
+
+Bodies: people and animals, judged the way anatomy teachers, animal sculptors, riggers and animators judge them. This
+release comes from a 100-page handbook on how good human and animal models are made: the head-unit canon and its
+landmarks, real body measurements, comparative anatomy (plantigrade, digitigrade and unguligrade feet, which way each
+joint bends, shoulder heights and body ratios by species), gaits and footfall order, rig layouts and bone counts,
+twist bones, weight limits, the 52 ARKit face shapes, skin and eye values, fur and LODs. Five new tools, and the
+character and creature kits fixed where the new checks found them wrong.
+
+- **`figure_check`** puts a human figure on the head-unit rail: head count, the crotch against the half-height line
+  (short legs are the commonest error), the knee at about 28% of the height, the elbow at the navel, hand length about
+  11% of the height, upper arm against elbow-to-knuckles, arm span, eye size and spacing, adult height. It reads the
+  joints from the rig in the rest pose when there is one. `image=true` draws front and side silhouettes with the rail
+  and the measured landmarks across them.
+- **`species_check`** audits a four-legged animal against its species (dog, wolf, fox, cat, lion, bear, horse, cow,
+  deer): feet that float, foot posture (a bear lays its soles down, a dog stands on its toes), hind legs that bend like
+  a human knee, front legs that lean, belly clearance, shoulder height and body length against real ranges, a thin tail
+  root, a dead straight back, a wide shallow chest; on a rig, shoulder blades, spine and tail bones and the direction
+  of every elbow, stifle and hock.
+- **`pose_test`** bends a skinned body to the extremes reviewers use (people: elbow 120 degrees, arm raised, crouch,
+  forearm twist, head turn, spine bend; animals: leg lifts, the gallop curve, head turn, jaw open, tail swing), measures
+  skin passing through skin, collapsed faces, lost volume, the candy-wrapper collapse of a twisted limb and stretched
+  edges, and puts the pose back. `image=true` renders the poses on one sheet.
+- **`gait_check`** reads a walk off the animation: when each foot is planted (duty factor), the order feet strike and
+  the number of beats, named as a lateral or diagonal walk, a trot, a pace, a gallop or a biped step. It finds feet that
+  skate, planted feet moving back at different speeds, a walk with fewer than two feet down, a body that never rises and
+  falls, and a pop where the loop restarts.
+- **`face_shapes_check`** compares blend shapes with the 52 ARKit names that face capture drives: coverage by group,
+  shapes under another spelling (with the exact name to rename to), shapes whose Left moves the face's right, empty
+  shapes, shapes that move too far, and unequal left and right pairs.
+- **`create_creature`** sizes each species by default (a cat 0.46 m nose to rump, a wolf 1.15, a bear 1.6) instead of
+  0.4 m for everything, and `rig=true` gives the animal a 34-bone rig (a floor root, hips, spine, chest, neck, head,
+  jaw, ears, tail, a shoulder blade and four bones per leg) skinned with 4 influences, with fur that follows the skin
+  as it moves. `walk=true` keys a looping walk (left hind, left fore, right hind, right fore) or `gait=trot`, every
+  frame keyed so it exports as it plays: planted feet move back at one speed, the stride is limited to what the legs
+  reach, and the body carries itself a little lower to reach it.
+- **The bear kit** stood on its toes like a dog with short legs and its belly 14% of its shoulder height off the ground.
+  It now walks on flat soles, heel to toe, on longer legs. The dog's legs are a little longer too: its trunk was 1.35
+  times its shoulder height, longer than most breeds (about 1.1-1.2).
+- **`create_character`** realistic figures were 8.3 heads tall with the crotch at 43% of the height and hands 9.5% of
+  it. The head, hip and fingers now land on the rail (7.1 heads, crotch at 47%, knee at 30%, hand 11%). The rig has a
+  root bone on the floor.
+- **`walk_cycle`** left the feet floating for two thirds of each step, so a foot carried weight only about a third of the
+  time. It now keys the hips on every frame so the lowest foot stands on the ground: the feet are planted 54% of the
+  cycle (both down for a moment, as in a real walk), and the body rises and falls 4.7 cm. The default stride is 22
+  degrees (it was 30) and the arm swing no longer lands on the clavicle bone.
+- **`rig_check`** judges joints in the rest pose (an animated rig was being judged mid-step), and adds a root bone on
+  the floor for games, shoulder blades on four-legged rigs, Unity's 15-bone Humanoid minimum and the 75-bone mobile
+  limit.
+- **`craft_review`** runs `figure_check` on realistic and heroic people and `species_check` on animals, without
+  counting the same finding twice.
+- Guide topics `human_anatomy`, `animals` and `rigging_bodies`; the start topic and the asset-quality skill point to
+  them.
+- The bridge reports its own version again (it said 0.11.0 since 0.11.0).
+
 ## 0.13.0 (2026-12-14)
 
 Craft: what good modelling looks like, measured. This release started from reading how experienced 3D artists build
