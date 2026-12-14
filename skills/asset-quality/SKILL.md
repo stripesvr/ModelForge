@@ -13,6 +13,10 @@ Give a `check` wherever a number or a name can decide it (dimension, colour, tri
 animated). A size that belongs to one part takes `object`. Items without a check are judged by eye later.
 
 ## 2. Build
+- Real size from the first block, in meters: a chair seat is 0.43-0.48 m high, a door 2.0 m, a mug 0.1 m
+  (`guide topic=real_world`). Run `scale_check` on the blockout; a unit mix-up spoils everything after it.
+- Judge the outline before any detail: `silhouette_read` says if it reads as a blob and which three-quarter side
+  shows the shape best.
 - Organic: `blob_blockout` from spheres and capsules, then `sculpt_stroke` for forms, then detail, then
   `retopologize` before painting or export (a raw sculpt is far too heavy to ship).
 - Hard-surface: give each part its real outline (`create_profile_mesh`, with `reference` to trace it from an image),
@@ -31,6 +35,16 @@ animated). A size that belongs to one part takes `object`. Items without a check
 `requirements action=check`. Open a render and `mark` each item that only an eye can judge, with what you saw
 as evidence. Mark honestly: "partly" is a valid answer. Fix what is not met.
 
+## 3b. Review like a senior artist
+`craft_review` runs every audit and grades the model on one rubric (silhouette, proportion and scale, edges,
+detail, materials, construction, topology and delivery, presentation). Work down `fix_first` from the top:
+- razor-sharp or melted edges: `clean_stack` (bevel, smooth by angle, weighted normals last) or `bevel_hard_edges`
+- single-sided or paper-thin walls: a Solidify modifier at the material's real thickness (`thickness_check`)
+- a model that would tip or floats: move the base under the heavy part, drop it to the floor (`stability_check`)
+- parts that run together: change value or roughness between neighbours (`palette_check`)
+- no visible construction: seams with `cut_details`, real screws with `add_fasteners`
+Run it again until nothing high or medium is left, or say why a finding is on purpose.
+
 ## 4. Finish
 `finalize_asset`. It applies transforms, cleans the mesh, grounds the model and lists what still blocks it.
 Repeat until `finished` is true, or tell the user exactly what is unmet.
@@ -38,7 +52,16 @@ Repeat until `finished` is true, or tell the user exactly what is unmet.
 ## 5. Show it
 `studio_shot` makes the picture: backdrop, three lights, framing, exposure. Open it. If the subject is small,
 cut off, blown out or lost in shadow, call it again with other `azimuth_deg`, `elevation_deg` or `style`.
+`shot_check` before the final render catches a lens that distorts, a straight-on view, focus off the subject and
+flat lighting. For a portfolio or a store, `breakdown_sheet` (beauty, clay, wireframe, silhouettes, flats, UV
+layout, close-up, scale), `lookdev` (three lights) and `turntable`. For a game: `uv_check` before any bake,
+`delivery_check target=game engine=unreal|unity`, `lod_generate`, `collision_generate`, `socket_add` where things
+attach, and `asset_card` for the readme (`guide topic=game_pipeline` has the studio order). For the web or AR: `delivery_check target=web`. For a 3D printer: `print_check`
+with the process, and fix every high finding first. Anything skinned: `rig_check` (`fix=true` cleans the weights).
 Then `save_blend` and `export_model`.
+
+When `craft_review` rates an axis below 3, the model is not done; below 3 on silhouette or proportion, go back to the
+blockout rather than adding detail. Fix only the one thing in `focus`, then review again.
 
 ## Report
 Say what was built, the measured sizes, which requirements are met, partly met and not met, and what looks weak.

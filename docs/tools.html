@@ -15,7 +15,7 @@
 <main class="wrap prose">
 <h1 id="modelforge-tool-reference">ModelForge tool reference</h1>
 <p>Generated from <code>schema/tools.json</code> (schema version 0.9.0) by <code>python scripts/build.py</code>. Do not edit by hand.</p>
-<p>174 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
+<p>195 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.</p>
 <h2 id="every-response">Every response</h2>
 <p>Each call returns one JSON object:</p>
 <div class="tw"><table>
@@ -71,7 +71,7 @@
 <p>Tools that render also list the PNG paths in <code>result.images</code>; the MCP bridge attaches those images to the reply.</p>
 <h2 id="contents">Contents</h2>
 <ul>
-<li><strong>One-call good practice</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#material_preset"><code>material_preset</code></a>, <a href="#create_wheel"><code>create_wheel</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a>, <a href="#shape_along_axis"><code>shape_along_axis</code></a>, <a href="#scatter_on_surface"><code>scatter_on_surface</code></a>, <a href="#apply_wear"><code>apply_wear</code></a></li>
+<li><strong>One-call good practice</strong>: <a href="#bevel_hard_edges"><code>bevel_hard_edges</code></a>, <a href="#shape_section"><code>shape_section</code></a>, <a href="#surface_pattern"><code>surface_pattern</code></a>, <a href="#material_preset"><code>material_preset</code></a>, <a href="#create_wheel"><code>create_wheel</code></a>, <a href="#cut_details"><code>cut_details</code></a>, <a href="#retopologize"><code>retopologize</code></a>, <a href="#blob_blockout"><code>blob_blockout</code></a>, <a href="#auto_uv"><code>auto_uv</code></a>, <a href="#walk_cycle"><code>walk_cycle</code></a>, <a href="#studio_shot"><code>studio_shot</code></a>, <a href="#requirements"><code>requirements</code></a>, <a href="#finalize_asset"><code>finalize_asset</code></a>, <a href="#shape_along_axis"><code>shape_along_axis</code></a>, <a href="#scatter_on_surface"><code>scatter_on_surface</code></a>, <a href="#apply_wear"><code>apply_wear</code></a>, <a href="#add_fasteners"><code>add_fasteners</code></a>, <a href="#clean_stack"><code>clean_stack</code></a></li>
 <li><strong>Inspection</strong>: <a href="#scene_summary"><code>scene_summary</code></a>, <a href="#object_info"><code>object_info</code></a>, <a href="#validate_mesh"><code>validate_mesh</code></a>, <a href="#measure"><code>measure</code></a>, <a href="#asset_check"><code>asset_check</code></a>, <a href="#guide"><code>guide</code></a></li>
 <li><strong>Creating objects</strong>: <a href="#create_primitive"><code>create_primitive</code></a>, <a href="#create_profile_mesh"><code>create_profile_mesh</code></a></li>
 <li><strong>Objects, transforms and hierarchy</strong>: <a href="#delete_object"><code>delete_object</code></a>, <a href="#duplicate_object"><code>duplicate_object</code></a>, <a href="#join_objects"><code>join_objects</code></a>, <a href="#set_transform"><code>set_transform</code></a>, <a href="#apply_transforms"><code>apply_transforms</code></a>, <a href="#set_origin"><code>set_origin</code></a>, <a href="#rename_object"><code>rename_object</code></a>, <a href="#set_parent"><code>set_parent</code></a>, <a href="#collection_manage"><code>collection_manage</code></a>, <a href="#shade"><code>shade</code></a></li>
@@ -80,9 +80,9 @@
 <li><strong>UVs and materials</strong>: <a href="#uv_unwrap"><code>uv_unwrap</code></a>, <a href="#material_create"><code>material_create</code></a>, <a href="#material_assign"><code>material_assign</code></a></li>
 <li><strong>Sculpting</strong>: <a href="#sculpt_mode"><code>sculpt_mode</code></a>, <a href="#sculpt_dyntopo"><code>sculpt_dyntopo</code></a>, <a href="#multires_setup"><code>multires_setup</code></a>, <a href="#voxel_remesh"><code>voxel_remesh</code></a>, <a href="#sculpt_stroke"><code>sculpt_stroke</code></a>, <a href="#sculpt_mask"><code>sculpt_mask</code></a></li>
 <li><strong>Reference images</strong>: <a href="#reference_load"><code>reference_load</code></a>, <a href="#reference_calibrate"><code>reference_calibrate</code></a>, <a href="#subject_facts"><code>subject_facts</code></a>, <a href="#reference_list"><code>reference_list</code></a>, <a href="#reference_remove"><code>reference_remove</code></a>, <a href="#camera_preset"><code>camera_preset</code></a>, <a href="#photo_load"><code>photo_load</code></a>, <a href="#photo_outline"><code>photo_outline</code></a>, <a href="#photo_match_camera"><code>photo_match_camera</code></a>, <a href="#photo_compare"><code>photo_compare</code></a>, <a href="#photo_fit"><code>photo_fit</code></a>, <a href="#photo_point"><code>photo_point</code></a>, <a href="#line_compare"><code>line_compare</code></a></li>
-<li><strong>Rendering and comparison</strong>: <a href="#render_view"><code>render_view</code></a>, <a href="#viewport_capture"><code>viewport_capture</code></a>, <a href="#silhouette_compare"><code>silhouette_compare</code></a>, <a href="#compare_history"><code>compare_history</code></a>, <a href="#render_contact_sheet"><code>render_contact_sheet</code></a>, <a href="#color_compare"><code>color_compare</code></a>, <a href="#animation_contact_sheet"><code>animation_contact_sheet</code></a></li>
+<li><strong>Rendering and comparison</strong>: <a href="#render_view"><code>render_view</code></a>, <a href="#viewport_capture"><code>viewport_capture</code></a>, <a href="#silhouette_compare"><code>silhouette_compare</code></a>, <a href="#compare_history"><code>compare_history</code></a>, <a href="#render_contact_sheet"><code>render_contact_sheet</code></a>, <a href="#color_compare"><code>color_compare</code></a>, <a href="#animation_contact_sheet"><code>animation_contact_sheet</code></a>, <a href="#turntable"><code>turntable</code></a>, <a href="#breakdown_sheet"><code>breakdown_sheet</code></a>, <a href="#lookdev"><code>lookdev</code></a></li>
 <li><strong>Checkpoints and log</strong>: <a href="#checkpoint"><code>checkpoint</code></a>, <a href="#restore"><code>restore</code></a>, <a href="#checkpoint_list"><code>checkpoint_list</code></a>, <a href="#tool_log"><code>tool_log</code></a></li>
-<li><strong>Files</strong>: <a href="#save_blend"><code>save_blend</code></a>, <a href="#export_model"><code>export_model</code></a>, <a href="#render_final"><code>render_final</code></a>, <a href="#import_model"><code>import_model</code></a></li>
+<li><strong>Files</strong>: <a href="#save_blend"><code>save_blend</code></a>, <a href="#export_model"><code>export_model</code></a>, <a href="#render_final"><code>render_final</code></a>, <a href="#import_model"><code>import_model</code></a>, <a href="#lod_generate"><code>lod_generate</code></a>, <a href="#collision_generate"><code>collision_generate</code></a>, <a href="#asset_card"><code>asset_card</code></a></li>
 <li><strong>Textures</strong>: <a href="#texture_create"><code>texture_create</code></a>, <a href="#material_set_texture"><code>material_set_texture</code></a>, <a href="#material_procedural"><code>material_procedural</code></a>, <a href="#texture_paint"><code>texture_paint</code></a>, <a href="#texture_fill"><code>texture_fill</code></a>, <a href="#texture_project"><code>texture_project</code></a>, <a href="#texture_adjust"><code>texture_adjust</code></a>, <a href="#texture_inspect"><code>texture_inspect</code></a>, <a href="#texture_save"><code>texture_save</code></a>, <a href="#texture_bake"><code>texture_bake</code></a>, <a href="#pbr_generate"><code>pbr_generate</code></a>, <a href="#pbr_create"><code>pbr_create</code></a>, <a href="#texture_height_to_normal"><code>texture_height_to_normal</code></a>, <a href="#pbr_inspect"><code>pbr_inspect</code></a>, <a href="#pbr_export"><code>pbr_export</code></a></li>
 <li><strong>Video editing</strong>: <a href="#sequence_add"><code>sequence_add</code></a>, <a href="#sequence_edit"><code>sequence_edit</code></a>, <a href="#sequence_info"><code>sequence_info</code></a></li>
 <li><strong>Animation</strong>: <a href="#fcurve_edit"><code>fcurve_edit</code></a>, <a href="#nla_edit"><code>nla_edit</code></a>, <a href="#frame_set"><code>frame_set</code></a>, <a href="#keyframe_insert"><code>keyframe_insert</code></a>, <a href="#keyframe_delete"><code>keyframe_delete</code></a>, <a href="#animation_info"><code>animation_info</code></a>, <a href="#shape_key"><code>shape_key</code></a>, <a href="#constraint_add"><code>constraint_add</code></a></li>
@@ -93,11 +93,11 @@
 <li><strong>Anything else in Blender</strong>: <a href="#blender_search"><code>blender_search</code></a>, <a href="#operator_describe"><code>operator_describe</code></a>, <a href="#operator_call"><code>operator_call</code></a>, <a href="#data_describe"><code>data_describe</code></a>, <a href="#data_get"><code>data_get</code></a>, <a href="#data_set"><code>data_set</code></a>, <a href="#node_edit"><code>node_edit</code></a>, <a href="#node_inspect"><code>node_inspect</code></a></li>
 <li><strong>Lights, cameras and world</strong>: <a href="#light_create"><code>light_create</code></a>, <a href="#lighting_preset"><code>lighting_preset</code></a>, <a href="#camera_create"><code>camera_create</code></a>, <a href="#world_set"><code>world_set</code></a>, <a href="#render_settings"><code>render_settings</code></a></li>
 <li><strong>Curves and text</strong>: <a href="#curve_create"><code>curve_create</code></a>, <a href="#text_create"><code>text_create</code></a>, <a href="#object_convert"><code>object_convert</code></a></li>
-<li><strong>Rigging</strong>: <a href="#armature_create"><code>armature_create</code></a>, <a href="#armature_bind"><code>armature_bind</code></a>, <a href="#pose_bone"><code>pose_bone</code></a>, <a href="#vertex_group"><code>vertex_group</code></a></li>
+<li><strong>Rigging</strong>: <a href="#armature_create"><code>armature_create</code></a>, <a href="#armature_bind"><code>armature_bind</code></a>, <a href="#pose_bone"><code>pose_bone</code></a>, <a href="#vertex_group"><code>vertex_group</code></a>, <a href="#socket_add"><code>socket_add</code></a></li>
 <li><strong>Kits</strong>: <a href="#create_housing"><code>create_housing</code></a>, <a href="#create_grille"><code>create_grille</code></a>, <a href="#create_knob"><code>create_knob</code></a>, <a href="#create_handle"><code>create_handle</code></a>, <a href="#surface_panel"><code>surface_panel</code></a>, <a href="#snap_to_surface"><code>snap_to_surface</code></a>, <a href="#create_container"><code>create_container</code></a>, <a href="#create_furniture"><code>create_furniture</code></a>, <a href="#create_vehicle"><code>create_vehicle</code></a>, <a href="#create_character"><code>create_character</code></a>, <a href="#create_creature"><code>create_creature</code></a></li>
-<li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a></li>
+<li><strong>Quality</strong>: <a href="#critique"><code>critique</code></a>, <a href="#craft_review"><code>craft_review</code></a></li>
 <li><strong>Building in stages (start here)</strong>: <a href="#build_stage"><code>build_stage</code></a></li>
-<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a>, <a href="#part_read_check"><code>part_read_check</code></a></li>
+<li><strong>Checks Blender does not have</strong>: <a href="#symmetry_check"><code>symmetry_check</code></a>, <a href="#surface_scan"><code>surface_scan</code></a>, <a href="#edge_analysis"><code>edge_analysis</code></a>, <a href="#repetition_check"><code>repetition_check</code></a>, <a href="#topology_report"><code>topology_report</code></a>, <a href="#material_audit"><code>material_audit</code></a>, <a href="#bevel_audit"><code>bevel_audit</code></a>, <a href="#render_audit"><code>render_audit</code></a>, <a href="#detail_hierarchy"><code>detail_hierarchy</code></a>, <a href="#proportion_check"><code>proportion_check</code></a>, <a href="#part_read_check"><code>part_read_check</code></a>, <a href="#scale_check"><code>scale_check</code></a>, <a href="#thickness_check"><code>thickness_check</code></a>, <a href="#stability_check"><code>stability_check</code></a>, <a href="#silhouette_read"><code>silhouette_read</code></a>, <a href="#palette_check"><code>palette_check</code></a>, <a href="#delivery_check"><code>delivery_check</code></a>, <a href="#shot_check"><code>shot_check</code></a>, <a href="#anatomy_check"><code>anatomy_check</code></a>, <a href="#print_check"><code>print_check</code></a>, <a href="#rig_check"><code>rig_check</code></a>, <a href="#uv_check"><code>uv_check</code></a></li>
 <li><strong>Generators: terrain, rocks, trees, buildings, cables</strong>: <a href="#create_rock"><code>create_rock</code></a>, <a href="#create_terrain"><code>create_terrain</code></a>, <a href="#create_tree"><code>create_tree</code></a>, <a href="#create_building"><code>create_building</code></a>, <a href="#create_cable"><code>create_cable</code></a></li>
 <li><strong>Escape hatch</strong>: <a href="#execute_python"><code>execute_python</code></a></li>
 </ul>
@@ -1148,7 +1148,7 @@
 <pre><code class="language-json">{&quot;tool&quot;: &quot;requirements&quot;, &quot;args&quot;: {&quot;action&quot;: &quot;set&quot;, &quot;request&quot;: &quot;a red toy car 0.2 m long with four wheels&quot;, &quot;items&quot;: [{&quot;text&quot;: &quot;red body&quot;, &quot;kind&quot;: &quot;color&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;colour&quot;, &quot;families&quot;: [&quot;red&quot;]}}, {&quot;text&quot;: &quot;0.2 m long&quot;, &quot;kind&quot;: &quot;scale&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;dimension&quot;, &quot;axis&quot;: &quot;max&quot;, &quot;value&quot;: 0.2}}, {&quot;text&quot;: &quot;four wheels&quot;, &quot;kind&quot;: &quot;part&quot;, &quot;check&quot;: {&quot;type&quot;: &quot;part&quot;, &quot;name&quot;: &quot;wheel&quot;, &quot;count&quot;: 4}}]}}
 </code></pre>
 <h3 id="finalize_asset">finalize_asset</h3>
-<p>Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it.</p>
+<p>Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -1591,6 +1591,186 @@
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;apply_wear&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Crate&quot;], &quot;edge_wear&quot;: 0.5, &quot;dirt&quot;: 0.35, &quot;dust&quot;: 0.2, &quot;rust&quot;: 0.0, &quot;scratches&quot;: 0.2, &quot;seed&quot;: 3}}
 </code></pre>
+<h3 id="add_fasteners">add_fasteners</h3>
+<p>Put real screws, bolts or rivets on a side of a part, at real ISO sizes: socket cap screws (hex key socket, sitting in a counterbore), button heads, hex bolts with a washer face, or domed rivets. size auto picks the metric size from the part (heads about 3.5% of the side, M3 heads are 5.5 mm, M5 8.5 mm, M8 13 mm). Patterns: corners, edges (round the perimeter at even spacing), row, centre, or your own points. Each head is placed on the real surface, facing out, as one object parented to the part.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td>yes</td>
+<td></td>
+<td>The part the fasteners go on.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>one of <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code></td>
+<td></td>
+<td><code>"front"</code></td>
+<td>Which side: front is -Y, back +Y, left -X, right +X, top +Z, bottom -Z.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>socket_cap</code>, <code>button</code>, <code>hex_bolt</code>, <code>rivet</code></td>
+<td></td>
+<td><code>"socket_cap"</code></td>
+<td>Head type.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>string</td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>Metric size (M2-M24) or auto.</td>
+</tr>
+<tr>
+<td><code>pattern</code></td>
+<td>one of <code>corners</code>, <code>edges</code>, <code>row</code>, <code>centre</code></td>
+<td></td>
+<td><code>"corners"</code></td>
+<td>Where they go.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Number of fasteners for pattern row.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Spacing in meters for pattern edges. Default: 40-100 mm by size.</td>
+</tr>
+<tr>
+<td><code>inset</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Distance from the edges in meters. Default: 1.6 head diameters or 6% of the side.</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td>list of [number, number]</td>
+<td></td>
+<td></td>
+<td>Your own positions as [u, v] pairs from 0 to 1 across the side (as in the mount tools). Overrides pattern.</td>
+</tr>
+<tr>
+<td><code>embed</code></td>
+<td>number</td>
+<td></td>
+<td><code>0.15</code></td>
+<td>How much of the head height sinks into the surface (0-1).</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td>one of <code>wood</code>, <code>car_paint</code>, <code>painted_metal</code>, <code>chrome</code>, <code>brushed_metal</code>, <code>worn_metal</code>, <code>brass</code>, <code>rubber</code>, <code>plastic</code>, <code>bakelite</code>, <code>glass</code>, <code>clear_glass</code>, <code>ceramic</code>, <code>fabric</code>, <code>leather</code>, <code>skin</code>, <code>paper</code>, <code>stone</code>, <code>emissive</code></td>
+<td></td>
+<td><code>"brushed_metal"</code></td>
+<td>Look of the heads.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>Colour of the heads (sRGB 0-1), e.g. brass [0.86, 0.66, 0.3] with material brass.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Name of the fastener object. Default <object>_Fasteners.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {object, kind, size, head_diameter_mm, visible_height_mm, count, side, missed, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;add_fasteners&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Housing&quot;, &quot;side&quot;: &quot;front&quot;, &quot;kind&quot;: &quot;socket_cap&quot;, &quot;pattern&quot;: &quot;corners&quot;}}
+</code></pre>
+<h3 id="clean_stack">clean_stack</h3>
+<p>Set up the modifier stack and shading the way hard-surface artists do: apply scale first, booleans, then the bevel (adds a 2-segment angle-limited bevel with hardened normals if there is none, about 1.5% of the smallest side), mirror and array, subdivision, triangulate, smooth by angle, and weighted normals last so flat faces shade flat. Organic meshes just get smooth shading. Fixes what delivery_check reports about modifier order and shading gradients.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>one of <code>auto</code>, <code>hard_surface</code>, <code>organic</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>hard_surface or organic; auto decides from the mesh.</td>
+</tr>
+<tr>
+<td><code>bevel</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Add a bevel to hard-surface parts that have none.</td>
+</tr>
+<tr>
+<td><code>bevel_width</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Bevel width in meters. Default: 1.5% of the smallest side (at least 0.2 mm).</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td>integer</td>
+<td></td>
+<td><code>2</code></td>
+<td>Bevel segments (2-3 catch a soft highlight).</td>
+</tr>
+<tr>
+<td><code>angle_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>30</code></td>
+<td>Edges sharper than this get the bevel and stay sharp in shading.</td>
+</tr>
+<tr>
+<td><code>apply_scale</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Apply the object's scale first so widths come out true.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, kind, changes, stack}]}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;clean_stack&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Housing&quot;, &quot;Lid&quot;]}}
+</code></pre>
 <h2 id="inspection">Inspection</h2>
 <h3 id="scene_summary">scene_summary</h3>
 <p>List every object with its type, parent, collection, dimensions and vertex count, plus units, the active object, the current mode, the selection mode and loaded references. Call this first in a session.</p>
@@ -1787,7 +1967,7 @@
 <tbody>
 <tr>
 <td><code>topic</code></td>
-<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>workflow</code>, <code>scenes</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>, <code>topology</code>, <code>pbr_values</code>, <code>proportions</code>, <code>presentation</code>, <code>nature_and_cities</code>, <code>realism</code></td>
+<td>one of <code>start</code>, <code>kits</code>, <code>common_flaws</code>, <code>workflow</code>, <code>scenes</code>, <code>hard_surface_prop</code>, <code>vehicle</code>, <code>character</code>, <code>creature</code>, <code>furniture</code>, <code>container</code>, <code>modeling</code>, <code>reference</code>, <code>texturing</code>, <code>pbr</code>, <code>sculpting</code>, <code>lighting_rendering</code>, <code>animation</code>, <code>rigging</code>, <code>physics</code>, <code>video</code>, <code>effects</code>, <code>anything_else</code>, <code>quality</code>, <code>topology</code>, <code>pbr_values</code>, <code>proportions</code>, <code>presentation</code>, <code>nature_and_cities</code>, <code>craft</code>, <code>game_pipeline</code>, <code>printing</code>, <code>real_world</code>, <code>delivery</code>, <code>realism</code></td>
 <td></td>
 <td><code>"start"</code></td>
 <td>Which guide.</td>
@@ -3810,7 +3990,7 @@
 </code></pre>
 <h2 id="reference-images">Reference images</h2>
 <h3 id="reference_load">reference_load</h3>
-<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.</p>
+<p>Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.</p>
 <p><em>changes the scene (checkpointed)</em></p>
 <div class="tw"><table>
 <thead>
@@ -4076,7 +4256,7 @@
 <p>Inventory of loaded references: view, resolution, world size, whether a clean silhouette can be extracted, and which standard views are missing.</p>
 <p><em>read-only</em></p>
 <p>No arguments.</p>
-<p><strong>Returns:</strong> {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
+<p><strong>Returns:</strong> {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;reference_list&quot;, &quot;args&quot;: {}}
 </code></pre>
@@ -5178,6 +5358,206 @@
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;animation_contact_sheet&quot;, &quot;args&quot;: {&quot;frames&quot;: [1, 12, 24], &quot;objects&quot;: [&quot;Cube&quot;]}}
 </code></pre>
+<h3 id="turntable">turntable</h3>
+<p>Make a seamless 360 degree turntable: the model (or the camera and lights) turns on a pivot at its base centre with linear motion, and the frame range leaves out the last frame so the loop has no hitch. preview renders a strip of frames to check it. Render the animation as a PNG sequence afterwards.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>seconds</code></td>
+<td>number</td>
+<td></td>
+<td><code>6</code></td>
+<td>Length of one turn (6-12 s reads well).</td>
+</tr>
+<tr>
+<td><code>fps</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Frames per second. Default: the scene's.</td>
+</tr>
+<tr>
+<td><code>start_frame</code></td>
+<td>integer</td>
+<td></td>
+<td><code>1</code></td>
+<td>First frame.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>one of <code>object</code>, <code>camera</code></td>
+<td></td>
+<td><code>"object"</code></td>
+<td>object turns the model under fixed lights (highlights travel over it); camera orbits the camera and lights.</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>one of <code>counterclockwise</code>, <code>clockwise</code></td>
+<td></td>
+<td><code>"counterclockwise"</code></td>
+<td>Turn direction seen from above.</td>
+</tr>
+<tr>
+<td><code>lights_follow</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>In camera mode, turn the lights with the camera.</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Render a strip of frames.</td>
+</tr>
+<tr>
+<td><code>preview_frames</code></td>
+<td>integer</td>
+<td></td>
+<td><code>6</code></td>
+<td>Frames in the preview strip.</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Preview PNG path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {pivot, turned, skipped, frames, frame_range, fps, seconds, interpolation, mode, preview, next}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;turntable&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Sneaker&quot;], &quot;seconds&quot;: 8}}
+</code></pre>
+<h3 id="breakdown_sheet">breakdown_sheet</h3>
+<p>Make the portfolio breakdown sheet reviewers expect, in one picture: the beauty shot (through the scene camera), a clay render, the wireframe over the clay (edge flow), flat black silhouettes from the front, side and three-quarter at thumbnail size, unlit colour flats, the UV layout, a close-up of the busiest detail, a scale reference (a 1.75 m person, or a 10 cm ruler for small things) and a caption with triangles, vertices, objects, materials, size and textures. Showing only beauty renders hides the craft; this shows form, topology and materials apart.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>tile</code></td>
+<td>integer</td>
+<td></td>
+<td><code>480</code></td>
+<td>Size of each panel in pixels.</td>
+</tr>
+<tr>
+<td><code>azimuth_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>35</code></td>
+<td>Side the clay and wireframe panels look from.</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Title in the caption. Default: the model's name.</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Output PNG path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {filepath, images, tiles, triangles, vertices, objects, materials, dimensions, wire_edges_drawn, beauty_from}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;breakdown_sheet&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Camera_Body&quot;, &quot;Camera_Lens&quot;]}}
+</code></pre>
+<h3 id="lookdev">lookdev</h3>
+<p>Check the materials under three different lights side by side, as lookdev artists do: a studio softbox rig, a soft overcast sky and hard sun, with an 18% grey ball and a chrome ball for reference. Reports for each light how much of the model blows out to white, goes black or looks flat; a material tuned under one light often breaks under another.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>360</code></td>
+<td>Size of each panel.</td>
+</tr>
+<tr>
+<td><code>balls</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Add the grey and chrome reference balls.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>auto</code>, <code>eevee</code>, <code>cycles</code></td>
+<td></td>
+<td><code>"auto"</code></td>
+<td>Render engine.</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Output PNG path.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {filepath, images, lights:[{light, subject_median, clipped, crushed, contrast_p90_p10}], issues, passed, consistency, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;lookdev&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Kettle&quot;]}}
+</code></pre>
 <h2 id="checkpoints-and-log">Checkpoints and log</h2>
 <h3 id="checkpoint">checkpoint</h3>
 <p>Save a named restore point. Every mutating tool also saves one automatically before it runs; at most 50 are kept.</p>
@@ -5474,6 +5854,185 @@
 <p><strong>Returns:</strong> {filepath, format, objects:[names], bounds:{min,max,dimensions}}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;import_model&quot;, &quot;args&quot;: {&quot;filepath&quot;: &quot;assets/chair.glb&quot;}}
+</code></pre>
+<h3 id="lod_generate">lod_generate</h3>
+<p>Make lighter level-of-detail copies for games (default 50%, 25% and 10% of the triangles), named <name>_LOD1, _LOD2... in their own hidden collection, with the surface error of each measured so a LOD that breaks the outline shows up.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>ratios</code></td>
+<td>list of number</td>
+<td></td>
+<td><code>[0.5, 0.25, 0.1]</code></td>
+<td>Triangle share of each LOD.</td>
+</tr>
+<tr>
+<td><code>collection</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Collection for the copies. Default LODs.</td>
+</tr>
+<tr>
+<td><code>hide</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Hide the copies in the viewport.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, lods:[{lod, object, ratio, triangles, surface_error_share}]}], collection, worst_surface_error_share, warning, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;lod_generate&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Barrel&quot;]}}
+</code></pre>
+<h3 id="collision_generate">collision_generate</h3>
+<p>Make simple collision for game engines: a convex hull around each object (or each separate part, or a box), kept under the engines' vertex limit, named UCX_<name>_00 so Unreal and most importers read it as collision, shown as wire and hidden from renders.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>one of <code>convex</code>, <code>per_part</code>, <code>box</code></td>
+<td></td>
+<td><code>"convex"</code></td>
+<td>convex hull of the whole object, per_part (a hull for each separate piece), or box.</td>
+</tr>
+<tr>
+<td><code>max_vertices</code></td>
+<td>integer</td>
+<td></td>
+<td><code>64</code></td>
+<td>Most vertices per hull (engines allow up to 255).</td>
+</tr>
+<tr>
+<td><code>max_hulls</code></td>
+<td>integer</td>
+<td></td>
+<td><code>16</code></td>
+<td>Most hulls per object for per_part.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {hulls:[{object, for, vertices, faces}], count, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;collision_generate&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Crate&quot;], &quot;shape&quot;: &quot;convex&quot;}}
+</code></pre>
+<h3 id="asset_card">asset_card</h3>
+<p>Write the short readme a finished asset ships with (Markdown, beside the .blend or in the output folder): size, triangles per mesh, materials, textures with their format and video memory, LODs, collision, sockets, pivot, units for the engine, the rig, texel density, and the open items delivery_check still finds. Returns the text too.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+<td><code>null</code></td>
+<td>Asset name for the title. Default: its collection or biggest object.</td>
+</tr>
+<tr>
+<td><code>purpose</code></td>
+<td>string</td>
+<td></td>
+<td><code>null</code></td>
+<td>One line on what it is and where it is used.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>one of <code>render</code>, <code>game</code>, <code>marketplace</code>, <code>web</code></td>
+<td></td>
+<td><code>"game"</code></td>
+<td>Destination, as in delivery_check.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>unreal</code>, <code>unity</code>, <code>godot</code>, <code>gltf</code></td>
+<td></td>
+<td><code>null</code></td>
+<td>unreal, unity, godot or gltf.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Triangle budget from the brief, shown next to the actual count.</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>string</td>
+<td></td>
+<td><code>null</code></td>
+<td>Known limitations or anything the next artist should know.</td>
+</tr>
+<tr>
+<td><code>filepath</code></td>
+<td>string</td>
+<td></td>
+<td><code>null</code></td>
+<td>Where to write the .md. Default: <name>_README.md beside the .blend.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {filepath, title, triangles, materials, texture_memory_mb, lods, collision, sockets, open_items, text}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;asset_card&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;SM_Crate&quot;], &quot;purpose&quot;: &quot;Climbable cover crate, 100 cm, one socket on top.&quot;, &quot;engine&quot;: &quot;unreal&quot;}}
 </code></pre>
 <h2 id="textures">Textures</h2>
 <h3 id="texture_create">texture_create</h3>
@@ -9275,6 +9834,75 @@
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;vertex_group&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;Cube&quot;, &quot;action&quot;: &quot;assign&quot;, &quot;name&quot;: &quot;Top&quot;, &quot;indices&quot;: [1, 3, 5, 7]}}
 </code></pre>
+<h3 id="socket_add">socket_add</h3>
+<p>Add a named attachment point for the engine: an empty called SOCKET_<name> parented to the mesh (or to a bone), which Unreal's FBX import turns into a static-mesh socket and other engines keep as a child node. Use it for where a weapon, muzzle flash, light, handle or held item attaches. Place it at the attachment pivot, not at the part's centre.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>null</code></td>
+<td>Mesh (or armature) the socket belongs to.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>yes</td>
+<td><code>null</code></td>
+<td>Socket name, e.g. Muzzle, Grip, Light, Weapon_R.</td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>one of <code>center</code>, <code>top</code>, <code>bottom</code>, <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code></td>
+<td></td>
+<td><code>"top"</code></td>
+<td>Where on the bounding box: center, top, bottom, front, back, left or right (ignored with location or bone).</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td></td>
+<td>World position; overrides at.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Added to the position, metres.</td>
+</tr>
+<tr>
+<td><code>rotation_deg</code></td>
+<td>[number, number, number]</td>
+<td></td>
+<td><code>[0, 0, 0]</code></td>
+<td>Orientation of the socket (its X axis is forward in Unreal).</td>
+</tr>
+<tr>
+<td><code>bone</code></td>
+<td>string</td>
+<td></td>
+<td><code>null</code></td>
+<td>Bone to attach to on a skinned mesh or armature; the socket starts at the bone's tail.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {socket, parent, location, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;socket_add&quot;, &quot;args&quot;: {&quot;object&quot;: &quot;SM_Rifle&quot;, &quot;name&quot;: &quot;Muzzle&quot;, &quot;at&quot;: &quot;front&quot;}}
+</code></pre>
 <h2 id="kits">Kits</h2>
 <h3 id="create_housing">create_housing</h3>
 <p>Make the body of a device or appliance (radio, speaker, console, toaster, phone, box) as a finished rounded shell in one call, instead of a cube: real rounded corners and softened edges, an optional metal trim band round the front, and optional rubber feet, with finished materials. Then mount parts on it with create_grille, create_knob, create_handle and surface_panel (on=<body>). Sits on location (bottom centre) at ground level.</p>
@@ -9510,7 +10138,7 @@
 <td><code>backing_color</code></td>
 <td>[number, number, number]</td>
 <td></td>
-<td><code>[0.03, 0.03, 0.03]</code></td>
+<td><code>[0.13, 0.13, 0.13]</code></td>
 <td>Colour behind the openings.</td>
 </tr>
 <tr>
@@ -10821,7 +11449,7 @@
 </code></pre>
 <h2 id="quality">Quality</h2>
 <h3 id="critique">critique</h3>
-<p>Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again.</p>
+<p>Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again. For the full graded review with real-world sizes, wall thickness, balance and presentation, use craft_review.</p>
 <p><em>read-only</em></p>
 <div class="tw"><table>
 <thead>
@@ -10888,6 +11516,82 @@
 <p><strong>Returns:</strong> {score 0-100, issues: [{severity, problem, objects, why, fix: {tool, args}}], passed, dimensions, triangles, objects, framing, next}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;critique&quot;, &quot;args&quot;: {}}
+</code></pre>
+<h3 id="craft_review">craft_review</h3>
+<p>The full review a senior artist gives, in one call: runs silhouette_read, scale_check, bevel_audit, detail_hierarchy, part_read_check, material_audit, palette_check, thickness_check, stability_check, topology_report, delivery_check and (with a camera) shot_check and render_audit (anatomy_check for figures), and scores them on one rubric: silhouette 15, proportion and scale 15, edges 10, detail 15, materials 15, construction 10, topology and delivery 10, presentation 10. Each axis is also rated 1-5: below 3 on any axis means not done, below 3 on silhouette or proportion means start again from the blockout. Name the destination: target print adds print_check; a skinned model adds rig_check. Returns a grade, a verdict, whether it ships, the fixes in order and the one to do next (focus: fix only that, then review again). Use it before finalize_asset.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>figure</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>null</code></td>
+<td>The model is a character or creature figure. Default: from the category.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>realistic</code>, <code>heroic</code>, <code>stylized</code>, <code>chibi</code></td>
+<td></td>
+<td><code>"realistic"</code></td>
+<td>Proportion style for a figure.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>one of <code>render</code>, <code>game</code>, <code>marketplace</code>, <code>web</code>, <code>print</code></td>
+<td></td>
+<td><code>"render"</code></td>
+<td>Where it goes: render, game, marketplace, web (as in delivery_check) or print (a 3D printer).</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>one of <code>fdm</code>, <code>sla</code>, <code>sls</code>, <code>mjf</code></td>
+<td></td>
+<td><code>null</code></td>
+<td>Printing process when target is print: fdm, sla, sls or mjf.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>unreal</code>, <code>unity</code>, <code>godot</code>, <code>gltf</code></td>
+<td></td>
+<td><code>null</code></td>
+<td>Engine for game delivery (as in delivery_check): unreal, unity, godot or gltf.</td>
+</tr>
+<tr>
+<td><code>max_fixes</code></td>
+<td>integer</td>
+<td></td>
+<td><code>8</code></td>
+<td>How many fixes to list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {score, grade, shippable, verdict, target, categories:[{category, weight, score, rating, checks, issues}], fix_first:[{category, severity, problem, fix, check}], focus, all_issues, skipped, note}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;craft_review&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Radio&quot;, &quot;Radio_Grille&quot;, &quot;Radio_Knob_L&quot;, &quot;Radio_Knob_R&quot;], &quot;category&quot;: &quot;radio&quot;}}
 </code></pre>
 <h2 id="building-in-stages-start-here">Building in stages (start here)</h2>
 <h3 id="build_stage">build_stage</h3>
@@ -11543,6 +12247,520 @@
 <p><strong>Returns:</strong> {assembly_size, parts:[{part, kinds, extents, box_share, visible_share}], issues:[{severity, problem, objects, fix, why}], score 0-100, passed}</p>
 <p><strong>Example:</strong></p>
 <pre><code class="language-json">{&quot;tool&quot;: &quot;part_read_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Toaster_Body&quot;, &quot;Toaster_Lever&quot;, &quot;Toaster_Knob&quot;]}}
+</code></pre>
+<h3 id="scale_check">scale_check</h3>
+<p>Is the model the size of the real thing? Compares the whole model with real ranges for about 75 kinds of object (furniture, kitchenware, tools, weapons, electronics, vehicles, doors, people) and catches unit mix-ups (built in centimetres, inches, 100x). Then checks parts found by name at real scale: grip and handle thickness (a hand grips 30-40 mm), seat height, tabletop, shelf and door thickness, tyre size, fastener heads against ISO sizes and against the model, door and window heads that do not line up, and stairs (riser 150-197 mm, tread 250-330 mm, even risers). Skipped for toys and stylised models.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {dimensions, sorted_extents, category, category_from, expected:[{extent, value, expected, off_by}], parts:[...], toy_or_stylised, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;scale_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Chair_Seat&quot;, &quot;Chair_Back&quot;, &quot;Chair_Leg_FL&quot;], &quot;category&quot;: &quot;chair&quot;}}
+</code></pre>
+<h3 id="thickness_check">thickness_check</h3>
+<p>Measure wall thickness by casting rays inward from points spread over each part: single-sided surfaces (no back), walls thinner than the material allows (plastic under 0.8 mm, glass under 1.5 mm, sheet metal under 0.4 mm), cartoon-thick shells, uneven walls on moulded or cast parts, and hidden surfaces inside a part. The material is read from the material preset and the names. Grounds, leaves, labels, cloth and other parts that are thin on purpose are not flagged as single-sided.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>integer</td>
+<td></td>
+<td><code>300</code></td>
+<td>Rays per part.</td>
+</tr>
+<tr>
+<td><code>real_scale</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Judge against real material thicknesses (false for a miniature or a stylised model).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, material, samples, open_share, thin_p10, median, thick_p90, shell, wall_ratio}], real_scale, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;thickness_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Kettle_Body&quot;, &quot;Kettle_Lid&quot;]}}
+</code></pre>
+<h3 id="stability_check">stability_check</h3>
+<p>Would it stand? Finds the centre of mass with a real density for each part's material (metal is heavier than plastic or wood), the footprint it rests on, and how far it can tip. Flags a model that would fall over, a tippy one (furniture should take a 15 degree tilt), a model floating above or sunk into the ground, and legs, feet or wheels that miss the floor. A model held well above the ground is treated as hanging and not judged.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>ground_z</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+<td>Height of the floor. Default: the top of a floor or backdrop under the model, else 0.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {ground_z, lowest_z, height, centre_of_mass, mass_shares, resting, footprint_area, margin, margin_share, tip_angle_deg, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;stability_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Lamp_Base&quot;, &quot;Lamp_Arm&quot;, &quot;Lamp_Shade&quot;]}}
+</code></pre>
+<h3 id="silhouette_read">silhouette_read</h3>
+<p>Read the outline the way designers judge a shape: from eight sides and from above, measuring how solid it is (nothing sticking out), how complex the outline is, the gaps through it, and whether it survives at thumbnail size. Reports which side reads best (put the hero camera there: studio_shot azimuth_deg) and flags a plain blob outline or one that falls apart small. Box-shaped products are not flagged as blobs.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>160</code></td>
+<td>Size of each outline render.</td>
+</tr>
+<tr>
+<td><code>elevation_deg</code></td>
+<td>number</td>
+<td></td>
+<td><code>15</code></td>
+<td>Camera height for the eight views, degrees above the horizon.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {views:[{azimuth_deg, solidity, complexity, holes, pieces, thumbnail_iou, interest}], top, best_view, hero_view, flattest_view, hero_hint, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;silhouette_read&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Robot&quot;]}}
+</code></pre>
+<h3 id="palette_check">palette_check</h3>
+<p>Judge the colour design from an unlit colour render: the value range (shapes read through light, middle and dark values), how many hue families compete (one main colour, one secondary, one accent reads as designed), colours that split the model evenly, large areas of fully saturated colour (toy look), and touching parts with different materials that look the same (same tone and the same roughness).</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>256</code></td>
+<td>Size of the colour render.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {value_spread, hue_families, neutral_share, saturated_share, materials, similar_neighbours, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;palette_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Toaster&quot;, &quot;Toaster_Lever&quot;, &quot;Toaster_Knob&quot;]}}
+</code></pre>
+<h3 id="delivery_check">delivery_check</h3>
+<p>What a buyer, a rigger or a game engine trips over: negative or uneven unapplied scale under bevels, modifier order (booleans before bevels, subdivision after the bevel, weighted normals last), smooth-shading gradients across flat hard-surface faces, default names, stray origins, empty material slots, image textures without UVs, missing image files, scene units, data maps (roughness, metallic, normal, height) read as sRGB colour and colour maps marked Non-Color, and a triangle budget. For game, marketplace and web it also checks texture sizes and power-of-two sizes, texel density that varies between parts, n-gons (concave ones fold differently in each engine), hard edges with no UV seam on normal-mapped parts, names with spaces, leftover hidden meshes, and the usual budget for the asset class (PC: small prop 500-5000 triangles, medium 2-15k, large prop or vehicle 10-50k, character 30-100k). web adds the AR viewer limits: under 100k triangles (30-50k ideal), 10 materials, 200 parts, 2048 px textures, one UV map, about 10 MB.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>one of <code>render</code>, <code>game</code>, <code>marketplace</code>, <code>web</code></td>
+<td></td>
+<td><code>"render"</code></td>
+<td>Where the model goes: render (stills), game (an engine), marketplace (sold as a file) or web (glTF for a browser or AR). game, marketplace and web check scale, origins, names and budgets strictly.</td>
+</tr>
+<tr>
+<td><code>budget</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Triangle budget for the whole model. Default for game: the usual range for its asset class.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td>one of <code>unreal</code>, <code>unity</code>, <code>godot</code>, <code>gltf</code></td>
+<td></td>
+<td><code>null</code></td>
+<td>Engine the asset goes to: unreal, unity, godot or gltf. Adds that engine's checks: collision hulls (10 or fewer; Unity convex colliders 255 triangles), the render mesh used as collision, LOD chains (each about half, same origin and bounds), SM_/SK_/M_ names for Unreal, sockets, the normal-map green channel and texture memory.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {target, objects:[{object, modifiers, smooth_shaded_share, flat_face_gradient_share}], triangles, textures, materials, texel_density_px_per_m, ngons, asset_class, usual_budget, estimated_mb, engine, engine_objects:[{object, triangles, collision, lods}], sockets, texture_memory_mb, texture_memory:[{image, size, role, format, mb}], units_note, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;delivery_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Crate&quot;], &quot;target&quot;: &quot;game&quot;, &quot;budget&quot;: 3000}}
+</code></pre>
+<h3 id="shot_check">shot_check</h3>
+<p>Check the camera and lights of the final picture before rendering: lens for the subject (products 70-135 mm, characters 50-105, vehicles 50-200, interiors and buildings 18-50; wide lenses close up distort), a straight-on flat view, a tilted camera on architecture (converging verticals), focus that misses the subject, the Standard view transform clipping highlights (AgX rolls them off), too few light bounces, glass without transmission bounces, noise, low resolution, and the key-to-fill ratio and a key light sitting at the camera.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>Camera to check. Default: the scene camera.</td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>one of <code>product</code>, <code>character</code>, <code>vehicle</code>, <code>environment</code></td>
+<td></td>
+<td><code>null</code></td>
+<td>product, character, vehicle or environment. Default: from the category and size.</td>
+</tr>
+<tr>
+<td><code>final</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>This is the final picture (judge resolution, angle and orthographic cameras).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {camera, subject, distance, lens_35mm_equivalent, yaw_off_axis_deg, camera_elevation_deg, focus_distance, view_transform, resolution, lights:[...], key, key_fill_ratio, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;shot_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Headphones&quot;]}}
+</code></pre>
+<h3 id="anatomy_check">anatomy_check</h3>
+<p>Figures beyond the head count (it runs proportion_check too): a mirror-perfect body or face (real ones are 0.5-3% asymmetric), legs that are straight tubes (no calf, knee or thigh shape), feet and hands against the head (a hand is about as long as the face, 0.8 heads), shoulders (about 1.7 heads for women, 2 for men, judged when the arms hang down), eyes that are plain spheres (no cornea), and balance (the centre of mass over the feet).</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>one of <code>realistic</code>, <code>heroic</code>, <code>stylized</code>, <code>chibi</code></td>
+<td></td>
+<td><code>"realistic"</code></td>
+<td>Proportion style.</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+<td>The head object, when the figure is in parts.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {height, head_height, heads_tall, asymmetry_share_of_head, leg_profile_variation, foot_length_heads, hand_length_heads, balance_margin, shoulder_width_heads, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;anatomy_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Body&quot;, &quot;Head&quot;, &quot;Hand_L&quot;, &quot;Hand_R&quot;], &quot;style&quot;: &quot;realistic&quot;}}
+</code></pre>
+<h3 id="print_check">print_check</h3>
+<p>Will it 3D print? The checks a slicer makes, in its order: watertight (no open edges), no edges shared by three faces or pinched vertices, faces turned inside out, zero-area faces, the model crossing itself, wall thickness against the process minimum (FDM 0.8 mm, SLA 0.5, SLS 0.8, MJF 0.7; 1.0 free-standing, design 20% above), pieces smaller than the process resolves, enclosed cavities that need escape holes (SLA and SLS 3.5 mm, MJF 3 mm), parts printed together closer than the process can keep apart, overhangs past 45 degrees that need support (with the orientation that needs least), and a size that is a unit mix-up or bigger than a printer bed. Assumes 1 Blender unit = scale_mm millimetres.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>process</code></td>
+<td>one of <code>fdm</code>, <code>sla</code>, <code>sls</code>, <code>mjf</code></td>
+<td></td>
+<td><code>"fdm"</code></td>
+<td>fdm (filament), sla (resin), sls (nylon powder) or mjf (HP Multi Jet Fusion).</td>
+</tr>
+<tr>
+<td><code>scale_mm</code></td>
+<td>number</td>
+<td></td>
+<td><code>1000</code></td>
+<td>Millimetres per Blender unit: 1000 when modelled in metres (the default).</td>
+</tr>
+<tr>
+<td><code>assembled</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>The parts are printed together and must move (hinges, chains): check their clearance.</td>
+</tr>
+<tr>
+<td><code>samples</code></td>
+<td>integer</td>
+<td></td>
+<td><code>400</code></td>
+<td>Wall thickness samples per object.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {process, size_mm, support_share, best_orientation, support_by_orientation, objects:[{object, open_edges, non_manifold_edges, non_manifold_vertices, flipped_neighbours, degenerate_faces, self_intersections, volume_mm3, cavities, wall_min_mm, wall_median_mm}], pieces, note, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;print_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Bracket&quot;], &quot;process&quot;: &quot;fdm&quot;}}
+</code></pre>
+<h3 id="rig_check">rig_check</h3>
+<p>Is the skin ready to animate and export? Vertices with no bone weight (they stay behind), more than 4 bone influences (glTF and most engines keep 4), weights that do not sum to 1, weights leaking across to the other side (one thigh following the other), joints outside the mesh (a limb bends round the wrong point), IK chains drawn dead straight (no bend direction), left bones that do not mirror a right bone, unapplied or negative scale on the armature or the mesh, and over 254 bones for AR. fix=true keeps the strongest 4 weights per vertex and renormalises.</p>
+<p><em>changes the scene (checkpointed)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>max_influences</code></td>
+<td>integer</td>
+<td></td>
+<td><code>4</code></td>
+<td>Bone influences allowed per vertex.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>one of <code>render</code>, <code>game</code>, <code>web</code></td>
+<td></td>
+<td><code>"game"</code></td>
+<td>render, game or web (web also checks the 254-bone limit; game and web make extra influences medium).</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Limit influences and normalise the weights.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {meshes:[{object, armature, vertices, unweighted, over_limit, max_influences, not_normalised, leaks_across}], armatures, bones, joints_outside, vertices_fixed, issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;rig_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;Character_Body&quot;], &quot;target&quot;: &quot;game&quot;}}
+</code></pre>
+<h3 id="uv_check">uv_check</h3>
+<p>The UV validation a technical artist runs before a bake, per object: collapsed UV faces, stretch inside islands (over 20% off), islands at half or double the texel density of the rest, islands outside 0-1 or across a tile border, overlap, a layout that fills too little of the texture, too many tiny islands, islands closer than the padding a mipmap needs at the final size (2 px at 256, 4 at 512, 8 at 1K, 16 at 2K, 32 at 4K), baked textures whose gutter is empty instead of dilated, mirrored islands, and a second UV map (lightmap) that overlaps or leaves 0-1.</p>
+<p><em>read-only</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Type</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objects</code></td>
+<td>list of string</td>
+<td></td>
+<td></td>
+<td>Objects that make up the model. Defaults to every visible mesh.</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Final texture size in pixels: sets the padding and the texel density figures. Default: the largest texture on each object, else 1024 (what auto_uv packs for).</td>
+</tr>
+<tr>
+<td><code>padding_px</code></td>
+<td>integer</td>
+<td></td>
+<td><code>null</code></td>
+<td>Padding wanted between islands at that size. Default: RizomUV's standard for the size.</td>
+</tr>
+<tr>
+<td><code>allow_overlap</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>Mirrored or stacked islands share texture on purpose.</td>
+</tr>
+<tr>
+<td><code>tiling</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>false</code></td>
+<td>UVs leave 0-1 on purpose (a tiling material or trim sheet).</td>
+</tr>
+<tr>
+<td><code>check_textures</code></td>
+<td>boolean</td>
+<td></td>
+<td><code>true</code></td>
+<td>Also check that baked textures fill the gutter around the islands.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Returns:</strong> {objects:[{object, uv_maps, islands, faces, resolution, padding_px, collapsed_uv_faces, stretched_share, texel_density_px_per_m, off_density_share, islands_outside_0_1, overlap_share, coverage, closest_islands_px, undilated_textures, mirrored_islands, lightmap}], issues:[{severity, problem, objects, fix, why}], score, passed}</p>
+<p><strong>Example:</strong></p>
+<pre><code class="language-json">{&quot;tool&quot;: &quot;uv_check&quot;, &quot;args&quot;: {&quot;objects&quot;: [&quot;SM_Crate&quot;], &quot;resolution&quot;: 2048}}
 </code></pre>
 <h2 id="generators-terrain-rocks-trees-buildings-cables">Generators: terrain, rocks, trees, buildings, cables</h2>
 <h3 id="create_rock">create_rock</h3>

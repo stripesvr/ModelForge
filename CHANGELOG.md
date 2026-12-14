@@ -1,5 +1,121 @@
 # Changelog
 
+## 0.13.0 (2026-12-14)
+
+Craft: what good modelling looks like, measured. This release started from reading how experienced 3D artists build
+and judge models: hard-surface and organic modelling, topology, materials, lighting and presentation, portfolio and
+marketplace reviews, game delivery, and the real-world sizes objects are made to (furniture and building standards,
+stair codes, ISO fastener tables, plastic, sheet-metal, glass and wood thicknesses, edge radii, panel gaps), plus
+a 100-page handbook on what makes a good 3D model (the six quality axes, the 1-5 rating rule, platform budgets, web and
+AR limits, 3D-printing rules, rig readiness, pipeline conventions) and a 100-page field guide to how studios make
+game assets (review gates, budgets, UV padding and texel density, baking, compression, engine import, collision, LODs,
+sockets, hand-off). A separate check against standards corrected several numbers before they went in (nut thickness,
+how far a hole sits from a sheet-metal bend, guard heights, the grip diameter range, hand length). 21 new tools turn
+that into checks and outputs.
+
+- **`craft_review`** grades a model on one rubric (silhouette 15, proportion and real scale 15, edges 10, detail 15,
+  materials 15, construction 10, topology and delivery 10, presentation 10) by running every audit below plus the
+  existing bevel, material, detail and topology audits. Each axis is also rated 1-5 the way studio reviews do: below
+  3 on any axis is not done, below 3 on silhouette or proportion means back to the blockout. It returns a grade, a
+  verdict, whether the model is shippable, the fixes in the order a senior artist would give them, and the one fix to
+  make next. Name the destination (render, game, marketplace, web or print) and it adds the checks that destination
+  needs; a skinned model also gets `rig_check`.
+- **`print_check`** runs a slicer's checks in a slicer's order: watertight, non-manifold edges and vertices, flipped
+  faces, collapsed faces, the model crossing itself, wall thickness against each process (FDM 0.8 mm, SLA 0.5, SLS
+  0.8, MJF 0.7), details too small to print, enclosed cavities that need escape holes, parts printed together too
+  close to stay apart, overhangs past 45 degrees with the orientation that needs least support, and a size that is a
+  unit mix-up or bigger than a printer bed.
+- **`rig_check`** finds vertices with no bone weight, more than 4 influences, weights that do not sum to 1, weights
+  leaking to the other side, joints outside the limb, IK chains drawn dead straight, unmatched left and right bones,
+  unapplied or negative scale, and too many bones for AR. `fix=true` cleans the weights.
+- **Game pipeline**:
+  - `uv_check` is the UV validation a technical artist runs before a bake. It finds collapsed UV faces, stretch
+    inside islands, islands at half or double the texel density of the rest, islands outside 0-1 or across a tile
+    border, overlap, a layout that fills too little of the texture, and islands closer than mipmaps need at the real
+    texture size (2 px at 256 up to 32 at 4K). It also finds baked textures whose gutter was left empty and a
+    lightmap channel that overlaps.
+  - `delivery_check engine=unreal|unity|godot|gltf` adds the engine's rules:
+    - collision: more than 10 hulls, Unity convex colliders over 255 triangles, the render mesh used as collision;
+    - LODs that save too little or move the pivot or bounds;
+    - meshes with no collision, and heavy meshes with no LODs;
+    - SM_/SK_/M_ names for Unreal, sockets left at the origin, and normal maps in the wrong green-channel convention;
+    - texture memory as the engine compresses it (BC1, BC5, BC7, with mips).
+  - `socket_add` places an attachment point (a `SOCKET_` empty that Unreal imports as a socket).
+  - `asset_card` writes the readme a finished asset ships with: budgets and actuals, LODs, collision, sockets,
+    textures and their memory, the rig, and the open items.
+- **`auto_uv` now leaves the padding it promises.** Blender's unwrap scales its margin, so a cube got 4 px between
+  islands where 8 were asked, while a wheel with 510 islands got 15 px. Islands are now packed again with the margin
+  as an exact share of the texture. On meshes with hundreds of islands this is slower: the sedan went
+  from 6 to 31 seconds.
+- **Checks**:
+  - `scale_check` knows the real size of about 75 kinds of object, guesses the unit when a model was built in
+    centimetres or inches, and checks parts by name: seat and table heights, handle and grip thickness, door and
+    window heads, stairs (riser, tread, 2R+T) and screw heads against ISO sizes.
+  - `thickness_check` casts rays into the surface to measure wall thickness against the material's real range. It
+    finds single-sided shells, paper-thin walls, cartoon-thick walls, uneven walls and hidden inner faces.
+  - `stability_check` finds a centre of mass outside the footprint, a model that floats or sinks, a tippy base and a
+    leg that stops short of the floor.
+  - `silhouette_read` judges the outline from eight sides and the top and at thumbnail size: blobs, outlines that
+    collapse when small, the best three-quarter angle for the hero camera.
+  - `palette_check` finds neighbouring parts that merge in value, too few values, too many hue families and
+    oversaturated colour.
+  - `delivery_check` covers negative or uneven scale, modifier order, smooth shading smeared across flat faces,
+    default names, origins for games or a store, empty material slots, textures without UVs, missing images, units
+    and the triangle budget. It also catches roughness, normal and other data maps read as sRGB colour. For games,
+    stores and the web it checks texture sizes and power of two, uneven texel density, concave n-gons, hard edges
+    with no UV seam on normal-mapped parts, names with spaces, leftover hidden meshes and the usual triangle range
+    for the kind of asset. `target=web` adds the AR viewer limits (100k triangles, 10 materials, 200 parts, 2048 px
+    textures, one UV map, file size).
+  - `shot_check` reviews the camera before a render: lens for the subject, straight-on views, tilted architecture,
+    focus, colour transform, bounces, noise, resolution, key light at the camera, key-to-fill ratio.
+  - `anatomy_check` finds tube legs, mirror-perfect figures, plain-sphere eyes, feet and hands out of proportion and
+    poor balance.
+- **Showing the craft**:
+  - `breakdown_sheet` makes one portfolio sheet: beauty, clay, wireframe over clay, black silhouettes from three
+    sides, colour flats, the UV layout, a close-up, a scale figure and the stats.
+  - `lookdev` renders the model under studio, overcast and sun light, with grey and chrome balls.
+  - `turntable` makes a seamless loop and a preview strip.
+- **Game and store delivery**: `lod_generate` (LOD1-3 with the surface error of each), `collision_generate` (UCX_
+  convex hulls, per part or boxes) and `clean_stack` (applies scale, adds an angle-limited bevel, and orders the
+  stack the way artists do, ending in Weighted Normals). `add_fasteners` places real ISO socket-cap screws, button
+  heads, hex bolts or rivets on a face at the size the part calls for.
+- **Guides**:
+  - `guide topic=craft` covers how artists judge a model and in what order.
+  - `real_world` has the sizes: furniture, buildings, stairs, handles, kitchen items, people, vehicles, hardware,
+    wall thicknesses, edge radii and gaps.
+  - `delivery` covers units, names, origins, modifier order, budgets per platform and per asset, LODs, collision,
+    colour spaces, texel density, web and AR limits, axes, UV padding and export.
+  - `printing` covers watertight meshes, walls, features, clearances, overhangs, escape holes, strength and units
+    for each process.
+  - `rigging` gained what a rig needs before it ships, and `craft` the 1-5 rating, how to turn vague notes into
+    fixes, and the fix-one-thing loop.
+  - `game_pipeline` is the studio order from brief to engine, with each stage's numbers and the failures that most
+    often reach a shipped game.
+  - `presentation` and `topology` gained the research numbers.
+  - The asset-quality skill adds a review step.
+- `finalize_asset` now also runs `scale_check`, `stability_check` and `thickness_check`. High findings block a
+  finished model.
+- **Kits pass their own review.**
+  - Housing trims, knobs, table legs, crowns, mouldings, books, barrel staves and hoops get angle-limited bevels and
+    weighted normals.
+  - Car glass is 4 mm thick instead of a single sheet.
+  - The barrel's inner core no longer cuts through its staves.
+  - Worn metal is a dark oxide over bright steel, so its bare patches have real metal reflectance.
+  - Dark rubber, car trim, wheel hubs and grille backings are lifted from sRGB 5-10 to the 30-45 real black
+    materials have.
+  - The car's door shut lines built a grid hundreds of rows tall: the car went from 454k triangles to about 64k with
+    no visible change. Its body's 85 concave five-sided faces are split into triangles, so every engine shades them
+    the same.
+  - Character rigs: elbows, wrists, knees and ankles are now centred in the limb as built (on stylised figures they
+    sat at the skin or outside it), and the skin keeps at most 4 influences with no weight leaking to the other side.
+    Both rigged characters now pass `rig_check` with no findings.
+  - Measured with `craft_review` on eight kit models before and after: radio 96 to 99, car 89 to 94, person 98 to
+    98, creature 94 to 98, barrel 87 to 97, table 89 to 98, bookcase 91 to 95, crate 99 to 99. The medium findings
+    went from 18 to 0. 15 were fixed in the kits. The other 3 were false alarms, fixed in the checks: a model made of
+    one wood counted as "one tone", and rounded feet were not counted as touching the ground. These are the tool's own
+    scores, not an outside review.
+- 40 new tests.
+
 ## 0.12.0 (2026-12-13)
 
 Modelling from ordinary photos. Until now a reference had to be a drawing or a photo shot straight from the front,

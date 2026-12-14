@@ -33,6 +33,15 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    the picture, then save_blend and export_model.
 8. REALISM. When the model should look real (a photograph, not a toy or a cartoon), read guide topic=realism first:
    the kits and presets already default to the realistic choices, and it lists what still gives a model away.
+9. CRAFT. guide topic=craft says how experienced artists judge a model and in what order; guide topic=real_world has the
+   real sizes (furniture, doors, stairs, handles, hardware, wall thicknesses, edge radii). Build at real size from the
+   first block (scale_check). Before finalize_asset run craft_review: it grades silhouette, scale, edges, detail,
+   materials, construction, delivery and presentation, and lists the fixes that matter most first. For a portfolio or
+   a store: breakdown_sheet, lookdev and turntable; for a game: delivery_check target=game, lod_generate and
+   collision_generate (guide topic=delivery). Name the destination first (render, game, marketplace, web, print): it
+   decides what good means. Web and AR: delivery_check target=web. A 3D print: print_check (guide topic=printing).
+   Anything skinned: rig_check before animating or exporting. For a game: uv_check before baking, delivery_check
+   engine=unreal|unity, socket_add for attachment points and asset_card for the readme (guide topic=game_pipeline).
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -495,6 +504,16 @@ RIGGING A CHARACTER OR MECHANISM
 5. Animate with pose_bone frame=N (keys the bone) or keyframe_insert with bone set. IK: constraint_add type=IK on the
    last bone of a chain with a target and properties {"chain_count": 2}.
 Rigid machines need no weights: parent parts to each other with set_parent and animate the objects.
+READY TO SHIP (rig_check measures this): joints at the real centre of rotation and inside the mesh, checked from the
+side as well as the front (an elbow joint sits at the crease, not on the bulge); a slight bend in the rest pose of every
+IK limb (a straight chain has no bend direction); left and right bones mirrored and named .L/.R; at most 4 influences
+per vertex and weights summing to 1 (rig_check fix=true); no weight leaking across a gap (one thigh following the
+other); armature and mesh at scale 1, never negative or uneven (uneven parent scale is shear, which Unreal rejects);
+bind in a relaxed, symmetric pose and say which (T-pose: arms out, what Unity Humanoid expects; A-pose: arms 30-45
+degrees down, better shoulders). Loops across a bend: 3 minimum (one at the pivot, one each side), 3-4 at a shoulder,
+4-6 at an elbow for games, 6-8 for a hero; a 90-degree bend keeps 98% of its volume with 3 loops and 99% with 5, so more
+buys nothing. Test every joint past its normal range (120 degrees shows what 30 hides). Faces: ARKit's 52 blendshapes are
+the common vocabulary for face tracking. Web and AR: 4 weights per vertex, 254 bones at most.
 ```
 
 ## physics

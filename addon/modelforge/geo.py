@@ -288,6 +288,24 @@ def make_object(name, bm, mats, location=(0, 0, 0), smooth_angle=35.0, weld=1e-5
     return ob
 
 
+def soften(ob, width, segments=2, angle_deg=30.0, weighted=True):
+    """Real edges are never razor-sharp: an angle-limited Bevel modifier (hardened normals) and, last, Weighted
+    Normals so flat faces shade flat. Non-destructive, like an artist's stack."""
+    if width > 1e-6 and not any(m.type == "BEVEL" for m in ob.modifiers):
+        b = ob.modifiers.new("Bevel", "BEVEL")
+        b.width = width
+        b.segments = segments
+        b.limit_method = "ANGLE"
+        b.angle_limit = math.radians(angle_deg)
+        b.use_clamp_overlap = True
+        b.harden_normals = True
+    if weighted and not any(m.type == "WEIGHTED_NORMAL" for m in ob.modifiers):
+        w = ob.modifiers.new("WeightedNormal", "WEIGHTED_NORMAL")
+        w.keep_sharp = True
+        w.weight = 100          # the biggest face wins outright: flat faces shade flat
+    return ob
+
+
 def kit_collection(name):
     coll = bpy.data.collections.get(name)
     if coll is None:
@@ -370,3 +388,31 @@ def drop_to_ground(objs):
     lo, _hi = core.world_bbox(objs)
     for o in objs:
         o.location.z -= lo.z
+
+
+def triangulate_concave(ob, min_turn_deg=5.0):
+    """Split only the concave n-gons of a mesh into triangles: every engine triangulates a concave n-gon its own way,
+    which folds the shading differently in each. Convex n-gons and quads are left as they are."""
+    import bmesh
+    import math
+    lim = math.sin(math.radians(min_turn_deg))
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bad = []
+    for f in bm.faces:
+        k = len(f.verts)
+        if k < 5:
+            continue
+        vs = [v.co for v in f.verts]
+        for i in range(k):
+            e1 = vs[(i + 1) % k] - vs[i]
+            e2 = vs[(i + 2) % k] - vs[(i + 1) % k]
+            if e1.cross(e2).dot(f.normal) < -lim * e1.length * e2.length:
+                bad.append(f)
+                break
+    if bad:
+        bmesh.ops.triangulate(bm, faces=bad, quad_method="BEAUTY", ngon_method="BEAUTY")
+        bm.to_mesh(ob.data)
+        ob.data.update()
+    bm.free()
+    return len(bad)

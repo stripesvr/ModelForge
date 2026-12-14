@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 174 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 195 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -19,7 +19,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 174, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 195, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -68,6 +68,29 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Judged the way artists judge** (0.13.0): `craft_review` grades a model on the rubric experienced 3D artists use
+  (silhouette, proportion and real scale, edges, detail, materials, construction, topology and delivery,
+  presentation) and lists the fixes that matter most first. Behind it are new checks: `scale_check` knows the
+  real size of about 75 kinds of object, common furniture and building heights, stair rules and ISO screw sizes,
+  and catches models built in centimetres; `thickness_check` finds paper-thin, single-sided and cartoon-thick walls
+  against real material thicknesses; `stability_check` finds models that would tip, float or stand on a short leg;
+  `silhouette_read` judges the outline from eight sides and at thumbnail size and picks the hero angle;
+  `palette_check` finds parts that merge in value; `delivery_check` finds what trips up a buyer or a game engine
+  (modifier order, smeared shading on flat faces, origins, units, missing images, data maps in the wrong colour space,
+  texture sizes, n-gons, budgets for the kind of asset, and with `target=web` the AR viewer limits); `print_check` runs
+  a slicer's checks for FDM, SLA, SLS or MJF (watertight, wall thickness, tiny details, escape holes, clearances,
+  overhangs and the best orientation); `rig_check` finds unweighted vertices, more than 4 influences, weights leaking
+  across, joints outside the limb and dead-straight IK chains; `uv_check` validates UVs before a bake (stretch, density
+  per island, overlap, padding at the real texture size, empty gutters, the lightmap channel); `delivery_check
+  engine=unreal|unity` adds collision limits, LOD chains, naming, sockets and texture memory; `shot_check` reviews the camera,
+  lens, focus and lights before rendering; `anatomy_check` finds tube legs, mirror-perfect figures and plain-sphere
+  eyes. To show the craft: `breakdown_sheet` (beauty, clay, wireframe, silhouettes, colour flats, UV layout, a
+  close-up and a scale figure on one sheet), `lookdev` (studio, overcast and sun side by side), `turntable` (a seamless loop). For games:
+  `lod_generate`, `collision_generate` and `clean_stack` (a modifier stack in the order artists use). `add_fasteners`
+  puts real ISO screws, bolts and rivets on a surface. `socket_add` makes engine attachment points and `asset_card`
+  writes the asset's readme. `guide topic=craft`, `real_world`, `delivery`, `printing` and `game_pipeline` hold the
+  numbers. The kits now pass this review themselves: bevelled trims, legs and hoops, flat-shading faces, glass with
+  real thickness and real reflectance for dark rubber, trim and iron.
 - **Realism by default** (0.10.0): `studio_shot` renders like a product photograph (Cycles on the graphics card, a real
   studio environment that glass, paint and metal reflect, film-like AgX colour, a lens aperture, bounded render time).
   Animals from `create_creature` grow real strand fur coloured from their coat, with clear-cornea eyes. Realistic
@@ -276,7 +299,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (390 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (430 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

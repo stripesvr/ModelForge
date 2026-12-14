@@ -2,7 +2,7 @@
 
 Generated from `schema/tools.json` (schema version 0.9.0) by `python scripts/build.py`. Do not edit by hand.
 
-174 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+195 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -25,7 +25,7 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 
 ## Contents
 
-- **One-call good practice**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset), [`shape_along_axis`](#shape_along_axis), [`scatter_on_surface`](#scatter_on_surface), [`apply_wear`](#apply_wear)
+- **One-call good practice**: [`bevel_hard_edges`](#bevel_hard_edges), [`shape_section`](#shape_section), [`surface_pattern`](#surface_pattern), [`material_preset`](#material_preset), [`create_wheel`](#create_wheel), [`cut_details`](#cut_details), [`retopologize`](#retopologize), [`blob_blockout`](#blob_blockout), [`auto_uv`](#auto_uv), [`walk_cycle`](#walk_cycle), [`studio_shot`](#studio_shot), [`requirements`](#requirements), [`finalize_asset`](#finalize_asset), [`shape_along_axis`](#shape_along_axis), [`scatter_on_surface`](#scatter_on_surface), [`apply_wear`](#apply_wear), [`add_fasteners`](#add_fasteners), [`clean_stack`](#clean_stack)
 - **Inspection**: [`scene_summary`](#scene_summary), [`object_info`](#object_info), [`validate_mesh`](#validate_mesh), [`measure`](#measure), [`asset_check`](#asset_check), [`guide`](#guide)
 - **Creating objects**: [`create_primitive`](#create_primitive), [`create_profile_mesh`](#create_profile_mesh)
 - **Objects, transforms and hierarchy**: [`delete_object`](#delete_object), [`duplicate_object`](#duplicate_object), [`join_objects`](#join_objects), [`set_transform`](#set_transform), [`apply_transforms`](#apply_transforms), [`set_origin`](#set_origin), [`rename_object`](#rename_object), [`set_parent`](#set_parent), [`collection_manage`](#collection_manage), [`shade`](#shade)
@@ -34,9 +34,9 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **UVs and materials**: [`uv_unwrap`](#uv_unwrap), [`material_create`](#material_create), [`material_assign`](#material_assign)
 - **Sculpting**: [`sculpt_mode`](#sculpt_mode), [`sculpt_dyntopo`](#sculpt_dyntopo), [`multires_setup`](#multires_setup), [`voxel_remesh`](#voxel_remesh), [`sculpt_stroke`](#sculpt_stroke), [`sculpt_mask`](#sculpt_mask)
 - **Reference images**: [`reference_load`](#reference_load), [`reference_calibrate`](#reference_calibrate), [`subject_facts`](#subject_facts), [`reference_list`](#reference_list), [`reference_remove`](#reference_remove), [`camera_preset`](#camera_preset), [`photo_load`](#photo_load), [`photo_outline`](#photo_outline), [`photo_match_camera`](#photo_match_camera), [`photo_compare`](#photo_compare), [`photo_fit`](#photo_fit), [`photo_point`](#photo_point), [`line_compare`](#line_compare)
-- **Rendering and comparison**: [`render_view`](#render_view), [`viewport_capture`](#viewport_capture), [`silhouette_compare`](#silhouette_compare), [`compare_history`](#compare_history), [`render_contact_sheet`](#render_contact_sheet), [`color_compare`](#color_compare), [`animation_contact_sheet`](#animation_contact_sheet)
+- **Rendering and comparison**: [`render_view`](#render_view), [`viewport_capture`](#viewport_capture), [`silhouette_compare`](#silhouette_compare), [`compare_history`](#compare_history), [`render_contact_sheet`](#render_contact_sheet), [`color_compare`](#color_compare), [`animation_contact_sheet`](#animation_contact_sheet), [`turntable`](#turntable), [`breakdown_sheet`](#breakdown_sheet), [`lookdev`](#lookdev)
 - **Checkpoints and log**: [`checkpoint`](#checkpoint), [`restore`](#restore), [`checkpoint_list`](#checkpoint_list), [`tool_log`](#tool_log)
-- **Files**: [`save_blend`](#save_blend), [`export_model`](#export_model), [`render_final`](#render_final), [`import_model`](#import_model)
+- **Files**: [`save_blend`](#save_blend), [`export_model`](#export_model), [`render_final`](#render_final), [`import_model`](#import_model), [`lod_generate`](#lod_generate), [`collision_generate`](#collision_generate), [`asset_card`](#asset_card)
 - **Textures**: [`texture_create`](#texture_create), [`material_set_texture`](#material_set_texture), [`material_procedural`](#material_procedural), [`texture_paint`](#texture_paint), [`texture_fill`](#texture_fill), [`texture_project`](#texture_project), [`texture_adjust`](#texture_adjust), [`texture_inspect`](#texture_inspect), [`texture_save`](#texture_save), [`texture_bake`](#texture_bake), [`pbr_generate`](#pbr_generate), [`pbr_create`](#pbr_create), [`texture_height_to_normal`](#texture_height_to_normal), [`pbr_inspect`](#pbr_inspect), [`pbr_export`](#pbr_export)
 - **Video editing**: [`sequence_add`](#sequence_add), [`sequence_edit`](#sequence_edit), [`sequence_info`](#sequence_info)
 - **Animation**: [`fcurve_edit`](#fcurve_edit), [`nla_edit`](#nla_edit), [`frame_set`](#frame_set), [`keyframe_insert`](#keyframe_insert), [`keyframe_delete`](#keyframe_delete), [`animation_info`](#animation_info), [`shape_key`](#shape_key), [`constraint_add`](#constraint_add)
@@ -47,11 +47,11 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Anything else in Blender**: [`blender_search`](#blender_search), [`operator_describe`](#operator_describe), [`operator_call`](#operator_call), [`data_describe`](#data_describe), [`data_get`](#data_get), [`data_set`](#data_set), [`node_edit`](#node_edit), [`node_inspect`](#node_inspect)
 - **Lights, cameras and world**: [`light_create`](#light_create), [`lighting_preset`](#lighting_preset), [`camera_create`](#camera_create), [`world_set`](#world_set), [`render_settings`](#render_settings)
 - **Curves and text**: [`curve_create`](#curve_create), [`text_create`](#text_create), [`object_convert`](#object_convert)
-- **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group)
+- **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group), [`socket_add`](#socket_add)
 - **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
-- **Quality**: [`critique`](#critique)
+- **Quality**: [`critique`](#critique), [`craft_review`](#craft_review)
 - **Building in stages (start here)**: [`build_stage`](#build_stage)
-- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check), [`part_read_check`](#part_read_check)
+- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check), [`part_read_check`](#part_read_check), [`scale_check`](#scale_check), [`thickness_check`](#thickness_check), [`stability_check`](#stability_check), [`silhouette_read`](#silhouette_read), [`palette_check`](#palette_check), [`delivery_check`](#delivery_check), [`shot_check`](#shot_check), [`anatomy_check`](#anatomy_check), [`print_check`](#print_check), [`rig_check`](#rig_check), [`uv_check`](#uv_check)
 - **Generators: terrain, rocks, trees, buildings, cables**: [`create_rock`](#create_rock), [`create_terrain`](#create_terrain), [`create_tree`](#create_tree), [`create_building`](#create_building), [`create_cable`](#create_cable)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
@@ -378,7 +378,7 @@ Keep the user's request as an explicit checklist. action=set first, before model
 
 ### finalize_asset
 
-Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it.
+Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.
 
 *changes the scene (checkpointed)*
 
@@ -496,6 +496,60 @@ Make a clean model look used and real by putting wear where it naturally happens
 {"tool": "apply_wear", "args": {"objects": ["Crate"], "edge_wear": 0.5, "dirt": 0.35, "dust": 0.2, "rust": 0.0, "scratches": 0.2, "seed": 3}}
 ```
 
+### add_fasteners
+
+Put real screws, bolts or rivets on a side of a part, at real ISO sizes: socket cap screws (hex key socket, sitting in a counterbore), button heads, hex bolts with a washer face, or domed rivets. size auto picks the metric size from the part (heads about 3.5% of the side, M3 heads are 5.5 mm, M5 8.5 mm, M8 13 mm). Patterns: corners, edges (round the perimeter at even spacing), row, centre, or your own points. Each head is placed on the real surface, facing out, as one object parented to the part.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | The part the fasteners go on. |
+| `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"front"` | Which side: front is -Y, back +Y, left -X, right +X, top +Z, bottom -Z. |
+| `kind` | one of `socket_cap`, `button`, `hex_bolt`, `rivet` |  | `"socket_cap"` | Head type. |
+| `size` | string |  | `"auto"` | Metric size (M2-M24) or auto. |
+| `pattern` | one of `corners`, `edges`, `row`, `centre` |  | `"corners"` | Where they go. |
+| `count` | integer |  | `null` | Number of fasteners for pattern row. |
+| `spacing` | number |  |  | Spacing in meters for pattern edges. Default: 40-100 mm by size. |
+| `inset` | number |  |  | Distance from the edges in meters. Default: 1.6 head diameters or 6% of the side. |
+| `points` | list of [number, number] |  |  | Your own positions as [u, v] pairs from 0 to 1 across the side (as in the mount tools). Overrides pattern. |
+| `embed` | number |  | `0.15` | How much of the head height sinks into the surface (0-1). |
+| `material` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"brushed_metal"` | Look of the heads. |
+| `color` | [number, number, number] |  |  | Colour of the heads (sRGB 0-1), e.g. brass [0.86, 0.66, 0.3] with material brass. |
+| `name` | string |  |  | Name of the fastener object. Default <object>_Fasteners. |
+
+**Returns:** {object, kind, size, head_diameter_mm, visible_height_mm, count, side, missed, note}
+
+**Example:**
+
+```json
+{"tool": "add_fasteners", "args": {"object": "Housing", "side": "front", "kind": "socket_cap", "pattern": "corners"}}
+```
+
+### clean_stack
+
+Set up the modifier stack and shading the way hard-surface artists do: apply scale first, booleans, then the bevel (adds a 2-segment angle-limited bevel with hardened normals if there is none, about 1.5% of the smallest side), mirror and array, subdivision, triangulate, smooth by angle, and weighted normals last so flat faces shade flat. Organic meshes just get smooth shading. Fixes what delivery_check reports about modifier order and shading gradients.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `kind` | one of `auto`, `hard_surface`, `organic` |  | `"auto"` | hard_surface or organic; auto decides from the mesh. |
+| `bevel` | boolean |  | `true` | Add a bevel to hard-surface parts that have none. |
+| `bevel_width` | number |  |  | Bevel width in meters. Default: 1.5% of the smallest side (at least 0.2 mm). |
+| `segments` | integer |  | `2` | Bevel segments (2-3 catch a soft highlight). |
+| `angle_deg` | number |  | `30` | Edges sharper than this get the bevel and stay sharp in shading. |
+| `apply_scale` | boolean |  | `true` | Apply the object's scale first so widths come out true. |
+
+**Returns:** {objects:[{object, kind, changes, stack}]}
+
+**Example:**
+
+```json
+{"tool": "clean_stack", "args": {"objects": ["Housing", "Lid"]}}
+```
+
 ## Inspection
 
 ### scene_summary
@@ -603,7 +657,7 @@ How to do good work with these tools, written for any AI model: step-by-step wor
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities`, `realism` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities`, `craft`, `game_pipeline`, `printing`, `real_world`, `delivery`, `realism` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -1481,7 +1535,7 @@ Clear, fill or invert the sculpt mask.
 
 ### reference_load
 
-Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.
+Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.
 
 *changes the scene (checkpointed)*
 
@@ -1567,7 +1621,7 @@ Inventory of loaded references: view, resolution, world size, whether a clean si
 
 No arguments.
 
-**Returns:** {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
+**Returns:** {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
 
 **Example:**
 
@@ -1960,6 +2014,77 @@ See motion: render several frames of the animation side by side in one image, in
 {"tool": "animation_contact_sheet", "args": {"frames": [1, 12, 24], "objects": ["Cube"]}}
 ```
 
+### turntable
+
+Make a seamless 360 degree turntable: the model (or the camera and lights) turns on a pivot at its base centre with linear motion, and the frame range leaves out the last frame so the loop has no hitch. preview renders a strip of frames to check it. Render the animation as a PNG sequence afterwards.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `seconds` | number |  | `6` | Length of one turn (6-12 s reads well). |
+| `fps` | integer |  | `null` | Frames per second. Default: the scene's. |
+| `start_frame` | integer |  | `1` | First frame. |
+| `mode` | one of `object`, `camera` |  | `"object"` | object turns the model under fixed lights (highlights travel over it); camera orbits the camera and lights. |
+| `direction` | one of `counterclockwise`, `clockwise` |  | `"counterclockwise"` | Turn direction seen from above. |
+| `lights_follow` | boolean |  | `true` | In camera mode, turn the lights with the camera. |
+| `preview` | boolean |  | `true` | Render a strip of frames. |
+| `preview_frames` | integer |  | `6` | Frames in the preview strip. |
+| `filepath` | string |  |  | Preview PNG path. |
+
+**Returns:** {pivot, turned, skipped, frames, frame_range, fps, seconds, interpolation, mode, preview, next}
+
+**Example:**
+
+```json
+{"tool": "turntable", "args": {"objects": ["Sneaker"], "seconds": 8}}
+```
+
+### breakdown_sheet
+
+Make the portfolio breakdown sheet reviewers expect, in one picture: the beauty shot (through the scene camera), a clay render, the wireframe over the clay (edge flow), flat black silhouettes from the front, side and three-quarter at thumbnail size, unlit colour flats, the UV layout, a close-up of the busiest detail, a scale reference (a 1.75 m person, or a 10 cm ruler for small things) and a caption with triangles, vertices, objects, materials, size and textures. Showing only beauty renders hides the craft; this shows form, topology and materials apart.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `tile` | integer |  | `480` | Size of each panel in pixels. |
+| `azimuth_deg` | number |  | `35` | Side the clay and wireframe panels look from. |
+| `title` | string |  |  | Title in the caption. Default: the model's name. |
+| `filepath` | string |  |  | Output PNG path. |
+
+**Returns:** {filepath, images, tiles, triangles, vertices, objects, materials, dimensions, wire_edges_drawn, beauty_from}
+
+**Example:**
+
+```json
+{"tool": "breakdown_sheet", "args": {"objects": ["Camera_Body", "Camera_Lens"]}}
+```
+
+### lookdev
+
+Check the materials under three different lights side by side, as lookdev artists do: a studio softbox rig, a soft overcast sky and hard sun, with an 18% grey ball and a chrome ball for reference. Reports for each light how much of the model blows out to white, goes black or looks flat; a material tuned under one light often breaks under another.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `resolution` | integer |  | `360` | Size of each panel. |
+| `balls` | boolean |  | `true` | Add the grey and chrome reference balls. |
+| `engine` | one of `auto`, `eevee`, `cycles` |  | `"auto"` | Render engine. |
+| `filepath` | string |  |  | Output PNG path. |
+
+**Returns:** {filepath, images, lights:[{light, subject_median, clipped, crushed, contrast_p90_p10}], issues, passed, consistency, note}
+
+**Example:**
+
+```json
+{"tool": "lookdev", "args": {"objects": ["Kettle"]}}
+```
+
 ## Checkpoints and log
 
 ### checkpoint
@@ -2118,6 +2243,74 @@ Bring a model file into the scene: glTF/GLB, FBX, OBJ, STL, PLY, or objects from
 
 ```json
 {"tool": "import_model", "args": {"filepath": "assets/chair.glb"}}
+```
+
+### lod_generate
+
+Make lighter level-of-detail copies for games (default 50%, 25% and 10% of the triangles), named <name>_LOD1, _LOD2... in their own hidden collection, with the surface error of each measured so a LOD that breaks the outline shows up.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `ratios` | list of number |  | `[0.5, 0.25, 0.1]` | Triangle share of each LOD. |
+| `collection` | string |  |  | Collection for the copies. Default LODs. |
+| `hide` | boolean |  | `true` | Hide the copies in the viewport. |
+
+**Returns:** {objects:[{object, lods:[{lod, object, ratio, triangles, surface_error_share}]}], collection, worst_surface_error_share, warning, note}
+
+**Example:**
+
+```json
+{"tool": "lod_generate", "args": {"objects": ["Barrel"]}}
+```
+
+### collision_generate
+
+Make simple collision for game engines: a convex hull around each object (or each separate part, or a box), kept under the engines' vertex limit, named UCX_<name>_00 so Unreal and most importers read it as collision, shown as wire and hidden from renders.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `shape` | one of `convex`, `per_part`, `box` |  | `"convex"` | convex hull of the whole object, per_part (a hull for each separate piece), or box. |
+| `max_vertices` | integer |  | `64` | Most vertices per hull (engines allow up to 255). |
+| `max_hulls` | integer |  | `16` | Most hulls per object for per_part. |
+
+**Returns:** {hulls:[{object, for, vertices, faces}], count, note}
+
+**Example:**
+
+```json
+{"tool": "collision_generate", "args": {"objects": ["Crate"], "shape": "convex"}}
+```
+
+### asset_card
+
+Write the short readme a finished asset ships with (Markdown, beside the .blend or in the output folder): size, triangles per mesh, materials, textures with their format and video memory, LODs, collision, sockets, pivot, units for the engine, the rig, texel density, and the open items delivery_check still finds. Returns the text too.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `name` | string |  | `null` | Asset name for the title. Default: its collection or biggest object. |
+| `purpose` | string |  | `null` | One line on what it is and where it is used. |
+| `target` | one of `render`, `game`, `marketplace`, `web` |  | `"game"` | Destination, as in delivery_check. |
+| `engine` | one of `unreal`, `unity`, `godot`, `gltf` |  | `null` | unreal, unity, godot or gltf. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `budget` | integer |  | `null` | Triangle budget from the brief, shown next to the actual count. |
+| `notes` | string |  | `null` | Known limitations or anything the next artist should know. |
+| `filepath` | string |  | `null` | Where to write the .md. Default: <name>_README.md beside the .blend. |
+
+**Returns:** {filepath, title, triangles, materials, texture_memory_mb, lods, collision, sockets, open_items, text}
+
+**Example:**
+
+```json
+{"tool": "asset_card", "args": {"objects": ["SM_Crate"], "purpose": "Climbable cover crate, 100 cm, one socket on top.", "engine": "unreal"}}
 ```
 
 ## Textures
@@ -3447,6 +3640,30 @@ Vertex groups and weights: assign a weight to the selected vertices (or all), re
 {"tool": "vertex_group", "args": {"object": "Cube", "action": "assign", "name": "Top", "indices": [1, 3, 5, 7]}}
 ```
 
+### socket_add
+
+Add a named attachment point for the engine: an empty called SOCKET_<name> parented to the mesh (or to a bone), which Unreal's FBX import turns into a static-mesh socket and other engines keep as a child node. Use it for where a weapon, muzzle flash, light, handle or held item attaches. Place it at the attachment pivot, not at the part's centre.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes | `null` | Mesh (or armature) the socket belongs to. |
+| `name` | string | yes | `null` | Socket name, e.g. Muzzle, Grip, Light, Weapon_R. |
+| `at` | one of `center`, `top`, `bottom`, `front`, `back`, `left`, `right` |  | `"top"` | Where on the bounding box: center, top, bottom, front, back, left or right (ignored with location or bone). |
+| `location` | [number, number, number] |  |  | World position; overrides at. |
+| `offset` | [number, number, number] |  | `[0, 0, 0]` | Added to the position, metres. |
+| `rotation_deg` | [number, number, number] |  | `[0, 0, 0]` | Orientation of the socket (its X axis is forward in Unreal). |
+| `bone` | string |  | `null` | Bone to attach to on a skinned mesh or armature; the socket starts at the bone's tail. |
+
+**Returns:** {socket, parent, location, note}
+
+**Example:**
+
+```json
+{"tool": "socket_add", "args": {"object": "SM_Rifle", "name": "Muzzle", "at": "front"}}
+```
+
 ## Kits
 
 ### create_housing
@@ -3502,7 +3719,7 @@ Make a speaker grille, vent or guard as a finished part mounted on a surface: a 
 | `frame_color` | [number, number, number] |  |  | Frame colour (sRGB). |
 | `slat_preset` | one of `wood`, `car_paint`, `painted_metal`, `chrome`, `brushed_metal`, `worn_metal`, `brass`, `rubber`, `plastic`, `bakelite`, `glass`, `clear_glass`, `ceramic`, `fabric`, `leather`, `skin`, `paper`, `stone`, `emissive` |  | `"bakelite"` | Look of the slats, bars or plate. |
 | `slat_color` | [number, number, number] |  |  | Slat colour (sRGB). |
-| `backing_color` | [number, number, number] |  | `[0.03, 0.03, 0.03]` | Colour behind the openings. |
+| `backing_color` | [number, number, number] |  | `[0.13, 0.13, 0.13]` | Colour behind the openings. |
 | `on` | string |  |  | Object to mount the part on. The part is placed on that object's real surface, facing out, with no gap. Leave out to place it freely at location. |
 | `side` | one of `front`, `back`, `left`, `right`, `top`, `bottom` |  | `"front"` | Which side of the on object: front is -Y, back +Y, left -X, right +X, top +Z. |
 | `at` | [number, number] |  | `[0.5, 0.5]` | Where on that side, as (u, v) from 0 to 1 across that side's bounding box: u left to right as you face that side, v bottom to top (on top: front to back). [0.5, 0.5] is the middle. |
@@ -3829,7 +4046,7 @@ Make a whole creature in one call as one fused, symmetric skin with real eyes se
 
 ### critique
 
-Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again.
+Automatic art review: measures the model for the flaws reviewers mark down most and returns each with the tool call that fixes it, most serious first. Checks: parts floating free of everything (even by a few millimetres), the model hovering above or sinking below the ground, raw primitives with knife-sharp unbevelled edges, faceted curves, missing or flat colour-only materials, one material everywhere, too little detail, the camera framing (subject small, off-centre or cut off), and open requirements. Call it before finishing, fix from the top, and call it again. For the full graded review with real-world sizes, wall thickness, balance and presentation, use craft_review.
 
 *read-only*
 
@@ -3849,6 +4066,31 @@ Automatic art review: measures the model for the flaws reviewers mark down most 
 
 ```json
 {"tool": "critique", "args": {}}
+```
+
+### craft_review
+
+The full review a senior artist gives, in one call: runs silhouette_read, scale_check, bevel_audit, detail_hierarchy, part_read_check, material_audit, palette_check, thickness_check, stability_check, topology_report, delivery_check and (with a camera) shot_check and render_audit (anatomy_check for figures), and scores them on one rubric: silhouette 15, proportion and scale 15, edges 10, detail 15, materials 15, construction 10, topology and delivery 10, presentation 10. Each axis is also rated 1-5: below 3 on any axis means not done, below 3 on silhouette or proportion means start again from the blockout. Name the destination: target print adds print_check; a skinned model adds rig_check. Returns a grade, a verdict, whether it ships, the fixes in order and the one to do next (focus: fix only that, then review again). Use it before finalize_asset.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `figure` | boolean |  | `null` | The model is a character or creature figure. Default: from the category. |
+| `style` | one of `realistic`, `heroic`, `stylized`, `chibi` |  | `"realistic"` | Proportion style for a figure. |
+| `target` | one of `render`, `game`, `marketplace`, `web`, `print` |  | `"render"` | Where it goes: render, game, marketplace, web (as in delivery_check) or print (a 3D printer). |
+| `process` | one of `fdm`, `sla`, `sls`, `mjf` |  | `null` | Printing process when target is print: fdm, sla, sls or mjf. |
+| `engine` | one of `unreal`, `unity`, `godot`, `gltf` |  | `null` | Engine for game delivery (as in delivery_check): unreal, unity, godot or gltf. |
+| `max_fixes` | integer |  | `8` | How many fixes to list. |
+
+**Returns:** {score, grade, shippable, verdict, target, categories:[{category, weight, score, rating, checks, issues}], fix_first:[{category, severity, problem, fix, check}], focus, all_issues, skipped, note}
+
+**Example:**
+
+```json
+{"tool": "craft_review", "args": {"objects": ["Radio", "Radio_Grille", "Radio_Knob_L", "Radio_Knob_R"], "category": "radio"}}
 ```
 
 ## Building in stages (start here)
@@ -4116,6 +4358,235 @@ Check that each part reads as what it is, the flaws reviewers name part by part:
 
 ```json
 {"tool": "part_read_check", "args": {"objects": ["Toaster_Body", "Toaster_Lever", "Toaster_Knob"]}}
+```
+
+### scale_check
+
+Is the model the size of the real thing? Compares the whole model with real ranges for about 75 kinds of object (furniture, kitchenware, tools, weapons, electronics, vehicles, doors, people) and catches unit mix-ups (built in centimetres, inches, 100x). Then checks parts found by name at real scale: grip and handle thickness (a hand grips 30-40 mm), seat height, tabletop, shelf and door thickness, tyre size, fastener heads against ISO sizes and against the model, door and window heads that do not line up, and stairs (riser 150-197 mm, tread 250-330 mm, even risers). Skipped for toys and stylised models.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+
+**Returns:** {dimensions, sorted_extents, category, category_from, expected:[{extent, value, expected, off_by}], parts:[...], toy_or_stylised, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "scale_check", "args": {"objects": ["Chair_Seat", "Chair_Back", "Chair_Leg_FL"], "category": "chair"}}
+```
+
+### thickness_check
+
+Measure wall thickness by casting rays inward from points spread over each part: single-sided surfaces (no back), walls thinner than the material allows (plastic under 0.8 mm, glass under 1.5 mm, sheet metal under 0.4 mm), cartoon-thick shells, uneven walls on moulded or cast parts, and hidden surfaces inside a part. The material is read from the material preset and the names. Grounds, leaves, labels, cloth and other parts that are thin on purpose are not flagged as single-sided.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `samples` | integer |  | `300` | Rays per part. |
+| `real_scale` | boolean |  | `true` | Judge against real material thicknesses (false for a miniature or a stylised model). |
+
+**Returns:** {objects:[{object, material, samples, open_share, thin_p10, median, thick_p90, shell, wall_ratio}], real_scale, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "thickness_check", "args": {"objects": ["Kettle_Body", "Kettle_Lid"]}}
+```
+
+### stability_check
+
+Would it stand? Finds the centre of mass with a real density for each part's material (metal is heavier than plastic or wood), the footprint it rests on, and how far it can tip. Flags a model that would fall over, a tippy one (furniture should take a 15 degree tilt), a model floating above or sunk into the ground, and legs, feet or wheels that miss the floor. A model held well above the ground is treated as hanging and not judged.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `ground_z` | number |  |  | Height of the floor. Default: the top of a floor or backdrop under the model, else 0. |
+
+**Returns:** {ground_z, lowest_z, height, centre_of_mass, mass_shares, resting, footprint_area, margin, margin_share, tip_angle_deg, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "stability_check", "args": {"objects": ["Lamp_Base", "Lamp_Arm", "Lamp_Shade"]}}
+```
+
+### silhouette_read
+
+Read the outline the way designers judge a shape: from eight sides and from above, measuring how solid it is (nothing sticking out), how complex the outline is, the gaps through it, and whether it survives at thumbnail size. Reports which side reads best (put the hero camera there: studio_shot azimuth_deg) and flags a plain blob outline or one that falls apart small. Box-shaped products are not flagged as blobs.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `resolution` | integer |  | `160` | Size of each outline render. |
+| `elevation_deg` | number |  | `15` | Camera height for the eight views, degrees above the horizon. |
+
+**Returns:** {views:[{azimuth_deg, solidity, complexity, holes, pieces, thumbnail_iou, interest}], top, best_view, hero_view, flattest_view, hero_hint, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "silhouette_read", "args": {"objects": ["Robot"]}}
+```
+
+### palette_check
+
+Judge the colour design from an unlit colour render: the value range (shapes read through light, middle and dark values), how many hue families compete (one main colour, one secondary, one accent reads as designed), colours that split the model evenly, large areas of fully saturated colour (toy look), and touching parts with different materials that look the same (same tone and the same roughness).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `resolution` | integer |  | `256` | Size of the colour render. |
+
+**Returns:** {value_spread, hue_families, neutral_share, saturated_share, materials, similar_neighbours, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "palette_check", "args": {"objects": ["Toaster", "Toaster_Lever", "Toaster_Knob"]}}
+```
+
+### delivery_check
+
+What a buyer, a rigger or a game engine trips over: negative or uneven unapplied scale under bevels, modifier order (booleans before bevels, subdivision after the bevel, weighted normals last), smooth-shading gradients across flat hard-surface faces, default names, stray origins, empty material slots, image textures without UVs, missing image files, scene units, data maps (roughness, metallic, normal, height) read as sRGB colour and colour maps marked Non-Color, and a triangle budget. For game, marketplace and web it also checks texture sizes and power-of-two sizes, texel density that varies between parts, n-gons (concave ones fold differently in each engine), hard edges with no UV seam on normal-mapped parts, names with spaces, leftover hidden meshes, and the usual budget for the asset class (PC: small prop 500-5000 triangles, medium 2-15k, large prop or vehicle 10-50k, character 30-100k). web adds the AR viewer limits: under 100k triangles (30-50k ideal), 10 materials, 200 parts, 2048 px textures, one UV map, about 10 MB.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `target` | one of `render`, `game`, `marketplace`, `web` |  | `"render"` | Where the model goes: render (stills), game (an engine), marketplace (sold as a file) or web (glTF for a browser or AR). game, marketplace and web check scale, origins, names and budgets strictly. |
+| `budget` | integer |  | `null` | Triangle budget for the whole model. Default for game: the usual range for its asset class. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `engine` | one of `unreal`, `unity`, `godot`, `gltf` |  | `null` | Engine the asset goes to: unreal, unity, godot or gltf. Adds that engine's checks: collision hulls (10 or fewer; Unity convex colliders 255 triangles), the render mesh used as collision, LOD chains (each about half, same origin and bounds), SM_/SK_/M_ names for Unreal, sockets, the normal-map green channel and texture memory. |
+
+**Returns:** {target, objects:[{object, modifiers, smooth_shaded_share, flat_face_gradient_share}], triangles, textures, materials, texel_density_px_per_m, ngons, asset_class, usual_budget, estimated_mb, engine, engine_objects:[{object, triangles, collision, lods}], sockets, texture_memory_mb, texture_memory:[{image, size, role, format, mb}], units_note, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "delivery_check", "args": {"objects": ["Crate"], "target": "game", "budget": 3000}}
+```
+
+### shot_check
+
+Check the camera and lights of the final picture before rendering: lens for the subject (products 70-135 mm, characters 50-105, vehicles 50-200, interiors and buildings 18-50; wide lenses close up distort), a straight-on flat view, a tilted camera on architecture (converging verticals), focus that misses the subject, the Standard view transform clipping highlights (AgX rolls them off), too few light bounces, glass without transmission bounces, noise, low resolution, and the key-to-fill ratio and a key light sitting at the camera.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `category` | string |  |  | What the model is (chair, mug, car, door, sword, person...), to compare with real sizes. Default: read from subject_facts, the requirements, collection and object names. |
+| `camera` | string |  |  | Camera to check. Default: the scene camera. |
+| `subject` | one of `product`, `character`, `vehicle`, `environment` |  | `null` | product, character, vehicle or environment. Default: from the category and size. |
+| `final` | boolean |  | `true` | This is the final picture (judge resolution, angle and orthographic cameras). |
+
+**Returns:** {camera, subject, distance, lens_35mm_equivalent, yaw_off_axis_deg, camera_elevation_deg, focus_distance, view_transform, resolution, lights:[...], key, key_fill_ratio, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "shot_check", "args": {"objects": ["Headphones"]}}
+```
+
+### anatomy_check
+
+Figures beyond the head count (it runs proportion_check too): a mirror-perfect body or face (real ones are 0.5-3% asymmetric), legs that are straight tubes (no calf, knee or thigh shape), feet and hands against the head (a hand is about as long as the face, 0.8 heads), shoulders (about 1.7 heads for women, 2 for men, judged when the arms hang down), eyes that are plain spheres (no cornea), and balance (the centre of mass over the feet).
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `style` | one of `realistic`, `heroic`, `stylized`, `chibi` |  | `"realistic"` | Proportion style. |
+| `head` | string |  |  | The head object, when the figure is in parts. |
+
+**Returns:** {height, head_height, heads_tall, asymmetry_share_of_head, leg_profile_variation, foot_length_heads, hand_length_heads, balance_margin, shoulder_width_heads, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "anatomy_check", "args": {"objects": ["Body", "Head", "Hand_L", "Hand_R"], "style": "realistic"}}
+```
+
+### print_check
+
+Will it 3D print? The checks a slicer makes, in its order: watertight (no open edges), no edges shared by three faces or pinched vertices, faces turned inside out, zero-area faces, the model crossing itself, wall thickness against the process minimum (FDM 0.8 mm, SLA 0.5, SLS 0.8, MJF 0.7; 1.0 free-standing, design 20% above), pieces smaller than the process resolves, enclosed cavities that need escape holes (SLA and SLS 3.5 mm, MJF 3 mm), parts printed together closer than the process can keep apart, overhangs past 45 degrees that need support (with the orientation that needs least), and a size that is a unit mix-up or bigger than a printer bed. Assumes 1 Blender unit = scale_mm millimetres.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `process` | one of `fdm`, `sla`, `sls`, `mjf` |  | `"fdm"` | fdm (filament), sla (resin), sls (nylon powder) or mjf (HP Multi Jet Fusion). |
+| `scale_mm` | number |  | `1000` | Millimetres per Blender unit: 1000 when modelled in metres (the default). |
+| `assembled` | boolean |  | `false` | The parts are printed together and must move (hinges, chains): check their clearance. |
+| `samples` | integer |  | `400` | Wall thickness samples per object. |
+
+**Returns:** {process, size_mm, support_share, best_orientation, support_by_orientation, objects:[{object, open_edges, non_manifold_edges, non_manifold_vertices, flipped_neighbours, degenerate_faces, self_intersections, volume_mm3, cavities, wall_min_mm, wall_median_mm}], pieces, note, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "print_check", "args": {"objects": ["Bracket"], "process": "fdm"}}
+```
+
+### rig_check
+
+Is the skin ready to animate and export? Vertices with no bone weight (they stay behind), more than 4 bone influences (glTF and most engines keep 4), weights that do not sum to 1, weights leaking across to the other side (one thigh following the other), joints outside the mesh (a limb bends round the wrong point), IK chains drawn dead straight (no bend direction), left bones that do not mirror a right bone, unapplied or negative scale on the armature or the mesh, and over 254 bones for AR. fix=true keeps the strongest 4 weights per vertex and renormalises.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `max_influences` | integer |  | `4` | Bone influences allowed per vertex. |
+| `target` | one of `render`, `game`, `web` |  | `"game"` | render, game or web (web also checks the 254-bone limit; game and web make extra influences medium). |
+| `fix` | boolean |  | `false` | Limit influences and normalise the weights. |
+
+**Returns:** {meshes:[{object, armature, vertices, unweighted, over_limit, max_influences, not_normalised, leaks_across}], armatures, bones, joints_outside, vertices_fixed, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "rig_check", "args": {"objects": ["Character_Body"], "target": "game"}}
+```
+
+### uv_check
+
+The UV validation a technical artist runs before a bake, per object: collapsed UV faces, stretch inside islands (over 20% off), islands at half or double the texel density of the rest, islands outside 0-1 or across a tile border, overlap, a layout that fills too little of the texture, too many tiny islands, islands closer than the padding a mipmap needs at the final size (2 px at 256, 4 at 512, 8 at 1K, 16 at 2K, 32 at 4K), baked textures whose gutter is empty instead of dilated, mirrored islands, and a second UV map (lightmap) that overlaps or leaves 0-1.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects that make up the model. Defaults to every visible mesh. |
+| `resolution` | integer |  | `null` | Final texture size in pixels: sets the padding and the texel density figures. Default: the largest texture on each object, else 1024 (what auto_uv packs for). |
+| `padding_px` | integer |  | `null` | Padding wanted between islands at that size. Default: RizomUV's standard for the size. |
+| `allow_overlap` | boolean |  | `false` | Mirrored or stacked islands share texture on purpose. |
+| `tiling` | boolean |  | `false` | UVs leave 0-1 on purpose (a tiling material or trim sheet). |
+| `check_textures` | boolean |  | `true` | Also check that baked textures fill the gutter around the islands. |
+
+**Returns:** {objects:[{object, uv_maps, islands, faces, resolution, padding_px, collapsed_uv_faces, stretched_share, texel_density_px_per_m, off_density_share, islands_outside_0_1, overlap_share, coverage, closest_islands_px, undilated_textures, mirrored_islands, lightmap}], issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "uv_check", "args": {"objects": ["SM_Crate"], "resolution": 2048}}
 ```
 
 ## Generators: terrain, rocks, trees, buildings, cables

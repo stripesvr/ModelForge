@@ -30,6 +30,15 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    the picture, then save_blend and export_model.
 8. REALISM. When the model should look real (a photograph, not a toy or a cartoon), read guide topic=realism first:
    the kits and presets already default to the realistic choices, and it lists what still gives a model away.
+9. CRAFT. guide topic=craft says how experienced artists judge a model and in what order; guide topic=real_world has the
+   real sizes (furniture, doors, stairs, handles, hardware, wall thicknesses, edge radii). Build at real size from the
+   first block (scale_check). Before finalize_asset run craft_review: it grades silhouette, scale, edges, detail,
+   materials, construction, delivery and presentation, and lists the fixes that matter most first. For a portfolio or
+   a store: breakdown_sheet, lookdev and turntable; for a game: delivery_check target=game, lod_generate and
+   collision_generate (guide topic=delivery). Name the destination first (render, game, marketplace, web, print): it
+   decides what good means. Web and AR: delivery_check target=web. A 3D print: print_check (guide topic=printing).
+   Anything skinned: rig_check before animating or exporting. For a game: uv_check before baking, delivery_check
+   engine=unreal|unity, socket_add for attachment points and asset_card for the readme (guide topic=game_pipeline).
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -419,7 +428,17 @@ subject, f-stop 2-4) separate near from far; put the horizon on a third, not in 
    with vertex_group, then pose_bone reset.
 5. Animate with pose_bone frame=N (keys the bone) or keyframe_insert with bone set. IK: constraint_add type=IK on the
    last bone of a chain with a target and properties {"chain_count": 2}.
-Rigid machines need no weights: parent parts to each other with set_parent and animate the objects.""",
+Rigid machines need no weights: parent parts to each other with set_parent and animate the objects.
+READY TO SHIP (rig_check measures this): joints at the real centre of rotation and inside the mesh, checked from the
+side as well as the front (an elbow joint sits at the crease, not on the bulge); a slight bend in the rest pose of every
+IK limb (a straight chain has no bend direction); left and right bones mirrored and named .L/.R; at most 4 influences
+per vertex and weights summing to 1 (rig_check fix=true); no weight leaking across a gap (one thigh following the
+other); armature and mesh at scale 1, never negative or uneven (uneven parent scale is shear, which Unreal rejects);
+bind in a relaxed, symmetric pose and say which (T-pose: arms out, what Unity Humanoid expects; A-pose: arms 30-45
+degrees down, better shoulders). Loops across a bend: 3 minimum (one at the pivot, one each side), 3-4 at a shoulder,
+4-6 at an elbow for games, 6-8 for a hero; a 90-degree bend keeps 98% of its volume with 3 loops and 99% with 5, so more
+buys nothing. Test every joint past its normal range (120 degrees shows what 30 hides). Faces: ARKit's 52 blendshapes are
+the common vocabulary for face tracking. Web and AR: 4 weights per vertex, 254 bones at most.""",
 
     "physics": """PHYSICS
 1. physics_add type=rigid_body_passive on the ground and anything static; rigid_body_active on what should fall or be hit.
@@ -632,6 +651,11 @@ GUIDES.update({
 - Supporting loops (or a Bevel with 2-3 segments, or creases) keep subdivided corners crisp; without them they melt.
 - Thin parts need at least 2 loops across their width to bend or subdivide without collapsing.
 - Texel density: about 512 px per meter for hero props seen close, 256 for scenery; keep it even across an asset.
+- Numbers that separate good from poor: irregular vertices (not 4 edges) under 3% excellent, over 12% poor; quads with
+  aspect 1-4 and corner angles 45-135 degrees; density follows curvature (more loops where the form turns, few on flat
+  areas); faces and heads get 2-4x the density of the body; at least 3 loops round every bending joint.
+- A round part needs enough sides to stay round at its size on screen: about 24-32 sides for a part that fills the
+  frame, 8-12 for one far away; a bevel or weighted normals smooth the rest.
 CHECK: topology_report purpose=... after blockout of anything you will subdivide or rig; fix poles before details.""",
     "pbr_values": """MATERIAL VALUES THAT LOOK REAL (material_audit checks all of this; fix=safe repairs the numbers)
 - Base colour is reflectance, not paint seen under light. Non-metals: sRGB 30-240 (strict 50-240). Coal and black
@@ -657,8 +681,11 @@ CHECK: topology_report purpose=... after blockout of anything you will subdivide
 - Props: real sizes first (a door 2.0-2.1 m by 0.8-0.9 m, a seat 0.45 m high, a table 0.72-0.76 m, a step 0.17-0.19 m).
 CHECK: proportion_check style=... at blockout for any figure; fix the head before modelling the face.""",
     "presentation": """PRESENTING THE MODEL (render_audit checks the frame, exposure and separation)
-- Frame: the subject fills 60-85% of the frame's width or height, never touching an edge, a little more room in the
-  direction it faces. Product lens 50-100 mm (short lenses distort), camera a little above the subject, 3/4 view.
+- Frame: the subject fills 55-75% of the frame's long side, at least 5% margin on every edge, a little more room in
+  the direction it faces, the centre of mass near a third line. Three-quarter view: 30-45 degrees round, 10-25 degrees
+  above for products, at centre height for vehicles and figures. Lens (35 mm equivalent): products 70-135 mm,
+  characters 50-105, vehicles 50-200 (camera low, about hub to headlight height), interiors and buildings 18-50 with
+  the camera level (shift, not tilt) at 1.5-1.6 m. Under 50 mm on a small object distorts it (shot_check).
 - Light: key light 15-45 degrees off the camera and above; fill on the other side at 1/2 to 1/4 of the key
   (moody: 1/8); a rim light behind to separate the outline. lighting_preset preset=three_point does this.
 - Exposure: no large blown-out or crushed areas; the subject's middle tones sit around the middle of the range.
@@ -666,7 +693,18 @@ CHECK: proportion_check style=... at blockout for any figure; fix the head befor
 - Background: a soft gradient or seamless sweep in a value that contrasts with the subject (dark subject, lighter
   ground). A contact shadow anchors it to the floor.
 - Detail reads at the size it is shown: check details at the final picture size, not zoomed in.
-CHECK: render_audit (or build_stage finish) and open the picture.""",
+- A turntable turns the model under fixed lights (turntable does): the highlights travelling over the surface show the
+  curvature. Turning the camera instead moves the light with it and the form stops reading. 6-12 seconds is enough.
+- Keep one light rig across the whole set so the viewer reads form, not lighting changes; never hide weak form under
+  moody light, and always include the clay render even when it is unflattering.
+- Colour: AgX view transform for beauty renders (highlights roll off), Standard for flats and texture sheets. Light
+  bounces 8+ (glass needs 12 transmission bounces); noise threshold 0.01 with denoising for finals.
+- Focus: set the focus distance on the subject (the default blurs everything small); f/2.8-5.6 for close-ups of a
+  part, f/8 or no depth of field when the whole object must be sharp.
+- Show the craft, not just a beauty shot: clay (form), wireframe (edge flow), colour flats, a close-up of the best
+  detail, a scale reference and a 6-12 s turntable (breakdown_sheet, turntable). Judge materials under three lights
+  (lookdev).
+CHECK: shot_check before rendering, render_audit after, and open the picture.""",
     "nature_and_cities": """NATURE AND BUILT SCENES (generators make these in one call each)
 - create_terrain: hills, mountains, plateau or dunes, eroded so valleys connect; slopes over about 35 degrees show
   rock, flat ground grass, high level ground snow on mountains. Scale it to the scene first, then scatter.
@@ -682,6 +720,210 @@ CHECK: render_audit (or build_stage finish) and open the picture.""",
 - Composition: foreground, middle ground and background; big shapes first, small scatter last; one focal point.""",
 })
 
+
+GUIDES.update({
+    "craft": """WHAT GOOD MODELLING LOOKS LIKE (craft_review scores all of this in one call)
+Experienced artists judge a model in this order, and so does craft_review (weights out of 100):
+1. Silhouette (15). The shadow alone says what it is. Parts stick out, gaps go through, the width changes along the
+   length; a blob or a plain box outline reads as nothing. Check from 8 sides and at thumbnail size (silhouette_read);
+   put the hero camera on the three-quarter side where the outline says most.
+2. Proportion and real scale (15). Build at real size in metres from the first block (scale_check): a door 5% too
+   wide already reads wrong, and a model in centimetres breaks lights, bevels and textures. Real sizes: guide real_world.
+3. Edges (10). Nothing manufactured or natural has a perfectly sharp edge. Bevel every hard edge, sized to the part:
+   about 0.5-3% of the smallest side, never over half the wall, in 2-3 distinct widths across an assembly, 2-3 segments
+   so the edge catches a soft highlight (bevel_audit, clean_stack).
+4. Detail (15). Big, medium and small forms (roughly 70/20/10 of the attention), each tier 3-5x smaller than the one
+   above, and calm areas left between details (25-30% of a surface quiet). Detail clusters where function puts it:
+   around joints, openings, controls and edges, not sprinkled evenly (detail_hierarchy, part_read_check).
+5. Materials (15). Physically plausible values (guide pbr_values), roughness that varies, one main colour, one
+   secondary and an accent, light/middle/dark values at least 0.4 apart, neighbouring parts told apart by value or
+   shine (material_audit, palette_check). Wear goes where use puts it: edges, handles, the ground line, cavities.
+6. Construction (10). It could be built: walls with real thickness (plastic 1.5-3 mm, sheet metal 0.8-3, glass 3-12,
+   wood panels 12-25), parts that meet instead of floating, fasteners and seams that say how it goes together, legs
+   that reach the floor, a centre of mass over the footprint (thickness_check, stability_check, add_fasteners).
+7. Topology and delivery (10). Clean for its use (guide topology), applied scale, named parts, a modifier stack in
+   order, flat faces that shade flat, UVs without stretch (topology_report, delivery_check, clean_stack).
+8. Presentation (10). A three-quarter view on a moderate telephoto, key-fill-rim light with a 2:1 to 4:1 ratio, no
+   clipping, a background that separates the outline, contact shadows, plus clay, wireframe and a scale reference
+   (shot_check, render_audit, breakdown_sheet, lookdev, turntable).
+THE SAME REVIEW ON THE SIX AXES studios use (rate each 1-5; craft_review gives the ratings): form (silhouette,
+proportion, structure), topology, surface (UVs, texel density, PBR values), technical fit (scale, pivot, budget,
+transforms), readiness (rig, LODs, names, hierarchy) and presentation. 5 better than the brief, 4 no notes, 3 ships with
+small notes, 2 a flaw a reviewer will catch, 1 unusable. Below 3 on any axis: not done. Below 3 on form: start again
+from the blockout; detail never rescues bad form (about 80% of the work is silhouette, proportion and major form).
+TESTS TO RUN BY EYE: fill the model black and shrink it to about 128 px: can you still tell what it is? Flip it upside
+down: now you judge shape, not subject. Check landmarks, not areas (on a head the brow, eye, nose and mouth lines; on a
+prop the axis of each mass). Big, medium and small masses must differ in size; equal masses look assembled. Each form
+peaks in its middle and fades to its edges. Tertiary detail must vanish at thumbnail size; if it shows, it is too strong.
+TURNING VAGUE NOTES INTO FIXES: "looks CG" = edges too sharp, no micro variation, perfect symmetry; "looks flat" = weak
+silhouette or even lighting on a form with no variation; "something is off" = one landmark in the wrong place; "looks
+noisy" = tertiary detail too strong for the shot size; "looks plastic" = roughness or metalness wrong, or no variation.
+THE LOOP: name the one weakest thing, fix only that, check it passed and that nothing else broke (craft_review focus).
+When the numbers pass but the render looks wrong, trust the render.
+HOW THE WORK FEELS WHEN IT GOES WELL: big shapes first and judged in clay before any detail; every stage checked
+from several angles and at the size it will be seen; detail added only where it explains the object; materials
+judged under more than one light; the final picture made to show the craft, not hide it.
+WORKFLOW: requirements -> blockout at real size (scale_check) -> silhouette_read -> primary forms -> secondary
+(panels, seams, parts) -> tertiary (fasteners, vents, text) -> clean_stack -> materials (material_audit, palette_check)
+-> wear -> craft_review until nothing high or medium is left -> studio_shot -> shot_check -> breakdown_sheet.""",
+    "game_pipeline": """HOW A GAME ASSET IS MADE (the studio order; each stage freezes what the next builds on)
+An asset is finished when it works in the game, not when it looks good in a viewer. A change at blockout costs minutes,
+at the high-poly hours, after texturing days, once placed in levels weeks.
+0. BRIEF: purpose, camera distance, real size in cm, budgets (triangles, texture sets and size, materials, LODs, bones),
+   collision, engine. Put the budget in the name: Crate_1200tri_2K.
+1. BLOCKOUT at final size next to a person (create_character height=1.8 as the placeholder human; game grids: Unreal
+   player 192 cm, doors 200-220 cm, cover 96-110 cm, steps 15-20 cm). Silhouette at 128 px (silhouette_read), pivot at
+   the functional point (props bottom centre, doors at the hinge at floor height, wheels and fans at the centre of
+   rotation, weapons at the grip), modular pieces as multiples of one grid (a 4 m wall tiles with a 2 m one; 3.5 m
+   leaves gaps), function tested (cover height, walk-through, room for the animation). Size, footprint and pivot are now
+   frozen.
+2. HIGH-POLY: bevels on every hard edge (1-3 mm hand-sized, 3-10 mm furniture, 10-30 mm architecture), thickness on every
+   plate, no detail smaller than one texel (at 512 px/m a texel is 2 mm), no undercuts the bake cannot see, separate
+   parts for eyes, teeth, hair, glass, moving parts and emissive bits. Names end _high to match _low.
+3. LOW-POLY: match the silhouette with as few edges as possible; quads where it deforms (95% on organic meshes), triangles
+   fine on flat or hidden faces, no concave n-gons, no zero-area faces; cylinders 12-24 sides; bake screws, do not model
+   them; a modular wall 300-2000 triangles. Fortnite prop budgets: small 400-1200, medium 900-4000, large 2500-9000;
+   nothing over 20k vertices without LODs. Loops at joints (3+ per bend), the middle loop on the joint axis.
+4. UVs (uv_check): seams at every hard edge, material breaks, panel lines, undersides; straight strips over many small
+   islands; even texel density (first person 1024 px/m, third person 512, top-down 256; consistency beats the value);
+   padding 2 px at 256, 4 at 512, 8 at 1K, 16 at 2K, 32 at 4K; inside 0-1 (UDIM: inside one tile); UV1 for lightmaps
+   unique and inside 0-1. Freeze the UVs before the bake.
+5. BAKE (texture_bake): high and low at the same place and scale, transforms applied, names matched; test at 512 first;
+   cage just outside the high-poly, rays as short as works; padding/dilation filled. Debug order: transforms, names,
+   cage, distance, UV split, padding, colour space. A flat area of a normal map reads RGB 128,128,255.
+6. TEXTURE: base colour has no baked light, darks above sRGB 30-50, brights below 240, raw metal 180-255; metallic 0 or 1;
+   roughness varies; colour maps sRGB, every data map linear (packing is per texture, so pack only linear maps: ORM =
+   R occlusion, G roughness, B metallic for Unreal and glTF; Unity URP R metallic, G occlusion, A smoothness).
+   Memory: BC1 colour 0.5 byte/px, BC5 normal and BC7 packed 1 byte/px, plus a third for mips: a 2K BC1 map is 2.7 MB,
+   a 4K three-map set about 53 MB. Never BC1 on a normal map. Power-of-two sizes (Unreal pads a 513 map to 1024).
+7. RIG (characters, rig_check): 4 influences (Unity default; Unreal 4 or 8), weights normalised and small ones pruned,
+   rigid parts on one bone, root at the origin, bone names stable once animation starts, test at extremes (elbow 120
+   degrees, arm overhead, knee to chest). Unity Humanoid needs at least 15 bones.
+8. ENGINE (delivery_check engine=unreal|unity): units (Unreal 1 unit = 1 cm, Z up; Unity 1 m, Y up), MikkTSpace tangents,
+   normal-map green (Unreal and Substance DirectX, Blender OpenGL), smoothing 180 degrees for a baked mesh in Unity.
+   LODs: each about half the last (lod_generate), same pivot and bounds. Collision (collision_generate): primitives for
+   crates and doors, convex hulls for rocks, 10 or fewer hulls; Unity convex colliders 255 triangles; never the render
+   mesh. Names (Unreal): SM_ static, SK_ skeletal, M_/MI_ material, T_ texture; UCX_/UBX_/USP_/UCP_ + mesh name for
+   collision. Sockets (socket_add) at the attachment pivot, named for what attaches.
+9. SHIP: asset_card writes the readme (budgets and actuals, sockets, open items, sources). Review in the engine at the
+   gameplay camera, near and far, under the level's light; a viewer render proves nothing about scale, pivot, colour
+   space or cost.
+FAILURES THAT PASS REVIEW AND REACH THE GAME: mixed texel density, wrong colour space, too many materials (each is a draw
+call), missing LODs, render mesh as collision, hard edges without a UV split, no padding (seams at distance), a socket
+left at the origin, non-power-of-two textures, bones renamed after animation.""",
+    "printing": """3D PRINTING (print_check runs these in the order a slicer does)
+A print and a game asset follow opposite rules: the mesh must be closed and solid, topology does not matter, UVs do not
+matter, detail must be real geometry, sizes are exact millimetres. Never send a game mesh to a printer unrepaired.
+1. WATERTIGHT: every edge shared by exactly two faces, no pinched vertices, no internal walls, all normals outward
+   (positive volume), no zero-area or duplicate faces, no self-intersection (union overlapping parts first). Repair
+   order: merge doubles, delete degenerate faces, fill holes, recalculate normals outward, check volume, slice a layer.
+2. WALLS (minimum where supported / free-standing; design 20% above): FDM 0.8 / 1.0 mm, SLA 0.5 / 1.0, SLS 0.8 / 1.0,
+   MJF 0.7 / 1.0. FDM also wants about 4x the layer height.
+3. FEATURES: smallest detail FDM 0.4 mm, SLA 0.06-0.2, SLS 0.5-0.76, MJF 0.5, PolyJet 0.3. Raised text and pins below
+   that vanish or snap.
+4. CLEARANCE between parts: snap fits 0.5 mm (FDM) or 0.3 (SLA, SLS, MJF); sliding fits per side FDM 0.2-0.3, SLA
+   0.125-0.2; moving parts printed in place at least 0.3 (FDM), about 0.7 (MJF). Printers are accurate to about 0.2 mm
+   whatever their resolution. Tolerance: FDM and SLA about +-0.5%, SLS and MJF about +-0.3%.
+5. OVERHANGS: up to 45 degrees from vertical print clean on FDM and SLA; beyond that they need support. Chamfer instead
+   of a flat overhang, turn round holes into teardrops, split the part, or rotate it. SLS and MJF need no supports
+   (the powder holds the part) but need escape holes in hollow parts: SLA and SLS about 3.5 mm, MJF about 3 mm.
+6. STRENGTH: layers are the weak plane (an upright PLA bar breaks at about 36% less force). Put the load along the
+   layers; print snap arms flat (in XY), never standing; snap arms at least 5 mm wide with a root fillet of at least
+   half the arm thickness; round inside corners of loaded parts.
+7. UNITS: model in millimetres-true sizes. STL carries no units (the slicer assumes mm: the classic 25.4x or 1000x
+   error); 3MF records millimetres; keep the CAD or .blend master. Raise tessellation on curves before exporting (a
+   coarse sphere prints faceted).
+CHECK: print_check process=... until nothing high is left, then export_model format=stl or 3mf, then look at the slicer
+preview for empty layers and stray shells, and print one test part before a batch.""",
+    "real_world": """REAL SIZES (metres unless marked; scale_check knows about 75 kinds of object)
+FURNITURE: dining chair seat 0.43-0.48 high, 0.40-0.50 deep, back top 0.80-0.95; armchair seat 0.38-0.45; bar stool
+0.71-0.76 (counter stool 0.61-0.66); dining table 0.72-0.76 high, 0.60 x 0.40 per diner, 0.25-0.30 from seat to top;
+desk 0.72-0.76 x 0.60-0.80 deep; coffee table 0.40-0.50; kitchen counter 0.90 (0.85-0.92) x 0.60-0.65 deep, plinth
+0.10-0.15, wall cabinets 0.45-0.60 above it and 0.30-0.35 deep; sofa seat 0.40-0.47, depth 0.85-1.00, arms
+0.55-0.65; bed 0.90-2.00 wide x 1.90-2.10 long, mattress top 0.45-0.60; wardrobe 0.55-0.65 deep, 2.0-2.4 high;
+shelves 0.25-0.35 apart, boards 18-25 mm, a 19 mm wooden shelf spans at most 0.8-0.9 m. Legs 30-50 mm square,
+tabletops 25-40 mm, set in 30-100 mm from the edges.
+BUILDINGS: interior door leaf 0.76-0.93 x 1.98-2.04, 35-45 mm thick (front doors 0.90-1.00 x 2.03-2.10); door handle
+0.90-1.05 up; switches 1.05-1.20; ceilings 2.4-2.7 (offices 2.7-3.5); floor to floor 2.8-3.2; window sills 0.80-1.00,
+heads in line with the door heads (2.0-2.1); walls: stud 0.10-0.15, exterior 0.25-0.40; skirting 70-150 mm.
+STAIRS (US code): riser at most 196 mm (comfortable 160-180), tread at least 254 mm (comfortable 270-300), 2 risers + 1
+tread = 0.60-0.65, risers within 10 mm of each other, headroom 2.0, width at least 0.91. Handrail 0.86-0.97 above the
+nosings, 32-51 mm across. Guards 0.91 (homes) to 1.07 (public), gaps that stop a 100 mm ball.
+HANDS AND HANDLES: a power grip is 30-40 mm across (30 minimum, 50 maximum), at least 100-120 mm long; pull bars 10-16
+mm standing 30-50 mm off the surface; tool handles 25-35 mm; frequently used controls 0.8-1.2 m above the floor.
+KITCHEN AND SMALL THINGS: dinner plate 0.25-0.28; mug 80-90 dia x 90-100 high, wall 3-5 mm; glass 65-80 x 100-150,
+wall 2-3 mm; wine bottle 75 x 300-330; can 66 x 122; fork 190-210, table knife 220-240; book 110 x 180 to 150 x 230;
+phone 145-165 x 70-78 x 7.5-9 mm; laptop 300-360 x 200-250 x 15-25 mm; keys 19 mm apart.
+PEOPLE: adults 1.51-1.88 (5th-95th percentile), eyes 0.12 below the top of the head, shoulders 0.40-0.50; hand 0.17-0.21
+long (about 0.8 of the head height, as long as the face); seat height is set by the knee-pit height 0.36-0.50.
+VEHICLES: compact car 3.9-4.3 long, 1.70-1.80 wide, 1.4-1.5 high, wheelbase 2.5-2.65, clearance 0.13-0.17; sedan 4.6-4.9;
+SUV 4.6-5.0 x 1.85-2.0 x 1.65-1.80; passenger tyres 0.62-0.70 across (SUV 0.75-0.80), 185-255 mm wide; car panel gaps
+about 3-5 mm; bicycle wheels about 0.68-0.70.
+HARDWARE (ISO): socket cap screw heads M3 5.5 mm, M4 7, M5 8.5, M6 10, M8 13, M10 16 (head height = the size);
+hex bolts across flats M6 10, M8 13, M10 16, M12 18; nuts about 0.85-0.9 x the size thick; washers 2 x the size across;
+rivets 2.4-6.4 mm with heads twice that; screws 40-100 mm apart along a seam; hinges 89-102 mm tall, 2 per door up to
+1 m, 3 up to 2 m.
+WALLS AND SHEETS: moulded plastic 1.5-3 mm (thin packaging 0.8-1.2, outdoor 4), ribs 40-60% of the wall, draft 0.5-2
+degrees; sheet metal 0.5-3 mm, inside bend radius about 1x the thickness, holes at least 2.5x the thickness plus the
+bend radius from a bend; glass 3-12 mm (windows 4-6, tabletops 8-12, glassware 1.5-3); wood panels 12-25 (back panels
+3-6); upholstery fabric 0.5-1.5, leather 1-2.
+EDGES: moulded plastic outside corners 0.5-3 mm; machined metal 0.2-1 mm; cast metal 1-3; sheet metal outside radius =
+inside + thickness; wood 1-3 (eased edges 2-6); stone and concrete 3-10; glass 0.5-1.
+GAPS: electronics seams 0.2-0.5 mm; moulded parts 0.3-1.0; cabinet doors 2-3 mm; tile grout 2-4 mm.
+GAME KITS: a 1, 2 or 4 m grid (pieces whole multiples of it, pivots on a corner), about 80% of a texture for tiling
+surfaces and 20% for trims, even texel density (512 px/m props, 1024 hero).""",
+    "delivery": """DELIVERING AN ASSET (delivery_check finds what a buyer, a rigger or an engine trips over)
+- Units metric, unit scale 1; scale and rotation applied (apply_transforms) before bevels, UVs and export; no negative
+  scale (it flips normals in engines).
+- Names say what parts are (Body, Lid, Handle_L), with suffixes engines read: _LOD0/_LOD1, UCX_<name>_00 for collision.
+- Origin at the bottom centre for props (they drop onto the floor), at the hinge or axle for moving parts.
+- Modifier order: booleans, bevel (angle-limited, 2-3 segments, harden normals), mirror and array, subdivision,
+  triangulate, smooth by angle, weighted normals last (clean_stack sets this up).
+- Shading: flat faces must shade flat. Plain smooth shading on a hard-surface mesh smears dark gradients across panels:
+  use smooth by angle (about 30 degrees) with weighted normals, or support loops.
+- Geometry: closed where it should be, no loose vertices, no hidden inner faces, no duplicate vertices (merge by distance
+  about 0.0001 m), no faces smaller than they can be seen.
+- Budgets (triangles): small props 0.5-3k, hero props 5-20k, vehicles 10-50k, PC characters 20-80k, mobile far less
+  (and under 65,535 vertices per mesh). LODs at about 50%, 25% and 10% (lod_generate); keep the silhouette edges.
+- Collision: a few convex hulls (collision_generate), boxes for crates, never the render mesh.
+- UVs: no overlap unless mirrored on purpose, inside 0-1, stretch under about 15%, seams on hard edges and hidden
+  sides, padding 4 px at 512, 8 at 1K, 8-16 at 2K, 16-32 at 4K; colour maps sRGB, all data maps Non-Color.
+- Textures saved next to the file (texture_save) or packed; no missing images.
+- Export: export_model glb for the web and most engines, fbx for Unreal and Unity rigs; check the file in a viewer.
+- Name the destination first; it decides what good means. Games want the triangle budget, UVs, LODs and a rig; film
+  wants deformation, subdivision and clean UVs; web and AR want a small file, one material and real scale; printing wants
+  a closed solid (guide topic=printing).
+- Budgets are per frame, not per asset: Unreal mobile 500k triangles and 700 draw calls per view; Quest 2 0.75-1M
+  triangles and 80-200 draw calls; Quest 3 1.3-1.8M and 200-300; PC VR 1-2M and 500-1000. Per asset (PC / mobile): hero
+  character 30-100k / 10-30k, supporting 15-40k / 5-10k, small prop 500-5000 / 100-1000, medium prop 2-15k / 300-3000,
+  large prop or vehicle 10-50k / 2-15k. Halve per LOD (100, 50, 20-25, 10%; switch at about 75, 50, 25% screen size).
+  Spend triangles on the silhouette; count after triangulation (hard edges and UV seams split vertices).
+- Draw calls cost more than triangles: aim for one material per asset (a trim sheet or atlas for many surfaces), merge
+  parts that share a material and do not move separately, one tinted material instead of colour variants.
+- Textures: colour maps sRGB, every data map (roughness, metallic, normal, height, masks, AO) Non-Color. Power-of-two
+  sizes so mipmaps exist. Pack occlusion, roughness and metallic into one ORM map. A 2K map costs about 21 MB raw with
+  mips, about 5 MB as BC7; texture memory runs out before triangles. Normal maps: tangent space, OpenGL green-up for
+  glTF and Blender (flip green for DirectX engines), baked from the same normals the engine uses; every hard edge needs a
+  UV seam or the bake shows black lines.
+- Texel density even across the asset: first person 1024 px/m, third person 512, top down 256; 512 is a good minimum
+  for props.
+- Web and AR (glTF/GLB, metres, Y up, triangles only): under 100k triangles (30-50k ideal), at most 10 materials, 2048
+  px textures, one UV map, 4 bone weights, about 10 MB for Scene Viewer; Apple Quick Look under 100k vertices, 200
+  parts, 25 MB. Web hero assets aim for 2-5 MB: Draco or Meshopt for geometry, KTX2 for textures. Do not bake a ground
+  shadow; the viewer draws its own.
+- Axes: Blender is Z up, -Y forward, right-handed; glTF Y up; Unreal Z up, left-handed, 1 unit = 1 cm; Unity Y up,
+  left-handed, 1 unit = 1 m. Let the exporter convert; never pre-rotate meshes.
+- Pivots: props bottom centre on the ground, characters between the feet, vehicles centre of the wheelbase at the
+  ground, wall-mounted things on the back face at the mount point, moving parts at the hinge.
+- Names: letters, digits and underscores only, one pattern for the whole set (SM_ static mesh, SK_ skeletal, M_
+  material, T_ texture in Unreal); no leftover hidden meshes, cameras or empties in the export; one asset per file.
+- Collision: boxes, spheres and capsules first, convex hulls for most props (Unreal UCX_/UBX_/USP_, hull vertices 16;
+  Unity convex colliders at most 255 triangles), a triangle mesh only for static level geometry.
+- Package: the .blend with textures packed, the exports, the maps named by type, LODs and collision, a one-line asset
+  card (units, triangles, materials, textures, LODs) and preview images: beauty, clay, silhouette, wireframe, UVs.
+- Presentation for a store or portfolio: beauty, clay, wireframe, texture flats, a close-up, a scale reference and a
+  turntable (breakdown_sheet, turntable), with the triangle count and texture sizes stated.""",
+})
 
 @tool("guide")
 def guide(a):

@@ -89,6 +89,92 @@ Full lists with evidence are in `benchmark/scores.json` under each run's `checkl
 5. A quad retopology helper (remesh to a target face count with a silhouette check).
 6. Per-loop benchmark rounds, which this pass did not do.
 
+## 0.13.0: craft checks
+
+No builder benchmark was rerun for this release. What was measured:
+
+**Kits under `craft_review`** (the new rubric, 0-100; the tool's own scores, not an outside review). Each kit is
+built with its defaults and reviewed with its category.
+
+| Kit | Before | After | Medium findings before | after |
+|---|---|---|---|---|
+| Radio (housing, grille, knob, handle) | 96 | 99 | 2 | 0 |
+| Car (sedan) | 89 | 94 | 2 | 0 |
+| Person | 98 | 98 | 0 | 0 |
+| Creature | 94 | 98 | 2 | 0 |
+| Barrel | 87 | 97 | 5 | 0 |
+| Table | 89 | 98 | 5 | 0 |
+| Bookcase | 91 | 95 | 2 | 0 |
+| Crate | 99 | 99 | 0 | 0 |
+
+15 of the 18 medium findings were real and fixed in the kits:
+- sharp edges on trims, legs, mouldings, books, staves and hoops;
+- smeared shading on knobs and car details;
+- single-sheet car glass;
+- the barrel's core cutting through its staves;
+- dark iron with no real metal in it;
+- trim and core colours darker than any real material.
+
+3 were false alarms, fixed in the checks: a one-wood table counted as "one tone", a one-colour creature the same, and
+rounded feet not counted as touching the ground. A test now keeps the radio and barrel kits free of high and medium
+findings.
+
+**What the checks get right in the tests:**
+- a chair modelled in centimetres;
+- a mug three times too big with a 2 mm handle;
+- stairs with a 25 cm riser;
+- coin-sized screws;
+- a single-sided shell;
+- a top-heavy column;
+- a short leg;
+- a sphere blob against a figure with limbs;
+- two neighbouring parts in one value;
+- a smooth-shaded panel;
+- an 18 mm lens on a product close-up;
+- tube legs.
+
+Toys, single-wood furniture, curved smooth surfaces and hanging objects are left alone.
+
+**Running the new destination checks on the kits** found two kit faults, both fixed:
+- **The car was 454k triangles**, almost all in the door shut lines: a thin strip's grid was sized by its width, so
+  it ran hundreds of rows tall. It is now about 64k and looks the same. That is still above the 10-50k usual for a
+  game vehicle, so `delivery_check target=game` reports it (low); the windows are most of it, and a coarser window
+  grid made the glass rims paper-thin, so they stay as they are. The body also had 85 concave five-sided faces (each
+  engine triangulates those its own way); they are now split into triangles. The concave test ignores corners that
+  turn in by less than 5 degrees, which had flagged 41 harmless ones.
+- **Stylised character joints sat outside the limbs.** Elbows, wrists and ankles were 3-11 cm from the limb's middle,
+  because the body is merged and smoothed after the joints are placed. They are now centred in the limb as built. The
+  skin also had up to 7 influences per vertex and 60-170 vertices following a bone on the other side; it now keeps 4
+  with none crossing. Both rigged characters pass `rig_check` with no findings, and the walk cycle still deforms
+  cleanly.
+
+`print_check` reports what a render model would need before printing: on a 10 cm barrel the hoops are 0.14 mm
+thick and the staves overlap; the radio's trim is an open frame. That is correct, and the kits stay render models.
+`print_check` and `rig_check` also flag, in the tests: an open sheet, a 0.3 mm wall, a sealed cavity with no escape
+hole for SLA, a T-shape that needs support upright but not upside down (and not on SLS), vertices with no weight,
+weights that do not sum to 1, a straight IK chain and joints placed beside the mesh. `delivery_check` flags a
+roughness map read as colour and a 300 px texture.
+
+**Game pipeline checks.** In the tests, `uv_check` finds:
+- a missing UV map;
+- faces stacked on one island;
+- one island at a third of the density;
+- a face squeezed to a point;
+- islands packed closer than the padding asked for;
+- a baked texture whose gutter is black instead of dilated.
+
+`delivery_check engine=unity` finds a collision copy as dense as the render mesh, a hull over Unity's 255 triangles
+and a LOD with a moved origin. `engine=unreal` finds missing SM_ prefixes and an OpenGL normal map. The texture memory
+of a 2K colour map plus a 2K normal map comes out at 8.0 MB (BC1 and BC5 with mips), as the formats give.
+
+Measuring `auto_uv` with `uv_check` showed it did not leave the padding it promised: Blender's unwrap scales its
+margin, giving 4-5 px between islands on a cube and a sphere where 8 were asked, and 15 px on a wheel. Islands are
+now packed again with an exact margin, and the cube and the sphere hold the full 8 px. The wheel still fills only
+about 30% of its texture: smart projection cuts it into 510 islands, and `uv_check` says so. The cost is time: `auto_uv` on the sedan's seven meshes went from 6 to 31 seconds.
+
+**Not measured:** whether a builder that runs `craft_review` produces better models than one that does not. That
+needs the benchmark, which was not rerun.
+
 ## 0.12.0: modelling from photos taken at an angle
 
 **Briefs.** Four new briefs in `benchmark/briefs_photo/` (kettle, watering can, spray bottle, bar stool), each one

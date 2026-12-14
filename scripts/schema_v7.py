@@ -73,7 +73,7 @@ TOOLS = [
             "frame_color": V3("Frame colour (sRGB)."),
             "slat_preset": look("bakelite", "Look of the slats, bars or plate."),
             "slat_color": V3("Slat colour (sRGB)."),
-            "backing_color": V3("Colour behind the openings.", [0.03, 0.03, 0.03]),
+            "backing_color": V3("Colour behind the openings.", [0.13, 0.13, 0.13]),
         }, **MOUNT),
         "required": ["size"],
         "returns": "{object, style, count, dimensions, placement, center}",
@@ -258,7 +258,7 @@ def main(extra=(), patches=()):
 if __name__ == "__main__":
     import importlib.util
     extra, patches = [], []
-    for mod in ("schema_v7_more", "schema_v8", "schema_v9_nature", "schema_v9_trees", "schema_v9_built", "schema_v9_wear", "schema_v9_audit", "schema_v12_ref",
+    for mod in ("schema_v7_more", "schema_v8", "schema_v9_nature", "schema_v9_trees", "schema_v9_built", "schema_v9_wear", "schema_v9_audit", "schema_v12_ref", "schema_v13_craft",
                 "schema_real"):
         p = os.path.join(os.path.dirname(__file__), mod + ".py")
         if os.path.isfile(p):

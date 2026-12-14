@@ -186,7 +186,7 @@ def create_vehicle(a):
     # materials and windows on the body itself
     paint = geo.material(name + "_Paint", a["paint_preset"], a.get("color") or (0.72, 0.06, 0.05), L)
     glass = geo.material(name + "_Glass", "glass", a.get("glass_color") or (0.04, 0.05, 0.06), L)
-    trim = geo.flat_material(name + "_Trim", (0.035, 0.035, 0.04), 0.55)
+    trim = geo.flat_material(name + "_Trim", (0.13, 0.13, 0.14), 0.55)      # black plastic trim is about sRGB 35, not 9
     body.data.materials.append(paint)
     for p in body.data.polygons:
         p.use_smooth = True
@@ -217,7 +217,7 @@ def create_vehicle(a):
     fz = top_at(0.03)
     hl_z = min(belt - H * 0.08, fz - H * 0.07)
 
-    def panel(side, u_x, z, w, h, mat, r=0.02, off=0.004, thick=0.006):
+    def panel(side, u_x, z, w, h, mat, r=0.02, off=0.004, thick=0.006, res=16):
         n = geo.SIDES[side]
         y_edge = (-L / 2 - 1) if side == "front" else (L / 2 + 1)
         if side in ("front", "back"):
@@ -227,7 +227,7 @@ def create_vehicle(a):
             p = Vector(((-W if side == "left" else W), u_x, z)) + base
             m = Matrix.Translation(p) @ geo.frame_from_normal(n).to_4x4()
         from .tools_kits import conform_panel
-        conform_panel(bvh, m, geo.rounded_rect(w, h, r, 4), off, 16, thick, mat, bm=details)
+        conform_panel(bvh, m, geo.rounded_rect(w, h, r, 4), off, res, thick, mat, bm=details)
 
     # windows: clean outlines laid 3 mm proud of the body, following its curves
     glass_bm = bmesh.new()
@@ -240,7 +240,7 @@ def create_vehicle(a):
         k = max(0.0, min(1.0, (z - belt) / max(1e-6, zt - belt)))
         return half_w(t) * (1.0 - tumble * k ** 1.3)
 
-    def lay(world_pts, normal, res=56):
+    def lay(world_pts, normal, res=48):
         c = sum(world_pts, Vector()) / len(world_pts)
         fr = Matrix.Translation(c) @ geo.frame_from_normal(normal).to_4x4()
         inv = fr.inverted()
@@ -248,7 +248,8 @@ def create_vehicle(a):
         area = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
         if area < 0:
             poly.reverse()
-        conform_panel(bvh, fr, poly, max(0.004, H * 0.005), res, 0.0, 0, bm=glass_bm, min_facing=0.4)
+        off = max(0.004, H * 0.005)
+        conform_panel(bvh, fr, poly, off, res, off * 0.6, 0, bm=glass_bm, min_facing=0.4)     # real glass is 4-5 mm thick
 
     def Y(t):
         return -L / 2 + L * t
@@ -305,9 +306,10 @@ def create_vehicle(a):
     for sx in (-1, 1):
         for pane in panes:
             pts = [base + Vector((sx * cab_x(tt_, z), Y(tt_), z)) for tt_, z in pane]
-            lay(pts, Vector((sx, 0, 0)), res=64)
+            lay(pts, Vector((sx, 0, 0)), res=48)
     glass_ob = geo.make_object(name + "_Glass", glass_bm, [glass], (0, 0, 0), smooth_angle=60, collection=coll)
     glass_faces = len(glass_ob.data.polygons)
+    geo.soften(glass_ob, max(0.004, H * 0.005) * 0.1)
     # dark bumpers and side skirts
     for side in ("front", "back"):
         n = geo.SIDES[side]
@@ -335,7 +337,7 @@ def create_vehicle(a):
                 continue
             zt_d = belt + H * 0.01
             zb_d = sill + H * 0.07
-            panel(side, yy, (zt_d + zb_d) / 2, max(0.004, L * 0.0012), zt_d - zb_d, 3, r=0.001, off=0.0015, thick=0.0)
+            panel(side, yy, (zt_d + zb_d) / 2, max(0.004, L * 0.0012), zt_d - zb_d, 3, r=0.001, off=0.0015, thick=0.0, res=40)
     # handles on each door
     door_ts = [(P["ws"][1] + P["rear"][0]) / 2 - 0.03] if P["doors"] == 2 else [P["ws"][1] + 0.12, (P["ws"][1] + P["rear"][0]) / 2 + 0.1]
     for side in ("left", "right"):
@@ -372,8 +374,10 @@ def create_vehicle(a):
              geo.material(name + "_Chrome", "chrome", None, 0.5),
              trim, geo.flat_material(name + "_Plate", (0.92, 0.92, 0.88), 0.4), paint]
     det = geo.make_object(name + "_Details", details, dmats, (0, 0, 0), smooth_angle=45, collection=coll)
+    geo.soften(det, 0.0)          # weighted normals: lamp and bumper faces shade flat
     made.append(det)
     made.append(glass_ob)
+    geo.triangulate_concave(body)
     for o in made[1:]:
         if coll and o.name not in coll.objects:
             for uc in list(o.users_collection):

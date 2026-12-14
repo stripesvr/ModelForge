@@ -977,7 +977,9 @@ def finalize_asset(a):
     audit_names = [o.name for o in objs]
     if a.get("audits", True):
         # the checks a senior artist runs before signing off, whether or not the build was staged
-        runs = [("bevel_audit", {}), ("material_audit", {}), ("detail_hierarchy", {}), ("part_read_check", {})]
+        runs = [("bevel_audit", {}), ("material_audit", {}), ("detail_hierarchy", {}), ("part_read_check", {}),
+                # 0.13.0: what real objects never do - a unit mix-up, falling over, walls with no back
+                ("scale_check", {}), ("stability_check", {}), ("thickness_check", {"samples": 120})]
         if bpy.context.scene.camera:
             runs.append(("render_audit", {"max_size": 360}))
         for tool_name, extra in runs:

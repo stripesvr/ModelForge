@@ -3,7 +3,7 @@
 bl_info = {
     "name": "ModelForge MCP",
     "author": "ModelForge",
-    "version": (0, 12, 0),
+    "version": (0, 13, 0),
     "blender": (4, 2, 0),
     "location": "3D View > Sidebar > ModelForge",
     "description": "Typed modeling, sculpting and inspection tools for Claude over MCP",
@@ -21,7 +21,7 @@ _TOOL_MODULES = ("checkpoints", "tools_inspect", "tools_objects", "tools_edit", 
                  "tools_surface", "tools_sculpt", "tools_eye", "tools_io", "tools_texture", "tools_general",
                  "tools_scene", "tools_anim", "tools_quality", "tools_pbr", "tools_editors", "tools_craft", "tools_shape", "tools_looks", "tools_kits", "tools_vehicle", "tools_beings", "tools_critic",
                  "tools_analysis", "tools_shaping", "tools_stages",
-                 "tools_nature", "tools_trees", "tools_built", "tools_wear", "tools_audit", "tools_photo")
+                 "tools_nature", "tools_trees", "tools_built", "tools_wear", "tools_audit", "tools_photo", "tools_judge", "tools_present", "tools_ready", "tools_game")
 
 
 def _load_modules():

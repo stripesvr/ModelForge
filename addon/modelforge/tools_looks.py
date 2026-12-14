@@ -21,7 +21,7 @@ PRESETS = {
     "brushed_metal": ((0.72, 0.72, 0.74), "metal with fine brushing lines"),
     "worn_metal": ((0.36, 0.35, 0.34), "dark iron or steel with patchy wear"),
     "brass": ((0.86, 0.66, 0.30), "warm yellow metal, slightly tarnished"),
-    "rubber": ((0.035, 0.035, 0.035), "matte black rubber"),
+    "rubber": ((0.17, 0.17, 0.17), "matte black rubber"),        # real black rubber is about sRGB 40-55, not 0
     "plastic": ((0.80, 0.80, 0.78), "smooth moulded plastic"),
     "bakelite": ((0.20, 0.10, 0.05), "dark glossy vintage plastic with faint marbling"),
     "glass": ((0.05, 0.08, 0.10), "dark tinted glass, glossy, as in car windows"),
@@ -258,7 +258,14 @@ def _build(mat, preset, col, f, axis, bump, rough_add, imperfections=1.0):
             v = g.coords((f * 9,) * 3)
             n = g.noise(v, detail=8, rough=0.65, distortion=0.6)
             tint = (0.42, 0.24, 0.13) if preset == "worn_metal" else (0.45, 0.33, 0.14)
-            g.link(g.ramp(n, [(0.30, core.to_linear(list(tint) + [1.0])), (0.46, _shade(col, 0.8)), (0.62, _shade(col, 1.0)), (0.8, _shade(col, 1.2))]), b.inputs["Base Color"])
+            if preset == "worn_metal":
+                # dark iron is a dark oxide (a non-metal) over bright steel; wear shows the steel (real metal reflects sRGB 180+)
+                bare = [max(0.72, v) for v in list(col)[:3]]
+                g.link(g.ramp(n, [(0.30, core.to_linear(list(tint) + [1.0])), (0.46, _shade(col, 0.8)), (0.6, _shade(col, 1.0)),
+                                  (0.68, _shade(bare, 1.0))]), b.inputs["Base Color"])
+                g.link(g.ramp(n, [(0.6, (0.0, 0.0, 0.0, 1.0)), (0.68, (1.0, 1.0, 1.0, 1.0))]), b.inputs["Metallic"])
+            else:
+                g.link(g.ramp(n, [(0.30, core.to_linear(list(tint) + [1.0])), (0.46, _shade(col, 0.8)), (0.62, _shade(col, 1.0)), (0.8, _shade(col, 1.2))]), b.inputs["Base Color"])
             g.link(g.remap(n, rough(0.62), rough(0.30)), b.inputs["Roughness"])
             g.bump(n, 0.25 * bump, 0.004 / max(f, 1e-6) * 0.3)
     elif preset == "rubber":
@@ -493,7 +500,7 @@ def create_wheel(a):
     ob.location = a["location"]
     f = 1.0 / (2 * R)
     names = []
-    for suffix, preset, col in (("Tyre", "rubber", None), ("Rim", a["rim_material"], a.get("rim_color")), ("Dark", "rubber", (0.02, 0.02, 0.02))):
+    for suffix, preset, col in (("Tyre", "rubber", None), ("Rim", a["rim_material"], a.get("rim_color")), ("Dark", "rubber", (0.12, 0.12, 0.12))):
         name = "%s_%s" % (a["material_prefix"], suffix)
         mat = bpy.data.materials.get(name)
         if mat is None:

@@ -917,9 +917,12 @@ def create_character(a):
             bone("thigh.%s" % side, M(hip), M(kn), "hips")
             bone("shin.%s" % side, M(kn), M(an), "thigh.%s" % side)
             bone("foot.%s" % side, M(an), (sx * an.x, an.y - footL * 0.75, ankle * 0.5), "shin.%s" % side)
+        centre_joints(ob, B, ("forearm", "hand", "shin", "foot"))
         rr = run_tool("armature_create", {"name": name + "_Rig", "bones": B})
         arm = bpy.data.objects[rr["object"]]
         bind = run_tool("armature_bind", {"object": ob.name, "armature": arm.name, "method": "smooth"})
+        from .tools_ready import fix_skin
+        fix_skin(ob, arm, 4)                        # 4 influences, no cross-side weights: what glTF and engines keep
         for x in made[1:]:
             if x.type == "MESH":
                 rigid_skin(x, arm, "head")
@@ -1122,3 +1125,70 @@ def create_creature(a):
                        "'coat' colour attribute (texture_bake turns them into an image for export). The tail is part of the "
                        "skin and adds to the length.")
     return out
+
+
+def _section_mid(bvh, p, axis, reach):
+    """Middle of the solid interval of the mesh that contains p (or is nearest to it) along one axis."""
+    from mathutils import Vector
+    d = Vector(axis)
+    start = p - d * reach
+    hits, o, travelled = [], start.copy(), 0.0
+    while travelled < 2 * reach and len(hits) < 24:
+        loc, nrm, _, dist = bvh.ray_cast(o, d, 2 * reach - travelled)
+        if loc is None:
+            break
+        hits.append(((loc - start).dot(d), nrm.dot(d) < 0))      # True = entering the solid
+        travelled += dist + 1e-5
+        o = loc + d * 1e-5
+    spans, enter = [], None
+    for t, entering in hits:
+        if entering:
+            enter = t
+        elif enter is not None:
+            spans.append((enter, t))
+            enter = None
+    if not spans:
+        return None
+    tp = reach
+    best = min(spans, key=lambda sp: 0 if sp[0] <= tp <= sp[1] else min(abs(sp[0] - tp), abs(sp[1] - tp)))
+    if not (best[0] <= tp <= best[1]) and min(abs(best[0] - tp), abs(best[1] - tp)) > reach * 0.5:
+        return None
+    return start + d * ((best[0] + best[1]) / 2)
+
+
+def centre_joints(ob, B, names):
+    """Move limb joints to the middle of the limb's cross-section (left-right, then front-back), so each bends around
+    its real centre. The body is built from capsules and then merged and smoothed, which moves its surface away from the
+    lines the capsules were placed on; a joint left on the old line can end up at the skin or outside it."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    bvh = BVHTree.FromObject(ob, dg)
+    if bvh is None:
+        return 0
+    byname = {b["name"]: b for b in B}
+    moved = 0
+    for b in B:
+        if b["name"].split(".")[0] not in names or not b.get("parent"):
+            continue
+        par = byname.get(b["parent"])
+        h = Vector(b["head"])
+        seg = max(1e-4, (Vector(par["tail"]) - Vector(par["head"])).length) if par else 0.1
+        reach = seg * 0.6
+        inv = ob.matrix_world.inverted()
+        q = inv @ h
+        for axis in ((1, 0, 0), (0, 1, 0)):
+            m = _section_mid(bvh, q, axis, reach)
+            if m is not None:
+                q = m
+        new = ob.matrix_world @ q
+        delta = new - h
+        if delta.length < 1e-5 or delta.length > seg * 0.5:
+            continue
+        b["head"] = list(new)
+        if par and (Vector(par["tail"]) - h).length < 1e-5:
+            par["tail"] = list(new)
+        if b["name"].split(".")[0] == "hand":
+            b["tail"] = list(Vector(b["tail"]) + delta)
+        moved += 1
+    return moved

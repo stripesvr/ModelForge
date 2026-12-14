@@ -77,6 +77,7 @@ def create_housing(a):
                     bm.faces.new(q)
         geo.transform(bm, tr.verts, Matrix.Translation((0, -d / 2 * (1 - a["taper"] * 0.5) + 0.0005, fh + h / 2)))
         trim = geo.make_object(name + "_Trim", bm, [geo.material(name + "_Trim", a["trim_preset"], None, w)], base, collection=coll)
+        geo.soften(trim, t * 0.12)
         made.append(trim)
     if feet:
         bm = bmesh.new()
@@ -240,6 +241,7 @@ def create_knob(a):
                  geo.flat_material(name + "_Needle", (0.75, 0.08, 0.04), 0.4),
                  geo.material(name + "_Glass", "clear_glass", None, R * 2)]
     ob = geo.make_object(name, bm, mats, smooth_angle=40)
+    geo.soften(ob, min(R, H) * 0.025)
     if tgt is not None and a["parent"]:
         ob.parent = tgt
         ob.matrix_parent_inverse = tgt.matrix_world.inverted()
@@ -314,8 +316,10 @@ def conform_panel(bvh, frame, poly, offset, res=28, thickness=0.0, mat=0, bm=Non
     xs = [p[0] for p in poly]
     ys = [p[1] for p in poly]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    nx = res
-    ny = max(2, int(round(res * (y1 - y0) / max(1e-9, x1 - x0))))
+    # res cells along the longer side, square cells: a thin tall strip (a shut line) must not become a 1000-row grid
+    long_ = max(1e-9, x1 - x0, y1 - y0)
+    nx = max(2, int(round(res * (x1 - x0) / long_)))
+    ny = max(2, int(round(res * (y1 - y0) / long_)))
     nz = frame.to_3x3() @ Vector((0, 0, 1))
     far = (x1 - x0 + y1 - y0) * 4 + 1.0
 
@@ -527,7 +531,7 @@ def create_container(a):
         for i in range(rings + 1):
             z = H * i / rings
             t = 2 * z / H - 1
-            lathe_prof.append((R * (1 + (bulge - 1) * (1 - t * t)) - R * 0.05, z))
+            lathe_prof.append((R * (1 + (bulge - 1) * (1 - t * t)) - R * 0.08, z))     # just inside the staves
         inset = H * 0.035
         core_prof = [p for p in lathe_prof if inset + H * 0.012 < p[1] < H - inset - H * 0.012]
         geo.lathe(bm, [(0, inset + H * 0.012)] + core_prof + [(0, H - inset - H * 0.012)], 48, mat=3, cap=False)
@@ -545,7 +549,8 @@ def create_container(a):
         bm_w = bm
         wood = [geo.material("%s_Wood%d" % (name, i), "wood", [max(0, min(1, c * f)) for c in (a.get("color") or (0.42, 0.25, 0.12))], H)
                 for i, f in enumerate((1.0, 0.86, 1.1))]
-        staves = geo.make_object(name, bm_w, wood + [geo.flat_material(name + "_Core", (0.08, 0.05, 0.03), 0.9)], base, collection=coll)
+        staves = geo.make_object(name, bm_w, wood + [geo.flat_material(name + "_Core", (0.17, 0.11, 0.07), 0.9)], base, collection=coll)
+        geo.soften(staves, R * 0.004)
         made.append(staves)
         # hoops: raised metal bands following the bulge
         bm = bmesh.new()
@@ -570,6 +575,7 @@ def create_container(a):
                 geo.lathe(bm, [(0, 0), (bw * 0.12, 0), (bw * 0.1, bw * 0.06), (0, bw * 0.08)], 8, mat=0,
                           m=Matrix.Translation((r * math.cos(th), r * math.sin(th), H * zf)) @ geo.frame_from_normal((math.cos(th), math.sin(th), 0)).to_4x4())
         hoop = geo.make_object(name + "_Hoops", bm, [geo.material(name + "_Metal", a["metal_preset"], a.get("metal_color"), H)], base, collection=coll)
+        geo.soften(hoop, R * 0.0015)
         made.append(hoop)
     elif kind == "crate":
         W = R * 2
@@ -732,8 +738,9 @@ def create_furniture(a):
                 # a square tapered leg: lathe with 4 sides, turned 45 degrees
                 geo.lathe(bm, prof, 4, mat=0, m=Matrix.Rotation(math.pi / 4, 4, "Z"))
                 mat = geo.material("%s_Wood_Z" % name, "wood", wood_col, GRAIN, axis="z")
-                made.append(geo.make_object("%s_Leg_%s%s" % (name, "L" if sx < 0 else "R", "F" if sy < 0 else "B"), bm, [mat],
-                                            base + Vector((sx * (W / 2 - leg * 0.9), sy * (D / 2 - leg * 0.9), 0)), collection=coll))
+                made.append(geo.soften(geo.make_object("%s_Leg_%s%s" % (name, "L" if sx < 0 else "R", "F" if sy < 0 else "B"), bm, [mat],
+                                            base + Vector((sx * (W / 2 - leg * 0.9), sy * (D / 2 - leg * 0.9), 0)), collection=coll),
+                                            min(0.002, leg * 0.04)))
         for sy in (-1, 1):
             board("Apron_%s" % ("F" if sy < 0 else "B"), (W - leg * 2.6, t * 0.9, apron), (0, sy * (D / 2 - leg * 0.9), Hh - top_t - apron / 2))
         for sx in (-1, 1):
@@ -754,7 +761,7 @@ def create_furniture(a):
             # a small step moulding on the plinth
             bm = bmesh.new()
             _moulding(bm, W, D, plinth - 0.002, min(0.03, plinth * 0.35), min(0.012, t * 0.6), [(0, 0), (0.6, 0), (1.0, 0.4), (1.0, 0.7), (0.4, 1.0), (0, 1.0)], 0)
-            made.append(geo.make_object(name + "_PlinthMoulding", bm, [geo.material("%s_Wood_X" % name, "wood", wood_col, GRAIN, axis="x")], base, collection=coll))
+            made.append(geo.soften(geo.make_object(name + "_PlinthMoulding", bm, [geo.material("%s_Wood_X" % name, "wood", wood_col, GRAIN, axis="x")], base, collection=coll), eb))
         n_sh = a["shelves"]
         clear = body_top - t - plinth - t
         gaps = n_sh + 1 if kind == "bookcase" else n_sh + 1
@@ -769,7 +776,7 @@ def create_furniture(a):
             bm = bmesh.new()
             prof = _CROWNS[a["crown"]]
             _moulding(bm, W, D, body_top, crown_h, a.get("crown_depth") or crown_h * 0.9, prof, 0)
-            made.append(geo.make_object(name + "_Crown", bm, [geo.material("%s_Wood_X" % name, "wood", wood_col, GRAIN, axis="x")], base, collection=coll))
+            made.append(geo.soften(geo.make_object(name + "_Crown", bm, [geo.material("%s_Wood_X" % name, "wood", wood_col, GRAIN, axis="x")], base, collection=coll), eb))
             od = (a.get("crown_depth") or crown_h * 0.9) * max(o for o, h in prof if h >= 0.999)
             ct = min(0.012, crown_h * 0.25)
             # 1 mm proud of the moulding on every side and 0.4 mm above it, so no face of the two lies in the same plane
@@ -784,7 +791,7 @@ def create_furniture(a):
             mats = [geo.material("%s_Book%d" % (name, i), "fabric" if i % 3 else "leather", c, 0.3) for i, c in enumerate(_BOOK_COLOURS)]
             mats.append(geo.material(name + "_Pages", "paper", (0.9, 0.86, 0.74), 0.3))
             if bm.verts:
-                made.append(geo.make_object(name + "_Books", bm, mats, base, collection=coll))
+                made.append(geo.soften(geo.make_object(name + "_Books", bm, mats, base, collection=coll), 0.0008))
             else:
                 bm.free()
         if kind in ("cupboard", "drawers"):

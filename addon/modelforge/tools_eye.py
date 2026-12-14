@@ -320,7 +320,8 @@ def _override_material(mode):
 
 
 def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs=None, isolate=False,
-                   perspective_lens=None, clip_end=1000.0, poses=None, shift=None):
+                   perspective_lens=None, clip_end=1000.0, poses=None, shift=None, extra_objects=None, world_override=None,
+                   scene_lights=True):
     """Render through a throwaway scene so the user's scene settings are never touched."""
     core.ensure_object_mode()
     src = core.scene()
@@ -348,7 +349,10 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
         has_light = False
         for o in pool:
             temp.collection.objects.link(o)
-        if mode == "shaded":
+        for o in extra_objects or []:          # lights, calibration balls or a floor the caller made for this render only
+            temp.collection.objects.link(o)
+            has_light = has_light or o.type == "LIGHT"
+        if mode == "shaded" and scene_lights:
             for o in core.scene_objects():
                 if o.type == "LIGHT" and not o.hide_render:
                     temp.collection.objects.link(o)
@@ -374,7 +378,7 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
         world = bpy.data.worlds.new("mf_tmp_world")
         made.append(world)
         world.color = (0.05, 0.05, 0.055)
-        temp.world = world
+        temp.world = world_override or world
         r = temp.render
         r.resolution_x, r.resolution_y, r.resolution_percentage = int(res[0]), int(res[1]), 100
         r.film_transparent = mode in ("silhouette", "albedo", "ids")
@@ -445,7 +449,7 @@ def render_to_file(path, cam_matrix, ortho_scale, res, mode, engine="auto", objs
                         mat = _override_material(mode)
                         cleanup.append(mat)
                         vl.material_override = mat
-                    if mode in ("clay", "shaded") and not has_light:
+                    if mode in ("clay", "shaded") and not has_light and world_override is None:
                         world.color = (0.35, 0.35, 0.37)
                         try:
                             world.use_nodes = True

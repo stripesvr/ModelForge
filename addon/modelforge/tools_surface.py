@@ -60,6 +60,14 @@ def uv_unwrap(a):
             bpy.ops.uv.cylinder_project(direction="ALIGN_TO_OBJECT", scale_to_bounds=True)
         else:
             bpy.ops.uv.sphere_project(direction="ALIGN_TO_OBJECT", scale_to_bounds=True)
+        if method in ("smart_project", "angle_based", "conformal") and a["island_margin"] > 0:
+            # the unwrap operators scale their margin down; pack again with the margin as an exact share of the texture,
+            # so islands really sit the asked number of pixels apart (what mipmaps need)
+            try:
+                bpy.ops.uv.select_all(action="SELECT")
+                bpy.ops.uv.pack_islands(margin_method="FRACTION", margin=a["island_margin"], rotate=False)
+            except (TypeError, RuntimeError):
+                pass
     finally:
         bpy.ops.object.mode_set(mode="OBJECT")
     me = o.data
