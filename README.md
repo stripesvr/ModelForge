@@ -8,11 +8,6 @@ ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can ca
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
-| | |
-|---|---|
-| ![Clown monster, three-quarter view](docs/images/clown.png) | ![Clown monster, front view](docs/images/clown_front.png) |
-
-
 ## Start here
 
 | I want to... | Read |
