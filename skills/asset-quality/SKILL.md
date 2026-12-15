@@ -71,6 +71,15 @@ clips and events the way code will read them and counts the memory. Start a walk
 `skeleton_check` before animating a game rig; `create_vr_avatar` and `vr_check` for VR. Guide topics
 `animation_craft`, `game_animation` and `vr_bodies` hold the numbers.
 
+## 3f. Files, stacks and systems
+Before a .blend travels: `file_check`. Before a long render: `render_plan` (with `estimate=true` for the time). After
+every export: `roundtrip_check`. For a game: `scene_budget` against the platform and `lod_check` on LODs and collision.
+Read modifier stacks with `modifier_audit`, set the bake cage from `bake_check`, check physics with
+`simulation_check`. Rigs: `rig_logic_check`, `action_check`, `joint_check`, `fit_check`; wire wheels, hinges, pistons
+and gears with `mechanism_add`. Levels: `create_wall_kit`, `kit_check`, `level_check`. Looks: `toon_setup`,
+`camera_rig`. Guide topics `pipeline_checks`, `game_budgets`, `modifier_craft`, `levels_and_kits`,
+`rigs_and_mechanisms` and `toon_and_cameras` hold the numbers.
+
 ## 4. Finish
 `finalize_asset`. It applies transforms, cleans the mesh, grounds the model and lists what still blocks it.
 Repeat until `finished` is true, or tell the user exactly what is unmet.

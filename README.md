@@ -4,7 +4,7 @@
 
 **Website with setup steps and benchmarks: https://stripesvr.github.io/ModelForge/**
 
-ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 214 typed
+ModelForge is a Blender add-on plus an MCP server. Claude (or any AI that can call tools) gets 232 typed
 tools to model, texture, sculpt, light, render, animate, rig and simulate in your Blender, with a way to see
 and measure every result.
 
@@ -14,7 +14,7 @@ and measure every result.
 |---|---|
 | Install it and make my first model | **[Tutorial](docs/TUTORIAL.md)** (15 minutes, step by step) |
 | Know what to type to get good results | **[How to prompt](docs/PROMPTING.md)** (requests you can copy) |
-| Look up a tool | [docs/tools.md](docs/tools.md) (all 214, with arguments and examples) |
+| Look up a tool | [docs/tools.md](docs/tools.md) (all 232, with arguments and examples) |
 | Read the methods the AI follows | [docs/guide.md](docs/guide.md) |
 | Use something other than Claude | [docs/other-ai-clients.md](docs/other-ai-clients.md) |
 | Know what does not work yet | [BLOCKERS.md](BLOCKERS.md), [QUALITY.md](QUALITY.md), [COVERAGE.md](COVERAGE.md) |
@@ -63,6 +63,14 @@ AI client  <-- MCP (stdio) -->  modelforge-bridge  <-- TCP 127.0.0.1:9876 + toke
 
 ## What the tools cover
 
+- **Files, renders, budgets, stacks, rigs, kits and looks** (0.17.0): `file_check` audits a .blend before it travels,
+  `render_plan` reads render settings for waste and can estimate the time, `scene_budget` counts triangles, draw calls
+  and texture memory against a platform, and `roundtrip_check` exports, reimports and compares. `modifier_audit` reads
+  modifier stacks and boolean cutters, `bake_check` measures the cage, `lod_check` verifies LODs and collision and
+  `simulation_check` finds physics settings that explode. For rigs: `rig_logic_check`, `action_check`, `joint_check`,
+  `fit_check` and `mechanism_add` (wheels, hinges, pistons, gears with Python-free drivers). For levels:
+  `create_wall_kit`, `kit_check` and `level_check`. For looks: `toon_setup` and `camera_rig`. Six guide topics hold
+  the numbers.
 - **Animation, game systems and VR bodies** (0.16.0): `animation_check` reviews a clip the way a lead does in dailies
   (pops, a loop seam that jumps, linear spacing, dead holds, a stiff torso, no overlap, rotations that spin the long way,
   floating feet, arms with the same-side leg); `animation_budget` is the contract with code (names, events, root motion,
@@ -319,7 +327,7 @@ variable, then PATH, then the usual install folders.
 | Suite | What it covers |
 |---|---|
 | generated files | `docs/tools.md` and the bridge's schema copy match `schema/tools.json` |
-| headless Blender (486 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
+| headless Blender (520 tests) | every geometry, scene, modifier, UV, material, render, reference, photo, comparison and checkpoint tool; golden mesh statistics; golden renders within 2%; known-answer silhouettes (cube, sphere against a disc, vase) |
 | end to end (4 tests) | a scripted MCP client through the real bridge and socket to a background Blender; wrong token; Blender not running; the escape hatch |
 | add-on zip install (2 tests) | installs the zip into an empty Blender user folder, checks the token, takes the sidebar screenshot |
 | native sculpt (8 tests) | Blender's own brushes, dyntopo, multires and viewport capture in a Blender window |

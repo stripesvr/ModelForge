@@ -2,7 +2,7 @@
 
 Generated from `schema/tools.json` (schema version 0.9.0) by `python scripts/build.py`. Do not edit by hand.
 
-214 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
+232 tools. Lengths are meters, angles are degrees, coordinates are world space unless an argument says otherwise.
 
 ## Every response
 
@@ -39,20 +39,22 @@ Tools that render also list the PNG paths in `result.images`; the MCP bridge att
 - **Files**: [`save_blend`](#save_blend), [`export_model`](#export_model), [`render_final`](#render_final), [`import_model`](#import_model), [`lod_generate`](#lod_generate), [`collision_generate`](#collision_generate), [`asset_card`](#asset_card)
 - **Textures**: [`texture_create`](#texture_create), [`material_set_texture`](#material_set_texture), [`material_procedural`](#material_procedural), [`texture_paint`](#texture_paint), [`texture_fill`](#texture_fill), [`texture_project`](#texture_project), [`texture_adjust`](#texture_adjust), [`texture_inspect`](#texture_inspect), [`texture_save`](#texture_save), [`texture_bake`](#texture_bake), [`pbr_generate`](#pbr_generate), [`pbr_create`](#pbr_create), [`texture_height_to_normal`](#texture_height_to_normal), [`pbr_inspect`](#pbr_inspect), [`pbr_export`](#pbr_export), [`blood_paint`](#blood_paint), [`wound_paint`](#wound_paint), [`grime_paint`](#grime_paint)
 - **Video editing**: [`sequence_add`](#sequence_add), [`sequence_edit`](#sequence_edit), [`sequence_info`](#sequence_info)
-- **Animation**: [`fcurve_edit`](#fcurve_edit), [`nla_edit`](#nla_edit), [`frame_set`](#frame_set), [`keyframe_insert`](#keyframe_insert), [`keyframe_delete`](#keyframe_delete), [`animation_info`](#animation_info), [`shape_key`](#shape_key), [`constraint_add`](#constraint_add), [`gait_check`](#gait_check), [`animation_check`](#animation_check), [`animation_budget`](#animation_budget), [`secondary_motion`](#secondary_motion), [`idle_animate`](#idle_animate), [`combat_animate`](#combat_animate)
+- **Animation**: [`fcurve_edit`](#fcurve_edit), [`nla_edit`](#nla_edit), [`frame_set`](#frame_set), [`keyframe_insert`](#keyframe_insert), [`keyframe_delete`](#keyframe_delete), [`animation_info`](#animation_info), [`shape_key`](#shape_key), [`constraint_add`](#constraint_add), [`gait_check`](#gait_check), [`animation_check`](#animation_check), [`animation_budget`](#animation_budget), [`secondary_motion`](#secondary_motion), [`idle_animate`](#idle_animate), [`combat_animate`](#combat_animate), [`rig_logic_check`](#rig_logic_check), [`action_check`](#action_check), [`mechanism_add`](#mechanism_add)
 - **Motion tracking**: [`motion_track`](#motion_track)
 - **Grease pencil**: [`grease_pencil_draw`](#grease_pencil_draw)
-- **Physics**: [`hair_create`](#hair_create), [`fluid_setup`](#fluid_setup), [`physics_add`](#physics_add), [`simulation_run`](#simulation_run)
+- **Physics**: [`hair_create`](#hair_create), [`fluid_setup`](#fluid_setup), [`physics_add`](#physics_add), [`simulation_run`](#simulation_run), [`simulation_check`](#simulation_check)
 - **Add-ons and preferences**: [`addon_manage`](#addon_manage), [`preferences`](#preferences)
 - **Anything else in Blender**: [`blender_search`](#blender_search), [`operator_describe`](#operator_describe), [`operator_call`](#operator_call), [`data_describe`](#data_describe), [`data_get`](#data_get), [`data_set`](#data_set), [`node_edit`](#node_edit), [`node_inspect`](#node_inspect)
-- **Lights, cameras and world**: [`light_create`](#light_create), [`lighting_preset`](#lighting_preset), [`camera_create`](#camera_create), [`world_set`](#world_set), [`render_settings`](#render_settings)
+- **Lights, cameras and world**: [`light_create`](#light_create), [`lighting_preset`](#lighting_preset), [`camera_create`](#camera_create), [`world_set`](#world_set), [`render_settings`](#render_settings), [`camera_rig`](#camera_rig)
 - **Curves and text**: [`curve_create`](#curve_create), [`text_create`](#text_create), [`object_convert`](#object_convert)
 - **Rigging**: [`armature_create`](#armature_create), [`armature_bind`](#armature_bind), [`pose_bone`](#pose_bone), [`vertex_group`](#vertex_group), [`socket_add`](#socket_add), [`pose_test`](#pose_test), [`face_shapes_check`](#face_shapes_check), [`create_vr_avatar`](#create_vr_avatar)
 - **Kits**: [`create_housing`](#create_housing), [`create_grille`](#create_grille), [`create_knob`](#create_knob), [`create_handle`](#create_handle), [`surface_panel`](#surface_panel), [`snap_to_surface`](#snap_to_surface), [`create_container`](#create_container), [`create_furniture`](#create_furniture), [`create_vehicle`](#create_vehicle), [`create_character`](#create_character), [`create_creature`](#create_creature)
 - **Quality**: [`critique`](#critique), [`craft_review`](#craft_review)
 - **Building in stages (start here)**: [`build_stage`](#build_stage)
-- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check), [`part_read_check`](#part_read_check), [`scale_check`](#scale_check), [`thickness_check`](#thickness_check), [`stability_check`](#stability_check), [`silhouette_read`](#silhouette_read), [`palette_check`](#palette_check), [`delivery_check`](#delivery_check), [`shot_check`](#shot_check), [`anatomy_check`](#anatomy_check), [`print_check`](#print_check), [`rig_check`](#rig_check), [`uv_check`](#uv_check), [`figure_check`](#figure_check), [`species_check`](#species_check), [`texture_budget`](#texture_budget), [`texture_review`](#texture_review), [`weapon_check`](#weapon_check), [`vr_check`](#vr_check), [`skeleton_check`](#skeleton_check)
+- **Checks Blender does not have**: [`symmetry_check`](#symmetry_check), [`surface_scan`](#surface_scan), [`edge_analysis`](#edge_analysis), [`repetition_check`](#repetition_check), [`topology_report`](#topology_report), [`material_audit`](#material_audit), [`bevel_audit`](#bevel_audit), [`render_audit`](#render_audit), [`detail_hierarchy`](#detail_hierarchy), [`proportion_check`](#proportion_check), [`part_read_check`](#part_read_check), [`scale_check`](#scale_check), [`thickness_check`](#thickness_check), [`stability_check`](#stability_check), [`silhouette_read`](#silhouette_read), [`palette_check`](#palette_check), [`delivery_check`](#delivery_check), [`shot_check`](#shot_check), [`anatomy_check`](#anatomy_check), [`print_check`](#print_check), [`rig_check`](#rig_check), [`uv_check`](#uv_check), [`figure_check`](#figure_check), [`species_check`](#species_check), [`texture_budget`](#texture_budget), [`texture_review`](#texture_review), [`weapon_check`](#weapon_check), [`vr_check`](#vr_check), [`skeleton_check`](#skeleton_check), [`file_check`](#file_check), [`render_plan`](#render_plan), [`scene_budget`](#scene_budget), [`roundtrip_check`](#roundtrip_check), [`modifier_audit`](#modifier_audit), [`bake_check`](#bake_check), [`lod_check`](#lod_check), [`joint_check`](#joint_check), [`fit_check`](#fit_check), [`kit_check`](#kit_check), [`level_check`](#level_check)
 - **Generators: terrain, rocks, trees, buildings, cables**: [`create_rock`](#create_rock), [`create_terrain`](#create_terrain), [`create_tree`](#create_tree), [`create_building`](#create_building), [`create_cable`](#create_cable)
+- **Modeling**: [`create_wall_kit`](#create_wall_kit)
+- **Materials**: [`toon_setup`](#toon_setup)
 - **Escape hatch**: [`execute_python`](#execute_python)
 
 ## One-call good practice
@@ -292,7 +294,7 @@ Unwrap objects and pack the islands with the right padding for the texture size,
 
 ### walk_cycle
 
-Animate a looping walk in place on a biped armature: contact, down, passing and up poses for both legs, arms swinging opposite the legs, hips bobbing, curves set to repeat. Finds thigh, shin, upper arm, forearm and hips bones by name (.L/.R). Use instead of posing each frame by hand; check the result with animation_contact_sheet. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The upper body moves too (torso): the pelvis turns, tilts and shifts, the chest counters it a frame later and the head steadies after that, so the body overlaps instead of moving as a board. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet).
+Animate a looping walk in place on a biped armature: contact, down, passing and up poses for both legs, arms swinging opposite the legs, hips bobbing, curves set to repeat. Finds thigh, shin, upper arm, forearm and hips bones by name (.L/.R). Use instead of posing each frame by hand; check the result with animation_contact_sheet. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The upper body moves too (torso): the pelvis turns, tilts and shifts, the chest counters it a frame later and the head steadies after that, so the body overlaps instead of moving as a board. The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet). The hips are keyed every frame so the lowest foot stays on the ground (plant_feet).
 
 *changes the scene (checkpointed)*
 
@@ -380,7 +382,7 @@ Keep the user's request as an explicit checklist. action=set first, before model
 
 ### finalize_asset
 
-Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.
+Finish a model: apply rotation and scale, remove loose and duplicate vertices, turn normals outward, sit it on the ground, name parts, then validate and check the requirements. Call when the model looks done and before export_model. finished is false while critical issues or unmet requirements remain; each comes with the call that fixes it. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review. It also runs the 0.13.0 craft checks that catch what real objects never do: a unit mix-up (scale_check), a model that would tip over (stability_check) and single-sided walls (thickness_check). craft_review gives the full graded review.
 
 *changes the scene (checkpointed)*
 
@@ -659,7 +661,7 @@ How to do good work with these tools, written for any AI model: step-by-step wor
 
 | Argument | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities`, `craft`, `game_pipeline`, `printing`, `real_world`, `delivery`, `human_anatomy`, `animals`, `rigging_bodies`, `texturing_craft`, `blood_and_gore`, `weapons`, `animation_craft`, `game_animation`, `vr_bodies`, `realism` |  | `"start"` | Which guide. |
+| `topic` | one of `start`, `kits`, `common_flaws`, `workflow`, `scenes`, `hard_surface_prop`, `vehicle`, `character`, `creature`, `furniture`, `container`, `modeling`, `reference`, `texturing`, `pbr`, `sculpting`, `lighting_rendering`, `animation`, `rigging`, `physics`, `video`, `effects`, `anything_else`, `quality`, `topology`, `pbr_values`, `proportions`, `presentation`, `nature_and_cities`, `craft`, `game_pipeline`, `printing`, `real_world`, `delivery`, `human_anatomy`, `animals`, `rigging_bodies`, `texturing_craft`, `blood_and_gore`, `weapons`, `animation_craft`, `game_animation`, `vr_bodies`, `pipeline_checks`, `game_budgets`, `modifier_craft`, `levels_and_kits`, `rigs_and_mechanisms`, `toon_and_cameras`, `realism` |  | `"start"` | Which guide. |
 
 **Returns:** {topic, text, topics:[names]}
 
@@ -1537,7 +1539,7 @@ Clear, fill or invert the sculpt mask.
 
 ### reference_load
 
-Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.
+Attach a reference image to an orthographic view as an image empty. The image is placed in the view plane with its center at center and its height equal to height meters. right is the side view. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails. For a photograph taken from an angle (a three-quarter view, perspective, a busy background) use photo_load instead. A busy background is cut out by colour inside subject_px; trace it with outline_px when that fails.
 
 *changes the scene (checkpointed)*
 
@@ -1623,7 +1625,7 @@ Inventory of loaded references: view, resolution, world size, whether a clean si
 
 No arguments.
 
-**Returns:** {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
+**Returns:** {references, photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}], photos:[{photo, filepath, image_size, camera_solved, pose, parts}]:[{reference, axis, filepath, image_size, world_size, center, silhouette_extractable, assumption}], missing_views:[names], notes:[text]}
 
 **Example:**
 
@@ -3220,6 +3222,71 @@ Key a melee attack or a hit reaction with game timing. attack: a guard, an antic
 {"tool": "combat_animate", "args": {"armature": "Hero_Rig", "kind": "attack", "weight": "heavy"}}
 ```
 
+### rig_logic_check
+
+Audit a rig's constraints and drivers: invalid constraints and ones with no target, IK with chain length 0 (the spine follows the hand) or 1 on a limb, IK chains with no pole, Child Of with no inverse (the bone jumps), Limit constraints above a constraint that overrides them, tracks before Copy Location, two full-strength copies on one bone, Euler limits past 180 degrees, controls that deform, drivers that are invalid, have empty variables or need Python (they stop when auto-run is off), correctives reading world space or not zero at rest, dependency cycles, and for game targets live constraints on deform bones and drivers an engine will not run.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `armature` | string |  |  | Armature object (or a mesh it deforms). Defaults to the only armature in the scene. |
+| `target` | one of `game`, `film`, `web` |  | `"game"` | Where the work goes: game (an engine), film (rendered frames) or web. |
+
+**Returns:** {armature, constraints, drivers, live_constraints_on_deform, meshes, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "rig_logic_check", "args": {"armature": "Hero_Rig", "target": "game"}}
+```
+
+### action_check
+
+Audit the clips and the NLA as data: channels for bones that no longer exist (a renamed bone stops moving), keys between whole frames, F-curve modifiers that must be baked for an engine, quaternion keys that flip sign (the bone spins the long way), actions with no user and no fake user, game clip lengths against the handbook's set (at 30 fps idle 90-150, walk 30-36, run 20-24, attack 20-40, hit 12-20, death 45-70), one-shots that start or end far from the idle pose, muted tracks, strips outside the range, strips that cut into each other with no blend, Hold extrapolation on later strips, Replace tracks fighting at full influence, and a frame rate unusual for the target.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Animated objects. Defaults to every object with an action or NLA tracks. |
+| `target` | one of `game`, `film`, `web` |  | `"game"` | Where the work goes: game (an engine), film (rendered frames) or web. |
+
+**Returns:** {fps, actions:[{action, curves, frames, length, seconds, fake_user, users, dead_bones, expected_frames, start_end_vs_idle_deg}], nla, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "action_check", "args": {"objects": ["Hero_Rig"], "target": "game"}}
+```
+
+### mechanism_add
+
+Wire a mechanical part so it moves by itself, with drivers that need no Python and limits on the parts: wheel (spins from how far the driver object travels: angle = distance / radius, checked by moving it 1 m and measuring the arc, so wheels never skate), hinge (puts the pivot on a chosen edge and limits rotation to one axis, door 0-110 degrees by default), piston (rod and cylinder each aim at the other with Damped Track), gear (turns opposite to the driving gear at teeth_driver / teeth_this).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `kind` | one of `wheel`, `hinge`, `piston`, `gear` | yes | `"wheel"` | What to build. |
+| `object` | string | yes |  | The part that moves (wheel, door, rod, driven gear). |
+| `driver` | string |  |  | wheel: the body whose travel turns it; piston: the cylinder; gear: the driving gear. |
+| `forward` | one of `X`, `Y`, `Z`, `-X`, `-Y`, `-Z` |  | `"Y"` | wheel: the body's forward axis (prefix - for negative). |
+| `radius` | number |  |  | wheel: rolling radius in metres. Defaults to half the wheel's diameter. |
+| `axis` | one of `X`, `Y`, `Z` |  | `"Z"` | hinge or gear: rotation axis. |
+| `limits` | [number, number] |  |  | hinge: [min, max] degrees. Default [0, 110] (door); a boot 0-90, a bonnet 0-45. |
+| `hinge_side` | one of `origin`, `-X`, `+X`, `-Y`, `+Y`, `-Z`, `+Z` |  | `"-X"` | hinge: the bounding-box side the hinge sits on (origin keeps the current origin). |
+| `track_axis` | one of `TRACK_X`, `TRACK_Y`, `TRACK_Z`, `TRACK_NEGATIVE_X`, `TRACK_NEGATIVE_Y`, `TRACK_NEGATIVE_Z` |  | `"TRACK_Y"` | piston: the axis of each part that points along the piston. |
+| `ratio` | number |  |  | gear: teeth on the driving gear / teeth on this gear. Default 1. |
+
+**Returns:** {kind, object, axis, radius, expression, test_move_m, test_arc_m, skate_percent, limits_deg, pivot, drivers, runs_without_python}
+
+**Example:**
+
+```json
+{"tool": "mechanism_add", "args": {"kind": "wheel", "object": "Wheel_FL", "driver": "Car_Body", "forward": "-Y"}}
+```
+
 ## Motion tracking
 
 ### motion_track
@@ -3382,6 +3449,22 @@ Run the physics simulation from frame_start to frame_end and report where each o
 
 ```json
 {"tool": "simulation_run", "args": {"frame_start": 1, "frame_end": 40}}
+```
+
+### simulation_check
+
+Read the scene's simulations for the settings that make them explode, jitter or tunnel: rigid bodies that overlap at the start frame, Mesh collision shapes on moving bodies, small bodies with the default 0.04 m margin, the default 1 kg on large objects, stacks with fewer than 20 solver iterations, animated passive bodies not marked Animated, few substeps for small fast objects; cloth with quality under 5, no collider in the scene, collision distance outside 2-30 mm, edges too long to fold (2-4 cm for a cape, 10 cm for a flag), an empty pin group, no pre-roll; fluid domains under resolution 64, flows within 2 cells of the wall, oversized domains, gas with no volume material; hair dynamics with no collision on the head.
+
+*read-only*
+
+No arguments.
+
+**Returns:** {rigid_body:{substeps_per_frame, solver_iterations, active, passive}, cloth:[...], fluid:[...], issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "simulation_check", "args": {}}
 ```
 
 ## Add-ons and preferences
@@ -3719,6 +3802,42 @@ Read or change final-render settings. Every argument is optional; the current se
 
 ```json
 {"tool": "render_settings", "args": {"engine": "eevee", "resolution": [640, 360]}}
+```
+
+### camera_rig
+
+Build a camera rig instead of keying the camera: the camera aims at an AIM empty and the move runs on a rig empty, on one axis with ease in and out. Kinds: dolly (tracks sideways), push_in (moves toward the subject), orbit (turns around it), crane (a boom limited to -25..60 degrees), static. handheld adds drift to the aim (0.6 degrees at scale 30 plus 0.15 at scale 6, a different phase per axis); rack_focus moves a FOCUS empty from one object to another over 8-14 frames (never animate the f-stop).
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `kind` | one of `dolly`, `push_in`, `orbit`, `crane`, `static` |  | `"dolly"` | Move. |
+| `name` | string |  | `"ShotCam"` | Prefix for the rig objects. |
+| `subject` | string |  |  | Object to frame and aim at. |
+| `target` | [number, number, number] |  |  | Point to aim at when there is no subject. |
+| `lens` | number |  | `50` | Focal length (mm). |
+| `distance` | number |  |  | Camera distance (m). Defaults from the subject's size and the lens. |
+| `height` | number |  |  | Camera height relative to the aim point (m). Default level with it. |
+| `amount` | number |  |  | Size of the move: metres for dolly and push_in, degrees for orbit and crane. |
+| `frame_start` | integer |  | `null` | First frame of the move. Default scene start. |
+| `frame_end` | integer |  | `null` | Last frame of the move. Default scene end. |
+| `handheld` | number |  | `0` | Handheld drift strength (0 off, 1 the handbook's amount). |
+| `dof` | boolean |  | `false` | Turn on depth of field focused on the subject. |
+| `fstop` | number |  | `2.8` | Aperture for depth of field (portrait 1.4-2.8, product 5.6-8, landscape 11+). |
+| `rack_focus` | boolean |  | `false` | Pull focus from focus_from (or the subject) to focus_to. |
+| `focus_from` | string |  |  | Rack focus start object. |
+| `focus_to` | string |  |  | Rack focus end object. |
+| `rack_frame` | integer |  | `null` | Frame the focus pull starts. Default the middle of the move. |
+| `rack_frames` | integer |  | `12` | Length of the focus pull in frames (8-14; under 8 reads as a cut). |
+| `make_active` | boolean |  | `true` | Make it the scene camera. |
+
+**Returns:** {camera, collection, rig, kind, frames, distance, lens, moves, focus, notes}
+
+**Example:**
+
+```json
+{"tool": "camera_rig", "args": {"kind": "orbit", "subject": "Statue", "amount": 60, "lens": 85, "dof": true}}
 ```
 
 ## Curves and text
@@ -5053,6 +5172,224 @@ Is the skeleton built the way game rigs are? Deforming bone count against the pl
 {"tool": "skeleton_check", "args": {"armature": "Hero_Rig", "platform": "mobile"}}
 ```
 
+### file_check
+
+The audit a lead runs on a .blend before it goes to a render farm, a client or an archive: images and fonts that are missing, absolute or never saved, packed weight, Image Texture nodes with no image, linked libraries that are missing, orphan data, actions with no user or fake user (deleted on save), text blocks that run on load, drivers that need Python (they stop with auto-run off) or are invalid, simulation caches that are not baked or end before the scene does, fluid caches at absolute paths, and settings that travel with the file: resolution below 100%, Simplify capping renders, an exposure left from a test, a compositor with no Render Layers (renders black), no camera, output to /tmp, identical meshes stored as separate copies.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `target` | one of `share`, `farm`, `archive` |  | `"share"` | share (another artist), farm (a render farm: unbaked caches and absolute paths become serious) or archive. |
+
+**Returns:** {file, saved, blender, images:{total, packed, packed_mb, missing, absolute, generated_unsaved}, fonts_not_packed, libraries, orphans, scripts_run_on_load, drivers:{total, need_python, invalid}, caches, settings, duplicated_meshes, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "file_check", "args": {"target": "farm"}}
+```
+
+### render_plan
+
+Read the render settings for waste and risk before a long render, from the handbook's 'why a frame takes 40 minutes' list: adaptive sampling off, samples far past what the denoiser needs (final 512, animation 128, preview 64; noise threshold 0.01 / 0.02 / 0.05), bounces beyond the scene type (exterior 4/2/2/4, interior 8/4/3/8, studio 6/2/4/4, glass 16/4/8/16 total/diffuse/glossy/transmission), glass with too few transmission bounces, Clamp Indirect off or crushing bounce light, caustics with no glass, denoising twice, an Eevee scene lit only by glowing meshes, subdivision that multiplies the render mesh (x4 per level), hair strand count, fog density, shadow-casting lights, an animation rendered straight to a movie file, passes that a PNG throws away, Persistent Data off, the camera clip end short of the scene. With estimate, renders one small test frame and scales it to hours and disk for the whole range.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `purpose` | one of `auto`, `final`, `animation`, `preview` |  | `"auto"` | final (stills), animation, preview, or auto (animation when objects are keyed and the range is longer than one frame). |
+| `scene_type` | one of `auto`, `exterior`, `interior`, `studio`, `glass` |  | `"auto"` | Sets the recommended bounces. auto: glass when 3+ transmissive materials, exterior with a sun, interior when the camera is boxed in, else studio. |
+| `estimate` | boolean |  | `false` | Render one test frame at 25% (or less) and scale it up: test time x pixel ratio x frames x 1.2. Rough: scene sync and shader compile do not scale with pixels. |
+
+**Returns:** {engine, purpose, scene_type, frames, resolution, cycles|eevee, recommended, render_faces, heaviest:[{object, faces}], hair_strands, volume_density, shadow_lights, output, camera_clip, estimate:{seconds_per_frame, hours_total, disk_gb_half_float_exr}, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "render_plan", "args": {"purpose": "animation", "estimate": true}}
+```
+
+### scene_budget
+
+What a game engine pays per frame for this scene, against the handbook's platform tables: triangles, draw calls (one per material per object or instance, no batching), texture memory (compressed, about 1 byte per pixel with mips), materials, shadow-casting lights, skinned meshes and alpha-blended materials. Budgets: mobile_low 150k triangles / 120 calls / 250 MB, mobile 350k / 250 / 500 MB, mobile_high 800k / 400 / 900 MB, vr_standalone 200k / 200 / 300 MB and one shadow light, pc_vr 1.5M / 1,000, pc and console 900k / 900. Counts only what the camera sees when in_view is on.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `platform` | one of `mobile_low`, `mobile`, `mobile_high`, `vr_standalone`, `pc_vr`, `pc`, `console` |  | `"pc"` | Target platform. |
+| `in_view` | boolean |  | `true` | Count only objects inside the active camera's view (off: everything visible). |
+| `max_triangles` | integer |  | `null` | Override the triangle budget. |
+
+**Returns:** {platform, camera, triangles, draw_calls_est, materials, unique_meshes, instances, texture_mb_compressed, texture_mb_uncompressed, shadow_lights, skinned_meshes, blended_materials, budget, heaviest, largest_textures, method, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "scene_budget", "args": {"platform": "vr_standalone"}}
+```
+
+### roundtrip_check
+
+Prove the export works: export the objects (glb, fbx or obj) to a temporary file, import it into a scratch scene and compare with the originals: size (a 1.8 m object must measure 1.8 m) and axes, triangles, material slots, UV maps, shape key names and order (engines address morphs by index), bone count and extra leaf bones, objects that came back renamed, clips that came back as Action.001 or not at all. The scratch scene and everything imported are deleted afterwards; the scene is unchanged.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `format` | one of `glb`, `fbx`, `obj` |  | `"glb"` | Export format to test. |
+| `apply_modifiers` | boolean |  | `true` | Export with modifiers applied (as export_model does). |
+
+**Returns:** {format, size_bytes, objects_out, objects_back, dimensions_before, dimensions_after, scale_ratio, objects:[{object, found, triangles, materials, uv_layers, shape_keys, bones}], actions_before, actions_back, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "roundtrip_check", "args": {"objects": ["Crate"], "format": "fbx"}}
+```
+
+### modifier_audit
+
+Read every modifier stack for settings that cost or break: subdivision render levels and what they multiply (x4 per level), Subdivision before the Armature deform, a Mirror with geometry on the mirrored side, clipping off or a large merge distance, Mirror still live on a skinned or shape-keyed game mesh, bevels wider than 40% of the thinnest side, two identical bevels, Weighted Normal at 100 over tiny bevels, Shrinkwrap offsets that z-fight (under 2 mm), Displace on a sparse mesh, Curve and bend deforms with too few loops to bend (10+ and 6+), Screw under 24 steps, Wireframe on dense meshes, unparented lattices, Solidify before Cloth, and Boolean cutters that are open, inside out, coplanar with the base (the Fast solver fails on that), visible in renders or heavy. Also flags modifiers that differ between viewport and render.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `target` | one of `render`, `game` |  | `"render"` | render or game (game also flags live Subdivision, Decimate and Mirror that must be applied). |
+
+**Returns:** {objects:[{object, stack, base_faces, render_faces_est}], issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "modifier_audit", "args": {"objects": ["Hull"], "target": "game"}}
+```
+
+### bake_check
+
+Before a high-to-low bake, measure how far the high mesh sits from the low one: rays from every low-poly vertex along and against its normal, giving the gap at the median, 95th and 99th percentile, the share of vertices whose rays find nothing (they bake flat or white) and the cage extrusion and max ray distance that catch 95% and 99% of the detail. Flags unapplied scale, a missing UV map, big gaps that need the low mesh reshaped, and a cage beyond texture_bake's default 0.05 m.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `low` | string | yes |  | Low-poly mesh that receives the bake. |
+| `high` | list of string | yes |  | High-poly mesh(es) that carry the detail. |
+
+**Returns:** {low, high, sampled_vertices, gap_mm:{median, p95, p99, max}, high_outside_share, high_inside_share, no_hit_share, recommended:{cage_extrusion, max_ray_distance, margin_px, samples_normal, samples_ao}, triangles, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "bake_check", "args": {"low": "Gun_Low", "high": ["Gun_High"]}}
+```
+
+### lod_check
+
+Verify an LOD chain and its collision made anywhere (named Name_LOD0, Name_LOD1 ... and UCX_Name_01): each level cuts 40-60% of the triangles of the one before (little saving or a big drop pops), the same origin, the same bounds, the same material slots in the same order (one merged material allowed from LOD2), the same UV maps (never re-unwrap an LOD), no deep chains on props around 20 cm, and for VR props the 2 m rule. Collision hulls must be convex, under 255 triangles each, no more than 32, and inset rather than sticking out more than 3 cm past the render mesh.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Assets to check (any level's name or the base name). Defaults to every LOD chain in the scene. |
+| `platform` | one of `pc`, `console`, `mobile`, `vr` |  | `"pc"` | pc, console, mobile or vr (vr adds the close-range rule). |
+
+**Returns:** {assets:[{asset, levels:[{name, triangles}], collision}], issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "lod_check", "args": {"objects": ["Crate"]}}
+```
+
+### joint_check
+
+Count the edge loops around every skinned joint and read where the weights hand over, the deformation rules of the topology and weight-painting chapters: at least 3 loops at a bend (2 either side for games, more for film), not a crowd of 10 (a slinky), the 50/50 weight point at the joint centre, a blend over 2-4 loops either side (not a jump between two loops, not a rubber band over ten), and poles kept out of the armpit, groin and back of the knee. Loops are found as rings of edges running around the limb.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `object` | string | yes |  | Skinned mesh (with an Armature modifier). |
+| `target` | one of `game`, `film`, `web` |  | `"game"` | Where the work goes: game (an engine), film (rendered frames) or web. |
+
+**Returns:** {object, armature, joints:[{joint, kind, limb_radius_cm, window_cm, loops_near_joint, loops_counted, weight_crossover_cm, transition_rings, poles_near_joint}], issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "joint_check", "args": {"object": "Body", "target": "game"}}
+```
+
+### fit_check
+
+Measure garments, armour or accessories over a body in the current pose: signed distance from every garment vertex to the body (negative is inside), the share that pokes through, sits closer than the poke-through line (2 mm for cloth) or floats off (more than 3 cm for cloth, 9 cm for armour), Solidify thickness (fabric 3-8 mm, leather 1.5-3, over 1 cm reads as a life vest; plates 1-3 mm) and the clearance between layers (3-5 mm). Pose the rig in its extreme poses (pose_test) and check again.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string | yes |  | Garments or armour pieces, inner layer first. |
+| `body` | string | yes |  | The body mesh they sit on. |
+| `kind` | one of `auto`, `cloth`, `armour`, `accessory` |  | `"auto"` | cloth, armour or accessory; auto guesses from the names. |
+
+**Returns:** {body, items:[{object, kind, sampled, gap_mm:{p5, median, p95}, inside_share, too_close_share, floating_share, solidify_mm}], method, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "fit_check", "args": {"objects": ["Shirt", "Jacket"], "body": "Body"}}
+```
+
+### kit_check
+
+Audit modular kit pieces against the modular rules: every size of 0.6 m or more a multiple of the snap grid (1.98 m is not 2 m), the origin on a floor corner, rotations in 90-degree steps, scale applied, pieces placed on the snap grid, one wall thickness across the kit and none under 0.1 m (5 cm reads as cardboard), no single-plane walls, wall pieces under 2,000 triangles, one texel density (spread over 1.15x is visible at the seams), the whole kit under 10,000 triangles and 1-2 materials.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Kit pieces. Defaults to every visible mesh. |
+| `grid` | number |  |  | Kit module (m). Defaults to the largest of 4, 2, 1, 0.5, 0.25 that most piece sizes fit. |
+| `snap` | number |  | `0.25` | Snap grid for sizes and placement (m). |
+
+**Returns:** {grid, snap, pieces:[{object, size, triangles, texel_px_per_m_at_1k}], triangles, materials, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "kit_check", "args": {"objects": ["Kit_Wall", "Kit_Wall_Door"], "snap": 0.5}}
+```
+
+### level_check
+
+Walk a level blockout with the player's capsule: samples the walkable floors and casts rays for headroom (under a ceiling or arch, not furniture), passage width (the narrowest of four directions at 1 m height), slopes past the walkable limit, and checks PLAYER_START / SPAWN_ markers (0.1 m above the floor, 2 m clear around, scale 1, turned only around Z). Handbook metrics: capsule 1.8 m tall, 0.3 m radius, 0.3 m step; corridors 1.5 m wide (2.5-4 comfortable) and 2.4 m high; doors 1.0-1.2 x 2.1 m; under 0.9 m players get stuck.
+
+*read-only*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Floor, ramp and stair objects to sample. Defaults to every visible mesh. |
+| `player_height` | number |  | `1.8` | Capsule height (m). |
+| `player_radius` | number |  | `0.3` | Capsule radius (m). |
+| `step_height` | number |  | `0.3` | Highest step the player climbs without jumping (m). |
+| `max_slope` | number |  | `45` | Steepest walkable slope (degrees). |
+| `min_passage` | number |  | `1.5` | Passages narrower than this are reported (m). |
+| `spacing` | number |  | `0.5` | Sample spacing on the floors (m). |
+
+**Returns:** {samples, player, passage_width_m:{min, median}, low_headroom, tight, blocked, too_steep, markers, extent_m, issues:[{severity, problem, objects, fix, why}], score, passed}
+
+**Example:**
+
+```json
+{"tool": "level_check", "args": {"player_height": 1.8, "player_radius": 0.35}}
+```
+
 ## Generators: terrain, rocks, trees, buildings, cables
 
 ### create_rock
@@ -5196,6 +5533,64 @@ Make a cable, rope or chain of lights hanging between two points in one call: a 
 
 ```json
 {"tool": "create_cable", "args": {"name": "String_Lights", "start_object": "Pole_L", "end_object": "Pole_R", "sag": 1.2, "kind": "chain_lights", "count": 1}}
+```
+
+## Modeling
+
+### create_wall_kit
+
+Build a modular architecture kit on a grid: a wall, a half wall, a wall with a door, a wall with a window, a corner post, a floor tile, stairs and a pillar. Each piece is a closed solid with real thickness and reveals, its origin on the floor corner, length along +X, sized to the grid, UVs at one texel density, one shared material and an optional bevel with weighted normals. Styles from the handbook: interior (1 m grid, 3 m walls, 0.15 m thick), exterior (2 m, 4 m, 0.30 m), scifi (2 m, 3 m, 0.25 m); door 1.0 x 2.1 m, window 1.2 x 1.2 m with a 0.9 m sill, stairs 0.18 m rise and about 0.28 m tread.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `name` | string |  | `"Kit"` | Prefix for the pieces and collection. |
+| `style` | one of `interior`, `exterior`, `scifi` |  | `"interior"` | Grid, wall height and thickness preset. |
+| `module` | number |  |  | Override the grid module (m). |
+| `height` | number |  |  | Override the wall height (m). |
+| `thickness` | number |  |  | Override the wall thickness (m). |
+| `door` | [number, number] |  | `[1.0, 2.1]` | Door opening [width, height] in m (0.9 is the least a player capsule gets through). |
+| `window` | [number, number, number] |  | `[1.2, 1.2, 0.9]` | Window opening [width, height, sill height] in m. |
+| `stair_rise` | number |  | `0.18` | Stair riser height (m), 0.17-0.19. |
+| `stair_tread` | number |  | `0.28` | Stair tread depth (m), 0.28-0.30; adjusted so the run lands on the grid. |
+| `texel_density` | number |  | `512` | Pixels per metre for the UVs. |
+| `texture_size` | integer |  | `1024` | Texture size the density refers to. |
+| `bevel` | number |  | `0.01` | Bevel width on every piece (one width across the kit); 0 for none. |
+
+**Returns:** {collection, style, module, piece_width, height, thickness, door, window, stairs, texel_density_px_per_m, material, pieces:[{object, size, triangles}], note}
+
+**Example:**
+
+```json
+{"tool": "create_wall_kit", "args": {"name": "Bunker", "style": "scifi"}}
+```
+
+## Materials
+
+### toon_setup
+
+Cel-shade objects the way the stylized chapters build it: each material becomes Diffuse -> Shader to RGB -> a Constant color ramp (2 bands: stops 0.35/0.36; 3 bands: 0.25/0.26 and 0.6/0.61) choosing between the base colour and a shadow tint (hue moved toward blue, value cut 40%, never black) -> Emission; image textures on Base Color carry over; an optional Layer Weight rim. Adds an inverted-hull outline (Solidify outward, flipped normals, a black emission material with backface culling), about 0.2% of the subject's height thick. Sets the scene for it: Eevee (Shader to RGB does not work in Cycles), Standard view transform, a dark grey world at 0.05, one key sun at strength 3-5 with a 0.5 degree angle and fills without shadows.
+
+*changes the scene (checkpointed)*
+
+| Argument | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `objects` | list of string |  |  | Objects to include. Defaults to every visible mesh. |
+| `bands` | one of `2`, `3` |  | `2` | Light bands: 2 for full-body shots, 3 for close-ups. |
+| `shadow_darken` | number |  | `0.4` | How much darker the shadow tint is than the base (0-1). |
+| `rim` | boolean |  | `false` | Add a light rim from Layer Weight Facing. |
+| `outline` | boolean |  | `true` | Add the inverted-hull outline. |
+| `outline_thickness` | number |  |  | Outline thickness in metres. Default 0.22% of the objects' height. |
+| `outline_color` | [number, number, number] |  | `[0.02, 0.02, 0.025]` | Outline colour (sRGB 0-1). |
+| `setup_scene` | boolean |  | `true` | Switch to Eevee, Standard view transform, a dim world and one key sun. |
+
+**Returns:** {objects, bands, ramp_stops, shadow_tints, outline:{thickness_m, percent_of_height, material}, scene, notes}
+
+**Example:**
+
+```json
+{"tool": "toon_setup", "args": {"objects": ["Hero"], "bands": 2, "rim": true}}
 ```
 
 ## Escape hatch

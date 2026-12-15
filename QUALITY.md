@@ -624,6 +624,75 @@ What is still weak, honestly:
 - a rig with its root at the hips and only 3 bones;
 - a pose test that leaves the rig exactly as it found it.
 
+## 0.17.0: Blender mastery
+
+No builder benchmark was rerun for this release. What was measured: the 18 new tools run on what the existing kits
+make (the person kit with a walk, the fox kit, a sedan, a three-floor building, a bookcase with LODs and box
+collision, a VR avatar, a new wall kit, a toon-shaded person with an orbit camera), judged by the tools' own scores,
+not an outside review.
+
+**Before the fixes**, running the checks on the kits and in the tests found these faults:
+- `joint_check` counted 65-146 "loops" at each joint of the person kit and 810 poles at a shoulder: its skin is
+  remeshed (21% quads), so there are no loops to count. It now says so once and reads the weights alone;
+- `roundtrip_check` reported the person kit 2.05 times bigger after a glb round trip: the glTF importer adds a
+  2 m bone-shape mesh, and it was counted. Only the meshes that were exported are measured now;
+- the round trip left the imported actions behind (another check then found clips for bones that do not exist) and
+  blamed Blender's .001 renaming of reimported clips on the export; both are fixed;
+- the hinge limit did nothing on a door with no parent (Blender's Limit Rotation in local space does not clamp an
+  unparented object), so a door opened to 170 degrees; it now uses world space when there is no parent;
+- gears read their driver's rotation in a space that returned 0 and never turned; they now read the raw rotation;
+- Child Of was reported as missing its inverse on every new constraint, though Blender sets it on the next update;
+- two rigid cubes pushed 30 cm into each other were not seen as overlapping: only their corners were tested, and
+  none sat more than 2 mm inside the other cube. Face centres are tested too now;
+- a Python driver was reported only as "invalid" instead of saying it needs Python;
+- the mobile material count (12 on the person kit, 8 allowed) was marked high; it is a guideline beside draw calls
+  and memory and is now medium.
+
+**After:**
+
+| Subject | Tool | Result |
+|---|---|---|
+| Person kit with a walk | `rig_logic_check`, `action_check`, `modifier_audit` | 100, 97 (24 fps for a game), 100 |
+| Person kit | `joint_check` | 97: one note that the skin is remeshed; weights hand over at every joint |
+| Person kit | `roundtrip_check` glb and fbx | 100 and 100; size ratio 1.000 |
+| Person kit on mobile | `scene_budget` | 90: 12 materials against 8 |
+| Sedan | `modifier_audit`, `render_plan`, `roundtrip_check` | 97 (Weighted Normal at 100 on the glass), 100, 100 |
+| Bookcase with LODs and box collision | `lod_check` | 90: the box sticks out 8.6 cm past the crown moulding |
+| New wall kit (interior) | `kit_check`, `roundtrip_check` fbx | 100, 100 |
+| Fox kit with a walk | `rig_logic_check`, `simulation_check` | 100, 100 |
+| Toon person with an orbit camera | `render_plan` | 100 |
+
+What is still weak, honestly:
+- `joint_check` finds loops as rings of edges around the limb; on a mesh with spiralling or broken loops it undercounts.
+- `fit_check` measures the current pose only; it does not pose the rig itself.
+- `render_plan`'s estimate scales one small frame: scene sync and shader compile do not scale with pixels, so the
+  first frame and very short renders are off.
+- `level_check` samples floors on a grid with rays; it is a blockout check, not a navigation mesh.
+- `toon_setup` replaces materials with emission-based ones: they do not take Cycles light.
+- `create_wall_kit` makes plain pieces for blocking out, with no trim, baseboards or detail.
+
+**What the checks get right in the tests:**
+- missing images, actions about to be lost, a 25% resolution and Simplify are found; a clean file passes;
+- Python drivers and a compositor with no Render Layers are found;
+- wasteful Cycles settings and a level-6 subdivision are found; sensible settings pass; the estimate restores the
+  resolution;
+- 90 draw calls break a mobile budget and not a PC one;
+- a glb round trip matches and leaves no data behind; shape keys lost to applied modifiers are found;
+- a doubled mirror, a coplanar visible cutter and a curve deform with two loops are found; a clean stack passes;
+- a 15 mm bake gap is measured; a high mesh in the wrong place finds nothing;
+- an LOD that saves nothing, an LOD off origin and collision that sticks out are found;
+- overlapping bodies and Mesh shapes are found; a crate resting on the ground is not an overlap; cloth with no
+  collider and long edges is found;
+- IK chain 0, Child Of with a cleared inverse, a limit above the IK, a Python driver and a dependency cycle are found;
+  a plain rig passes;
+- clips for deleted bones, keys between frames, quaternion flips and NLA cuts with no blend are found;
+- a well-looped limb passes, a bare one does not, and a triangulated one is read by its weights;
+- a shirt inside the body and a poncho floating off it are found; a fitted tee passes;
+- a wheel rolls without skating, a hinge stops at its limit and gears turn at the ratio;
+- a built kit passes its own check; off-grid, centred and mixed pieces fail;
+- a narrow, low corridor is found; an open room with a spawn passes;
+- toon materials, the outline and the scene; an orbit camera with handheld drift and rack focus.
+
 ## 0.16.0: animation
 
 No builder benchmark was rerun for this release. What was measured: the new tools run on the person and fox kits and

@@ -1,5 +1,62 @@
 # Changelog
 
+## 0.17.0 (2026-12-14)
+
+Blender mastery: files, renders, budgets, stacks, rigs, kits and looks. This release comes from a 368-chapter
+handbook on working in Blender the way a studio does: modifier stacks and booleans, baking, LODs and collision,
+simulations, render settings, platform budgets, export round trips, rig logic, clips, joints and garments,
+mechanisms, modular kits and level metrics, toon shading and camera moves. Eighteen new tools (232 in all) and six
+guide topics with the handbook's numbers.
+
+- **`file_check`** audits a .blend before it goes to another artist, a render farm or an archive: images that are
+  missing, absolute or never saved, packed weight, unpacked fonts, Image Texture nodes with no image, missing
+  libraries, orphan data, actions that will be deleted on save, text blocks that run on load, drivers that need
+  Python or are invalid, simulation caches that are unbaked or end before the scene, fluid caches at absolute paths,
+  and settings left from tests (resolution below 100%, Simplify, exposure, a compositor with no Render Layers, no
+  camera, output to /tmp, identical meshes stored twice).
+- **`render_plan`** reads the render settings for waste and risk: adaptive sampling, samples beyond what the denoiser
+  needs, bounces against the scene type (exterior, interior, studio, glass), glass with too few transmission bounces,
+  clamping, caustics, double denoising, Eevee scenes lit only by emission, subdivision that multiplies the render
+  mesh, hair counts, fog density, shadow lights, movies rendered straight to a video file, passes saved to PNG,
+  Persistent Data and the camera clip end. `estimate=true` renders one small frame and scales it to the whole range.
+- **`scene_budget`** counts what a game engine pays per frame (triangles, draw calls, texture memory, materials,
+  shadow lights, skinned meshes, blended materials) against the handbook's tables for mobile tiers, standalone VR,
+  PC VR, PC and console, for what the camera sees or the whole scene.
+- **`roundtrip_check`** exports to glTF, FBX or OBJ, imports the file into a scratch scene and compares size, axes,
+  triangles, materials, UV maps, shape keys, bones, leaf bones and clip names, then deletes everything it imported.
+- **`modifier_audit`** reads every modifier stack: subdivision cost and order, Mirror with geometry across the plane
+  or still live on a skinned mesh, bevels too wide or doubled, Weighted Normal over tiny bevels, Shrinkwrap offsets
+  that z-fight, Displace, Curve and bend deforms on too few vertices or loops, Screw and Wireframe cost, unparented
+  lattices, Solidify before Cloth, and boolean cutters that are open, inside out, coplanar, visible or heavy.
+- **`bake_check`** measures the gap between a low and high mesh by casting rays from the low vertices and returns the
+  cage extrusion and max ray distance that catch 95% and 99% of the detail, plus the share of rays that find nothing.
+- **`lod_check`** verifies an LOD chain (reduction per level, origin, bounds, material slots, UV maps, small props,
+  VR) and its UCX collision (convex, triangle and hull limits, how far it sticks out).
+- **`simulation_check`** finds the settings that make simulations explode or tunnel: rigid bodies overlapping at the
+  start, Mesh shapes on moving bodies, margins, default masses, solver iterations, substeps; cloth quality,
+  colliders, collision distance, edge length, pin groups and pre-roll; fluid resolution, clearance and domain size;
+  hair dynamics with no collision.
+- **`rig_logic_check`** audits constraints and drivers: IK chains of 0 or 1, missing poles, Child Of with no inverse,
+  limits that run before what they limit, duplicate copies, controls that deform, Python drivers, correctives that
+  read world space or are not zero at rest, dependency cycles, and live constraints on a game rig.
+- **`action_check`** audits clips as data: channels for bones that no longer exist, keys between frames, F-curve
+  modifiers, quaternion sign flips, actions about to be lost, clip lengths for games, start and end poses against the
+  idle, and NLA strips that are muted, out of range, cut with no blend, held or fighting.
+- **`joint_check`** counts edge loops around every skinned joint and reads where the weights hand over and how widely
+  they blend; on remeshed or triangulated skins it reads the weights alone.
+- **`fit_check`** measures garments or armour over a body: how much pokes through, sits too close or floats off,
+  Solidify thickness and the gap between layers.
+- **`mechanism_add`** wires wheels (they turn by the distance travelled, checked so they never skate), hinges with a
+  pivot on a chosen side and rotation limits, pistons and gears, all with drivers that need no Python.
+- **`create_wall_kit`** builds a modular kit on a grid (wall, half wall, door, window, corner, floor, stairs, pillar)
+  as closed solids with one texel density and one material; **`kit_check`** audits any kit against the modular rules;
+  **`level_check`** walks a blockout with the player's capsule for headroom, passage width, slopes and spawn points.
+- **`toon_setup`** cel-shades objects with Shader to RGB and a constant ramp, a shadow tint that is never black, a rim
+  and an inverted-hull outline, and sets the scene for it; **`camera_rig`** builds dolly, push-in, orbit, crane and
+  static camera rigs with easing, handheld drift and rack focus.
+- Guide topics `pipeline_checks`, `game_budgets`, `modifier_craft`, `levels_and_kits`, `rigs_and_mechanisms` and
+  `toon_and_cameras`.
+
 ## 0.16.0 (2026-12-14)
 
 Animation: craft, game systems and VR bodies. This release comes from a 100-page handbook on how good animation is

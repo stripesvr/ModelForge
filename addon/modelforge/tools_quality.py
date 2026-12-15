@@ -55,6 +55,13 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    follow-through to tails, ears and hair; idle_animate makes a moving hold; combat_animate keys attacks and hit
    reactions with shipped frame data. skeleton_check measures a game skeleton; create_vr_avatar and vr_check cover VR
    bodies. guide topics animation_craft, game_animation and vr_bodies have the numbers.
+13. FILES, STACKS AND SYSTEMS THAT HOLD UP. file_check before a .blend travels, render_plan before a long render,
+   roundtrip_check after every export, scene_budget against a platform. modifier_audit reads the stacks and boolean
+   cutters, bake_check sets the cage, lod_check verifies LODs and collision, simulation_check the physics. Rigs:
+   rig_logic_check (constraints and drivers), action_check (clips and NLA), joint_check (loops and weights at joints),
+   fit_check (clothes over a body), mechanism_add (wheels, hinges, pistons, gears with Python-free drivers). Levels:
+   create_wall_kit, kit_check, level_check. Looks: toon_setup and camera_rig. guide topics pipeline_checks,
+   game_budgets, modifier_craft, levels_and_kits, rigs_and_mechanisms and toon_and_cameras have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -1154,6 +1161,89 @@ GUIDES.update({
 - Budgets: 72-120 Hz (11.1 ms a frame at 90 Hz) for everything; send head and hands 20-30 times a second and the
   elbow direction with them so every client bends the arms the same way.
 - Design original avatars: a head and hands with long arms is a general style; do not copy another game's characters.""",
+})
+
+
+GUIDES.update({
+    "pipeline_checks": """FILES, RENDERS AND EXPORTS THAT SURVIVE THE TRIP (file_check, render_plan, roundtrip_check)
+- Before a file leaves: file_check target=share|farm|archive. Images exist and are relative (or packed), fonts packed,
+  no orphan data, every action that matters has a user or a fake user (orphans are deleted on save), no text block
+  runs on load, drivers use simple expressions (Python drivers stop when auto-run is off), caches baked for a farm.
+- Settings travel with the file: resolution back to 100%, Simplify off, exposure 0, the compositor has a Render
+  Layers node, a camera is set, output is not /tmp. Duplicated meshes should share one mesh data-block.
+- Before a long render: render_plan. Adaptive sampling on; noise threshold 0.01 for finals (0.005 for 4K), 0.02 for
+  animation, 0.05 for lookdev. Samples with the denoiser: final about 512, animation 128, preview 64.
+- Bounces total/diffuse/glossy/transmission: exterior 4/2/2/4, interior 8/4/3/8, studio 6/2/4/4, glass 16/4/8/16;
+  volume 1 unless there is fog. Clamp indirect about 10; caustics off unless glass is the subject; denoise once.
+- Animation: render to an image sequence (EXR or PNG), never straight to a movie; Persistent Data on; passes need a
+  multilayer EXR. Estimate first: render_plan estimate=true times one small frame and scales it.
+- Every export: roundtrip_check. A 1.8 m object must come back 1.8 m, axes upright, the same triangles, materials,
+  UV maps, shape keys in the same order, bones without extra leaf bones, clips with their real names.""",
+    "game_budgets": """GAME BUDGETS PER FRAME (scene_budget, lod_check)
+- Triangles / draw calls / texture memory on screen: mobile low 80-150k / 80-120 / 150-250 MB; mobile mid 200-350k /
+  150-250 / 300-500 MB; mobile high 500-800k / 250-400 / 600-900 MB; standalone VR 100-200k / 100-200 / about 300 MB
+  with 8 materials and one shadow light; PC VR 0.5-1.5M / 500-1,000; PC and console about 900k / 900.
+- A draw call is one material on one object: merge static props that share a material, atlas textures, instance repeats.
+- VR frame time: 72 Hz is 13.9 ms (aim for 11), 90 Hz is 11.1 (aim for 9), 120 Hz is 8.3 (aim for 7).
+- LODs: each level 40-60% of the one before (50/20/8% of LOD0 is common), same origin, same bounds, same material
+  slots in the same order, the same UVs (never re-unwrap), one material allowed from LOD2. Switch distances: small
+  prop 10/30 m then cull; rock 15/50/150; tree 25/80/200 then a billboard.
+- Collision: convex hulls inset 1-2 cm, at least 5 cm thick, under 255 triangles each (Unity), 32 vertices (Unreal),
+  no more than 32 hulls; UCX_ convex, UBX_ box, USP_ sphere, UCP_ capsule.
+- Roblox: about 20k triangles per MeshPart, 4k per accessory, textures 1024, a body about 10.7k.""",
+    "modifier_craft": """MODIFIER STACKS AND BOOLEANS (modifier_audit, bake_check)
+- Subdivision: viewport 1, render 2 (3 for close-ups); each level multiplies faces by 4: a 20k cage at level 2 is 320k.
+  Subdivision goes after the Armature deform, never before it on a skinned mesh.
+- Mirror: geometry only on one side, clipping on, merge 0.001 (0.01 if cracks show). Apply it before skinning or shape
+  keys for a game; a live mirror on a skinned mesh breaks asymmetric weights.
+- Bevel: one width per kit, under 40% of the thinnest side; by material about 1% of the shortest side for metal, 3%
+  for plastic, 8% for rubber and castings. Weighted Normal weight 50-60 over small bevels (100 causes shading seams).
+- Shrinkwrap offset 2-10 mm (under 2 mm z-fights); Displace needs at least 50 x 50 vertices; Curve deform needs 10-30
+  loops along the bend, Simple Deform bend 4-6; Screw 24-64 steps; Wireframe multiplies faces 10x.
+- Boolean cutters: closed, outward normals, passing 1-2 cm through the surface, never coplanar with it (shift 1-2 mm;
+  the Fast solver fails on coplanar faces), hidden in renders and exports, round cutters 24-32 sides for games.
+- Baking: bake_check measures how far the high mesh sits from the low one; set the cage to the 95th percentile gap plus
+  15% and the max ray to the 99th plus 50%; AO 128 samples, normals 16-bit, margin 8-16 px.""",
+    "levels_and_kits": """MODULAR KITS AND LEVELS (create_wall_kit, kit_check, level_check)
+- Grids: interior 1 m module, 3 m walls 0.15 m thick; exterior 2 m, 4 m, 0.30 m; sci-fi 2 m, 3 m, 0.25 m. Snap 0.25 m.
+- Every piece a multiple of the grid (1.98 m is not 2 m), origin on the floor corner, length along +X, scale applied,
+  rotations in 90-degree steps, one wall thickness (never planes; 5 cm reads as cardboard), one bevel width, one texel
+  density (512 px/m is a common kit density; a spread over 15% shows at the seams), 1-2 materials, 10-15 pieces.
+- Piece budgets: wall 300-900 triangles, window 2,000, door 1,500, trim 60-200, whole kit under 10,000.
+- Openings: door 0.90-1.0 x 2.10 m, window 1.20 x 1.20 m with a 0.90 m sill, 0.15 m reveal; stairs 0.17-0.19 rise,
+  0.28-0.30 tread.
+- Player metrics: capsule 1.8 m tall, 0.3 m radius, 0.3 m step; corridors 1.5 m wide (2.5-4 comfortable) and 2.4 m
+  high; under 0.9 m wide a player gets stuck; slopes under 45 degrees; spawn markers 0.1 m above the floor, 2 m clear,
+  turned only around Z.
+- Rooms: ceilings 2.4-2.7 m homes, 2.7-3.0 offices; furniture 5-10 cm off walls; 3-5 objects per surface.""",
+    "rigs_and_mechanisms": """RIG LOGIC, CLIPS AND MECHANISMS (rig_logic_check, action_check, joint_check, fit_check, mechanism_add)
+- IK: chain length 2 on limbs (0 drags the spine, 1 never bends the joint), a pole in front of the knee and behind the
+  elbow. Child Of needs Set Inverse at the frame it is attached. Limits go after the constraints that move the bone.
+- Drivers: simple expressions (var * 2, d / r) run without Python; correctives read local-space rotation and are 0 at
+  rest. Corrective angles: shoulder 90, elbow 130, hip 90, knee 130, wrist 80 degrees.
+- For engines: bake constraints and drivers into keys (no live constraints on deform bones), leaf bones off, one
+  armature per character, under 100 deform bones (under 60 on mobile).
+- Clips: one action per clip with a fake user, whole-frame keys, no F-curve modifiers left, quaternion keys without sign
+  flips, one-shots that start and end near the idle pose. At 30 fps: idle 90-150 frames, walk 30-36, run 20-24,
+  attack 20-40, hit 12-20, death 45-70. NLA: blend 3-6 frames between strips, Hold only on the first.
+- Joints: 3 loops at every bend (2 either side of the crease for games, more for film), 2 per finger joint, poles out of
+  the armpit, groin and back of the knee; the 50/50 weight at the crease, blended over 2-4 loops either side.
+- Clothes: layers 3-8 mm apart, a jacket shell 1.5-3 cm; Solidify fabric 3-8 mm, leather 1.5-3 mm (over 1 cm reads as a
+  life vest); under 2 mm from the body pokes through when it moves. Check in the extreme poses (pose_test).
+- Mechanisms: a wheel turns distance / radius radians (mechanism_add wires it and proves no skating), a hinge has one
+  axis and limits (door 0-110 degrees), pistons are two Damped Tracks, gears turn opposite at teeth ratio.""",
+    "toon_and_cameras": """TOON SHADING AND CAMERA MOVES (toon_setup, camera_rig)
+- Toon: Diffuse -> Shader to RGB -> a Constant color ramp (stops 0.35/0.36; 0.25/0.26 small shadow, 0.45/0.46 large)
+  -> base colour or a shadow tint -> Emission. The shadow tint moves hue toward blue and cuts value about 40%, never
+  black. A specular band at 0.6-0.75; a Layer Weight rim. Eevee only (Shader to RGB does nothing in Cycles); Standard
+  view transform, not AgX; world 0.05; one key sun 3-5 with fills that cast no shadows.
+- Outlines: an inverted hull (Solidify outward, flipped normals, black emission, backface culling): about 0.5-0.8 mm in
+  an extreme close-up, 1.5 mm medium, 3-4 mm wide; Freestyle crease 130-140 degrees at 1.5-2.5 px.
+- Cameras: animate a rig, not the camera. The camera aims at an empty, the move runs on one axis with ease in and out
+  (never translate, pan and tilt at once). Kinds: dolly, push-in, orbit, crane (boom -25..60 degrees), static.
+- Handheld: noise on the aim, 0.6 degrees at scale 30 plus 0.15 at scale 6, a different phase per axis.
+- Focus: rack focus by moving a focus empty over 8-14 frames (under 8 reads as a cut); never animate the f-stop.
+  Portrait f/1.4-2.8, product f/5.6-8, landscape f/11+. Shots 2-4 s, reveals 6-10 s; respect the 180-degree line.""",
 })
 
 

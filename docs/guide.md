@@ -58,6 +58,13 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    follow-through to tails, ears and hair; idle_animate makes a moving hold; combat_animate keys attacks and hit
    reactions with shipped frame data. skeleton_check measures a game skeleton; create_vr_avatar and vr_check cover VR
    bodies. guide topics animation_craft, game_animation and vr_bodies have the numbers.
+13. FILES, STACKS AND SYSTEMS THAT HOLD UP. file_check before a .blend travels, render_plan before a long render,
+   roundtrip_check after every export, scene_budget against a platform. modifier_audit reads the stacks and boolean
+   cutters, bake_check sets the cage, lod_check verifies LODs and collision, simulation_check the physics. Rigs:
+   rig_logic_check (constraints and drivers), action_check (clips and NLA), joint_check (loops and weights at joints),
+   fit_check (clothes over a body), mechanism_add (wheels, hinges, pistons, gears with Python-free drivers). Levels:
+   create_wall_kit, kit_check, level_check. Looks: toon_setup and camera_rig. guide topics pipeline_checks,
+   game_budgets, modifier_craft, levels_and_kits, rigs_and_mechanisms and toon_and_cameras have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
