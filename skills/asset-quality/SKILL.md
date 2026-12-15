@@ -63,6 +63,14 @@ the material under the mark. A weapon: `weapon_check` before texturing (scale fi
 `material_preset` (`blued_steel`, `parkerized`, `anodized`, `polymer`, `blade_steel`) and `grime_paint kind=hand_wear`.
 Guide topics `texturing_craft`, `blood_and_gore` and `weapons` hold the numbers.
 
+## 3e. Motion
+Review every clip with `animation_check` before it goes anywhere: no pops, a loop that closes, Bezier spacing, no hold
+over 16 frames without motion, a torso that turns, an upper body that follows the hips. `animation_budget` names the
+clips and events the way code will read them and counts the memory. Start a walk with `walk_cycle`, an idle with
+`idle_animate`, an attack or hit reaction with `combat_animate`, then `secondary_motion` for tails, ears and hair.
+`skeleton_check` before animating a game rig; `create_vr_avatar` and `vr_check` for VR. Guide topics
+`animation_craft`, `game_animation` and `vr_bodies` hold the numbers.
+
 ## 4. Finish
 `finalize_asset`. It applies transforms, cleans the mesh, grounds the model and lists what still blocks it.
 Repeat until `finished` is true, or tell the user exactly what is unmet.

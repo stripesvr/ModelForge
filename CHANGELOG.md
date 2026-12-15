@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.16.0 (2026-12-14)
+
+Animation: craft, game systems and VR bodies. This release comes from a 100-page handbook on how good animation is
+made: timing and spacing, the pass ladder, holds and overlap, walk mechanics, rigs and skins for games, state machines
+and data budgets, attack frame data and hit reactions, and VR bodies driven by three tracked points. Eight new tools
+(214 in all), a walk whose upper body moves, and three guide topics.
+
+- **`animation_check`** reviews a clip the way a lead does in dailies: pops (a spike that jumps away and back, or one
+  frame that moves far more than its neighbours, unless it is a deliberate snap on an impact marker or a stepped key),
+  a loop seam that jumps or curves that repeat at different lengths, mostly linear keys, dead holds (nothing moving
+  for over 16 frames at 24 fps), a stiff torso, no overlap (the chest, neck and head never move on their own), Euler
+  rotations past 180 degrees between keys, hips that drift in an in-place loop, feet that float or sink, and arms that
+  swing with the same-side leg (skipped for four-legged bodies). A cycle made with Cycles modifiers is read by its
+  period, so the closing key is not counted twice.
+- **`animation_budget`**: one row per clip (length, loop, root motion, events, animated and constant tracks) and
+  memory: raw = bones x samples x 10 floats x 4 bytes, with 20:1 and 10:1 estimates. Flags spaces, default, duplicate
+  and versioned names, names that do not say the action, attacks with no hit-window event, locomotion with no
+  foot-contact events, unnamed events, a scaled armature or unit scale, and over 75 bones for a mobile or VR section.
+- **`secondary_motion`** bakes damped springs onto tails, ears, hair, straps and antennae (found by name), with
+  gravity and a swing limit; on a loop it runs until the springs repeat themselves, then keys one pass and closes it.
+  `overlap=true` delays the chest, neck, head and arms behind the hips.
+- **`idle_animate`**: a looping moving hold with breathing, a weight shift, a head that drifts and holds, hanging arms
+  and irregular blinks on any blink shape key. The previous action is kept.
+- **`combat_animate`**: attacks with a wind-up, the hips leading, hitstop, follow-through and recovery, timed from
+  Street Fighter 6 frame data (`style=fighting`) or action-game seconds, and hit reactions that snap in with zero blend
+  time and recover with an overshoot. Adds markers (Impact, HitWindow_Open, HitWindow_Close, Cancel_Open...).
+- **`skeleton_check`**: deforming bones against the platform budget, one root on the floor at the origin, armature
+  scale, bones that do not point at their child, unpaired or unmirrored left bones, missing twist bones, finger bones on
+  mobile and VR, bone names with spaces or duplicate suffixes, control bones with no CTL_/IK_/MCH_ prefix, and the rest
+  pose of the arms. Returns an LOD ladder and each engine's axes.
+- **`create_vr_avatar`** builds a VR body from three tracked points: a head and two hands with arms cut off at the
+  waist, no legs. The body follows the head's yaw only, each hand follows its controller up to the arm's reach, and the
+  arms stretch from shoulder to hand. An original, ape-like style or a plain one; `demo=true` keys the hands pushing a
+  ledge in turn. **`vr_check`** reviews such a body: tilt, hand error, reach clamp, arms through the torso, legs on a
+  three-point body, eye height, triangles, preview rate and a camera animated on its own.
+- **`walk_cycle`** gains `torso` (default 1): the pelvis turns 5 degrees with the forward leg, drops 4 degrees on the
+  swinging side and shifts over the standing foot; the chest counters it 1.5 frames later and the neck and head steady
+  the gaze 3 frames later. Before this the upper body rode the hips as one piece.
+- Guide topics `animation_craft`, `game_animation` and `vr_bodies`; the start topic and the asset-quality skill point
+  to the new tools.
+
 ## 0.15.0 (2026-12-14)
 
 Texturing: materials, damage and weapons. This release comes from a 100-page handbook on how good texturing is made:

@@ -624,6 +624,69 @@ What is still weak, honestly:
 - a rig with its root at the hips and only 3 bones;
 - a pose test that leaves the rig exactly as it found it.
 
+## 0.16.0: animation
+
+No builder benchmark was rerun for this release. What was measured: the new tools run on the person and fox kits and
+on a VR avatar, judged by `animation_check`, `skeleton_check` and `vr_check` (the tools' own scores, not an outside
+review), and contact sheets of every motion looked at.
+
+**Before the fixes**, running the tools on the kits found these faults:
+- `walk_cycle` moved the legs and arms and bobbed the hips, but the pelvis never turned and the chest, neck and head
+  rode the hips as one piece: `animation_check` called it stiff with no overlap. The walk now turns and tilts the pelvis,
+  the chest counters it and the head steadies: torso rotation 10 degrees, upper body moving 9.3 degrees on its own,
+  score 100;
+- the check itself counted the key that closes a cycle as a played frame and reported a 79 mm gap on a clean walk; it
+  now reads the loop's period;
+- the heavy attack twisted the chest the wrong way, so the punch went out sideways (seen on the contact sheet); the
+  fist now travels forward;
+- the hit reaction started with the head already thrown back (bones keyed only later held that pose from frame 1) and
+  whipped 54 degrees in all; every reacting bone now starts at rest and the head whips 8-12 degrees;
+- the heavy follow-through overshot and came back inside three frames, a 52 mm spike at frame 16; it is now spread
+  over more frames and the clip has no pops;
+- springs on the fox's tail jumped 41 mm at the loop seam at 60 fps because three passes were not enough to settle; the
+  simulation now runs until the springs repeat (4 passes at 24 fps, 9 at 60);
+- the first VR avatar tipped 90 degrees (a rotated root applied before parenting) and its head floated 9 cm above the
+  torso.
+
+**After:**
+
+| Subject | Tool | Result |
+|---|---|---|
+| Person kit, walk | `animation_check` | 100; arms against legs -0.91; feet within 1.4 mm of the floor; no pops |
+| Person kit, 6 s idle | `idle_animate`, `animation_check` | 100; no dead hold; seam 2.2 mm |
+| Person kit, heavy attack at 24 fps | `combat_animate` | 8 startup, 3 active, 2 hitstop, 11 recovery; markers on the impact and window frames; no pops |
+| Person kit, hit reaction | `combat_animate` | full weight on the frame after impact; 100 |
+| Fox kit, walk with springs | `secondary_motion` | 100; tail swings up to 38 degrees, ears 34 |
+| Person and fox skeletons | `skeleton_check` | person 91 (no twist bones, arms bound 78 degrees below horizontal); fox 88 (root 3 cm off the origin) |
+| VR avatar with demo | `vr_check` | 97 at 24 fps (the only finding: preview under 72 fps); body tilt 0; hand error 0 |
+
+What is still weak, honestly:
+- `combat_animate` and `idle_animate` make starting points by turning bones about world axes: no fingers, weapon
+  grips or footwork, and the feet do not step. An animator's pass is still needed for character.
+- `animation_check` judges motion from bone positions; it does not read tangent handles, and it measures overlap as the
+  upper body moving on its own, not the exact lag.
+- `secondary_motion` springs have no collision: a tail can pass through a leg.
+- `create_vr_avatar` is for blocking out and preview: its behaviour is built from Blender constraints, and the real
+  solver, input and networking live in the engine.
+- `skeleton_check` reports missing twist bones; no kit adds them yet.
+
+**What the checks get right in the tests:**
+- a clean walk passes;
+- a one-frame pop, a loop that does not close, a dead hold, linear keys and an Euler flip are each found;
+- a walk with no torso motion is called stiff with no overlap;
+- four legs are not treated as arms;
+- clip memory matches the formula;
+- names with spaces, locomotion with no foot events and attacks with no hit window are found;
+- tail springs swing and close their loop at any frame rate;
+- an 8 s idle passes with irregular blinks;
+- fighting frame data (4 / 3 / 7 at 60 fps) and its markers;
+- a heavy attack takes longer and the fist goes forward;
+- a hit reaction is at full weight on the next frame;
+- the chest turns against the pelvis;
+- a bad skeleton's roots, scale, unpaired bones and spaces are found;
+- the VR body follows yaw only, the hand stops at the arm's reach and the arm stretches to it;
+- a tilted body and a wrong eye height are found.
+
 ## 0.15.0: texturing
 
 No builder benchmark was rerun for this release. What was measured: the new tools run on the kits (crate, barrel,

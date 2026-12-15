@@ -278,6 +278,22 @@ def walk_cycle(a):
             leg_len += arm.pose.bones[bones[key]].bone.length * arm.matrix_world.to_scale().z
     bob = [(0, 0.0), (0.125, -a["bounce"] * leg_len), (0.25, 0.0), (0.375, 0.6 * a["bounce"] * leg_len), (0.5, 0.0)]
     steps = sorted({int(round(n * t)) for t in (0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1)})
+    TQ = float(a.get("torso", 1.0) or 0.0)
+    up = Vector((0, 0, 1))
+    left = up.cross(fwd).normalized()
+    torso = {}
+    if TQ:
+        from .tools_motion import roles as _motion_roles
+        R = _motion_roles(arm)
+        fps = core.scene().render.fps / core.scene().render.fps_base
+        torso = {"hips": bones.get("hips"), "spine": next((x for x in R.get("spine", []) if x != bones.get("hips")), None),
+                 "chest": (R.get("chest") or [None])[0], "neck": (R.get("neck") or [None])[0], "head": (R.get("head") or [None])[0],
+                 "up": up, "fwd": fwd, "side": side, "d1": 1.5 * fps / 24.0 / n, "d2": 3.0 * fps / 24.0 / n}
+        if torso["spine"] == torso["chest"]:
+            torso["spine"] = None
+    leg_steps = set(steps)
+    if TQ:
+        steps = sorted(leg_steps | {int(round(n * k / 12.0)) for k in range(13)})   # the torso is keyed every 1/12 cycle
     used = []
     for pb in arm.pose.bones:
         pb.rotation_mode = "QUATERNION"
@@ -294,21 +310,36 @@ def walk_cycle(a):
     for st in steps:
         t = st / float(n)
         frame = f0 + st
-        for s, off in (("l", 0.0), ("r", 0.5)):
-            tl = t + off
-            key_rot("thigh_" + s, frame, _interp(thigh, tl))
-            key_rot("shin_" + s, frame, -_interp(knee, tl))
-            swing = -A * math.cos(2 * math.pi * tl)                      # the arm is back when the same-side leg is forward
-            key_rot("upper_arm_" + s, frame, swing)
-            key_rot("forearm_" + s, frame, a["elbow_bend_deg"] + max(0.0, swing) * 0.5)
-        if "hips" in bones and leg_len:
-            pb = arm.pose.bones[bones["hips"]]
-            dz = _interp(bob, (t * 2) % 1.0 * 0.5)
-            rest = arm.matrix_world.to_3x3() @ pb.bone.matrix_local.to_3x3()
-            pb.location = rest.inverted() @ Vector((0, 0, dz))
-            pb.keyframe_insert("location", frame=frame)
-            if bones["hips"] not in used:
-                used.append(bones["hips"])
+        if st in leg_steps:
+            for s, off in (("l", 0.0), ("r", 0.5)):
+                tl = t + off
+                key_rot("thigh_" + s, frame, _interp(thigh, tl))
+                key_rot("shin_" + s, frame, -_interp(knee, tl))
+                swing = -A * math.cos(2 * math.pi * tl)                      # the arm is back when the same-side leg is forward
+                key_rot("upper_arm_" + s, frame, swing)
+                key_rot("forearm_" + s, frame, a["elbow_bend_deg"] + max(0.0, swing) * 0.5)
+            if "hips" in bones and leg_len:
+                pb = arm.pose.bones[bones["hips"]]
+                dz = _interp(bob, (t * 2) % 1.0 * 0.5)
+                rest = arm.matrix_world.to_3x3() @ pb.bone.matrix_local.to_3x3()
+                sway = Vector((0, 0, 0))
+                if TQ:
+                    # the weight moves over the standing foot (left foot stands at t = 0.25)
+                    sway = left * (0.017 * leg_len * TQ * math.sin(2 * math.pi * t))
+                pb.location = rest.inverted() @ (Vector((0, 0, dz)) + sway)
+                pb.keyframe_insert("location", frame=frame)
+                if bones["hips"] not in used:
+                    used.append(bones["hips"])
+        if TQ:
+            for bone, rots in _torso_keys(t, n, TQ, torso):
+                pb = arm.pose.bones[bone]
+                q = Quaternion()
+                for axis, deg in rots:
+                    q = _axis_rot(arm, pb, axis, deg) @ q
+                pb.rotation_quaternion = q
+                pb.keyframe_insert("rotation_quaternion", frame=frame)
+                if bone not in used:
+                    used.append(bone)
     planted = _plant_feet(arm, bones, f0, n) if a.get("plant_feet", True) and "hips" in bones else None
     act = arm.animation_data.action if arm.animation_data else None
     cyc = 0
@@ -328,6 +359,28 @@ def walk_cycle(a):
     return {"armature": arm.name, "bones_used": bones, "not_found": [k for k in ("shin_l", "shin_r", "upper_arm_l", "upper_arm_r", "forearm_l", "forearm_r", "hips") if k not in bones],
             "cycle_frames": n, "frame_range": [f0, f0 + n - 1], "poses": roles, "looping_curves": cyc, "keyed_bones": used,
             "feet_planted": planted}
+
+
+def _torso_keys(t, n, TQ, T):
+    """The body above the legs in a walk: the pelvis turns with the forward leg (5 degrees) and drops on the swinging
+    side (4 degrees); the chest turns and tilts the other way 1.5 frames later; the neck and head steady the gaze 3 frames
+    later and nod with the bob. Rotations are local, about world axes; children add to their parents."""
+    up, fwd, side = T["up"], T["fwd"], T["side"]
+    Y, Rl = 5.0 * TQ, 4.0 * TQ
+    c = lambda d: math.cos(2 * math.pi * (t - d))
+    s_ = lambda d: math.sin(2 * math.pi * (t - d))
+    out = []
+    if T["hips"]:
+        out.append((T["hips"], [(up, -Y * c(0)), (fwd, Rl * s_(0))]))
+    upper = [(T["spine"], 0.4), (T["chest"], 0.6)] if T["spine"] else [(T["chest"], 1.0)]
+    for bone, w in upper:
+        if bone:
+            out.append((bone, [(up, w * 1.6 * Y * c(T["d1"])), (fwd, -w * 1.3 * Rl * s_(T["d1"]))]))
+    for bone, w in ((T["neck"], 0.4), (T["head"], 0.6)):
+        if bone:
+            out.append((bone, [(up, -w * 0.6 * Y * c(T["d2"])), (fwd, w * 0.3 * Rl * s_(T["d2"])),
+                               (side, w * 2.0 * TQ * math.cos(4 * math.pi * (t - T["d2"])))]))
+    return [(b, r) for b, r in out if b]
 
 
 def _foot_ends(arm, shin_name):

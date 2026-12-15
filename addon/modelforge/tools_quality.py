@@ -49,6 +49,12 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    their layers, bruises by age, burns, scars), grime_paint (dust, mud, rust, carbon, heat tint, hand wear) write
    colour, roughness, metallic and height together. A weapon: weapon_check against real dimensions and finishes.
    guide topics texturing_craft, blood_and_gore and weapons have the numbers.
+12. MOTION THAT READS. animation_check reviews a clip the way a lead does in dailies (pops, the loop seam, robotic
+   spacing, dead holds, a stiff torso, no overlap, floating feet); animation_budget is the contract with code (names,
+   events, length, memory). walk_cycle turns the pelvis and lets the chest and head follow; secondary_motion adds
+   follow-through to tails, ears and hair; idle_animate makes a moving hold; combat_animate keys attacks and hit
+   reactions with shipped frame data. skeleton_check measures a game skeleton; create_vr_avatar and vr_check cover VR
+   bodies. guide topics animation_craft, game_animation and vr_bodies have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).
@@ -1094,6 +1100,60 @@ mesh re-bakes. Review in five passes (texture_review) and fix the earliest faili
   LODs share one material; LOD1 drops screws, LOD2 merges parts.
 - Show it at the real camera distance and close, one hard light and one soft fill, both sides, top and muzzle, a
   hand for scale, and in motion.""",
+})
+
+
+GUIDES.update({
+    "animation_craft": """ANIMATION CRAFT BY NUMBERS (animation_check measures most of this)
+- Timing is how many frames; spacing is how far a part moves between them. Fix the feel with spacing before adding
+  keys. At 24 fps: a run cycle 12-16 frames, a natural walk 24 (12 a step), a stroll 32, tired 40. 30 fps is 33.3 ms
+  a frame, 60 fps 16.7 ms.
+- Passes: blocking (stepped keys, golden poses), blocking plus (breakdowns), splining (Bezier, auto-clamped), polish.
+  About 30/30/40% of the time. Linear keys read robotic; flat tangents at contacts; stepped keys only for blocking.
+- Holds last 8-16 frames, then they must move (a moving hold: drift past the pose and settle). Over 16 frames with
+  nothing moving reads as frozen. A blink is 3-5 frames, 2-4.5 s apart, at the start of a new thought.
+- Overlap order: the hips lead at frame 0, the chest follows 1-2 frames later, the head 2-3, the arms 3-5, soft parts
+  (hair, tails, ears, straps) 5 or more. A body whose parts all peak together moves like a board (secondary_motion).
+- A walk: contact, down, passing, up for each foot; feet never slide while planted; the hips bob twice a cycle, sway
+  over the standing foot and turn with the forward leg; the chest counters the pelvis; arms swing against the legs;
+  the last key equals the first and the loop does not play it twice (walk_cycle, gait_check).
+- Silhouette and line of action: every key pose reads in black from the camera. Weight on one leg tilts the pelvis
+  and the shoulders the other way (contrapposto).
+- Euler rotation past 180 degrees between keys spins the long way; use quaternions.
+- Named faults to look for: float, slide, pop, robotic, loose, stiff, late, mushy, pretzel, slide-out.""",
+    "game_animation": """GAME ANIMATION SYSTEMS (animation_budget, skeleton_check, combat_animate)
+- Skeleton: one root on the floor at the origin, the hips under it; unit scale 1.0 (Unreal works in centimetres);
+  Blender is Z up and -Y forward, Unreal Z up X forward, Unity Y up Z forward. Bones point at their child; left and right
+  rolls mirror. Bones: mobile 20-30, desktop 50-70, a hero 100+. A twist bone per long limb segment (forearm, upper arm,
+  thigh) stops the candy-wrapper wrist. LOD ladder: 100/70/40/20% of the bones, then about 10.
+- Skin: 4 influences per vertex for mobile and glTF, 8 recommended in Unreal; weights sum to 1; tiny weights under
+  0.01 are dropped. A joint loop goes fully to the child bone; armour stays rigid at 1.0.
+- Clips: name them <Character>_<Category>_<Action>_<Direction>_<Variant> (Player_Locomotion_Walk_Fwd_01), no spaces,
+  no versions in the name. Events (pose markers) carry timing: Footstep_L and Footstep_R on contacts, HitWindow_Open
+  and HitWindow_Close, Impact, Reload_Seat; code reads them, so they never change names.
+- Memory: raw = bones x samples x 10 floats x 4 bytes. 60 bones, 10 minutes at 30 Hz is 43.2 MB raw, about 2.2 MB at
+  20:1. Sample at 30 Hz; drop constant tracks; shorten idles to 4-10 s.
+- Attacks: startup, active, recovery. Street Fighter 6 at 60 fps: light 4 / 3 / 7, medium 6 / 4 / 11, heavy 10 / 5 / 18.
+  Action games: a heavy attack 0.6-1.0 s with the hit window in the middle third. Hitstop freezes both characters 2-6
+  frames at 60 fps (over 8 feels like lag); hitstun is how long the defender cannot act.
+- Hit reactions snap in with zero blend time (a cross-fade makes the hit soft), 4-8 directions x 2-3 strengths.
+  Deaths hand off to a ragdoll at matching velocity; bodies stay 10-30 s.
+- Runtime: foot IK one ray per foot, the pelvis drops by the larger correction, never hyper-extend the knee; spring bones
+  clamp their time step to 0.033 s; update distant characters at 15 Hz and far ones at 5 Hz or frozen.""",
+    "vr_bodies": """VR BODIES (create_vr_avatar builds one, vr_check reviews it)
+- Three tracked points (headset and two controllers) drive everything else. The player is the animation.
+- Never move the camera the player did not move: no shake, no roll, no forced turn. The body follows the head's yaw
+  only, so the horizon never tilts.
+- Hands match the controllers within 1 cm: the strongest cue that the body is yours. Clamp the reach so the arm
+  never stretches or flips; past about 1.3 times the rest length let the hand leave the arm.
+- Remove what three points cannot know. A body cut off at the waist with no legs has nothing to slide or pop, costs
+  little and still reads as a body (hands, arms seen when looking down, a body that turns with the head).
+- Arms: a two-bone solve, or a capsule stretched from shoulder to hand every frame (scale = distance / rest length);
+  squash it 5-10% for 2 frames when a hand hits something.
+- Scale: set the avatar from the player's real height; the eyes sit at about 93.6% of it; 5 cm off shows.
+- Budgets: 72-120 Hz (11.1 ms a frame at 90 Hz) for everything; send head and hands 20-30 times a second and the
+  elbow direction with them so every client bends the arms the same way.
+- Design original avatars: a head and hands with long arms is a general style; do not copy another game's characters.""",
 })
 
 

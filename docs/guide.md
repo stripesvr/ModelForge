@@ -52,6 +52,12 @@ STAGES. For anything beyond a single quick part, build in stages and verify each
    their layers, bruises by age, burns, scars), grime_paint (dust, mud, rust, carbon, heat tint, hand wear) write
    colour, roughness, metallic and height together. A weapon: weapon_check against real dimensions and finishes.
    guide topics texturing_craft, blood_and_gore and weapons have the numbers.
+12. MOTION THAT READS. animation_check reviews a clip the way a lead does in dailies (pops, the loop seam, robotic
+   spacing, dead holds, a stiff torso, no overlap, floating feet); animation_budget is the contract with code (names,
+   events, length, memory). walk_cycle turns the pelvis and lets the chest and head follow; secondary_motion adds
+   follow-through to tails, ears and hair; idle_animate makes a moving hold; combat_animate keys attacks and hit
+   reactions with shipped frame data. skeleton_check measures a game skeleton; create_vr_avatar and vr_check cover VR
+   bodies. guide topics animation_craft, game_animation and vr_bodies have the numbers.
 
 THE SHORT PATH (each is one call that encodes good practice)
 - requirements action=set: write the request down as a checklist before modelling (sizes, colours, parts, style).

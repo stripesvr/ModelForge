@@ -184,7 +184,7 @@ class Animation(Case):
              {"name": "R_UpLeg", "head": [-0.08, 0, 0.3], "tail": [-0.08, 0, 0.16], "parent": "Pelvis", "roll_deg": -40}]
         self.ok("armature_create", name="Rig", bones=B)
         arm = bpy.data.objects["Rig"]
-        self.ok("walk_cycle", armature="Rig")
+        self.ok("walk_cycle", armature="Rig", torso=0)      # the pelvis turn moves the knee sideways on purpose
         bpy.context.scene.frame_set(1)
         bpy.context.view_layer.update()
         self.assertLess((arm.matrix_world @ arm.pose.bones["L_UpLeg"].tail).y, -0.04)
